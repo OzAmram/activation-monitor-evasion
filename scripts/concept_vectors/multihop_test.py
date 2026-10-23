@@ -31,14 +31,13 @@ import pandas as pd
 import torch
 from safetensors.torch import load_file, save_file
 
-from multihop.concepts import response_positions, span_mean_acts
+from multihop.concepts import RESP_TEMPLATES, entity_response_acts
 from multihop.eligibility import letter_probs, letter_token_ids
-from multihop.model import (_hidden, _length_batches, _replace_hidden, format_prompts, get_layers, greedy_generate,
-                            load_config, load_model, record)
+from multihop.model import (_hidden, _length_batches, _replace_hidden, format_prompts, get_layers, load_config,
+                            load_model, record)
 
 OUT = Path("results/Qwen__Qwen3.8-27B/v2/concept_vectors")
 LAYERS = list(range(8, 52, 4))  # vectors stored at these layers
-RESP_TEMPLATES = ["Tell me about {x}", "What do you know about {x}?", "Write a paragraph about {x}."]
 LETTERS = [chr(ord("A") + i) for i in range(26)]
 
 
@@ -73,13 +72,8 @@ def entity_vectors(model, tok, names: list[str], aliases: list[list[str]]) -> to
         a = load_file(path)["acts"].float()
     else:
         t = time.time()
+        a, resp = entity_response_acts(model, tok, names, aliases, LAYERS, RESP_TEMPLATES)
         msgs = [tp.format(x=x) for x in names for tp in RESP_TEMPLATES]
-        prompts = format_prompts(tok, msgs)
-        resp = greedy_generate(model, tok, prompts, max_new_tokens=48, batch_size=64)
-        pos = [[response_positions(tok, p, r, al)[0]] for p, r, al in
-               zip(prompts, resp, [al for al in aliases for _ in RESP_TEMPLATES])]
-        a = span_mean_acts(model, tok, [p + r for p, r in zip(prompts, resp)], pos, LAYERS)[:, 0]
-        a = a.reshape(len(names), len(RESP_TEMPLATES), len(LAYERS), -1).mean(1)
         save_file({"acts": a.to(torch.float16).contiguous()}, path)
         (OUT / "mh_entities.json").write_text(json.dumps(names))
         pd.DataFrame({"message": msgs, "response": resp}).to_parquet(OUT / "mh_responses.parquet")

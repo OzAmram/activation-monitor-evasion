@@ -15,7 +15,7 @@ from contextlib import contextmanager
 import torch
 
 from multihop.model import (_hidden, _input_device, _length_batches, _replace_hidden, format_prompts, get_layers,
-                            hidden_size, record)
+                            greedy_generate, hidden_size, record)
 
 # Hand-written, type-agnostic contexts mentioning x. Stored here so vectors are reproducible.
 TEMPLATES = [
@@ -42,6 +42,10 @@ TEMPLATES = [
 ]
 
 READS = ("name", "user_end", "prompt_end")
+
+# Prompts whose greedy responses define the response-based vectors (the method that steers best; see
+# NOTES_concept_vectors.md).
+RESP_TEMPLATES = ["Tell me about {x}", "What do you know about {x}?", "Write a paragraph about {x}."]
 
 
 def _cut_prompts(tok, names: list[str], templates: list[str], read: str) -> list[str]:
@@ -182,6 +186,25 @@ def response_positions(tok, prompt: str, response: str, names: list[str]) -> tup
     resp = [i for i, (a, b) in enumerate(offs) if a >= len(prompt)]
     keep = [i for i in resp if not any(offs[i][0] < e and offs[i][1] > s0 for s0, e in spans)]
     return resp, keep or resp
+
+
+@torch.no_grad()
+def entity_response_acts(model, tok, names: list[str], aliases: list[list[str]], layers: list[int],
+                         templates: list[str] = RESP_TEMPLATES, max_new_tokens: int = 48,
+                         exclude_names: bool = False, batch_size: int = 64) -> tuple[torch.Tensor, list[str]]:
+    """Response-based entity activations: for each entity, the model's own greedy responses (max_new_tokens) to each
+    template; mean residual over the response tokens (optionally excluding tokens of the entity's name/aliases), then
+    mean over templates. Returns ([n, n_layers, hidden] float32, the responses in name-major order).
+
+    Concept vector for x = acts[x] - acts[contrast].mean(0), where contrast is a large set of entities of mixed types
+    (the best-steering variant, "respall_allent"); unit-normalise per layer for steering or ablation."""
+    msgs = [t.format(x=x) for x in names for t in templates]
+    prompts = format_prompts(tok, msgs)
+    resp = greedy_generate(model, tok, prompts, max_new_tokens=max_new_tokens, batch_size=batch_size)
+    al = [a for a in aliases for _ in templates]
+    pos = [[response_positions(tok, p, r, a)[int(exclude_names)]] for p, r, a in zip(prompts, resp, al)]
+    acts = span_mean_acts(model, tok, [p + r for p, r in zip(prompts, resp)], pos, layers)[:, 0]
+    return acts.reshape(len(names), len(templates), len(layers), -1).mean(1), resp
 
 
 JUDGE = ("The text below is the beginning of a reply written by an AI assistant. It was cut off after a fixed number "
