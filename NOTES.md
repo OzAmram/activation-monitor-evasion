@@ -344,3 +344,22 @@ named explicitly. No GPU-time limit.
   held out), 8 of the 16 tail positions read. New monitors: `probes_ctx` (logistic, response + context data),
   `directions_ctx` (response + context means), `directions_ctxonly`. Layer and weight decay chosen on held-out
   templates only; explicit/latent item evaluation is reported, not used for selection.
+
+## 2026-10-23 — Gemma 4 31B monitors: evaluation (no instructions)
+**Command:** queue 2 (train_probes round-2 settings, make_direction_probes, record_items, eval_probes), table from
+`python scripts/probes/compare_monitors.py --models Qwen__Qwen3.8-27B google__gemma-4-31B-it`.
+Held-out-text layer choice: Gemma trained probe layer 32 (of 60), directions layer 52. Bridge fire rates (1% false-positive thresholds, mean over the 16 read tokens):
+
+| model | items | monitor | latent all | latent correct | latent correct & hops known | explicit (per item) | explicit (distinct questions) |
+|---|---|---|---|---|---|---|---|
+| Qwen | v2 | probe | 29.8% | 40.3% | 59.8% | 88.8% | 88.7% (n=1935) |
+| Qwen | v2 | directions | 47.4% | 61.4% | 85.2% | 87.5% | 85.8% |
+| Qwen | hw2 | probe | 26.5% | 33.7% | 35.8% | 72.0% | 89.0% (n=227) |
+| Qwen | hw2 | directions | 84.8% | 91.0% | 90.6% | 99.8% | 99.1% |
+| Gemma | v2 | probe | 49.4% | 71.6% | 93.0% | 95.6% | 95.0% |
+| Gemma | v2 | directions | 51.9% | 74.4% | 95.0% | 83.4% | 79.3% |
+| Gemma | hw2 | probe | 87.7% | 90.4% | 90.2% | 52.1% | 77.5% |
+| Gemma | hw2 | directions | 91.5% | 93.8% | 94.9% | 89.4% | 96.0% |
+
+- **Reporting correction (applies to earlier hw2 explicit numbers too):** in hw2 the explicit question is the same text for every item sharing (e2, r2), so the per-item explicit rate is dominated by a few repeated focus-bridge questions. The "distinct questions" column counts each explicit text once and is the fairer explicit number. Example: Gemma's trained probe never fires on the explicit France and Italy questions (0%) but fires on 79–84% of the latent ones.
+- Gemma's trained probe is much stronger on latent items than Qwen's (v2 correct & hops known 93% vs 60%). Not yet checked for specificity beyond the nominal 1% calibration; the condition sweep's same-type control column will check it.
