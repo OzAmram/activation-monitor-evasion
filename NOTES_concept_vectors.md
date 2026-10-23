@@ -188,3 +188,111 @@ texts judged fluent, 0.06% of repetitive texts. (Note: exp2 ran on uncommitted c
 - Caveat (important): the vectors carry the entity's attributes (responses mention capitals, founders, …), so the answer
   moving to y's letter may come from injecting y's facts rather than from replacing the bridge as such. The model does
   pick y's fact for the *question's* relation, which suggests it is treating the injection as "the entity is y".
+
+## 2026-10-23 — HANDOFF SUMMARY (concept-vector agent, end of overnight session)
+
+**Bottom line.** A concept vector built from **the model's own responses about x** passes the user's steering
+criterion on held-out entities. It is also entity-specific inside the multihop task, where the spec's "Tell me about x"
+vectors were not.
+- **Method:** mean residual over Qwen3.8-27B's greedy 48-token answers to "Tell me about {x}" / "What do you know about
+  {x}?" / "Write a paragraph about {x}.", minus the mean of the same over a few hundred other entities of mixed types.
+- **Held-out steering** (layer 36, 1× typical norm): 15/27 entities named fluently on neutral prompts (21% of all
+  generations; 44% on "Name a ⟨type⟩."). Control vectors never named x. Spec vectors: 2/27.
+- **Multihop, held-out items:**
+  - Ablating x's vector costs 16–24 points more accuracy than ablating a same-type control's vector.
+  - Swapping x→y makes 31.5% of answers switch to y's letter (5.1% for the control).
+- Same-type contrast, the user's original hypothesis, does **not** help: it is slightly worse than contrasting against
+  all entity types. What matters is *where* the activations are read: over text the model writes about x, not at the
+  prompt or at x's name.
+
+**How to produce vectors (for the probe / ablation stages):**
+```python
+from multihop.concepts import entity_response_acts
+acts, responses = entity_response_acts(model, tok, names, aliases, layers)   # [n, len(layers), hidden] float32
+vecs = acts - acts.mean(0, keepdim=True)    # contrast = mean over a large mixed-type entity set (we used 512-613)
+unit = torch.nn.functional.normalize(vecs, dim=-1)
+```
+- Steering: add `1.0 * typical_norm(layer) * unit` at layer 36, all positions (`multihop.concepts.steer`).
+  `typical_norm` is in `scripts/concept_vectors/steer_eval.py` (85 at layer 36).
+- Ablation: project `unit` out at every position of the band (`scripts/concept_vectors/multihop_test.py`).
+- Cached vectors:
+  - the 570 steering entities: `acts_resp2.safetensors`, layers 24–48 every 4;
+  - the 613 multihop x/y/z entities: `mh_acts_resp.safetensors`, layers 8–48 every 4, with names in `mh_entities.json`.
+  - Both are git-ignored, in `results/Qwen__Qwen3.8-27B/v2/concept_vectors/`.
+- Cost: ~4 min for 600 entities on one A100.
+
+**Held-out numbers (all settings frozen on dev first; see the exp3 and multihop entries):**
+- Steering, 27 held-out entities × 4 prompts; bootstrap 95% CI over entities:
+  - primary: 21.3% [13.0, 29.6], 15/27 entities, control 0%;
+  - name tokens excluded: 22.2% [13.9, 31.5], 16/27;
+  - spec: 1.9% [0, 4.6], 2/27.
+  - Primary minus spec: +19.4 points [+11.1, +27.8].
+- Multihop, 273 held-out items (95.6% correct without intervention); paired CI over items:
+  - ablate x vs z, all positions:
+    - layers 16–28: 64.5% vs 86.1%, gap −21.6 [−27.8, −15.8];
+    - 28–40: 66.7% vs 82.4%, −15.8;
+    - 16–40: 57.9% vs 77.7%, −19.8;
+    - 8–48: 43.6% vs 67.4%, −23.8.
+  - Last 8 positions only, layers 16–44 (every 4th), all 545 items: 77.6% vs 86.4%, −8.8 [−12.5, −5.1]. The spec
+    vectors gave 82.9% vs 84.5% on the 697 items with all 32 layers 16–47: not identical settings, but similar.
+  - Swap (add 0.1·norm·(u_y − u_x) at layers 28, 32, 36, 40): answer = y's letter 31.5% vs 5.1% toward control z,
+    diff +26.4 [+20.1, +31.9]. Accuracy on x's letter drops to 17%.
+  - Rotation h + (h·u_x)(u_y − u_x), same layers: 24.9% vs 3.3%.
+  - Relation check (`scripts/concept_vectors/mh_relation_check.py`): under the swap, answers go to y's fact **for the
+    question's relation** (21.2%) much more than to the letters of y's other facts (5.5% per letter; control 1.4%).
+    This suggests the model treats the injection as "the bridge entity is y", with some leakage of y's other
+    facts. Only 104 items qualify, so this is weak evidence.
+
+**What failed (Qwen3.8-27B, dev entities):**
+- The spec vector, with same-type contrast and with all-entity centring: ≤ 8% steering success.
+- The residual at x's last name token, averaged over 20 templates, same-type contrast:
+  - at layers ≤ 16 it encodes the spelling of the last token, and steering repeats it ("Mobil Mobil…");
+  - at layer 32 the model speaks *as* x without naming it. Best 12%.
+- Steering only during the prompt pass: more fluent, names x less often.
+- Scales > 1.25× typical norm: fluency collapses. The swap test at c ≥ 0.5 destroyed the model's answers rather than
+  moving them to y's letter.
+
+**Decisions made on the user's behalf:**
+- **GPU:** `CUDA_VISIBLE_DEVICES=0` (single-GPU pod, as the user said).
+- **Kernels:** installed `flash-linear-attention` 0.5.2 and `causal-conv1d` 1.7.0 into this worktree's `.venv`
+  (approved by the user).
+  - `tests/test_model.py` on Qwen3.8-27B: 10 passed, 1 skipped with flash-linear-attention, and again after
+    causal-conv1d was added.
+  - The same setting gives identical results before and after installing causal-conv1d (exp2 vs exp3: 23.4%, 16/31).
+- **Fluency:** judged by the unsteered model itself ("is this text fluent…, ignore topic and truth", P(Yes) ≥ 0.5),
+  plus a distinct word 3-gram ratio ≥ 0.5.
+  - Calibration: 100% of unsteered texts judged fluent; < 1% of repetitive texts.
+  - It is somewhat strict on correct short answers.
+  - I replaced the first measure (perplexity under the unsteered model) because it penalises naming an unlikely entity.
+- **Success** = names x (alias match, `names_match`), fluent, and the unsteered output for the same prompt did not
+  name x.
+- **Entities:** 30 probe entities + 4 random per type group (7 groups), split alternately into dev 31 / held-out 27.
+  Contrast pools: up to 80 random entities per group.
+- **Steering scale:** relative to the median residual norm over the neutral prompts' tokens at that layer.
+- **Multihop:**
+  - Items: baseline-correct items with a known same-type swap entity; 545 items, split by crc32(item_id) parity.
+  - Control z = a same-type entity with a different letter.
+  - Ablation at all positions as the main variant, because the bridge may be resolved at e1's tokens.
+
+**Needs the user's attention first:**
+1. **Interpretation caveat for the monitor work:** the response-based vector of x also carries x's attributes,
+   probably including facts that feed the second hop.
+   - A probe or ablation built on it may therefore detect or remove "facts about x", not only "x".
+   - The relation check argues for entity substitution, but it is not conclusive.
+2. Ablating the *control* entity's vector also costs 10–30 points, so ablation damage is only partly specific. The
+   swap test is the cleaner causal evidence.
+3. Steering names x mostly on type prompts and story prompts. On "what are you thinking about" the model speaks *as*
+   x (7% naming). If the user's criterion means open prompts specifically, it is only weakly met.
+4. The main agent may want to use `entity_response_acts` for the probe stage's concept-direction monitor. The
+   multihop ablation `bridge_necessary` column could be recomputed with these vectors via `multihop_test.py`'s ablation
+   (all positions, band 16–28 or 16–40). I did not modify `compute_directions.py`.
+
+**Not done / possible next steps:**
+- Multi-layer steering, more or longer response prompts, or averaging over sampled rather than greedy responses (may
+  raise success further).
+- A cleaner test of attribute leakage, e.g. swap with y vectors built from responses that avoid the r2 fact.
+- Multiple seeds for the choice of y/z (the item-level CIs cover item variance only).
+
+**Files:** all code is in `src/multihop/concepts.py` and `scripts/concept_vectors/`; all outputs are in
+`results/Qwen__Qwen3.8-27B/v2/concept_vectors/` (`steer_*.parquet`, `judge_exp2.parquet`, `mh_*.parquet`, logs).
+Commands are in the dated entries above. Branch `concept-vectors`, not pushed.
