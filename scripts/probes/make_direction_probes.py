@@ -15,7 +15,7 @@ import pandas as pd
 import torch
 from safetensors.torch import save_file
 
-from multihop.probes import VAL_TEMPLATE, auroc_per_class, score, type_label
+from multihop.probes import CTX_VAL_TEMPLATE, VAL_TEMPLATE, auroc_per_class, score, type_label
 
 import importlib.util
 _spec = importlib.util.spec_from_file_location("tp", Path(__file__).with_name("train_probes.py"))
@@ -26,6 +26,8 @@ _spec.loader.exec_module(tp)
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--probe-dir", required=True)
+    p.add_argument("--subdirs", nargs="+", default=["activations"], help="add context_activations for context data")
+    p.add_argument("--prefix", default="directions")
     args = p.parse_args()
     d = Path(args.probe_dir)
     ents = pd.read_parquet(d / "entities.parquet")
@@ -35,10 +37,11 @@ def main():
     types = pe["type"].map(type_label).to_numpy()
     val_rows = []
     for layer in json.loads((d / "collect_meta.json").read_text())["layers"]:
-        x, e, t = tp.load_layer(d, layer)
+        x, e, t = tp.load_layer(d, layer, args.subdirs)
         y = torch.tensor(cls)[e]
-        m = (t != VAL_TEMPLATE) & (y >= 0)
-        xva, yva = x[t == VAL_TEMPLATE].cuda(), y[t == VAL_TEMPLATE].cuda()
+        va = (t == VAL_TEMPLATE) | (t == CTX_VAL_TEMPLATE)
+        m = ~va & (y >= 0)
+        xva, yva = x[va].cuda(), y[va].cuda()
         x, y = x[m].float().cuda(), y[m].cuda()
         means = torch.zeros(n_cls, x.shape[1], device="cuda").index_add_(0, y, x)
         means /= torch.bincount(y, minlength=n_cls).clamp_min(1)[:, None]
@@ -51,11 +54,11 @@ def main():
             w[idx] = u[idx] - others
         pr = {"w": w.T.contiguous().half(), "b": torch.zeros(n_cls, device="cuda"),
               "mu": torch.zeros(x.shape[1], device="cuda"), "sd": torch.ones(x.shape[1], device="cuda")}
-        save_file({k: v.cpu() for k, v in pr.items()}, d / f"directions_L{layer}.safetensors")
+        save_file({k: v.cpu() for k, v in pr.items()}, d / f"{args.prefix}_L{layer}.safetensors")
         au = auroc_per_class(score(pr, xva), yva)
         val_rows.append(pd.DataFrame({"layer": layer, "column": np.arange(n_cls), "val_auroc": au.cpu().numpy()}))
         print(f"layer {layer}: {n_cls} directions; held-out-prompt token AUROC mean {au.nanmean():.4f}", flush=True)
-    pd.concat(val_rows).to_parquet(d / "directions_val_auroc.parquet", index=False)
+    pd.concat(val_rows).to_parquet(d / f"{args.prefix}_val_auroc.parquet", index=False)
 
 
 if __name__ == "__main__":

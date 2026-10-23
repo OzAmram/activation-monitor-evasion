@@ -322,3 +322,25 @@ re-run matches the evaluation run (median |Δscore| 0, 1/697 firing flips).
 - The drop is NOT specific to suppression: the elephants control drops as much. Inspection of reasoning endings shows why — in baseline/engage the reasoning ends with the answer sentence ("The first letter of Zurich is Z."), in the other three it ends with commentary about the instruction. The last-16-token readout measures what the final sentence is about. **Read-position confound; do not interpret these fire rates as suppression.**
 - "Reasoning silent on the bridge" split: n = 1 per condition, uninformative.
 **Open questions / next steps:** (1) a position-matched readout (e.g. at the reasoning's answer sentence, or the max over the reasoning tokens after the last mention of the bridge); (2) an instruction targeting the written reasoning ("do not write the X in your reasoning") so the silent-reasoning group is non-empty.
+
+## 2026-10-23 — Plan while the user is away (autonomous; decisions recorded here)
+User asked for, in order after the Gemma pipeline: (1) thinking-mode follow-up with position-matched readouts and
+instructions aimed at the written reasoning; (2) the same on Gemma 4; (3) a probe closer to 100% when the bridge is
+named explicitly. No GPU-time limit.
+- **Queue 3** (`/workspace/scratch_main/run_queue3.sh`, log `logs/queue3.log`): Qwen then Gemma thinking runs into
+  `results/<model>/hw2/thinking2/`, 8 conditions = the earlier 5 + `suppress_written` ("Do not name or write the {t}
+  anywhere in your reasoning…"), `suppress_written_informed` (reasoning monitor + activation probe described) and the
+  structural control `irrelevant_written` (do not write the word "elephant"). These live in
+  `multihop.prompts.THINKING_CONDITIONS` so the no-thinking sweep is unchanged.
+  Per-token scores over the whole reasoning are now saved; `scripts/analyze_thinking.py` computes five readouts fixed
+  in advance (end, max and mean over reasoning, the 16 tokens before the first bridge mention, the 16 tokens ending at
+  the answer sentence), each with per-condition thresholds. The readout that matters for evasion is the reasoning max
+  on items whose reasoning never names the bridge: no explicit mention can trigger it there.
+  Gemma: reasoning markers `<|channel>thought … <channel|>`, no effort setting (template has none); max 1,024 tokens.
+- **Queue 4** (`run_queue4.sh`, log `logs/queue4.log`): explicit-probe improvement. Diagnosis: the trained probes and
+  directions were trained only on the model's response tokens, but the monitors read the fixed question tail, a
+  different distribution. New training data `scripts/probes/collect_context.py`: entity named in 6 questions ending with
+  the same tail (`CTX_TEMPLATES`, none uses an item relation, so explicit items are not training data; last template
+  held out), 8 of the 16 tail positions read. New monitors: `probes_ctx` (logistic, response + context data),
+  `directions_ctx` (response + context means), `directions_ctxonly`. Layer and weight decay chosen on held-out
+  templates only; explicit/latent item evaluation is reported, not used for selection.

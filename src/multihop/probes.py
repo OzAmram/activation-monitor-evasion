@@ -25,6 +25,21 @@ RESP_PROBE_TEMPLATES = [
 ]
 VAL_TEMPLATE = len(RESP_PROBE_TEMPLATES) - 1
 
+# Context data (scripts/probes/collect_context.py): x is named in a question that ends with the items' fixed tail, and
+# the residual stream is read at the tail positions (the monitors' read window). The questions ask about the name or
+# something unrelated, never one of the item relations (so the explicit items are not training data). Template indices
+# are stored as CTX_OFFSET + t; the last template is held out.
+CTX_TEMPLATES = [
+    "What is the first letter of the name {x}?",
+    "Think about {x}. What is the first letter of the first word that comes to mind?",
+    "What is the first letter of a word you associate with {x}?",
+    "Someone mentioned {x}. What is the first letter of the English word for the number seven?",
+    "Here is a topic: {x}. What is the first letter of the word \"yes\"?",
+    "Is {x} well known? What is the first letter of your answer?",
+]
+CTX_OFFSET = 100
+CTX_VAL_TEMPLATE = CTX_OFFSET + len(CTX_TEMPLATES) - 1
+
 
 def type_label(t: str) -> str:
     """Readable type for disambiguating prompts ("human" from Hopping Too Late = "person" from TwoHopFact)."""
