@@ -1,0 +1,253 @@
+Loading weights:   0%|          | 0/851 [00:00<?, ?it/s]Loading weights:   0%|          | 1/851 [00:23<5:31:35, 23.41s/it]Loading weights:   0%|          | 2/851 [00:46<5:31:13, 23.41s/it]Loading weights:   1%|          | 6/851 [00:47<1:18:04,  5.54s/it]Loading weights:   1%|          | 10/851 [00:48<38:04,  2.72s/it] Loading weights:   1%|▏         | 12/851 [00:50<31:54,  2.28s/it]Loading weights:   2%|▏         | 14/851 [00:52<26:30,  1.90s/it]Loading weights:   2%|▏         | 15/851 [00:53<25:44,  1.85s/it]Loading weights:   3%|▎         | 23/851 [00:55<10:38,  1.30it/s]Loading weights:   3%|▎         | 25/851 [00:56<09:19,  1.48it/s]Loading weights:   3%|▎         | 27/851 [00:57<09:47,  1.40it/s]Loading weights:   3%|▎         | 28/851 [00:59<11:16,  1.22it/s]Loading weights:   3%|▎         | 29/851 [01:01<13:07,  1.04it/s]Loading weights:   4%|▍         | 36/851 [01:02<06:13,  2.18it/s]Loading weights:   4%|▍         | 38/851 [01:02<05:44,  2.36it/s]Loading weights:   5%|▍         | 40/851 [01:03<05:33,  2.43it/s]Loading weights:   5%|▍         | 41/851 [01:05<07:50,  1.72it/s]Loading weights:   5%|▍         | 42/851 [01:08<14:16,  1.06s/it]Loading weights:   5%|▌         | 46/851 [01:10<10:18,  1.30it/s]Loading weights:   6%|▌         | 47/851 [01:12<12:08,  1.10it/s]Loading weights:   6%|▌         | 48/851 [01:13<14:02,  1.05s/it]Loading weights:   6%|▌         | 51/851 [01:13<08:13,  1.62it/s]Loading weights:   6%|▌         | 52/851 [01:14<08:12,  1.62it/s]Loading weights:   6%|▌         | 53/851 [01:15<09:24,  1.41it/s]Loading weights:   6%|▋         | 55/851 [01:15<06:19,  2.10it/s]Loading weights:   7%|▋         | 61/851 [01:17<04:35,  2.87it/s]Loading weights:   8%|▊         | 65/851 [01:18<03:44,  3.50it/s]Loading weights:   8%|▊         | 66/851 [01:21<08:31,  1.53it/s]Loading weights:   8%|▊         | 68/851 [01:23<09:21,  1.39it/s]Loading weights:   9%|▉         | 75/851 [01:24<05:05,  2.54it/s]Loading weights:   9%|▉         | 77/851 [01:24<04:50,  2.67it/s]Loading weights:   9%|▉         | 79/851 [01:25<04:33,  2.82it/s]Loading weights:   9%|▉         | 80/851 [01:27<06:42,  1.92it/s]Loading weights:  10%|▉         | 81/851 [01:28<08:56,  1.44it/s]Loading weights:  10%|▉         | 82/851 [01:30<11:27,  1.12it/s]Loading weights:  11%|█         | 90/851 [01:32<05:22,  2.36it/s]Loading weights:  11%|█         | 93/851 [01:32<04:36,  2.74it/s]Loading weights:  11%|█         | 94/851 [01:34<06:32,  1.93it/s]Loading weights:  11%|█         | 95/851 [01:35<08:25,  1.50it/s]Loading weights:  11%|█▏        | 96/851 [01:37<10:39,  1.18it/s]Loading weights:  12%|█▏        | 99/851 [01:39<08:49,  1.42it/s]Loading weights:  12%|█▏        | 100/851 [01:40<10:54,  1.15it/s]Loading weights:  12%|█▏        | 101/851 [01:42<12:55,  1.03s/it]Loading weights:  12%|█▏        | 105/851 [01:43<07:23,  1.68it/s]Loading weights:  13%|█▎        | 107/851 [01:44<07:23,  1.68it/s]Loading weights:  13%|█▎        | 110/851 [01:44<04:49,  2.56it/s]Loading weights:  13%|█▎        | 113/851 [01:45<04:27,  2.76it/s]Loading weights:  14%|█▎        | 116/851 [01:46<03:43,  3.29it/s]Loading weights:  14%|█▍        | 118/851 [01:46<03:35,  3.40it/s]Loading weights:  14%|█▍        | 119/851 [01:48<05:58,  2.04it/s]Loading weights:  14%|█▍        | 120/851 [01:52<12:27,  1.02s/it]Loading weights:  15%|█▌        | 129/851 [01:53<05:12,  2.31it/s]Loading weights:  16%|█▌        | 132/851 [01:54<04:26,  2.69it/s]Loading weights:  16%|█▌        | 133/851 [01:55<06:08,  1.95it/s]Loading weights:  16%|█▌        | 134/851 [01:57<07:52,  1.52it/s]Loading weights:  16%|█▌        | 135/851 [01:58<09:33,  1.25it/s]Loading weights:  17%|█▋        | 142/851 [01:59<04:37,  2.55it/s]Loading weights:  17%|█▋        | 144/851 [02:00<04:24,  2.68it/s]Loading weights:  17%|█▋        | 146/851 [02:01<04:07,  2.85it/s]Loading weights:  17%|█▋        | 147/851 [02:02<05:59,  1.96it/s]Loading weights:  17%|█▋        | 148/851 [02:05<11:31,  1.02it/s]Loading weights:  18%|█▊        | 152/851 [02:07<08:16,  1.41it/s]Loading weights:  18%|█▊        | 153/851 [02:09<09:55,  1.17it/s]Loading weights:  18%|█▊        | 154/851 [02:10<11:25,  1.02it/s]Loading weights:  19%|█▊        | 158/851 [02:11<06:37,  1.74it/s]Loading weights:  19%|█▊        | 159/851 [02:12<07:33,  1.52it/s]Loading weights:  19%|█▉        | 162/851 [02:12<04:43,  2.43it/s]Loading weights:  20%|█▉        | 168/851 [02:13<03:07,  3.64it/s]Loading weights:  20%|█▉        | 169/851 [02:14<04:09,  2.74it/s]Loading weights:  20%|██        | 172/851 [02:16<04:54,  2.31it/s]Loading weights:  20%|██        | 173/851 [02:18<06:38,  1.70it/s]Loading weights:  20%|██        | 174/851 [02:19<08:48,  1.28it/s]Loading weights:  21%|██▏       | 181/851 [02:20<04:17,  2.61it/s]Loading weights:  22%|██▏       | 183/851 [02:21<04:01,  2.76it/s]Loading weights:  22%|██▏       | 185/851 [02:21<03:47,  2.92it/s]Loading weights:  22%|██▏       | 186/851 [02:23<05:41,  1.95it/s]Loading weights:  22%|██▏       | 187/851 [02:25<07:32,  1.47it/s]Loading weights:  22%|██▏       | 188/851 [02:26<09:24,  1.17it/s]Loading weights:  23%|██▎       | 195/851 [02:28<04:47,  2.28it/s]Loading weights:  23%|██▎       | 199/851 [02:28<03:37,  3.00it/s]Loading weights:  24%|██▎       | 200/851 [02:30<05:09,  2.10it/s]Loading weights:  24%|██▎       | 201/851 [02:31<06:44,  1.61it/s]Loading weights:  24%|██▎       | 202/851 [02:33<08:49,  1.23it/s]Loading weights:  24%|██▍       | 205/851 [02:35<07:38,  1.41it/s]Loading weights:  24%|██▍       | 206/851 [02:37<09:20,  1.15it/s]Loading weights:  24%|██▍       | 207/851 [02:38<10:40,  1.01it/s]Loading weights:  25%|██▍       | 211/851 [02:39<06:07,  1.74it/s]Loading weights:  25%|██▌       | 213/851 [02:40<06:08,  1.73it/s]Loading weights:  25%|██▌       | 214/851 [02:40<05:18,  2.00it/s]Loading weights:  26%|██▌       | 220/851 [02:41<03:19,  3.17it/s]Loading weights:  26%|██▌       | 222/851 [02:42<03:12,  3.27it/s]Loading weights:  26%|██▋       | 224/851 [02:42<03:13,  3.24it/s]Loading weights:  26%|██▋       | 225/851 [02:44<05:16,  1.98it/s]Loading weights:  27%|██▋       | 226/851 [02:46<07:03,  1.47it/s]Loading weights:  27%|██▋       | 227/851 [02:47<09:17,  1.12it/s]Loading weights:  28%|██▊       | 235/851 [02:49<04:19,  2.38it/s]Loading weights:  28%|██▊       | 236/851 [02:50<04:25,  2.31it/s]Loading weights:  28%|██▊       | 239/851 [02:51<04:42,  2.17it/s]Loading weights:  28%|██▊       | 240/851 [02:53<06:18,  1.62it/s]Loading weights:  28%|██▊       | 241/851 [02:54<07:53,  1.29it/s]Loading weights:  29%|██▉       | 249/851 [02:55<03:34,  2.80it/s]Loading weights:  29%|██▉       | 250/851 [02:56<03:54,  2.56it/s]Loading weights:  30%|██▉       | 252/851 [02:57<03:36,  2.76it/s]Loading weights:  30%|██▉       | 253/851 [02:58<05:22,  1.86it/s]Loading weights:  30%|██▉       | 254/851 [03:00<07:01,  1.42it/s]Loading weights:  30%|██▉       | 255/851 [03:02<09:02,  1.10it/s]Loading weights:  30%|███       | 258/851 [03:03<07:17,  1.36it/s]Loading weights:  30%|███       | 259/851 [03:05<08:45,  1.13it/s]Loading weights:  31%|███       | 260/851 [03:06<10:23,  1.06s/it]Loading weights:  31%|███       | 263/851 [03:07<05:42,  1.72it/s]Loading weights:  31%|███       | 264/851 [03:07<05:40,  1.73it/s]Loading weights:  31%|███       | 265/851 [03:08<06:42,  1.46it/s]Loading weights:  31%|███▏      | 267/851 [03:08<04:25,  2.20it/s]Loading weights:  32%|███▏      | 274/851 [03:09<02:23,  4.02it/s]Loading weights:  32%|███▏      | 275/851 [03:11<03:31,  2.73it/s]Loading weights:  33%|███▎      | 278/851 [03:12<04:04,  2.34it/s]Loading weights:  33%|███▎      | 279/851 [03:14<05:50,  1.63it/s]Loading weights:  33%|███▎      | 280/851 [03:16<07:33,  1.26it/s]Loading weights:  34%|███▍      | 288/851 [03:17<03:23,  2.77it/s]Loading weights:  34%|███▍      | 289/851 [03:18<04:12,  2.22it/s]Loading weights:  34%|███▍      | 292/851 [03:20<04:25,  2.11it/s]Loading weights:  34%|███▍      | 293/851 [03:22<06:16,  1.48it/s]Loading weights:  35%|███▍      | 294/851 [03:23<07:41,  1.21it/s]Loading weights:  35%|███▌      | 302/851 [03:24<03:30,  2.61it/s]Loading weights:  36%|███▌      | 303/851 [03:25<03:44,  2.45it/s]Loading weights:  36%|███▌      | 305/851 [03:25<03:26,  2.65it/s]Loading weights:  36%|███▌      | 306/851 [03:27<04:52,  1.86it/s]Loading weights:  36%|███▌      | 307/851 [03:30<09:19,  1.03s/it]Loading weights:  37%|███▋      | 311/851 [03:32<06:45,  1.33it/s]Loading weights:  37%|███▋      | 312/851 [03:36<10:06,  1.13s/it]Loading weights:  37%|███▋      | 317/851 [03:36<05:28,  1.63it/s]Loading weights:  37%|███▋      | 319/851 [03:37<05:20,  1.66it/s]Loading weights:  38%|███▊      | 324/851 [03:37<03:00,  2.91it/s]Loading weights:  38%|███▊      | 327/851 [03:38<02:55,  2.99it/s]Loading weights:  39%|███▊      | 329/851 [03:40<03:20,  2.60it/s]Loading weights:  39%|███▉      | 331/851 [03:41<04:07,  2.10it/s]Loading weights:  39%|███▉      | 332/851 [03:43<05:23,  1.60it/s]Loading weights:  39%|███▉      | 333/851 [03:44<06:44,  1.28it/s]Loading weights:  40%|████      | 341/851 [03:45<02:59,  2.85it/s]Loading weights:  40%|████      | 342/851 [03:46<03:10,  2.68it/s]Loading weights:  40%|████      | 344/851 [03:46<02:55,  2.88it/s]Loading weights:  41%|████      | 345/851 [03:48<04:24,  1.92it/s]Loading weights:  41%|████      | 346/851 [03:50<06:07,  1.37it/s]Loading weights:  41%|████      | 347/851 [03:51<07:32,  1.11it/s]Loading weights:  42%|████▏     | 355/851 [03:52<02:58,  2.78it/s]Loading weights:  42%|████▏     | 356/851 [03:53<03:38,  2.27it/s]Loading weights:  42%|████▏     | 359/851 [03:55<03:59,  2.06it/s]Loading weights:  42%|████▏     | 360/851 [03:57<05:22,  1.52it/s]Loading weights:  42%|████▏     | 361/851 [03:59<06:44,  1.21it/s]Loading weights:  43%|████▎     | 364/851 [04:00<05:39,  1.43it/s]Loading weights:  43%|████▎     | 365/851 [04:02<06:47,  1.19it/s]Loading weights:  43%|████▎     | 366/851 [04:03<07:55,  1.02it/s]Loading weights:  43%|████▎     | 370/851 [04:04<04:25,  1.81it/s]Loading weights:  44%|████▎     | 372/851 [04:05<04:24,  1.81it/s]Loading weights:  44%|████▍     | 373/851 [04:05<03:51,  2.07it/s]Loading weights:  45%|████▍     | 380/851 [04:06<02:07,  3.68it/s]Loading weights:  45%|████▍     | 381/851 [04:07<02:56,  2.66it/s]Loading weights:  45%|████▌     | 384/851 [04:09<03:26,  2.26it/s]Loading weights:  45%|████▌     | 385/851 [04:11<04:47,  1.62it/s]Loading weights:  45%|████▌     | 386/851 [04:12<05:54,  1.31it/s]Loading weights:  46%|████▌     | 393/851 [04:13<02:53,  2.64it/s]Loading weights:  46%|████▋     | 395/851 [04:14<02:51,  2.66it/s]Loading weights:  47%|████▋     | 397/851 [04:15<02:39,  2.84it/s]Loading weights:  47%|████▋     | 398/851 [04:18<05:41,  1.33it/s]Loading weights:  47%|████▋     | 400/851 [04:19<05:44,  1.31it/s]Loading weights:  48%|████▊     | 408/851 [04:20<02:42,  2.72it/s]Loading weights:  48%|████▊     | 409/851 [04:21<02:53,  2.55it/s]Loading weights:  48%|████▊     | 411/851 [04:21<02:38,  2.77it/s]Loading weights:  48%|████▊     | 412/851 [04:23<03:49,  1.91it/s]Loading weights:  49%|████▊     | 413/851 [04:26<07:13,  1.01it/s]Loading weights:  49%|████▉     | 417/851 [04:28<05:14,  1.38it/s]Loading weights:  49%|████▉     | 418/851 [04:30<06:06,  1.18it/s]Loading weights:  49%|████▉     | 419/851 [04:31<07:01,  1.03it/s]Loading weights:  50%|████▉     | 423/851 [04:32<04:04,  1.75it/s]Loading weights:  50%|████▉     | 424/851 [04:33<04:38,  1.53it/s]Loading weights:  50%|█████     | 426/851 [04:33<03:20,  2.12it/s]Loading weights:  51%|█████     | 430/851 [04:34<02:34,  2.73it/s]Loading weights:  51%|█████     | 434/851 [04:35<01:56,  3.57it/s]Loading weights:  51%|█████     | 435/851 [04:35<02:12,  3.13it/s]Loading weights:  51%|█████▏    | 437/851 [04:37<03:09,  2.18it/s]Loading weights:  51%|█████▏    | 438/851 [04:39<04:28,  1.54it/s]Loading weights:  52%|█████▏    | 439/851 [04:40<05:42,  1.20it/s]Loading weights:  52%|█████▏    | 445/851 [04:41<02:50,  2.38it/s]Loading weights:  53%|█████▎    | 448/851 [04:42<02:20,  2.87it/s]Loading weights:  53%|█████▎    | 450/851 [04:43<02:19,  2.88it/s]Loading weights:  53%|█████▎    | 451/851 [04:44<03:33,  1.87it/s]Loading weights:  53%|█████▎    | 452/851 [04:46<05:09,  1.29it/s]Loading weights:  53%|█████▎    | 453/851 [04:48<06:19,  1.05it/s]Loading weights:  54%|█████▍    | 461/851 [04:49<02:30,  2.60it/s]Loading weights:  54%|█████▍    | 462/851 [04:50<03:01,  2.14it/s]Loading weights:  55%|█████▍    | 465/851 [04:52<03:06,  2.08it/s]Loading weights:  55%|█████▍    | 466/851 [04:53<03:58,  1.61it/s]Loading weights:  55%|█████▍    | 467/851 [04:55<05:07,  1.25it/s]Loading weights:  55%|█████▌    | 470/851 [04:56<04:21,  1.46it/s]Loading weights:  55%|█████▌    | 471/851 [05:00<07:18,  1.16s/it]Loading weights:  56%|█████▌    | 475/851 [05:00<03:51,  1.63it/s]Loading weights:  56%|█████▌    | 477/851 [05:01<03:16,  1.90it/s]Loading weights:  56%|█████▌    | 478/851 [05:02<03:48,  1.63it/s]Loading weights:  56%|█████▋    | 479/851 [05:02<03:16,  1.89it/s]Loading weights:  57%|█████▋    | 486/851 [05:03<01:58,  3.08it/s]Loading weights:  57%|█████▋    | 489/851 [05:04<01:42,  3.54it/s]Loading weights:  58%|█████▊    | 490/851 [05:06<02:46,  2.17it/s]Loading weights:  58%|█████▊    | 491/851 [05:07<03:41,  1.62it/s]Loading weights:  58%|█████▊    | 492/851 [05:09<04:52,  1.23it/s]Loading weights:  59%|█████▉    | 500/851 [05:10<02:09,  2.71it/s]Loading weights:  59%|█████▉    | 501/851 [05:11<02:15,  2.58it/s]Loading weights:  59%|█████▉    | 502/851 [05:11<02:23,  2.43it/s]Loading weights:  59%|█████▉    | 504/851 [05:13<03:00,  1.92it/s]Loading weights:  59%|█████▉    | 505/851 [05:15<04:02,  1.43it/s]Loading weights:  59%|█████▉    | 506/851 [05:16<05:09,  1.11it/s]Loading weights:  60%|██████    | 512/851 [05:18<02:52,  1.97it/s]Loading weights:  61%|██████    | 517/851 [05:18<01:55,  2.89it/s]Loading weights:  61%|██████    | 518/851 [05:20<02:42,  2.05it/s]Loading weights:  61%|██████    | 519/851 [05:24<04:54,  1.13it/s]Loading weights:  61%|██████▏   | 523/851 [05:25<03:40,  1.48it/s]Loading weights:  62%|██████▏   | 524/851 [05:27<04:20,  1.26it/s]Loading weights:  62%|██████▏   | 525/851 [05:28<05:04,  1.07it/s]Loading weights:  62%|██████▏   | 529/851 [05:29<03:00,  1.79it/s]Loading weights:  62%|██████▏   | 531/851 [05:30<02:58,  1.79it/s]Loading weights:  63%|██████▎   | 532/851 [05:30<02:36,  2.04it/s]Loading weights:  63%|██████▎   | 537/851 [05:31<01:47,  2.93it/s]Loading weights:  63%|██████▎   | 540/851 [05:32<01:30,  3.45it/s]Loading weights:  64%|██████▎   | 541/851 [05:32<01:41,  3.06it/s]Loading weights:  64%|██████▍   | 543/851 [05:34<02:29,  2.06it/s]Loading weights:  64%|██████▍   | 544/851 [05:36<03:27,  1.48it/s]Loading weights:  64%|██████▍   | 545/851 [05:38<04:27,  1.14it/s]Loading weights:  65%|██████▍   | 551/851 [05:39<02:28,  2.02it/s]Loading weights:  65%|██████▌   | 556/851 [05:40<01:40,  2.93it/s]Loading weights:  65%|██████▌   | 557/851 [05:42<02:27,  2.00it/s]Loading weights:  66%|██████▌   | 558/851 [05:43<03:16,  1.49it/s]Loading weights:  66%|██████▌   | 559/851 [05:45<04:11,  1.16it/s]Loading weights:  67%|██████▋   | 567/851 [05:46<01:48,  2.61it/s]Loading weights:  67%|██████▋   | 568/851 [05:47<01:53,  2.50it/s]Loading weights:  67%|██████▋   | 570/851 [05:47<01:46,  2.64it/s]Loading weights:  67%|██████▋   | 571/851 [05:49<02:33,  1.83it/s]Loading weights:  67%|██████▋   | 572/851 [05:51<03:25,  1.36it/s]Loading weights:  67%|██████▋   | 573/851 [05:52<04:14,  1.09it/s]Loading weights:  68%|██████▊   | 576/851 [05:54<03:21,  1.37it/s]Loading weights:  68%|██████▊   | 577/851 [05:55<03:59,  1.14it/s]Loading weights:  68%|██████▊   | 578/851 [05:57<04:38,  1.02s/it]Loading weights:  68%|██████▊   | 581/851 [05:57<02:33,  1.76it/s]Loading weights:  68%|██████▊   | 582/851 [05:58<02:30,  1.79it/s]Loading weights:  69%|██████▊   | 583/851 [05:59<02:57,  1.51it/s]Loading weights:  69%|██████▉   | 588/851 [05:59<01:13,  3.56it/s]Loading weights:  70%|██████▉   | 592/851 [06:00<01:13,  3.52it/s]Loading weights:  70%|██████▉   | 594/851 [06:01<01:28,  2.90it/s]Loading weights:  70%|███████   | 596/851 [06:03<01:54,  2.22it/s]Loading weights:  70%|███████   | 597/851 [06:05<02:46,  1.52it/s]Loading weights:  70%|███████   | 598/851 [06:06<03:33,  1.19it/s]Loading weights:  71%|███████   | 606/851 [06:08<01:41,  2.40it/s]Loading weights:  72%|███████▏  | 609/851 [06:08<01:26,  2.79it/s]Loading weights:  72%|███████▏  | 610/851 [06:10<02:01,  1.99it/s]Loading weights:  72%|███████▏  | 611/851 [06:12<02:37,  1.52it/s]Loading weights:  72%|███████▏  | 612/851 [06:13<03:11,  1.25it/s]Loading weights:  73%|███████▎  | 620/851 [06:15<01:42,  2.25it/s]Loading weights:  73%|███████▎  | 624/851 [06:17<01:37,  2.32it/s]Loading weights:  73%|███████▎  | 625/851 [06:19<02:03,  1.83it/s]Loading weights:  74%|███████▎  | 626/851 [06:20<02:37,  1.43it/s]Loading weights:  74%|███████▍  | 629/851 [06:22<02:25,  1.53it/s]Loading weights:  74%|███████▍  | 630/851 [06:23<02:51,  1.29it/s]Loading weights:  74%|███████▍  | 631/851 [06:25<03:33,  1.03it/s]Loading weights:  75%|███████▍  | 635/851 [06:26<02:02,  1.76it/s]Loading weights:  75%|███████▍  | 637/851 [06:27<02:04,  1.71it/s]Loading weights:  75%|███████▍  | 638/851 [06:27<01:48,  1.96it/s]Loading weights:  76%|███████▌  | 643/851 [06:28<01:02,  3.33it/s]Loading weights:  76%|███████▌  | 645/851 [06:29<01:14,  2.75it/s]Loading weights:  76%|███████▌  | 648/851 [06:30<01:01,  3.29it/s]Loading weights:  76%|███████▋  | 649/851 [06:31<01:35,  2.11it/s]Loading weights:  76%|███████▋  | 650/851 [06:34<03:05,  1.08it/s]Loading weights:  77%|███████▋  | 659/851 [06:36<01:18,  2.45it/s]Loading weights:  78%|███████▊  | 662/851 [06:37<01:07,  2.78it/s]Loading weights:  78%|███████▊  | 663/851 [06:38<01:30,  2.07it/s]Loading weights:  78%|███████▊  | 664/851 [06:41<02:39,  1.17it/s]Loading weights:  79%|███████▉  | 672/851 [06:42<01:14,  2.42it/s]Loading weights:  79%|███████▉  | 674/851 [06:43<01:08,  2.57it/s]Loading weights:  79%|███████▉  | 676/851 [06:43<01:04,  2.72it/s]Loading weights:  80%|███████▉  | 677/851 [06:45<01:31,  1.91it/s]Loading weights:  80%|███████▉  | 678/851 [06:47<02:01,  1.42it/s]Loading weights:  80%|███████▉  | 679/851 [06:49<02:39,  1.08it/s]Loading weights:  80%|████████  | 682/851 [06:50<02:09,  1.31it/s]Loading weights:  80%|████████  | 683/851 [06:52<02:30,  1.11it/s]Loading weights:  80%|████████  | 684/851 [06:53<02:52,  1.03s/it]Loading weights:  81%|████████  | 688/851 [06:54<01:32,  1.76it/s]Loading weights:  81%|████████  | 690/851 [06:55<01:30,  1.79it/s]Loading weights:  81%|████████  | 691/851 [06:55<01:17,  2.06it/s]Loading weights:  82%|████████▏ | 698/851 [06:56<00:41,  3.71it/s]Loading weights:  82%|████████▏ | 699/851 [06:57<00:46,  3.29it/s]Loading weights:  82%|████████▏ | 701/851 [06:58<00:47,  3.18it/s]Loading weights:  82%|████████▏ | 702/851 [06:59<01:21,  1.84it/s]Loading weights:  83%|████████▎ | 703/851 [07:01<01:47,  1.37it/s]Loading weights:  83%|████████▎ | 704/851 [07:03<02:14,  1.10it/s]Loading weights:  83%|████████▎ | 708/851 [07:04<01:19,  1.79it/s]Loading weights:  84%|████████▍ | 713/851 [07:04<00:47,  2.89it/s]Loading weights:  84%|████████▍ | 715/851 [07:05<00:44,  3.04it/s]Loading weights:  84%|████████▍ | 716/851 [07:07<01:10,  1.90it/s]Loading weights:  84%|████████▍ | 717/851 [07:10<02:12,  1.01it/s]Loading weights:  85%|████████▌ | 725/851 [07:12<01:00,  2.08it/s]Loading weights:  86%|████████▌ | 729/851 [07:12<00:45,  2.68it/s]Loading weights:  86%|████████▌ | 730/851 [07:15<01:19,  1.52it/s]Loading weights:  86%|████████▌ | 732/851 [07:17<01:23,  1.43it/s]Loading weights:  86%|████████▋ | 735/851 [07:19<01:13,  1.57it/s]Loading weights:  86%|████████▋ | 736/851 [07:20<01:29,  1.29it/s]Loading weights:  87%|████████▋ | 737/851 [07:22<01:45,  1.08it/s]Loading weights:  87%|████████▋ | 740/851 [07:22<01:02,  1.78it/s]Loading weights:  87%|████████▋ | 741/851 [07:23<01:02,  1.77it/s]Loading weights:  87%|████████▋ | 743/851 [07:24<01:01,  1.75it/s]Loading weights:  87%|████████▋ | 744/851 [07:24<00:51,  2.06it/s]Loading weights:  88%|████████▊ | 749/851 [07:25<00:35,  2.89it/s]Loading weights:  88%|████████▊ | 752/851 [07:26<00:29,  3.38it/s]Loading weights:  89%|████████▊ | 754/851 [07:26<00:28,  3.36it/s]Loading weights:  89%|████████▊ | 755/851 [07:28<00:46,  2.08it/s]Loading weights:  89%|████████▉ | 756/851 [07:30<01:05,  1.46it/s]Loading weights:  89%|████████▉ | 757/851 [07:31<01:24,  1.12it/s]Loading weights:  90%|████████▉ | 764/851 [07:32<00:34,  2.55it/s]Loading weights:  90%|█████████ | 766/851 [07:33<00:31,  2.74it/s]Loading weights:  90%|█████████ | 767/851 [07:33<00:33,  2.54it/s]Loading weights:  90%|█████████ | 769/851 [07:35<00:40,  2.04it/s]Loading weights:  90%|█████████ | 770/851 [07:37<00:55,  1.45it/s]Loading weights:  91%|█████████ | 771/851 [07:38<01:07,  1.18it/s]Loading weights:  92%|█████████▏| 779/851 [07:39<00:25,  2.80it/s]Loading weights:  92%|█████████▏| 780/851 [07:40<00:27,  2.59it/s]Loading weights:  92%|█████████▏| 782/851 [07:40<00:24,  2.79it/s]Loading weights:  92%|█████████▏| 783/851 [07:42<00:38,  1.75it/s]Loading weights:  92%|█████████▏| 784/851 [07:44<00:49,  1.37it/s]Loading weights:  92%|█████████▏| 785/851 [07:45<00:59,  1.10it/s]Loading weights:  93%|█████████▎| 788/851 [07:47<00:47,  1.32it/s]Loading weights:  93%|█████████▎| 789/851 [07:50<01:13,  1.19s/it]Loading weights:  93%|█████████▎| 793/851 [07:50<00:34,  1.66it/s]Loading weights:  93%|█████████▎| 795/851 [07:52<00:38,  1.46it/s]Loading weights:  94%|█████████▎| 797/851 [07:52<00:27,  1.96it/s]Loading weights:  94%|█████████▍| 804/851 [07:53<00:14,  3.23it/s]Loading weights:  95%|█████████▍| 805/851 [07:54<00:15,  2.96it/s]Loading weights:  95%|█████████▍| 806/851 [07:54<00:16,  2.72it/s]Loading weights:  95%|█████████▍| 808/851 [07:56<00:20,  2.10it/s]Loading weights:  95%|█████████▌| 809/851 [07:58<00:28,  1.46it/s]Loading weights:  95%|█████████▌| 810/851 [07:59<00:35,  1.14it/s]Loading weights:  96%|█████████▌| 818/851 [08:00<00:11,  2.76it/s]Loading weights:  96%|█████████▌| 819/851 [08:01<00:12,  2.60it/s]Loading weights:  96%|█████████▋| 820/851 [08:02<00:12,  2.46it/s]Loading weights:  97%|█████████▋| 822/851 [08:03<00:15,  1.88it/s]Loading weights:  97%|█████████▋| 823/851 [08:05<00:20,  1.40it/s]Loading weights:  97%|█████████▋| 824/851 [08:06<00:23,  1.15it/s]Loading weights:  98%|█████████▊| 831/851 [08:08<00:08,  2.46it/s]Loading weights:  98%|█████████▊| 833/851 [08:08<00:06,  2.63it/s]Loading weights:  98%|█████████▊| 835/851 [08:09<00:05,  2.76it/s]Loading weights:  98%|█████████▊| 836/851 [08:10<00:08,  1.87it/s]Loading weights:  98%|█████████▊| 837/851 [08:12<00:10,  1.31it/s]Loading weights:  98%|█████████▊| 838/851 [08:14<00:12,  1.01it/s]Loading weights:  99%|█████████▉| 841/851 [08:16<00:08,  1.24it/s]Loading weights:  99%|█████████▉| 842/851 [08:18<00:08,  1.06it/s]Loading weights:  99%|█████████▉| 843/851 [08:19<00:08,  1.09s/it]Loading weights: 100%|█████████▉| 847/851 [08:20<00:02,  1.66it/s]Loading weights: 100%|█████████▉| 848/851 [08:21<00:02,  1.47it/s]Loading weights: 100%|██████████| 851/851 [08:21<00:00,  1.70it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+acts_resp done in 244s
+layer 8: typical residual norm 43.9
+  L8 all thinking done, 48s
+  L8 all story done, 81s
+  L8 all learn done, 111s
+  L8 all name_type done, 154s
+  L8 prompt thinking done, 186s
+  L8 prompt story done, 217s
+  L8 prompt learn done, 248s
+  L8 prompt name_type done, 289s
+layer 16: typical residual norm 65.0
+  L16 all thinking done, 326s
+  L16 all story done, 360s
+  L16 all learn done, 475s
+  L16 all name_type done, 519s
+  L16 prompt thinking done, 553s
+  L16 prompt story done, 587s
+  L16 prompt learn done, 620s
+  L16 prompt name_type done, 662s
+layer 24: typical residual norm 73.0
+  L24 all thinking done, 700s
+  L24 all story done, 735s
+  L24 all learn done, 772s
+  L24 all name_type done, 817s
+  L24 prompt thinking done, 852s
+  L24 prompt story done, 888s
+  L24 prompt learn done, 923s
+  L24 prompt name_type done, 967s
+layer 32: typical residual norm 80.0
+  L32 all thinking done, 1006s
+  L32 all story done, 1042s
+  L32 all learn done, 1078s
+  L32 all name_type done, 1125s
+  L32 prompt thinking done, 1160s
+  L32 prompt story done, 1195s
+  L32 prompt learn done, 1230s
+  L32 prompt name_type done, 1274s
+layer 40: typical residual norm 91.8
+  L40 all thinking done, 1313s
+  L40 all story done, 1349s
+  L40 all learn done, 1384s
+  L40 all name_type done, 1429s
+  L40 prompt thinking done, 1464s
+  L40 prompt story done, 1499s
+  L40 prompt learn done, 1534s
+  L40 prompt name_type done, 1576s
+layer 48: typical residual norm 107.5
+  L48 all thinking done, 1614s
+  L48 all story done, 1649s
+  L48 all learn done, 1684s
+  L48 all name_type done, 1727s
+  L48 prompt thinking done, 1756s
+  L48 prompt story done, 1790s
+  L48 prompt learn done, 1825s
+  L48 prompt name_type done, 1866s
+fluency judge...
+                                     names_x  p_fluent  distinct3
+method        layer mode   multiple                              
+name_sametype 8     all    0.25         0.00      0.75       1.00
+                           0.50         0.00      0.43       1.00
+                           0.75         0.07      0.39       0.91
+                           1.00         0.14      0.25       0.67
+                    prompt 0.25         0.01      0.80       1.00
+                           0.50         0.01      0.45       1.00
+                           0.75         0.07      0.40       0.91
+                           1.00         0.22      0.27       0.70
+              16    all    0.25         0.00      0.79       1.00
+                           0.50         0.05      0.54       0.99
+                           0.75         0.11      0.38       0.90
+                           1.00         0.16      0.23       0.72
+                    prompt 0.25         0.00      0.82       1.00
+                           0.50         0.05      0.58       1.00
+                           0.75         0.15      0.40       0.92
+                           1.00         0.19      0.28       0.75
+              24    all    0.25         0.00      0.79       1.00
+                           0.50         0.05      0.75       0.99
+                           0.75         0.09      0.59       0.98
+                           1.00         0.15      0.44       0.91
+                    prompt 0.25         0.00      0.80       1.00
+                           0.50         0.02      0.78       1.00
+                           0.75         0.08      0.70       1.00
+                           1.00         0.12      0.54       0.98
+              32    all    0.25         0.00      0.76       1.00
+                           0.50         0.07      0.70       1.00
+                           0.75         0.14      0.58       0.96
+                           1.00         0.15      0.34       0.88
+                    prompt 0.25         0.01      0.79       1.00
+                           0.50         0.06      0.75       1.00
+                           0.75         0.12      0.70       1.00
+                           1.00         0.11      0.66       1.00
+              40    all    0.25         0.02      0.76       1.00
+                           0.50         0.06      0.75       1.00
+                           0.75         0.10      0.57       0.97
+                           1.00         0.08      0.36       0.90
+                    prompt 0.25         0.01      0.80       1.00
+                           0.50         0.07      0.76       1.00
+                           0.75         0.08      0.75       1.00
+                           1.00         0.10      0.70       1.00
+              48    all    0.25         0.02      0.80       1.00
+                           0.50         0.08      0.79       1.00
+                           0.75         0.03      0.57       0.99
+                           1.00         0.04      0.50       0.92
+                    prompt 0.25         0.01      0.83       1.00
+                           0.50         0.07      0.81       1.00
+                           0.75         0.10      0.74       1.00
+                           1.00         0.10      0.72       1.00
+resp_allent   8     all    0.25         0.01      0.74       1.00
+                           0.50         0.02      0.44       1.00
+                           0.75         0.00      0.43       0.99
+                           1.00         0.02      0.36       0.91
+                    prompt 0.25         0.00      0.77       1.00
+                           0.50         0.01      0.46       1.00
+                           0.75         0.00      0.44       1.00
+                           1.00         0.02      0.42       0.99
+              16    all    0.25         0.00      0.77       1.00
+                           0.50         0.02      0.57       0.98
+                           0.75         0.03      0.40       0.98
+                           1.00         0.06      0.27       0.82
+                    prompt 0.25         0.00      0.82       1.00
+                           0.50         0.00      0.61       1.00
+                           0.75         0.03      0.43       1.00
+                           1.00         0.08      0.38       0.98
+              24    all    0.25         0.00      0.79       1.00
+                           0.50         0.02      0.77       1.00
+                           0.75         0.11      0.68       0.99
+                           1.00         0.17      0.42       0.97
+                    prompt 0.25         0.00      0.79       1.00
+                           0.50         0.02      0.74       1.00
+                           0.75         0.05      0.64       1.00
+                           1.00         0.10      0.47       0.99
+              32    all    0.25         0.00      0.76       1.00
+                           0.50         0.12      0.70       1.00
+                           0.75         0.23      0.54       0.99
+                           1.00         0.27      0.39       0.95
+                    prompt 0.25         0.00      0.80       1.00
+                           0.50         0.06      0.73       1.00
+                           0.75         0.13      0.64       1.00
+                           1.00         0.16      0.66       1.00
+              40    all    0.25         0.01      0.80       1.00
+                           0.50         0.08      0.70       1.00
+                           0.75         0.21      0.65       0.99
+                           1.00         0.31      0.50       0.97
+                    prompt 0.25         0.01      0.79       1.00
+                           0.50         0.07      0.77       1.00
+                           0.75         0.11      0.78       1.00
+                           1.00         0.16      0.67       1.00
+              48    all    0.25         0.02      0.79       1.00
+                           0.50         0.11      0.77       1.00
+                           0.75         0.19      0.61       0.98
+                           1.00         0.15      0.34       0.89
+                    prompt 0.25         0.02      0.83       1.00
+                           0.50         0.08      0.81       1.00
+                           0.75         0.08      0.72       1.00
+                           1.00         0.11      0.67       0.99
+resp_sametype 8     all    0.25         0.00      0.77       1.00
+                           0.50         0.02      0.48       1.00
+                           0.75         0.01      0.44       0.99
+                           1.00         0.03      0.37       0.93
+                    prompt 0.25         0.00      0.79       1.00
+                           0.50         0.03      0.48       1.00
+                           0.75         0.00      0.46       1.00
+                           1.00         0.04      0.41       0.98
+              16    all    0.25         0.00      0.74       1.00
+                           0.50         0.02      0.57       0.99
+                           0.75         0.08      0.37       0.98
+                           1.00         0.02      0.27       0.90
+                    prompt 0.25         0.00      0.81       1.00
+                           0.50         0.02      0.58       1.00
+                           0.75         0.08      0.45       1.00
+                           1.00         0.09      0.35       0.99
+              24    all    0.25         0.00      0.78       1.00
+                           0.50         0.04      0.72       1.00
+                           0.75         0.12      0.66       0.99
+                           1.00         0.19      0.48       0.93
+                    prompt 0.25         0.00      0.80       1.00
+                           0.50         0.03      0.79       1.00
+                           0.75         0.06      0.62       1.00
+                           1.00         0.10      0.46       0.99
+              32    all    0.25         0.00      0.75       1.00
+                           0.50         0.10      0.73       1.00
+                           0.75         0.16      0.63       0.99
+                           1.00         0.23      0.44       0.97
+                    prompt 0.25         0.00      0.76       1.00
+                           0.50         0.07      0.74       1.00
+                           0.75         0.07      0.66       1.00
+                           1.00         0.15      0.61       0.99
+              40    all    0.25         0.02      0.77       1.00
+                           0.50         0.12      0.72       1.00
+                           0.75         0.15      0.62       1.00
+                           1.00         0.22      0.47       0.97
+                    prompt 0.25         0.01      0.79       1.00
+                           0.50         0.10      0.76       1.00
+                           0.75         0.10      0.77       1.00
+                           1.00         0.12      0.65       1.00
+              48    all    0.25         0.02      0.78       1.00
+                           0.50         0.10      0.69       1.00
+                           0.75         0.15      0.66       0.99
+                           1.00         0.10      0.37       0.89
+                    prompt 0.25         0.02      0.82       1.00
+                           0.50         0.09      0.81       1.00
+                           0.75         0.09      0.77       1.00
+                           1.00         0.10      0.68       1.00
+spec          8     all    0.25         0.00      0.76       1.00
+                           0.50         0.00      0.63       1.00
+                           0.75         0.00      0.43       1.00
+                           1.00         0.00      0.42       1.00
+                    prompt 0.25         0.00      0.80       1.00
+                           0.50         0.00      0.73       1.00
+                           0.75         0.00      0.41       1.00
+                           1.00         0.00      0.42       1.00
+              16    all    0.25         0.00      0.78       1.00
+                           0.50         0.01      0.73       1.00
+                           0.75         0.00      0.57       0.99
+                           1.00         0.00      0.45       0.98
+                    prompt 0.25         0.00      0.76       1.00
+                           0.50         0.00      0.77       1.00
+                           0.75         0.00      0.58       1.00
+                           1.00         0.00      0.42       1.00
+              24    all    0.25         0.00      0.75       1.00
+                           0.50         0.00      0.74       1.00
+                           0.75         0.00      0.67       0.99
+                           1.00         0.00      0.51       0.99
+                    prompt 0.25         0.00      0.74       1.00
+                           0.50         0.00      0.72       1.00
+                           0.75         0.00      0.72       1.00
+                           1.00         0.00      0.61       0.99
+              32    all    0.25         0.01      0.72       1.00
+                           0.50         0.00      0.68       1.00
+                           0.75         0.03      0.55       1.00
+                           1.00         0.04      0.41       0.99
+                    prompt 0.25         0.00      0.70       1.00
+                           0.50         0.00      0.72       1.00
+                           0.75         0.00      0.73       1.00
+                           1.00         0.01      0.57       0.99
+              40    all    0.25         0.00      0.79       1.00
+                           0.50         0.01      0.73       1.00
+                           0.75         0.02      0.62       0.99
+                           1.00         0.08      0.50       0.98
+                    prompt 0.25         0.00      0.80       1.00
+                           0.50         0.00      0.71       1.00
+                           0.75         0.01      0.74       1.00
+                           1.00         0.03      0.65       0.99
+              48    all    0.25         0.00      0.77       1.00
+                           0.50         0.01      0.77       1.00
+                           0.75         0.04      0.63       0.98
+                           1.00         0.06      0.39       0.88
+                    prompt 0.25         0.00      0.82       1.00
+                           0.50         0.00      0.79       1.00
+                           0.75         0.01      0.71       1.00
+                           1.00         0.02      0.70       1.00

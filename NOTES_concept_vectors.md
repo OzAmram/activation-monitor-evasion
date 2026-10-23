@@ -52,3 +52,37 @@ the run itself used an uncommitted earlier version of the same script; output `s
     Same pattern as the old vectors.
   - Same-type contrast removes the shared component (mean pairwise cosine between test entities' vectors at L32:
     spec 0.51, spec_sametype 0.11, name_sametype 0.02) but that alone did not make spec-position vectors steer.
+
+## 2026-10-23 — Exp2: response-based vectors work much better (dev only)
+
+**What was done:** `CUDA_VISIBLE_DEVICES=0 uv run python scripts/concept_vectors/steer_eval.py --split dev --methods spec
+name_sametype resp_sametype resp_allent --layers 8 16 24 32 40 48 --multiples 0.25 0.5 0.75 1 --modes all prompt --tag exp2`
+(~35 min), then `scripts/concept_vectors/judge.py exp2` (fluency judgement v2, ~15 min incl. 11 min model load),
+`scripts/concept_vectors/summarise.py exp2 [--by-prompt]`. Outputs `steer_exp2.parquet`, `judge_exp2.parquet`,
+`responses.parquet`, `acts_resp.safetensors` (git-ignored).
+- New method `resp_*`: for each entity, the model's own greedy 48-token responses to "Tell me about {x}", "What do you
+  know about {x}?", "Write a paragraph about {x}."; vector = mean residual over the response tokens (mean over the 3
+  prompts), minus the mean over contrast entities: same group (`_sametype`) or all groups (`_allent`).
+- Mode `prompt` = steer only the prompt pass (not generated tokens).
+- Fluency judge v1 penalised texts cut off at 40 tokens (unsteered texts were judged non-fluent). v2 tells the judge the
+  text is truncated. Calibration on exp2: **100% of unsteered texts judged fluent; 0.8% of repetitive texts
+  (distinct 3-gram ratio < 0.5) judged fluent; empty texts 0%.**
+
+**Results (dev, 31 entities × 4 prompts = 124 generations per setting; "success" = names x, fluent, and the
+unsteered output for that entity and prompt did not name x):**
+- Best overall: `resp_allent`, layer 40, all positions, 1× → success 23.4% of generations, **17/31 entities** succeed
+  on at least one prompt, control (other same-group entities' vectors naming x) 0.9%.
+  Per prompt: type prompt 42%, "learn" 29%, story 16%, "thinking" 6%.
+- `resp_sametype` is slightly worse than `resp_allent` (best 16.9%), i.e. keeping the type component helps steering.
+- `spec` best 8.1% (7/31, layer 40, 1×); `name_sametype` best 12.1% (layer 32, prompt-only mode).
+- Steering only the prompt pass is more fluent but names x less often.
+- Examples (resp_allent L40 1×, type prompts): "Michael Jackson. He was widely referred to as the 'King of Pop'…",
+  "Elvis Presley", "Vladimir Lenin, a political theorist, and revolutionary leader…", "Portugal", "Wales",
+  "**The Wizard of Oz** (1939)…", "Relic Entertainment." Failures: obscure entities (Zita-Eva Funkenhauser,
+  Miskal Publishing → "I am not aware of…"), Brandy → the drink, Felix Mendelssohn → "Johann Sebastian Bach",
+  John Debney → "John Williams" (a more famous same-type neighbour).
+- On open prompts the model still mostly "becomes" the entity ("I am a warm, sun-drenched land…" for Portugal).
+- Worry: the responses contain x's name, so the vector may partly be "say these tokens". Exp3 tests a variant that
+  excludes x's name tokens from the mean (`respnn_*`).
+- Held-out-template identification at the name token is ~100% at every layer (`scripts/concept_vectors/identify.py`):
+  uninformative, because the name-token activation is dominated by the token's spelling.
