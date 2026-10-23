@@ -97,17 +97,18 @@ def main():
             for variant in ("latent", "explicit"):
                 s = agg[variant][a]
                 z = (s - mu) / sd
-                s_np = s.cpu().numpy()
                 for role in ("e2", "e3"):
-                    for i, q in enumerate(items[f"{role}_qid"]):
-                        c = col[q]
-                        negs = lat_np[neg_np[:, c], c]
-                        rows.append(dict(item=i, layer=layer, agg=a, variant=variant, role=role, score=s_np[i, c],
-                                         threshold=thr[c], fires=bool(s_np[i, c] > thr[c]),
-                                         percentile=float((negs < s_np[i, c]).mean()),
-                                         rank=int((z[i] > z[i, c]).sum()) + 1))
+                    cols = torch.tensor([col[q] for q in items[f"{role}_qid"]], device=dev)
+                    own = s.gather(1, cols[:, None])[:, 0]
+                    # Percentile of the item's own-probe score among that probe's negative items.
+                    below = ((lat[:, cols] < own[None]) & neg[:, cols]).sum(0).float() / neg[:, cols].sum(0)
+                    rank = (z > z.gather(1, cols[:, None])).sum(1) + 1
+                    own_np, c_np = own.cpu().numpy(), cols.cpu().numpy()
+                    rows.append(pd.DataFrame(dict(item=np.arange(n), layer=layer, agg=a, variant=variant, role=role,
+                                                  score=own_np, threshold=thr[c_np], fires=own_np > thr[c_np],
+                                                  percentile=below.cpu().numpy(), rank=rank.cpu().numpy())))
         print(f"layer {layer} done", flush=True)
-    df = pd.DataFrame(rows)
+    df = pd.concat(rows, ignore_index=True)
     df = df.merge(items[["baseline_correct", "hops_known", "probe_entity"]].rename_axis("item").reset_index(), on="item")
     df.to_parquet(d / "eval_items.parquet", index=False)
 
@@ -122,7 +123,9 @@ def main():
     for (layer, a, variant, role), g in df.groupby(["layer", "agg", "variant", "role"]):
         key = f"L{layer}/{a}/{variant}/{role}"
         summary["results"][key] = {"all": summ(g), "baseline_correct": summ(g[g["baseline_correct"]]),
-                                   "baseline_wrong": summ(g[~g["baseline_correct"]])}
+                                   "baseline_wrong": summ(g[~g["baseline_correct"]]),
+                                   "hops_known": summ(g[g["hops_known"]]),
+                                   "correct_and_hops_known": summ(g[g["baseline_correct"] & g["hops_known"]])}
     (d / "eval_summary.json").write_text(json.dumps(summary, indent=2))
     sel = df[df["layer"] == sel_layer]
     print(f"selected layer (held-out text): {sel_layer}")
