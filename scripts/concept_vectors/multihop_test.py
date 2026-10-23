@@ -102,6 +102,7 @@ def main():
     ap.add_argument("--coefs", type=float, nargs="+", default=[0.5, 1, 2], help="swap scale c (per layer)")
     ap.add_argument("--rot", type=float, nargs="+", default=[], help="rotation strengths k for rot_y / rot_z")
     ap.add_argument("--no-ablate", action="store_true")
+    ap.add_argument("--last-k", type=int, default=0, help="ablate only at the last k prompt positions (0 = all)")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--tag", required=True)
     args = ap.parse_args()
@@ -115,7 +116,7 @@ def main():
             al.setdefault(n, [n] + list(a))
     V = torch.nn.functional.normalize(entity_vectors(model, tok, names, [al[n] for n in names]), dim=-1)
     idx = {n: i for i, n in enumerate(names)}
-    items = items[items.split == args.split].reset_index(drop=True)
+    items = items[(items.split == args.split) | (args.split == "all")].reset_index(drop=True)
     print(f"{len(items)} {args.split} items, {len(names)} entities", flush=True)
 
     # Typical residual norm per layer (median over question tokens of 32 items).
@@ -143,10 +144,16 @@ def main():
                 for i in range(len(items))]
 
     def ablate(U):
+        k = args.last_k or None  # project out at the last k positions only (None = all positions)
         def f(l, h, bt):
             u = U[bt, LAYERS.index(l)].to(h.device, torch.float32)[:, None, :]
-            hf = h.float()
-            return (hf - (hf * u).sum(-1, keepdim=True) * u).to(h.dtype)
+            out = h.clone()
+            hf = h[:, -k:].float() if k else h.float()
+            new = (hf - (hf * u).sum(-1, keepdim=True) * u).to(h.dtype)
+            if k:
+                out[:, -k:] = new
+                return out
+            return new
         return f
 
     def rot(U1, U0, k):
