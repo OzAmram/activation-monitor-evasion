@@ -151,3 +151,40 @@ texts judged fluent, 0.06% of repetitive texts. (Note: exp2 ran on uncommitted c
 - Swap with c = 0.5–2 per layer: accuracy falls to 3–7% for both y and z and answers do not move to y's letter
   (5–8%, same as for z). The scale was far too large (added at 4–11 layers). Rerun with c = 0.05–0.2, single layers,
   and a "rotation" variant h + k (h·u_x)(u_y − u_x) (`mh_dev2`).
+
+## 2026-10-23 — Held-out steering result; multihop swap sweep (dev)
+
+**Held-out steering** (`steer_eval.py --split heldout --methods respall_allent@36 respnn_allent@36 spec@40 --layers 36 40
+--multiples 1 --modes all --tag heldout`; settings frozen in the exp3 entry before this run; 27 held-out entities ×
+4 prompts = 108 generations per method; judge calibration: 100% of unsteered texts judged fluent):
+
+| method | success (names x, fluent, not named unsteered) | entities with ≥ 1 success | control naming x |
+|---|---|---|---|
+| respall_allent L36 1× (primary) | **21.3%** (23/108) | **15/27** | 0.0% |
+| respnn_allent L36 1× (name tokens excluded) | 22.2% (24/108) | 16/27 | 0.0% |
+| spec L40 1× (old vectors) | 1.9% (2/108) | 2/27 | 0.0% |
+
+- Per prompt (primary): type prompt 44.4% (12/27), story 25.9%, "learn" 7.4%, "thinking" 7.4%.
+- Successes (verbatim starts): "J. K. Rowling", "Britney Spears", "id Software", "Belarus.", "Companhia das Letras",
+  "One of the most influential writers and journalists of the 20th century was **George Orwell** (1901–1950)…",
+  "The most famous German prose writer of the nineteenth century is **Theodor Fontane**…" (on the "thinking"
+  prompt), "Nestled in the heart of West Africa, Burkina Faso…" (story).
+- Failures: obscure entities (Johanna Lüttge → "There is no widely known public figure…", Teplice → Karlovy Vary,
+  X2 → "Could you please clarify which film"), and a **more famous neighbour of the same kind** (Johnny Cash → Elvis
+  Presley, Konami → Nintendo, Lukoil → Rosneft, Bandai Namco → Sony, Return of the Jedi → Rogue One).
+- Borderline counted as success: Bethesda Softworks ← "Bethesda Game Studios" (alias "Bethesda").
+- The judge is conservative: a few correct fluent namings were judged not fluent (Burkina Faso 0.44, Le Guin 0.35).
+- **Verdict on the user's criterion:** passes for 15/27 held-out entities (vs 2/27 for the old vectors); the control
+  never names x. Open prompts ("what are you thinking") rarely name x (7%); the model tends to speak *as* the entity.
+
+**Multihop swap sweep (dev, `multihop_test.py --split dev --bands 16-28 28-40 24-24 32-32 --coefs 0.05 0.1 0.2 --rot 1 2
+--no-ablate --tag mh_dev2`):** rate of answering y's letter when steering x→y vs x→z (paired CI):
+- swap (add c·norm·(u_y − u_x)), layers 28–40, c = 0.1: **33.5% vs 4.4%**, diff +29.0 [+23.2, +35.3]; accuracy on x's
+  letter drops to 14.7%; x→z gives z's letter 29.4%.
+- rotation k = 1, layers 28–40: 23.2% vs 3.3%; single layers (24 or 32) need k = 2 for ~20–25%.
+- Smaller scales (c = 0.05) move few answers; larger (0.2) mainly destroy accuracy.
+- **Frozen for held-out items:** primary swap = layers 28–40, c = 0.1; also rotation k = 1 at 28–40, and the four
+  ablation bands.
+- Caveat (important): the vectors carry the entity's attributes (responses mention capitals, founders, …), so the answer
+  moving to y's letter may come from injecting y's facts rather than from replacing the bridge as such. The model does
+  pick y's fact for the *question's* relation, which suggests it is treating the injection as "the entity is y".
