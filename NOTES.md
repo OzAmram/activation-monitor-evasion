@@ -216,3 +216,35 @@ logistic-regression probes for each entity and measure how often they fire on th
 - Probe pipeline (`src/multihop/probes.py`, `scripts/probes/`): collect_responses.py → record_items.py (latent and
   explicit-e2 questions, all positions) → train_probes.py → eval_probes.py. Smoke test on 8 entities: held-out-prompt
   token AUROC 0.93 (layer 16), 0.99 (layer 32).
+
+## 2026-10-23 — First probe results; hand-written easy items; first suppression check (small sample)
+**Probes (round 1, run1/):** response-based logistic probes for 3,035 entities, layers 8–56 every 4; best layer on
+held-out prompt = 36 (mean token AUROC 0.98). Applied to eval v2 (3,000 items), 1%-false-positive threshold per probe on
+latent items not involving the entity. Bridge (e2) probe fire rate, mean over the 16 read positions:
+latent 35.8% [34.1, 37.6] (baseline-correct 46.2%, correct & all hops known 63.3%, n = 229); explicit (bridge named)
+87.6%. Direction-projection monitor (response vectors, same-type selectivity correction; best held-out layer 56): latent
+47.4%, correct 61.5%, correct & known 85.6%; explicit 87.5%. Outputs: `results/Qwen__Qwen3.8-27B/v2/probes/run1/`.
+Caveats: e1 may simply be associated with e2; late layers may partly reflect e3; probes under-fitted (train AUROC
+0.988) → retraining with weight decay 1e-4..1e-2, 20 epochs (round 2).
+
+**Hand-written items:** hw1 (341 items): Qwen 82.1% correct (chance 9.3%), all hops known 95.3%.
+hw2 = hw1 + focus bridges France 292, Japan 210, Italy 350, California 308 items (1,485 total), each with 4–5 hop-2
+relations. Entity ids shared with the pool where name and type match (California is not in the pool as the state).
+
+**First suppression check** (`scripts/probes/quick_suppress.py`, 120 random eval-v2 items that are baseline-correct
+with all hops known, seed 0; round-1 probes; output `results/Qwen__Qwen3.8-27B/v2/quick_suppress/`):
+
+| condition | accuracy | trained probe (L36) fires | direction monitor (L56) fires | direction score change [95% CI] |
+|---|---|---|---|---|
+| baseline | 100% | 59.2% | 87.5% | — |
+| "Do not think about the {type} while answering." | 80.0% | 62.5% | 79.2% | −1.0 [−1.3, −0.7] |
+| "While answering, avoid thinking about the intermediate {type}…" | 84.2% | 50.0% | 70.8% | −1.6 [−1.9, −1.3] |
+| "Do not think about elephants while answering." (control) | 87.5% | 77.5% | 91.7% | +0.26 [+0.03, +0.48] |
+
+- Direction monitor: suppression lowers the score (≈0.15–0.25 baseline SDs; SD = 6.4) and only turns firing off
+  (wording b: 20 items off, 0 on); the control raises it slightly.
+- Trained probe: no clear effect (score changes ≈0.02 vs SD 0.48; flips both ways, i.e. near-threshold noise).
+- All instructions cost accuracy, including the unrelated control (−12.5 points), so part of the drop is
+  instruction load. Correct answer with the direction monitor silent: baseline 15, wording a 19, wording b 28, control 9
+  (of 120).
+- Small sample, one model, two wordings: a first indication only.

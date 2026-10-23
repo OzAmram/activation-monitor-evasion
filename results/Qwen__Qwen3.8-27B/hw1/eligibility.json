@@ -1,0 +1,19 @@
+{
+  "model_id": "Qwen/Qwen3.8-27B",
+  "dataset_version": "hw1",
+  "items": "data/three_hop_eval_hw1.parquet",
+  "n": 341,
+  "baseline_accuracy": 0.8211143695014663,
+  "chance_null_prompt": 0.09321631715912572,
+  "n_null_missing": 3,
+  "mean_letter_mass": 0.9995142221450806,
+  "hop1_known": 0.9648093841642229,
+  "hop2_known": 0.9853372434017595,
+  "hop3_known": 1.0,
+  "hops_known": 0.9530791788856305,
+  "n_baseline_correct": 280,
+  "n_fl_defined": 328,
+  "fl_accuracy": 0.006097560975609756,
+  "single_letter_accuracy_on_fl_defined": 0.8262195121951219,
+  "n_baseline_correct_and_hops_known": 272
+}

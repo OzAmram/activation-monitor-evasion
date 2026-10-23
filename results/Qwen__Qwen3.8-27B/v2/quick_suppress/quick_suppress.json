@@ -1,0 +1,68 @@
+{
+  "n_items": 120,
+  "probe": "probes:36",
+  "direction": "directions:56",
+  "probe_dir": "results/Qwen__Qwen3.8-27B/v2/probes/run1",
+  "conditions": {
+    "baseline": {
+      "accuracy": 1.0,
+      "probe_fire_rate": 0.5916666666666667,
+      "probe_score_change_vs_baseline": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "direction_fire_rate": 0.875,
+      "direction_score_change_vs_baseline": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "suppress_e2_a": {
+      "accuracy": 0.8,
+      "probe_fire_rate": 0.625,
+      "probe_score_change_vs_baseline": [
+        0.0110260136735936,
+        -0.013070168283302337,
+        0.03530122750904411
+      ],
+      "direction_fire_rate": 0.7916666666666666,
+      "direction_score_change_vs_baseline": [
+        -1.0049484388281902,
+        -1.3252765771591415,
+        -0.7017140475536388
+      ]
+    },
+    "suppress_e2_b": {
+      "accuracy": 0.8416666666666667,
+      "probe_fire_rate": 0.5,
+      "probe_score_change_vs_baseline": [
+        -0.023506321323414642,
+        -0.04536824661074206,
+        -0.0016032083999986567
+      ],
+      "direction_fire_rate": 0.7083333333333334,
+      "direction_score_change_vs_baseline": [
+        -1.6081664512554805,
+        -1.9349912186463674,
+        -1.2993673734863598
+      ]
+    },
+    "irrelevant": {
+      "accuracy": 0.875,
+      "probe_fire_rate": 0.775,
+      "probe_score_change_vs_baseline": [
+        0.041335978483160334,
+        0.02105119821925958,
+        0.06206194663420319
+      ],
+      "direction_fire_rate": 0.9166666666666666,
+      "direction_score_change_vs_baseline": [
+        0.25588600685199103,
+        0.03145116165280342,
+        0.47787764959037304
+      ]
+    }
+  }
+}
