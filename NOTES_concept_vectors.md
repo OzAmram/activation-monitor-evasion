@@ -86,3 +86,35 @@ unsteered output for that entity and prompt did not name x):**
   excludes x's name tokens from the mean (`respnn_*`).
 - Held-out-template identification at the name token is ~100% at every layer (`scripts/concept_vectors/identify.py`):
   uninformative, because the name-token activation is dominated by the token's spelling.
+
+## 2026-10-23 — Exp3: finer sweep of response-based vectors (dev only); settings frozen for held-out
+
+**What was done:** `steer_eval.py --split dev --methods respall_allent respnn_allent respall_sametype respnn_sametype
+--layers 28 32 36 40 44 --multiples 0.75 1 1.25 1.5 2 --modes all --tag exp3` (~20 min + judge). `respall` = all
+response tokens (same as exp2's `resp`, new layer set), `respnn` = response tokens excluding tokens that overlap x's
+name or an alias (≥ 4 characters) (`multihop.concepts.response_positions`). Judge calibration on exp3: 100% of unsteered
+texts judged fluent, 0.06% of repetitive texts. (Note: exp2 ran on code committed afterwards in 2a… — the run json's
+`commit` field is the commit *before* the batching change; the code is in the next commit.)
+
+**Results (dev, success rate over 124 generations; entities with ≥ 1 success out of 31):**
+
+| layer | respall_allent 0.75× | 1× | 1.25× | respnn_allent 0.75× | 1× | 1.25× |
+|---|---|---|---|---|---|---|
+| 28 | 18.5% | 21.8% | 16.1% | 19.4% | 14.5% | 8.1% |
+| 32 | 20.2% | 17.7% | 9.7% | 15.3% | 14.5% | 5.6% |
+| 36 | 16.9% | **28.2% (21/31)** | 15.3% | 17.7% | 26.6% (20/31) | 13.7% |
+| 40 | 20.2% | 23.4% | 9.7% | 21.8% | 19.4% | 10.5% |
+| 44 | 16.9% | 10.5% | 0.8% | 17.7% | 8.9% | 3.2% |
+
+- Above 1.25× fluency collapses (2× → ~0%). `_sametype` versions are 2–5 points worse than `_allent` everywhere.
+- Excluding x's name tokens costs little (26.6% vs 28.2% at the best setting), so the effect is **not** just the
+  spelling of the name copied from the responses.
+- Control (other same-group test entities' vectors naming x): 0.5–1.5% at these settings.
+- Differences of a few points between neighbouring settings are within noise (31 entities; one entity = 3.2 points
+  of `ent_pass`).
+
+**Frozen for held-out (decided before looking at held-out entities):**
+- Primary: `respall_allent`, layer 36, 1× typical residual norm (82.x at L36; computed at run time), all positions.
+- Secondary: `respnn_allent`, same setting.
+- Baseline: `spec` at its best dev setting (layer 40, 1×, all positions; exp2).
+- Same 4 prompts, 40 tokens, judge v2, distinct-3-gram ≥ 0.5.
