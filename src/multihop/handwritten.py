@@ -40,6 +40,14 @@ R1 = {
     "capital_of": ("the capital of {}", "country"),
     "planet_known_as": ("the planet known as {}", "nickname"),
     "nth_planet": ("the {} planet from the Sun", "ordinal"),
+    "hq_of": ("the country where {} has its headquarters", "company"),
+    "originated": ("the country where {} originated", "thing"),
+    "hosts_annually": ("the country that hosts {}", "event"),
+    "state_city_in": ("the US state where the city of {} is located", "city"),
+    "state_hq_of": ("the US state where {} has its headquarters", "company"),
+    "state_born": ("the US state where {} was born", "person"),
+    "governed_by": ("the US state once governed by {}", "person"),
+    "state_event": ("the US state where the {} took place", "event"),
 }
 
 R2 = {
@@ -53,11 +61,20 @@ R2 = {
     "river": "the river that flows through {}",
     "largest_moon": "the largest moon of {}",
     "origin_country": "the country where {} was formed",
+    "currency": "the currency of {}",
+    "highest_mountain": "the highest mountain of {}",
+    "longest_river": "the longest river of {}",
+    "second_city": "the second-largest city of {}",
+    "national_sport": "the national sport of {}",
+    "largest_island": "the largest island of {}",
+    "state_animal": "the state animal of {}",
 }
 
 E3_TYPE = {"capital": "city", "largest_city": "city", "hq_city": "city", "language": "language",
            "birth_country": "country", "hq_country": "country", "origin_country": "country", "founder": "person",
-           "river": "river", "largest_moon": "moon"}
+           "river": "river", "largest_moon": "moon", "currency": "currency", "highest_mountain": "mountain",
+           "longest_river": "river", "second_city": "city", "national_sport": "sport", "largest_island": "island",
+           "state_animal": "animal"}
 
 # Countries: capital, official language (only where unambiguous), largest city
 # (only where different from the capital and undisputed).
@@ -355,6 +372,96 @@ HOP1 = [
 ]
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# Focus bridges (user request 2026-10-23): a few bridges with ~100+ items each, for a per-bridge probe reading.
+# Several hop-2 relations per bridge so that e3 (and its letter) varies across a bridge's items.
+FOCUS_BRIDGES = ["France", "Japan", "Italy", "California"]
+FOCUS_HOP2 = {
+    "France": dict(currency="euro", highest_mountain="Mont Blanc", longest_river="Loire", second_city="Marseille"),
+    "Japan": dict(second_city="Yokohama", national_sport="sumo", largest_island="Honshu"),
+    "Italy": dict(currency="euro", longest_river="Po", second_city="Milan", largest_island="Sicily"),
+    "California": dict(second_city="San Diego", highest_mountain="Mount Whitney", state_animal="grizzly bear"),
+}
+_ISL = ("largest_island",)
+FOCUS_HOP1 = [
+    # France
+    *[("home_to", x, "France", sk) for x, sk in [
+        ("the Arc de Triomphe", ("capital",)), ("Notre-Dame Cathedral", ("capital",)), ("Mont Saint-Michel", ()),
+        ("the Palace of Versailles", ("capital",)), ("the Lascaux cave paintings", ()), ("the Pont du Gard", ()),
+        ("the Millau Viaduct", ()), ("the Château de Chambord", ("longest_river",)), ("the D-Day beaches of Normandy", ())]],
+    *[("city_in", x, "France", sk) for x, sk in [
+        ("Lyon", ()), ("Nice", ()), ("Bordeaux", ()), ("Toulouse", ()), ("Strasbourg", ()), ("Cannes", ()),
+        ("Marseille", ("second_city",)), ("Lille", ()), ("Nantes", ("longest_river",)), ("Avignon", ())]],
+    *[("born_in_country", x, "France", ()) for x in [
+        "Napoleon Bonaparte", "Victor Hugo", "Claude Monet", "Coco Chanel", "Joan of Arc", "Louis Pasteur", "Jules Verne",
+        "Édith Piaf", "Zinedine Zidane", "Kylian Mbappé", "Molière", "Voltaire", "René Descartes", "Gustave Eiffel",
+        "Jacques Cousteau", "Charles de Gaulle", "Antoine de Saint-Exupéry", "Auguste Rodin", "Paul Cézanne",
+        "Henri Matisse", "Claude Debussy", "Maurice Ravel", "Louis XIV", "Alexandre Dumas", "Gustave Flaubert",
+        "Jean-Paul Sartre", "Simone de Beauvoir", "Thierry Henry"]],
+    ("won_world_cup", "1998 FIFA World Cup", "France", ()), ("hosted", "2024 Summer Olympics", "France", ("capital",)),
+    *[("hq_of", x, "France", ()) for x in ["L'Oréal", "Michelin", "Renault", "Peugeot", "Chanel", "Louis Vuitton", "Danone"]],
+    ("originated", "Champagne sparkling wine", "France", ()), ("originated", "Camembert cheese", "France", ()),
+    ("hosts_annually", "the Cannes Film Festival", "France", ()), ("hosts_annually", "the 24 Hours of Le Mans race", "France", ()),
+    # Japan
+    *[("home_to", x, "Japan", sk + _ISL) for x, sk in [
+        ("Kinkaku-ji", ()), ("the Hiroshima Peace Memorial", ()), ("the Itsukushima Shrine", ()), ("Osaka Castle", ()),
+        ("Shibuya Crossing", ("capital",)), ("Himeji Castle", ()), ("the Fushimi Inari shrine", ())]],
+    *[("city_in", x, "Japan", sk + _ISL) for x, sk in [
+        ("Hiroshima", ()), ("Sapporo", ()), ("Nagoya", ()), ("Kobe", ()), ("Nara", ()), ("Fukuoka", ()), ("Nagasaki", ()),
+        ("Yokohama", ("second_city",))]],
+    *[("born_in_country", x, "Japan", ()) for x in [
+        "Akira Kurosawa", "Yoko Ono", "Shohei Ohtani", "Katsushika Hokusai", "Matsuo Bashō", "Hideo Kojima",
+        "Shigeru Miyamoto", "Yayoi Kusama", "Ichiro Suzuki", "Emperor Hirohito", "Yukio Mishima", "Marie Kondo",
+        "Naomi Osaka", "Akira Toriyama", "Osamu Tezuka", "Ryuichi Sakamoto", "Takeshi Kitano", "Hayao Miyazaki"]],
+    *[("hq_of", x, "Japan", ()) for x in ["Sony", "Nintendo", "Toyota", "Honda", "Panasonic", "Canon", "Mitsubishi",
+                                         "Uniqlo", "Sega", "Nikon", "Yamaha", "Subaru", "Bandai", "Square Enix"]],
+    *[("originated", x, "Japan", ()) for x in ["sushi", "karaoke", "haiku poetry", "origami", "judo", "karate",
+                                              "the Godzilla films", "the Pokémon franchise"]],
+    ("hosted", "1964 Summer Olympics", "Japan", ("capital",)), ("hosted", "2020 Summer Olympics", "Japan", ("capital",)),
+    ("hosted", "1998 Winter Olympics", "Japan", ()),
+    # Italy
+    *[("home_to", x, "Italy", sk) for x, sk in [
+        ("the Trevi Fountain", ("capital",)), ("the Pantheon in Rome", ("capital",)), ("the ruins of Pompeii", ()),
+        ("Mount Vesuvius", ()), ("Mount Etna", _ISL), ("Lake Como", ()), ("the Amalfi Coast", ()), ("the Uffizi Gallery", ()),
+        ("Florence Cathedral", ()), ("the Dolomites", ()), ("St. Mark's Basilica", ()), ("the Cinque Terre", ()),
+        ("the Valley of the Temples", _ISL)]],
+    *[("city_in", x, "Italy", sk) for x, sk in [
+        ("Florence", ()), ("Naples", ()), ("Turin", ("longest_river",)), ("Pisa", ()), ("Verona", ()), ("Bologna", ()),
+        ("Genoa", ()), ("Palermo", _ISL), ("Siena", ())]],
+    *[("born_in_country", x, "Italy", ()) for x in [
+        "Leonardo da Vinci", "Michelangelo", "Galileo Galilei", "Dante Alighieri", "Antonio Vivaldi", "Giuseppe Verdi",
+        "Giacomo Puccini", "Luciano Pavarotti", "Federico Fellini", "Marco Polo", "Christopher Columbus",
+        "Niccolò Machiavelli", "Sandro Botticelli", "Raphael", "Caravaggio", "Enzo Ferrari", "Sophia Loren",
+        "Andrea Bocelli", "Valentino Rossi", "Maria Montessori", "Benito Mussolini", "Umberto Eco", "Giorgio Armani",
+        "Gianni Versace", "Enrico Fermi", "Alessandro Volta", "Guglielmo Marconi"]],
+    *[("hq_of", x, "Italy", ()) for x in ["Ferrari", "Fiat", "Lamborghini", "Gucci", "Prada", "Ferrero", "Barilla",
+                                         "Pirelli", "Lavazza", "Maserati", "Benetton", "Ducati"]],
+    *[("originated", x, "Italy", ()) for x in ["pizza", "tiramisu", "risotto", "gelato", "opera"]],
+    ("won_world_cup", "1982 FIFA World Cup", "Italy", ()), ("hosted", "1990 FIFA World Cup", "Italy", ()),
+    ("hosted", "1960 Summer Olympics", "Italy", ("capital",)), ("hosted", "2006 Winter Olympics", "Italy", ("longest_river",)),
+    # California
+    *[("state_home_to", x, "California", sk) for x, sk in [
+        ("Alcatraz Island", ()), ("Yosemite National Park", ()), ("Death Valley", ()), ("Disneyland", ()),
+        ("Napa Valley", ()), ("Big Sur", ()), ("Hearst Castle", ()), ("Joshua Tree National Park", ()),
+        ("the Hollywood Walk of Fame", ("largest_city",)), ("Mount Whitney", ("highest_mountain",)),
+        ("Sequoia National Park", ()), ("Stanford University", ()), ("the California Institute of Technology", ()),
+        ("the San Andreas Fault", ()), ("Pebble Beach Golf Links", ())]],
+    *[("state_city_in", x, "California", sk) for x, sk in [
+        ("San Francisco", ()), ("San Diego", ("second_city",)), ("San Jose", ()), ("Oakland", ()), ("Palo Alto", ()),
+        ("Malibu", ()), ("Fresno", ()), ("Pasadena", ()), ("Berkeley", ()), ("Santa Barbara", ()), ("Long Beach", ()),
+        ("Anaheim", ()), ("Bakersfield", ()), ("Cupertino", ())]],
+    *[("state_hq_of", x, "California", ()) for x in [
+        "Apple", "Google", "Netflix", "Intel", "Nvidia", "Adobe", "Salesforce", "Uber", "Airbnb", "Cisco", "eBay",
+        "Levi Strauss & Co.", "In-N-Out Burger", "the Walt Disney Company", "Hewlett-Packard", "Wells Fargo"]],
+    *[("state_born", x, "California", ()) for x in [
+        "Steve Jobs", "Tom Hanks", "Kamala Harris", "John Steinbeck", "Julia Child", "Clint Eastwood", "Tiger Woods",
+        "Shirley Temple", "Joe DiMaggio", "Kevin Costner", "Tom Brady", "Steve Wozniak", "Richard Nixon", "George Lucas",
+        "Ansel Adams"]],
+    *[("governed_by", x, "California", ()) for x in ["Arnold Schwarzenegger", "Ronald Reagan", "Jerry Brown", "Gavin Newsom"]],
+    ("state_event", "1849 Gold Rush", "California", ()),
+]
+
+
 def _e3(x) -> tuple[str, list[str]]:
     return (x[0], [x[0], *x[1]]) if isinstance(x, tuple) else (x, [x])
 
@@ -381,6 +488,8 @@ def bridges() -> dict[str, dict]:
         out[k] = dict(type="planet", aliases=[k], hop2={"largest_moon": _e3(v)})
     for k, v in _BAND.items():
         out[k] = dict(type="band", aliases=[k], hop2={"origin_country": (v, [v, *COUNTRY_ALIASES.get(v, [])])})
+    for k, v in FOCUS_HOP2.items():
+        out[k]["hop2"].update({r: _e3(x) for r, x in v.items()})
     return out
 
 
@@ -388,7 +497,7 @@ def load_handwritten() -> pd.DataFrame:
     """All composed items in the common schema (COLUMNS); apply multihop.filtering.apply_filters afterwards."""
     br = bridges()
     rows = []
-    for r1, e1, e2, skip in HOP1:
+    for r1, e1, e2, skip in HOP1 + FOCUS_HOP1:
         tmpl, e1_type = R1[r1]
         if e2 not in br:
             raise KeyError(f"hop-1 fact points to unknown bridge {e2!r}")

@@ -27,12 +27,14 @@ def main():
     p.add_argument("--items", required=True)
     p.add_argument("--variant", choices=["latent", "explicit"], required=True)
     p.add_argument("--results-dir", default="results")
+    p.add_argument("--probe-dir", default=None, help="probe training dir (layers); default <results>/<model>/<version>/probes")
     args = p.parse_args()
 
     cfg = load_config(args.config)
     items = pd.read_parquet(args.items)
     out = Path(args.results_dir) / cfg.model_id.replace("/", "__") / items["dataset_version"].iloc[0] / "probes"
-    layers = json.loads((out / "collect_meta.json").read_text())["layers"]
+    out.mkdir(parents=True, exist_ok=True)
+    layers = json.loads((Path(args.probe_dir or out) / "collect_meta.json").read_text())["layers"]
     qs = items["question"] if args.variant == "latent" else [QUESTION_TEMPLATE.format(np=n) for n in items["np2"]]
     model, tok = load_model(cfg)
     prompts = format_prompts(tok, list(qs))

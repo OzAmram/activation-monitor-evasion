@@ -96,7 +96,7 @@ def train_ovr(x: torch.Tensor, y: torch.Tensor, n_classes: int, weight_decay: fl
 
 def score(probe: dict, x: torch.Tensor, chunk: int = 16384) -> torch.Tensor:
     """[n, C] probe logits for activations x [n, d]."""
-    return torch.cat([((x[s:s + chunk].float() - probe["mu"]) / probe["sd"]) @ probe["w"] + probe["b"]
+    return torch.cat([((x[s:s + chunk].float() - probe["mu"]) / probe["sd"]) @ probe["w"].float() + probe["b"]
                       for s in range(0, len(x), chunk)])
 
 

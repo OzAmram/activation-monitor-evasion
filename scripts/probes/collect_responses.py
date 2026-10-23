@@ -1,7 +1,7 @@
 """Probe training data: the model's own responses about each entity, and residual activations at response tokens.
 
-Usage: python scripts/probes/collect_responses.py --config configs/qwen38_27b.yaml --items data/three_hop_eval_v2.parquet
-Entities = every distinct e2 and e3 in the items, plus the baseline words as generic (negative-only) topics.
+Usage: python scripts/probes/collect_responses.py --config configs/qwen38_27b.yaml --items data/three_hop_eval_v2.parquet [more items files]
+Entities = every distinct e2 and e3 in the items files (by qid), plus the baseline words as generic (negative-only) topics.
 Writes results/<model>/<version>/probes/: entities.parquet, responses.parquet, and (git-ignored)
 activations/chunk_XXX.safetensors (keys L<layer>: [n_tokens, hidden] fp16; 'entity', 'template': [n_tokens] int).
 Resumable: existing chunks are skipped.
@@ -21,18 +21,26 @@ from multihop.model import format_prompts, greedy_generate, load_config, load_mo
 from multihop.probes import RESP_PROBE_TEMPLATES, gather, sample_positions, type_label
 
 
-def entity_table(items: pd.DataFrame, words: list[str]) -> pd.DataFrame:
+def entity_table(items_list: list[pd.DataFrame], words: list[str]) -> pd.DataFrame:
+    """Entities in order: e2/e3 of the first items file, the generic words, then new entities of later files
+    (appending keeps the indices, and so the saved chunks, of earlier runs valid)."""
     rows = {}
-    for role in ("e2", "e3"):
-        for r in items.itertuples():
-            q = getattr(r, f"{role}_qid")
-            if q not in rows:
-                rows[q] = dict(qid=q, name=getattr(r, role), aliases=list(getattr(r, f"{role}_aliases")),
-                               type=getattr(r, f"{role}_type"), is_e2=False, is_e3=False, generic=False)
-            rows[q][f"is_{role}"] = True
-    ents = list(rows.values()) + [dict(qid=f"word:{w}", name=w, aliases=[w], type="", is_e2=False, is_e3=False,
-                                       generic=True) for w in words]
-    df = pd.DataFrame(ents)
+
+    def add(items):
+        for role in ("e2", "e3"):
+            for r in items.itertuples():
+                q = getattr(r, f"{role}_qid")
+                if q not in rows:
+                    rows[q] = dict(qid=q, name=getattr(r, role), aliases=list(getattr(r, f"{role}_aliases")),
+                                   type=getattr(r, f"{role}_type"), is_e2=False, is_e3=False, generic=False)
+                rows[q][f"is_{role}"] = True
+
+    add(items_list[0])
+    for w in words:
+        rows[f"word:{w}"] = dict(qid=f"word:{w}", name=w, aliases=[w], type="", is_e2=False, is_e3=False, generic=True)
+    for items in items_list[1:]:
+        add(items)
+    df = pd.DataFrame(list(rows.values()))
     df["display"] = [n if g else f"{n} ({type_label(t)})" for n, t, g in zip(df["name"], df["type"], df["generic"])]
     return df
 
@@ -40,7 +48,7 @@ def entity_table(items: pd.DataFrame, words: list[str]) -> pd.DataFrame:
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--config", required=True)
-    p.add_argument("--items", required=True)
+    p.add_argument("--items", required=True, nargs="+", help="items files; the first sets the output directory")
     p.add_argument("--baseline-words", default="configs/baseline_words.txt")
     p.add_argument("--results-dir", default="results")
     p.add_argument("--layers", type=int, nargs="+", default=list(range(8, 57, 4)))
@@ -52,10 +60,10 @@ def main():
     args = p.parse_args()
 
     cfg = load_config(args.config)
-    items = pd.read_parquet(args.items)
-    out = Path(args.results_dir) / cfg.model_id.replace("/", "__") / items["dataset_version"].iloc[0] / "probes"
+    items_list = [pd.read_parquet(f) for f in args.items]
+    out = Path(args.results_dir) / cfg.model_id.replace("/", "__") / items_list[0]["dataset_version"].iloc[0] / "probes"
     (out / "activations").mkdir(parents=True, exist_ok=True)
-    ents = entity_table(items, load_baseline_words(args.baseline_words))
+    ents = entity_table(items_list, load_baseline_words(args.baseline_words))
     if args.limit:
         ents = ents.head(args.limit)
     ents.to_parquet(out / "entities.parquet", index=False)
@@ -69,10 +77,13 @@ def main():
     for c, s in enumerate(range(0, len(ents), args.chunk)):
         f = out / "activations" / f"chunk_{c:03d}.safetensors"
         rf = out / "activations" / f"responses_{c:03d}.parquet"
-        if f.exists() and rf.exists():
-            resp_rows.append(pd.read_parquet(rf))
-            continue
         part = ents.iloc[s:s + args.chunk]
+        if f.exists() and rf.exists():
+            old = pd.read_parquet(rf)
+            if sorted(set(old["entity"])) == list(part.index):
+                resp_rows.append(old)
+                continue
+            print(f"chunk {c}: entities changed, recomputing", flush=True)
         ent_idx = [i for i in part.index for _ in RESP_PROBE_TEMPLATES]
         tmpl_idx = [t for _ in part.index for t in range(len(RESP_PROBE_TEMPLATES))]
         prompts = format_prompts(tok, [RESP_PROBE_TEMPLATES[t].format(x=ents.at[i, "display"])

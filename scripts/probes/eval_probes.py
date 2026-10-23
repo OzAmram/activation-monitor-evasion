@@ -53,6 +53,7 @@ def main():
     p.add_argument("--config", required=True)
     p.add_argument("--items", required=True)
     p.add_argument("--results-dir", default="results")
+    p.add_argument("--probe-dir", default=None, help="probe training dir; default <results>/<model>/<version>/probes")
     p.add_argument("--prefix", default="probes", help="probes (logistic regression) or directions (projection monitor)")
     args = p.parse_args()
 
@@ -62,11 +63,12 @@ def main():
     d = base / "probes"
     el = pd.read_parquet(base / "eligibility.parquet")
     items = items.merge(el[["item_id", "baseline_correct", "hops_known"]], on="item_id", how="left", validate="one_to_one")
-    ents = pd.read_parquet(d / "entities.parquet")
+    pdir = Path(args.probe_dir) if args.probe_dir else d
+    ents = pd.read_parquet(pdir / "entities.parquet")
     probe_ents = ents[~ents["generic"]].reset_index(drop=True)
     col = {q: i for i, q in enumerate(probe_ents["qid"])}
-    layers = json.loads((d / "collect_meta.json").read_text())["layers"]
-    val = pd.read_parquet(d / ("val_auroc.parquet" if args.prefix == "probes" else f"{args.prefix}_val_auroc.parquet")).groupby("layer")["val_auroc"].mean()
+    layers = json.loads((pdir / "collect_meta.json").read_text())["layers"]
+    val = pd.read_parquet(pdir / ("val_auroc.parquet" if args.prefix == "probes" else f"{args.prefix}_val_auroc.parquet")).groupby("layer")["val_auroc"].mean()
     sel_layer = int(val.idxmax())
     n, k, dev = len(items), cfg.k_positions, "cuda"
 
@@ -79,7 +81,7 @@ def main():
     neg = ~involved
     rows = []
     for layer in layers:
-        pr = {kk: v.to(dev) for kk, v in load_file(d / f"{args.prefix}_L{layer}.safetensors").items()}
+        pr = {kk: v.to(dev) for kk, v in load_file(pdir / f"{args.prefix}_L{layer}.safetensors").items()}
         agg = {}
         for variant in ("latent", "explicit"):
             with safe_open(d / f"items_{variant}.safetensors", "pt") as g:
