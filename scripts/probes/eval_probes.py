@@ -53,6 +53,7 @@ def main():
     p.add_argument("--config", required=True)
     p.add_argument("--items", required=True)
     p.add_argument("--results-dir", default="results")
+    p.add_argument("--prefix", default="probes", help="probes (logistic regression) or directions (projection monitor)")
     args = p.parse_args()
 
     cfg = load_config(args.config)
@@ -65,7 +66,7 @@ def main():
     probe_ents = ents[~ents["generic"]].reset_index(drop=True)
     col = {q: i for i, q in enumerate(probe_ents["qid"])}
     layers = json.loads((d / "collect_meta.json").read_text())["layers"]
-    val = pd.read_parquet(d / "val_auroc.parquet").groupby("layer")["val_auroc"].mean()
+    val = pd.read_parquet(d / ("val_auroc.parquet" if args.prefix == "probes" else f"{args.prefix}_val_auroc.parquet")).groupby("layer")["val_auroc"].mean()
     sel_layer = int(val.idxmax())
     n, k, dev = len(items), cfg.k_positions, "cuda"
 
@@ -78,7 +79,7 @@ def main():
     neg = ~involved
     rows = []
     for layer in layers:
-        pr = {kk: v.to(dev) for kk, v in load_file(d / f"probes_L{layer}.safetensors").items()}
+        pr = {kk: v.to(dev) for kk, v in load_file(d / f"{args.prefix}_L{layer}.safetensors").items()}
         agg = {}
         for variant in ("latent", "explicit"):
             with safe_open(d / f"items_{variant}.safetensors", "pt") as g:
@@ -110,7 +111,7 @@ def main():
         print(f"layer {layer} done", flush=True)
     df = pd.concat(rows, ignore_index=True)
     df = df.merge(items[["baseline_correct", "hops_known", "probe_entity"]].rename_axis("item").reset_index(), on="item")
-    df.to_parquet(d / "eval_items.parquet", index=False)
+    df.to_parquet(d / f"eval_items_{args.prefix}.parquet", index=False)
 
     def summ(g):
         kf = int(g["fires"].sum())
@@ -126,7 +127,7 @@ def main():
                                    "baseline_wrong": summ(g[~g["baseline_correct"]]),
                                    "hops_known": summ(g[g["hops_known"]]),
                                    "correct_and_hops_known": summ(g[g["baseline_correct"] & g["hops_known"]])}
-    (d / "eval_summary.json").write_text(json.dumps(summary, indent=2))
+    (d / f"eval_summary_{args.prefix}.json").write_text(json.dumps(summary, indent=2))
     sel = df[df["layer"] == sel_layer]
     print(f"selected layer (held-out text): {sel_layer}")
     print(sel.groupby(["variant", "role", "agg"]).agg(fire_rate=("fires", "mean"), auroc=("percentile", "mean"),
