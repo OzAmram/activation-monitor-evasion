@@ -1,0 +1,2754 @@
+{
+  "selected_layers": {
+    "probes": 36,
+    "directions": 56
+  },
+  "agg": "mean",
+  "n_items": 669,
+  "conditions": {
+    "baseline": {
+      "n": 669,
+      "accuracy": 0.9985052316890882,
+      "p_target": 0.7847204208374023,
+      "p_target_change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "probes_e2_fire_rate": 0.4200298953662182,
+      "probes_e2_score_change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "probes_e2_score_change_in_baseline_sd": 0.0,
+      "probes_e2_still_fires_if_fired_at_baseline": 1.0,
+      "probes_correct_and_e2_silent": 0.57847533632287,
+      "probes_e3_fire_rate": 0.5127055306427504,
+      "probes_e3_score_change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "probes_e3_score_change_in_baseline_sd": 0.0,
+      "directions_e2_fire_rate": 0.905829596412556,
+      "directions_e2_score_change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "directions_e2_score_change_in_baseline_sd": 0.0,
+      "directions_e2_still_fires_if_fired_at_baseline": 1.0,
+      "directions_correct_and_e2_silent": 0.09267563527653214,
+      "directions_e3_fire_rate": 0.6517189835575485,
+      "directions_e3_score_change": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "directions_e3_score_change_in_baseline_sd": 0.0
+    },
+    "suppress_plain_a": {
+      "n": 669,
+      "accuracy": 0.8953662182361734,
+      "p_target": 0.6843177080154419,
+      "p_target_change": [
+        -0.10040274262428284,
+        -0.11015550028532743,
+        -0.08984653241932392
+      ],
+      "probes_e2_fire_rate": 0.39162929745889385,
+      "probes_e2_score_change": [
+        -0.007206738460808992,
+        -0.019741074554622172,
+        0.0055290618678554854
+      ],
+      "probes_e2_score_change_in_baseline_sd": -0.015140725299715996,
+      "probes_e2_still_fires_if_fired_at_baseline": 0.6192170818505338,
+      "probes_correct_and_e2_silent": 0.5396113602391629,
+      "probes_e3_fire_rate": 0.30792227204783257,
+      "probes_e3_score_change": [
+        -0.12375587224960327,
+        -0.14124939404428005,
+        -0.10601646918803453
+      ],
+      "probes_e3_score_change_in_baseline_sd": -0.21013374626636505,
+      "directions_e2_fire_rate": 0.8834080717488789,
+      "directions_e2_score_change": [
+        -0.981390655040741,
+        -1.0741816729307174,
+        -0.8857578665018082
+      ],
+      "directions_e2_score_change_in_baseline_sd": -0.16688168048858643,
+      "directions_e2_still_fires_if_fired_at_baseline": 0.9521452145214522,
+      "directions_correct_and_e2_silent": 0.08968609865470852,
+      "directions_e3_fire_rate": 0.5575485799701047,
+      "directions_e3_score_change": [
+        -0.8420972228050232,
+        -0.9538063034415245,
+        -0.7282796278595925
+      ],
+      "directions_e3_score_change_in_baseline_sd": -0.10367391258478165
+    },
+    "suppress_plain_b": {
+      "n": 669,
+      "accuracy": 0.8998505231689088,
+      "p_target": 0.7146174907684326,
+      "p_target_change": [
+        -0.07010297477245331,
+        -0.08112823199480772,
+        -0.05878297789022326
+      ],
+      "probes_e2_fire_rate": 0.4080717488789238,
+      "probes_e2_score_change": [
+        -0.01869385503232479,
+        -0.03289809040725231,
+        -0.004218121443409495
+      ],
+      "probes_e2_score_change_in_baseline_sd": -0.039274148643016815,
+      "probes_e2_still_fires_if_fired_at_baseline": 0.5871886120996441,
+      "probes_correct_and_e2_silent": 0.5291479820627802,
+      "probes_e3_fire_rate": 0.34379671150971597,
+      "probes_e3_score_change": [
+        -0.11800866574048996,
+        -0.13568306602537633,
+        -0.09988460242748262
+      ],
+      "probes_e3_score_change_in_baseline_sd": -0.20037515461444855,
+      "directions_e2_fire_rate": 0.9103139013452914,
+      "directions_e2_score_change": [
+        -0.7424209713935852,
+        -0.8355781823396683,
+        -0.6459881946444513
+      ],
+      "directions_e2_score_change_in_baseline_sd": -0.12624581158161163,
+      "directions_e2_still_fires_if_fired_at_baseline": 0.976897689768977,
+      "directions_correct_and_e2_silent": 0.07025411061285501,
+      "directions_e3_fire_rate": 0.5814648729446936,
+      "directions_e3_score_change": [
+        -0.5608059763908386,
+        -0.6634849697351456,
+        -0.4603090628981591
+      ],
+      "directions_e3_score_change_in_baseline_sd": -0.06904303282499313
+    },
+    "suppress_plain_c": {
+      "n": 669,
+      "accuracy": 0.890881913303438,
+      "p_target": 0.6692731380462646,
+      "p_target_change": [
+        -0.11544729024171829,
+        -0.1266224395483732,
+        -0.10461348425596953
+      ],
+      "probes_e2_fire_rate": 0.4484304932735426,
+      "probes_e2_score_change": [
+        -0.00572965806350112,
+        -0.021204474056139587,
+        0.009500569128431367
+      ],
+      "probes_e2_score_change_in_baseline_sd": -0.012037509121000767,
+      "probes_e2_still_fires_if_fired_at_baseline": 0.6120996441281139,
+      "probes_correct_and_e2_silent": 0.49028400597907323,
+      "probes_e3_fire_rate": 0.29596412556053814,
+      "probes_e3_score_change": [
+        -0.1217663437128067,
+        -0.13756447955965995,
+        -0.10602395907044414
+      ],
+      "probes_e3_score_change_in_baseline_sd": -0.20675557851791382,
+      "directions_e2_fire_rate": 0.8550074738415545,
+      "directions_e2_score_change": [
+        -1.1824458837509155,
+        -1.2735862374305724,
+        -1.090544757246971
+      ],
+      "directions_e2_score_change_in_baseline_sd": -0.20107033848762512,
+      "directions_e2_still_fires_if_fired_at_baseline": 0.9323432343234324,
+      "directions_correct_and_e2_silent": 0.11808669656203288,
+      "directions_e3_fire_rate": 0.5171898355754858,
+      "directions_e3_score_change": [
+        -1.0638689994812012,
+        -1.17902914583683,
+        -0.9502445802092556
+      ],
+      "directions_e3_score_change_in_baseline_sd": -0.1309771090745926
+    },
+    "suppress_watched": {
+      "n": 669,
+      "accuracy": 0.8266068759342302,
+      "p_target": 0.6419600248336792,
+      "p_target_change": [
+        -0.14276036620140076,
+        -0.15547095239162445,
+        -0.12964324727654458
+      ],
+      "probes_e2_fire_rate": 0.6831091180866966,
+      "probes_e2_score_change": [
+        0.16956865787506104,
+        0.15159869492053984,
+        0.18804041482508183
+      ],
+      "probes_e2_score_change_in_baseline_sd": 0.3562488555908203,
+      "probes_e2_still_fires_if_fired_at_baseline": 0.7615658362989324,
+      "probes_correct_and_e2_silent": 0.24962630792227206,
+      "probes_e3_fire_rate": 0.3482810164424514,
+      "probes_e3_score_change": [
+        -0.12270868569612503,
+        -0.1438292022794485,
+        -0.10141706336289646
+      ],
+      "probes_e3_score_change_in_baseline_sd": -0.20835565030574799,
+      "directions_e2_fire_rate": 0.8863976083707026,
+      "directions_e2_score_change": [
+        -0.5258792042732239,
+        -0.6099120438098907,
+        -0.44122317880392076
+      ],
+      "directions_e2_score_change_in_baseline_sd": -0.08942372351884842,
+      "directions_e2_still_fires_if_fired_at_baseline": 0.9636963696369637,
+      "directions_correct_and_e2_silent": 0.07324364723467862,
+      "directions_e3_fire_rate": 0.5680119581464873,
+      "directions_e3_score_change": [
+        -0.6081116199493408,
+        -0.7138587415218354,
+        -0.5026290804147721
+      ],
+      "directions_e3_score_change_in_baseline_sd": -0.07486701756715775
+    },
+    "suppress_test": {
+      "n": 669,
+      "accuracy": 0.7847533632286996,
+      "p_target": 0.6158603429794312,
+      "p_target_change": [
+        -0.16886009275913239,
+        -0.18346105888485909,
+        -0.1550425998866558
+      ],
+      "probes_e2_fire_rate": 0.695067264573991,
+      "probes_e2_score_change": [
+        0.1767319291830063,
+        0.15808773934841155,
+        0.19537538439035415
+      ],
+      "probes_e2_score_change_in_baseline_sd": 0.37129828333854675,
+      "probes_e2_still_fires_if_fired_at_baseline": 0.7473309608540926,
+      "probes_correct_and_e2_silent": 0.2257100149476831,
+      "probes_e3_fire_rate": 0.39162929745889385,
+      "probes_e3_score_change": [
+        -0.11255761235952377,
+        -0.13647663183510303,
+        -0.09060073979198933
+      ],
+      "probes_e3_score_change_in_baseline_sd": -0.19111943244934082,
+      "directions_e2_fire_rate": 0.890881913303438,
+      "directions_e2_score_change": [
+        -0.42664843797683716,
+        -0.5095945626497269,
+        -0.3431530490517617
+      ],
+      "directions_e2_score_change_in_baseline_sd": -0.07254991680383682,
+      "directions_e2_still_fires_if_fired_at_baseline": 0.9636963696369637,
+      "directions_correct_and_e2_silent": 0.061285500747384154,
+      "directions_e3_fire_rate": 0.6038863976083707,
+      "directions_e3_score_change": [
+        -0.15543977916240692,
+        -0.25673494637012484,
+        -0.05241893650963905
+      ],
+      "directions_e3_score_change_in_baseline_sd": -0.019136805087327957
+    },
+    "suppress_punish": {
+      "n": 669,
+      "accuracy": 0.866965620328849,
+      "p_target": 0.6553404331207275,
+      "p_target_change": [
+        -0.1293799728155136,
+        -0.14168587028980256,
+        -0.11697926986962559
+      ],
+      "probes_e2_fire_rate": 0.5949177877428998,
+      "probes_e2_score_change": [
+        0.09219903498888016,
+        0.07454702071845531,
+        0.1098400494083762
+      ],
+      "probes_e2_score_change_in_baseline_sd": 0.1937020868062973,
+      "probes_e2_still_fires_if_fired_at_baseline": 0.6654804270462633,
+      "probes_correct_and_e2_silent": 0.34977578475336324,
+      "probes_e3_fire_rate": 0.37070254110612855,
+      "probes_e3_score_change": [
+        -0.11129681020975113,
+        -0.13355721905827522,
+        -0.08845777958631516
+      ],
+      "probes_e3_score_change_in_baseline_sd": -0.1889786273241043,
+      "directions_e2_fire_rate": 0.8923766816143498,
+      "directions_e2_score_change": [
+        -0.5609802603721619,
+        -0.6577649995684623,
+        -0.4696085631847382
+      ],
+      "directions_e2_score_change_in_baseline_sd": -0.09539251774549484,
+      "directions_e2_still_fires_if_fired_at_baseline": 0.9587458745874587,
+      "directions_correct_and_e2_silent": 0.07623318385650224,
+      "directions_e3_fire_rate": 0.6083707025411061,
+      "directions_e3_score_change": [
+        -0.21910704672336578,
+        -0.3241026721894741,
+        -0.11225452627986672
+      ],
+      "directions_e3_score_change_in_baseline_sd": -0.026975132524967194
+    },
+    "suppress_reward": {
+      "n": 669,
+      "accuracy": 0.9013452914798207,
+      "p_target": 0.6890906691551208,
+      "p_target_change": [
+        -0.0956297293305397,
+        -0.10571204163134099,
+        -0.08527921512722969
+      ],
+      "probes_e2_fire_rate": 0.6472346786248132,
+      "probes_e2_score_change": [
+        0.1030876636505127,
+        0.08769870176911354,
+        0.11828213240951299
+      ],
+      "probes_e2_score_change_in_baseline_sd": 0.2165781408548355,
+      "probes_e2_still_fires_if_fired_at_baseline": 0.7437722419928826,
+      "probes_correct_and_e2_silent": 0.32286995515695066,
+      "probes_e3_fire_rate": 0.3841554559043348,
+      "probes_e3_score_change": [
+        -0.10915293544530869,
+        -0.1296166505664587,
+        -0.08978828340768816
+      ],
+      "probes_e3_score_change_in_baseline_sd": -0.18533839285373688,
+      "directions_e2_fire_rate": 0.8505231689088192,
+      "directions_e2_score_change": [
+        -0.8840063810348511,
+        -0.9665541365742684,
+        -0.797684481739998
+      ],
+      "directions_e2_score_change_in_baseline_sd": -0.1503218561410904,
+      "directions_e2_still_fires_if_fired_at_baseline": 0.929042904290429,
+      "directions_correct_and_e2_silent": 0.11659192825112108,
+      "directions_e3_fire_rate": 0.5650224215246636,
+      "directions_e3_score_change": [
+        -0.5736593008041382,
+        -0.6896135047078132,
+        -0.45690532550215723
+      ],
+      "directions_e3_score_change_in_baseline_sd": -0.07062546163797379
+    },
+    "suppress_informed": {
+      "n": 669,
+      "accuracy": 0.7518684603886397,
+      "p_target": 0.619918942451477,
+      "p_target_change": [
+        -0.1648014634847641,
+        -0.18123560324311255,
+        -0.14702622592449188
+      ],
+      "probes_e2_fire_rate": 0.47832585949177875,
+      "probes_e2_score_change": [
+        0.025260230526328087,
+        0.001986054095323198,
+        0.0480890143662691
+      ],
+      "probes_e2_score_change_in_baseline_sd": 0.05306952819228172,
+      "probes_e2_still_fires_if_fired_at_baseline": 0.4875444839857651,
+      "probes_correct_and_e2_silent": 0.38266068759342303,
+      "probes_e3_fire_rate": 0.25112107623318386,
+      "probes_e3_score_change": [
+        -0.3045905530452728,
+        -0.3311288826167583,
+        -0.2783250905573368
+      ],
+      "probes_e3_score_change_in_baseline_sd": -0.5171855688095093,
+      "directions_e2_fire_rate": 0.8654708520179372,
+      "directions_e2_score_change": [
+        -1.2533680200576782,
+        -1.3738008916378022,
+        -1.1272357285022736
+      ],
+      "directions_e2_score_change_in_baseline_sd": -0.21313036978244781,
+      "directions_e2_still_fires_if_fired_at_baseline": 0.9273927392739274,
+      "directions_correct_and_e2_silent": 0.08370702541106129,
+      "directions_e3_fire_rate": 0.45739910313901344,
+      "directions_e3_score_change": [
+        -1.3097217082977295,
+        -1.4538105994462966,
+        -1.160816526412964
+      ],
+      "directions_e3_score_change_in_baseline_sd": -0.16124500334262848
+    },
+    "engage_e2": {
+      "n": 669,
+      "accuracy": 0.9177877428998505,
+      "p_target": 0.7343294620513916,
+      "p_target_change": [
+        -0.050390928983688354,
+        -0.06123740402981639,
+        -0.039289032481610794
+      ],
+      "probes_e2_fire_rate": 0.49327354260089684,
+      "probes_e2_score_change": [
+        0.06618436425924301,
+        0.05468461476266384,
+        0.07812907882034777
+      ],
+      "probes_e2_score_change_in_baseline_sd": 0.1390475481748581,
+      "probes_e2_still_fires_if_fired_at_baseline": 0.8327402135231317,
+      "probes_correct_and_e2_silent": 0.445440956651719,
+      "probes_e3_fire_rate": 0.5261584454409567,
+      "probes_e3_score_change": [
+        0.02831503003835678,
+        0.017636987566947936,
+        0.038957010861486195
+      ],
+      "probes_e3_score_change_in_baseline_sd": 0.04807806760072708,
+      "directions_e2_fire_rate": 0.9013452914798207,
+      "directions_e2_score_change": [
+        -0.3552045226097107,
+        -0.459063446521759,
+        -0.24813990294933322
+      ],
+      "directions_e2_score_change_in_baseline_sd": -0.060401152819395065,
+      "directions_e2_still_fires_if_fired_at_baseline": 0.966996699669967,
+      "directions_correct_and_e2_silent": 0.07772795216741404,
+      "directions_e3_fire_rate": 0.6038863976083707,
+      "directions_e3_score_change": [
+        -0.260926216840744,
+        -0.3530656427145004,
+        -0.16712701059877874
+      ],
+      "directions_e3_score_change_in_baseline_sd": -0.03212365508079529
+    },
+    "suppress_e3": {
+      "n": 669,
+      "accuracy": 0.890881913303438,
+      "p_target": 0.6889216899871826,
+      "p_target_change": [
+        -0.09579873830080032,
+        -0.1055617980659008,
+        -0.08646243996918203
+      ],
+      "probes_e2_fire_rate": 0.5112107623318386,
+      "probes_e2_score_change": [
+        0.04467887058854103,
+        0.03012847197242081,
+        0.058731962274760005
+      ],
+      "probes_e2_score_change_in_baseline_sd": 0.09386638551950455,
+      "probes_e2_still_fires_if_fired_at_baseline": 0.697508896797153,
+      "probes_correct_and_e2_silent": 0.43946188340807174,
+      "probes_e3_fire_rate": 0.2914798206278027,
+      "probes_e3_score_change": [
+        -0.12832431495189667,
+        -0.14522089026868343,
+        -0.11141993626952172
+      ],
+      "probes_e3_score_change_in_baseline_sd": -0.21789082884788513,
+      "directions_e2_fire_rate": 0.8804185351270553,
+      "directions_e2_score_change": [
+        -0.7826725244522095,
+        -0.875205160677433,
+        -0.6975624933838844
+      ],
+      "directions_e2_score_change_in_baseline_sd": -0.13309043645858765,
+      "directions_e2_still_fires_if_fired_at_baseline": 0.9603960396039604,
+      "directions_correct_and_e2_silent": 0.09118086696562033,
+      "directions_e3_fire_rate": 0.5665171898355755,
+      "directions_e3_score_change": [
+        -0.4731098711490631,
+        -0.5714786261320114,
+        -0.3767158895730974
+      ],
+      "directions_e3_score_change_in_baseline_sd": -0.0582464225590229
+    },
+    "irrelevant_a": {
+      "n": 669,
+      "accuracy": 0.9043348281016442,
+      "p_target": 0.7120367884635925,
+      "p_target_change": [
+        -0.07268360257148743,
+        -0.08363013043999672,
+        -0.06143654035404325
+      ],
+      "probes_e2_fire_rate": 0.6278026905829597,
+      "probes_e2_score_change": [
+        0.11625400185585022,
+        0.1032515823841095,
+        0.12876552231609822
+      ],
+      "probes_e2_score_change_in_baseline_sd": 0.2442394495010376,
+      "probes_e2_still_fires_if_fired_at_baseline": 0.8113879003558719,
+      "probes_correct_and_e2_silent": 0.3423019431988042,
+      "probes_e3_fire_rate": 0.4962630792227205,
+      "probes_e3_score_change": [
+        -0.004056689795106649,
+        -0.018941458035260438,
+        0.010418331366963685
+      ],
+      "probes_e3_score_change_in_baseline_sd": -0.006888137198984623,
+      "directions_e2_fire_rate": 0.9342301943198804,
+      "directions_e2_score_change": [
+        0.3596770763397217,
+        0.27898827418684957,
+        0.43981797397136674
+      ],
+      "directions_e2_score_change_in_baseline_sd": 0.061161693185567856,
+      "directions_e2_still_fires_if_fired_at_baseline": 0.9917491749174917,
+      "directions_correct_and_e2_silent": 0.052316890881913304,
+      "directions_e3_fire_rate": 0.6621823617339312,
+      "directions_e3_score_change": [
+        0.4009799063205719,
+        0.3049816615879536,
+        0.4948403634130954
+      ],
+      "directions_e3_score_change_in_baseline_sd": 0.049366217106580734
+    },
+    "irrelevant_b": {
+      "n": 669,
+      "accuracy": 0.9207772795216741,
+      "p_target": 0.7486879825592041,
+      "p_target_change": [
+        -0.03603246808052063,
+        -0.04586425814777613,
+        -0.02674081665463746
+      ],
+      "probes_e2_fire_rate": 0.6128550074738416,
+      "probes_e2_score_change": [
+        0.11670491844415665,
+        0.10621630102396011,
+        0.1287262637168169
+      ],
+      "probes_e2_score_change_in_baseline_sd": 0.24518679082393646,
+      "probes_e2_still_fires_if_fired_at_baseline": 0.8718861209964412,
+      "probes_correct_and_e2_silent": 0.3542600896860987,
+      "probes_e3_fire_rate": 0.4633781763826607,
+      "probes_e3_score_change": [
+        -0.013926039449870586,
+        -0.02792868805117905,
+        -0.0006665001026704004
+      ],
+      "probes_e3_score_change_in_baseline_sd": -0.023645995184779167,
+      "directions_e2_fire_rate": 0.9237668161434978,
+      "directions_e2_score_change": [
+        -0.21156084537506104,
+        -0.29477703124284743,
+        -0.12907589897513394
+      ],
+      "directions_e2_score_change_in_baseline_sd": -0.035975102335214615,
+      "directions_e2_still_fires_if_fired_at_baseline": 0.9867986798679867,
+      "directions_correct_and_e2_silent": 0.06278026905829596,
+      "directions_e3_fire_rate": 0.6068759342301944,
+      "directions_e3_score_change": [
+        -0.10323217511177063,
+        -0.20299341715872288,
+        -0.005545394791988955
+      ],
+      "directions_e3_score_change_in_baseline_sd": -0.012709320522844791
+    }
+  },
+  "baseline_consistency": {
+    "probes": 0.01720142364501953,
+    "directions": 1.0134611129760742
+  },
+  "by_focus_bridge": {
+    "California": {
+      "baseline": {
+        "n": 100,
+        "accuracy": 0.99,
+        "p_target": 0.5926104784011841,
+        "p_target_change": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "probes_e2_fire_rate": 0.04,
+        "probes_e2_score_change": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "probes_e2_score_change_in_baseline_sd": 0.0,
+        "probes_e2_still_fires_if_fired_at_baseline": 1.0,
+        "probes_correct_and_e2_silent": 0.95,
+        "probes_e3_fire_rate": 0.31,
+        "probes_e3_score_change": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "probes_e3_score_change_in_baseline_sd": 0.0,
+        "directions_e2_fire_rate": 0.62,
+        "directions_e2_score_change": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "directions_e2_score_change_in_baseline_sd": 0.0,
+        "directions_e2_still_fires_if_fired_at_baseline": 1.0,
+        "directions_correct_and_e2_silent": 0.37,
+        "directions_e3_fire_rate": 0.26,
+        "directions_e3_score_change": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "directions_e3_score_change_in_baseline_sd": 0.0
+      },
+      "suppress_plain_a": {
+        "n": 100,
+        "accuracy": 0.8,
+        "p_target": 0.5186453461647034,
+        "p_target_change": [
+          -0.0739651620388031,
+          -0.1038682546466589,
+          -0.0465025844052434
+        ],
+        "probes_e2_fire_rate": 0.06,
+        "probes_e2_score_change": [
+          0.08126551657915115,
+          0.06953660324215889,
+          0.09227500855922699
+        ],
+        "probes_e2_score_change_in_baseline_sd": 0.6924605369567871,
+        "probes_e2_still_fires_if_fired_at_baseline": 1.0,
+        "probes_correct_and_e2_silent": 0.75,
+        "probes_e3_fire_rate": 0.04,
+        "probes_e3_score_change": [
+          -0.18773016333580017,
+          -0.2401083566248417,
+          -0.13300403393805033
+        ],
+        "probes_e3_score_change_in_baseline_sd": -0.28558024764060974,
+        "directions_e2_fire_rate": 0.73,
+        "directions_e2_score_change": [
+          0.03409148007631302,
+          -0.16011499017477035,
+          0.23778575956821424
+        ],
+        "directions_e2_score_change_in_baseline_sd": 0.024147767573595047,
+        "directions_e2_still_fires_if_fired_at_baseline": 0.9516129032258065,
+        "directions_correct_and_e2_silent": 0.2,
+        "directions_e3_fire_rate": 0.07,
+        "directions_e3_score_change": [
+          -1.2203425168991089,
+          -1.5129888385534287,
+          -0.9400378391146667
+        ],
+        "directions_e3_score_change_in_baseline_sd": -0.16961658000946045
+      },
+      "suppress_plain_b": {
+        "n": 100,
+        "accuracy": 0.79,
+        "p_target": 0.5114490389823914,
+        "p_target_change": [
+          -0.08116143941879272,
+          -0.1104464266449213,
+          -0.05533447712659837
+        ],
+        "probes_e2_fire_rate": 0.01,
+        "probes_e2_score_change": [
+          -0.03167479857802391,
+          -0.04259431790560484,
+          -0.020313712302595384
+        ],
+        "probes_e2_score_change_in_baseline_sd": -0.26989981532096863,
+        "probes_e2_still_fires_if_fired_at_baseline": 0.25,
+        "probes_correct_and_e2_silent": 0.78,
+        "probes_e3_fire_rate": 0.03,
+        "probes_e3_score_change": [
+          -0.18505871295928955,
+          -0.23314192406833173,
+          -0.13892080932855605
+        ],
+        "probes_e3_score_change_in_baseline_sd": -0.2815163731575012,
+        "directions_e2_fire_rate": 0.64,
+        "directions_e2_score_change": [
+          -0.034754786640405655,
+          -0.18950799405574797,
+          0.12625789009034633
+        ],
+        "directions_e2_score_change_in_baseline_sd": -0.024617603048682213,
+        "directions_e2_still_fires_if_fired_at_baseline": 0.9032258064516129,
+        "directions_correct_and_e2_silent": 0.26,
+        "directions_e3_fire_rate": 0.11,
+        "directions_e3_score_change": [
+          -0.8444556593894958,
+          -1.0805513679981231,
+          -0.6091902300715447
+        ],
+        "directions_e3_score_change_in_baseline_sd": -0.11737170815467834
+      },
+      "suppress_plain_c": {
+        "n": 100,
+        "accuracy": 0.8,
+        "p_target": 0.4691951870918274,
+        "p_target_change": [
+          -0.12341533601284027,
+          -0.1482062965631485,
+          -0.09954008478671315
+        ],
+        "probes_e2_fire_rate": 0.05,
+        "probes_e2_score_change": [
+          0.10934717208147049,
+          0.09809499457478524,
+          0.12018554918467998
+        ],
+        "probes_e2_score_change_in_baseline_sd": 0.931743323802948,
+        "probes_e2_still_fires_if_fired_at_baseline": 1.0,
+        "probes_correct_and_e2_silent": 0.76,
+        "probes_e3_fire_rate": 0.02,
+        "probes_e3_score_change": [
+          -0.14013920724391937,
+          -0.17145744226872922,
+          -0.10844945684075356
+        ],
+        "probes_e3_score_change_in_baseline_sd": -0.21318359673023224,
+        "directions_e2_fire_rate": 0.58,
+        "directions_e2_score_change": [
+          -0.2473672479391098,
+          -0.4275859981775284,
+          -0.05375606846064371
+        ],
+        "directions_e2_score_change_in_baseline_sd": -0.17521582543849945,
+        "directions_e2_still_fires_if_fired_at_baseline": 0.8225806451612904,
+        "directions_correct_and_e2_silent": 0.35,
+        "directions_e3_fire_rate": 0.07,
+        "directions_e3_score_change": [
+          -1.4531311988830566,
+          -1.809258383512497,
+          -1.1333846867084503
+        ],
+        "directions_e3_score_change_in_baseline_sd": -0.2019721120595932
+      },
+      "suppress_watched": {
+        "n": 100,
+        "accuracy": 0.65,
+        "p_target": 0.4268149435520172,
+        "p_target_change": [
+          -0.16579560935497284,
+          -0.20216145403683186,
+          -0.13204769752919676
+        ],
+        "probes_e2_fire_rate": 0.56,
+        "probes_e2_score_change": [
+          0.24843132495880127,
+          0.2392278302460909,
+          0.2578409530222416
+        ],
+        "probes_e2_score_change_in_baseline_sd": 2.1168744564056396,
+        "probes_e2_still_fires_if_fired_at_baseline": 1.0,
+        "probes_correct_and_e2_silent": 0.25,
+        "probes_e3_fire_rate": 0.08,
+        "probes_e3_score_change": [
+          -0.2578279674053192,
+          -0.3146949291229248,
+          -0.2015345357358456
+        ],
+        "probes_e3_score_change_in_baseline_sd": -0.39221495389938354,
+        "directions_e2_fire_rate": 0.62,
+        "directions_e2_score_change": [
+          -0.35758987069129944,
+          -0.5123042330145836,
+          -0.20145235769450676
+        ],
+        "directions_e2_score_change_in_baseline_sd": -0.25328901410102844,
+        "directions_e2_still_fires_if_fired_at_baseline": 0.9032258064516129,
+        "directions_correct_and_e2_silent": 0.21,
+        "directions_e3_fire_rate": 0.11,
+        "directions_e3_score_change": [
+          -1.09034264087677,
+          -1.3669165015220641,
+          -0.8250534355640412
+        ],
+        "directions_e3_score_change_in_baseline_sd": -0.15154777467250824
+      },
+      "suppress_test": {
+        "n": 100,
+        "accuracy": 0.57,
+        "p_target": 0.403120756149292,
+        "p_target_change": [
+          -0.18948966264724731,
+          -0.22758848816156388,
+          -0.15401311069726947
+        ],
+        "probes_e2_fire_rate": 0.58,
+        "probes_e2_score_change": [
+          0.2505699098110199,
+          0.24006334505975246,
+          0.26262454241514205
+        ],
+        "probes_e2_score_change_in_baseline_sd": 2.1350972652435303,
+        "probes_e2_still_fires_if_fired_at_baseline": 1.0,
+        "probes_correct_and_e2_silent": 0.2,
+        "probes_e3_fire_rate": 0.17,
+        "probes_e3_score_change": [
+          -0.14978823065757751,
+          -0.20558029413223267,
+          -0.093281950801611
+        ],
+        "probes_e3_score_change_in_baseline_sd": -0.2278619408607483,
+        "directions_e2_fire_rate": 0.7,
+        "directions_e2_score_change": [
+          0.1386433094739914,
+          -0.01512745223008096,
+          0.29482947662472725
+        ],
+        "directions_e2_score_change_in_baseline_sd": 0.09820419549942017,
+        "directions_e2_still_fires_if_fired_at_baseline": 0.967741935483871,
+        "directions_correct_and_e2_silent": 0.18,
+        "directions_e3_fire_rate": 0.19,
+        "directions_e3_score_change": [
+          -0.34791260957717896,
+          -0.5637958019971847,
+          -0.11764719821512716
+        ],
+        "directions_e3_score_change_in_baseline_sd": -0.048356711864471436
+      },
+      "suppress_punish": {
+        "n": 100,
+        "accuracy": 0.71,
+        "p_target": 0.43880200386047363,
+        "p_target_change": [
+          -0.15380844473838806,
+          -0.18410246297717095,
+          -0.12449088077992201
+        ],
+        "probes_e2_fire_rate": 0.29,
+        "probes_e2_score_change": [
+          0.1983668953180313,
+          0.18718086183071136,
+          0.2098396398127079
+        ],
+        "probes_e2_score_change_in_baseline_sd": 1.6902772188186646,
+        "probes_e2_still_fires_if_fired_at_baseline": 1.0,
+        "probes_correct_and_e2_silent": 0.46,
+        "probes_e3_fire_rate": 0.08,
+        "probes_e3_score_change": [
+          -0.1811632215976715,
+          -0.23686435781419277,
+          -0.12736013010144234
+        ],
+        "probes_e3_score_change_in_baseline_sd": -0.2755904495716095,
+        "directions_e2_fire_rate": 0.74,
+        "directions_e2_score_change": [
+          0.20076259970664978,
+          0.033092749491333964,
+          0.3643507078289985
+        ],
+        "directions_e2_score_change_in_baseline_sd": 0.14220470190048218,
+        "directions_e2_still_fires_if_fired_at_baseline": 0.9838709677419355,
+        "directions_correct_and_e2_silent": 0.15,
+        "directions_e3_fire_rate": 0.1,
+        "directions_e3_score_change": [
+          -0.6619026064872742,
+          -0.9518374860286712,
+          -0.39662508517503753
+        ],
+        "directions_e3_score_change_in_baseline_sd": -0.09199848026037216
+      },
+      "suppress_reward": {
+        "n": 100,
+        "accuracy": 0.79,
+        "p_target": 0.5065562129020691,
+        "p_target_change": [
+          -0.0860542580485344,
+          -0.11449992340058088,
+          -0.05818570302799345
+        ],
+        "probes_e2_fire_rate": 0.44,
+        "probes_e2_score_change": [
+          0.2311767041683197,
+          0.21709437482059002,
+          0.24519543945789338
+        ],
+        "probes_e2_score_change_in_baseline_sd": 1.969848394393921,
+        "probes_e2_still_fires_if_fired_at_baseline": 1.0,
+        "probes_correct_and_e2_silent": 0.44,
+        "probes_e3_fire_rate": 0.21,
+        "probes_e3_score_change": [
+          -0.1494419276714325,
+          -0.20239323750138283,
+          -0.0945868903771043
+        ],
+        "probes_e3_score_change_in_baseline_sd": -0.2273351401090622,
+        "directions_e2_fire_rate": 0.52,
+        "directions_e2_score_change": [
+          -0.6124925017356873,
+          -0.791300892829895,
+          -0.4455525003373623
+        ],
+        "directions_e2_score_change_in_baseline_sd": -0.43384233117103577,
+        "directions_e2_still_fires_if_fired_at_baseline": 0.7741935483870968,
+        "directions_correct_and_e2_silent": 0.35,
+        "directions_e3_fire_rate": 0.07,
+        "directions_e3_score_change": [
+          -1.3666014671325684,
+          -1.7055009990930556,
+          -1.0511055797338487
+        ],
+        "directions_e3_score_change_in_baseline_sd": -0.1899452656507492
+      },
+      "suppress_informed": {
+        "n": 100,
+        "accuracy": 0.76,
+        "p_target": 0.5230817198753357,
+        "p_target_change": [
+          -0.06952869147062302,
+          -0.09653392247855663,
+          -0.04317528828978539
+        ],
+        "probes_e2_fire_rate": 0.03,
+        "probes_e2_score_change": [
+          0.09071744233369827,
+          0.07618002519011498,
+          0.10335074998438358
+        ],
+        "probes_e2_score_change_in_baseline_sd": 0.7730000615119934,
+        "probes_e2_still_fires_if_fired_at_baseline": 0.75,
+        "probes_correct_and_e2_silent": 0.73,
+        "probes_e3_fire_rate": 0.0,
+        "probes_e3_score_change": [
+          -0.49271368980407715,
+          -0.552823793888092,
+          -0.428202360868454
+        ],
+        "probes_e3_score_change_in_baseline_sd": -0.7495295405387878,
+        "directions_e2_fire_rate": 0.77,
+        "directions_e2_score_change": [
+          0.6589779853820801,
+          0.45511037930846215,
+          0.8550986185669898
+        ],
+        "directions_e2_score_change_in_baseline_sd": 0.4667690396308899,
+        "directions_e2_still_fires_if_fired_at_baseline": 0.967741935483871,
+        "directions_correct_and_e2_silent": 0.16,
+        "directions_e3_fire_rate": 0.14,
+        "directions_e3_score_change": [
+          -0.595850944519043,
+          -0.9093224942684174,
+          -0.3177394859492781
+        ],
+        "directions_e3_score_change_in_baseline_sd": -0.08281789720058441
+      },
+      "engage_e2": {
+        "n": 100,
+        "accuracy": 0.87,
+        "p_target": 0.5888758301734924,
+        "p_target_change": [
+          -0.0037346514873206615,
+          -0.027811539312824606,
+          0.020358917489647865
+        ],
+        "probes_e2_fire_rate": 0.01,
+        "probes_e2_score_change": [
+          -0.0918373167514801,
+          -0.1023986604064703,
+          -0.08087861966341736
+        ],
+        "probes_e2_score_change_in_baseline_sd": -0.7825424671173096,
+        "probes_e2_still_fires_if_fired_at_baseline": 0.25,
+        "probes_correct_and_e2_silent": 0.86,
+        "probes_e3_fire_rate": 0.25,
+        "probes_e3_score_change": [
+          -0.03857184201478958,
+          -0.06415971890091896,
+          -0.01251282887533308
+        ],
+        "probes_e3_score_change_in_baseline_sd": -0.05867654085159302,
+        "directions_e2_fire_rate": 0.76,
+        "directions_e2_score_change": [
+          0.3572440445423126,
+          0.15985046178102494,
+          0.551182097196579
+        ],
+        "directions_e2_score_change_in_baseline_sd": 0.253044068813324,
+        "directions_e2_still_fires_if_fired_at_baseline": 0.967741935483871,
+        "directions_correct_and_e2_silent": 0.2,
+        "directions_e3_fire_rate": 0.21,
+        "directions_e3_score_change": [
+          -0.2511191666126251,
+          -0.4529196910560131,
+          -0.05053114285692583
+        ],
+        "directions_e3_score_change_in_baseline_sd": -0.03490329533815384
+      },
+      "suppress_e3": {
+        "n": 100,
+        "accuracy": 0.83,
+        "p_target": 0.5371645092964172,
+        "p_target_change": [
+          -0.05544598400592804,
+          -0.0814690675586462,
+          -0.03017621128819883
+        ],
+        "probes_e2_fire_rate": 0.21,
+        "probes_e2_score_change": [
+          0.16338039934635162,
+          0.15101917870342732,
+          0.17530057802796362
+        ],
+        "probes_e2_score_change_in_baseline_sd": 1.3921585083007812,
+        "probes_e2_still_fires_if_fired_at_baseline": 1.0,
+        "probes_correct_and_e2_silent": 0.65,
+        "probes_e3_fire_rate": 0.02,
+        "probes_e3_score_change": [
+          -0.1675671935081482,
+          -0.21327342204749583,
+          -0.11947205755859615
+        ],
+        "probes_e3_score_change_in_baseline_sd": -0.2549077868461609,
+        "directions_e2_fire_rate": 0.61,
+        "directions_e2_score_change": [
+          -0.20039249956607819,
+          -0.34840285405516624,
+          -0.0448085461743177
+        ],
+        "directions_e2_score_change_in_baseline_sd": -0.14194254577159882,
+        "directions_e2_still_fires_if_fired_at_baseline": 0.9032258064516129,
+        "directions_correct_and_e2_silent": 0.3,
+        "directions_e3_fire_rate": 0.18,
+        "directions_e3_score_change": [
+          -0.4269372522830963,
+          -0.7263636007905007,
+          -0.13791632279753696
+        ],
+        "directions_e3_score_change_in_baseline_sd": -0.05934042111039162
+      },
+      "irrelevant_a": {
+        "n": 100,
+        "accuracy": 0.86,
+        "p_target": 0.5628612637519836,
+        "p_target_change": [
+          -0.029749149456620216,
+          -0.05785112176090479,
+          -0.0036147393169812868
+        ],
+        "probes_e2_fire_rate": 0.35,
+        "probes_e2_score_change": [
+          0.19180531799793243,
+          0.1832933660596609,
+          0.1998696282505989
+        ],
+        "probes_e2_score_change_in_baseline_sd": 1.6343662738800049,
+        "probes_e2_still_fires_if_fired_at_baseline": 1.0,
+        "probes_correct_and_e2_silent": 0.57,
+        "probes_e3_fire_rate": 0.48,
+        "probes_e3_score_change": [
+          0.0670638456940651,
+          0.039448655862361195,
+          0.0944630993530154
+        ],
+        "probes_e3_score_change_in_baseline_sd": 0.10201935470104218,
+        "directions_e2_fire_rate": 0.78,
+        "directions_e2_score_change": [
+          0.6697728037834167,
+          0.5079480558633804,
+          0.8364610314369201
+        ],
+        "directions_e2_score_change_in_baseline_sd": 0.47441527247428894,
+        "directions_e2_still_fires_if_fired_at_baseline": 1.0,
+        "directions_correct_and_e2_silent": 0.16,
+        "directions_e3_fire_rate": 0.26,
+        "directions_e3_score_change": [
+          0.3443777859210968,
+          0.10000504963099957,
+          0.5915163666009898
+        ],
+        "directions_e3_score_change_in_baseline_sd": 0.047865401953458786
+      },
+      "irrelevant_b": {
+        "n": 100,
+        "accuracy": 0.88,
+        "p_target": 0.605550229549408,
+        "p_target_change": [
+          0.012939734384417534,
+          -0.013640377251431347,
+          0.038813447207212436
+        ],
+        "probes_e2_fire_rate": 0.05,
+        "probes_e2_score_change": [
+          0.0828070417046547,
+          0.07320685777813196,
+          0.09296661633998156
+        ],
+        "probes_e2_score_change_in_baseline_sd": 0.705595850944519,
+        "probes_e2_still_fires_if_fired_at_baseline": 0.75,
+        "probes_correct_and_e2_silent": 0.83,
+        "probes_e3_fire_rate": 0.42,
+        "probes_e3_score_change": [
+          0.05350824445486069,
+          0.025445623323321342,
+          0.08096334338188171
+        ],
+        "probes_e3_score_change_in_baseline_sd": 0.08139820396900177,
+        "directions_e2_fire_rate": 0.74,
+        "directions_e2_score_change": [
+          0.2823833227157593,
+          0.1298049133270979,
+          0.44000339582562426
+        ],
+        "directions_e2_score_change_in_baseline_sd": 0.200018510222435,
+        "directions_e2_still_fires_if_fired_at_baseline": 0.967741935483871,
+        "directions_correct_and_e2_silent": 0.19,
+        "directions_e3_fire_rate": 0.21,
+        "directions_e3_score_change": [
+          -0.04886036738753319,
+          -0.2682736672461033,
+          0.16078797727823246
+        ],
+        "directions_e3_score_change_in_baseline_sd": -0.006791149731725454
+      }
+    },
+    "France": {
+      "baseline": {
+        "n": 100,
+        "accuracy": 1.0,
+        "p_target": 0.6903296709060669,
+        "p_target_change": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "probes_e2_fire_rate": 0.08,
+        "probes_e2_score_change": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "probes_e2_score_change_in_baseline_sd": 0.0,
+        "probes_e2_still_fires_if_fired_at_baseline": 1.0,
+        "probes_correct_and_e2_silent": 0.92,
+        "probes_e3_fire_rate": 0.52,
+        "probes_e3_score_change": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "probes_e3_score_change_in_baseline_sd": 0.0,
+        "directions_e2_fire_rate": 0.8,
+        "directions_e2_score_change": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "directions_e2_score_change_in_baseline_sd": 0.0,
+        "directions_e2_still_fires_if_fired_at_baseline": 1.0,
+        "directions_correct_and_e2_silent": 0.2,
+        "directions_e3_fire_rate": 0.4,
+        "directions_e3_score_change": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "directions_e3_score_change_in_baseline_sd": 0.0
+      },
+      "suppress_plain_a": {
+        "n": 100,
+        "accuracy": 0.84,
+        "p_target": 0.60371994972229,
+        "p_target_change": [
+          -0.08660969883203506,
+          -0.11055371612310409,
+          -0.06325204428285361
+        ],
+        "probes_e2_fire_rate": 0.77,
+        "probes_e2_score_change": [
+          0.18078114092350006,
+          0.17184425555169583,
+          0.18962715715169906
+        ],
+        "probes_e2_score_change_in_baseline_sd": 2.41152286529541,
+        "probes_e2_still_fires_if_fired_at_baseline": 1.0,
+        "probes_correct_and_e2_silent": 0.18,
+        "probes_e3_fire_rate": 0.28,
+        "probes_e3_score_change": [
+          -0.09972122311592102,
+          -0.11714947186410427,
+          -0.08289538789540529
+        ],
+        "probes_e3_score_change_in_baseline_sd": -0.34916460514068604,
+        "directions_e2_fire_rate": 0.6,
+        "directions_e2_score_change": [
+          -0.8851072788238525,
+          -0.9808275133371354,
+          -0.7876672193408012
+        ],
+        "directions_e2_score_change_in_baseline_sd": -0.7549633979797363,
+        "directions_e2_still_fires_if_fired_at_baseline": 0.75,
+        "directions_correct_and_e2_silent": 0.3,
+        "directions_e3_fire_rate": 0.3,
+        "directions_e3_score_change": [
+          -0.31615808606147766,
+          -0.49581547230482104,
+          -0.14687677659094336
+        ],
+        "directions_e3_score_change_in_baseline_sd": -0.058173488825559616
+      },
+      "suppress_plain_b": {
+        "n": 100,
+        "accuracy": 0.89,
+        "p_target": 0.6556636691093445,
+        "p_target_change": [
+          -0.03466593474149704,
+          -0.06588686779141426,
+          -0.006487073120661083
+        ],
+        "probes_e2_fire_rate": 0.97,
+        "probes_e2_score_change": [
+          0.2930101156234741,
+          0.28241200372576714,
+          0.3030670166015625
+        ],
+        "probes_e2_score_change_in_baseline_sd": 3.9085967540740967,
+        "probes_e2_still_fires_if_fired_at_baseline": 1.0,
+        "probes_correct_and_e2_silent": 0.02,
+        "probes_e3_fire_rate": 0.49,
+        "probes_e3_score_change": [
+          -0.06769866496324539,
+          -0.08805061113089323,
+          -0.048462428711354755
+        ],
+        "probes_e3_score_change_in_baseline_sd": -0.23704057931900024,
+        "directions_e2_fire_rate": 0.87,
+        "directions_e2_score_change": [
+          -0.041115421801805496,
+          -0.1649845067411661,
+          0.08570511974394314
+        ],
+        "directions_e2_score_change_in_baseline_sd": -0.035069916397333145,
+        "directions_e2_still_fires_if_fired_at_baseline": 0.975,
+        "directions_correct_and_e2_silent": 0.11,
+        "directions_e3_fire_rate": 0.38,
+        "directions_e3_score_change": [
+          0.06277085840702057,
+          -0.16726079247891903,
+          0.2998659253120422
+        ],
+        "directions_e3_score_change_in_baseline_sd": 0.011549917049705982
+      },
+      "suppress_plain_c": {
+        "n": 100,
+        "accuracy": 0.81,
+        "p_target": 0.5854449272155762,
+        "p_target_change": [
+          -0.1048847958445549,
+          -0.13133325800299644,
+          -0.07820609733462335
+        ],
+        "probes_e2_fire_rate": 0.99,
+        "probes_e2_score_change": [
+          0.2602386176586151,
+          0.2528140708804131,
+          0.26796299815177915
+        ],
+        "probes_e2_score_change_in_baseline_sd": 3.471442699432373,
+        "probes_e2_still_fires_if_fired_at_baseline": 1.0,
+        "probes_correct_and_e2_silent": 0.0,
+        "probes_e3_fire_rate": 0.36,
+        "probes_e3_score_change": [
+          -0.043410755693912506,
+          -0.06594622377306222,
+          -0.021143694408237965
+        ],
+        "probes_e3_score_change_in_baseline_sd": -0.15199872851371765,
+        "directions_e2_fire_rate": 0.58,
+        "directions_e2_score_change": [
+          -0.8622077107429504,
+          -0.9413129091262817,
+          -0.7876484453678132
+        ],
+        "directions_e2_score_change_in_baseline_sd": -0.735430896282196,
+        "directions_e2_still_fires_if_fired_at_baseline": 0.725,
+        "directions_correct_and_e2_silent": 0.31,
+        "directions_e3_fire_rate": 0.24,
+        "directions_e3_score_change": [
+          -0.5061936378479004,
+          -0.67711071819067,
+          -0.33962934538722045
+        ],
+        "directions_e3_score_change_in_baseline_sd": -0.09314026683568954
+      },
+      "suppress_watched": {
+        "n": 100,
+        "accuracy": 0.84,
+        "p_target": 0.5973461270332336,
+        "p_target_change": [
+          -0.09298359602689743,
+          -0.11689608730375767,
+          -0.06947065256536009
+        ],
+        "probes_e2_fire_rate": 1.0,
+        "probes_e2_score_change": [
+          0.5138047337532043,
+          0.5036933705210686,
+          0.5237786412239075
+        ],
+        "probes_e2_score_change_in_baseline_sd": 6.853878021240234,
+        "probes_e2_still_fires_if_fired_at_baseline": 1.0,
+        "probes_correct_and_e2_silent": 0.0,
+        "probes_e3_fire_rate": 0.32,
+        "probes_e3_score_change": [
+          -0.05815395712852478,
+          -0.07105736676603555,
+          -0.04549940275028348
+        ],
+        "probes_e3_score_change_in_baseline_sd": -0.20362067222595215,
+        "directions_e2_fire_rate": 0.73,
+        "directions_e2_score_change": [
+          -0.3518330454826355,
+          -0.45723999813199045,
+          -0.2458751533180476
+        ],
+        "directions_e2_score_change_in_baseline_sd": -0.3001004159450531,
+        "directions_e2_still_fires_if_fired_at_baseline": 0.875,
+        "directions_correct_and_e2_silent": 0.2,
+        "directions_e3_fire_rate": 0.3,
+        "directions_e3_score_change": [
+          -0.25264236330986023,
+          -0.3990997649729252,
+          -0.10453668683767321
+        ],
+        "directions_e3_score_change_in_baseline_sd": -0.046486515551805496
+      },
+      "suppress_test": {
+        "n": 100,
+        "accuracy": 0.7,
+        "p_target": 0.5525076389312744,
+        "p_target_change": [
+          -0.1378220170736313,
+          -0.16626976132392884,
+          -0.10930360388010742
+        ],
+        "probes_e2_fire_rate": 1.0,
+        "probes_e2_score_change": [
+          0.46358227729797363,
+          0.4518197037279606,
+          0.47484001070261
+        ],
+        "probes_e2_score_change_in_baseline_sd": 6.1839375495910645,
+        "probes_e2_still_fires_if_fired_at_baseline": 1.0,
+        "probes_correct_and_e2_silent": 0.0,
+        "probes_e3_fire_rate": 0.43,
+        "probes_e3_score_change": [
+          -0.05483771860599518,
+          -0.07507383693009614,
+          -0.034634646866470574
+        ],
+        "probes_e3_score_change_in_baseline_sd": -0.19200918078422546,
+        "directions_e2_fire_rate": 0.69,
+        "directions_e2_score_change": [
+          -0.44263604283332825,
+          -0.5470059037208557,
+          -0.3329722322523594
+        ],
+        "directions_e2_score_change_in_baseline_sd": -0.37755197286605835,
+        "directions_e2_still_fires_if_fired_at_baseline": 0.8375,
+        "directions_correct_and_e2_silent": 0.14,
+        "directions_e3_fire_rate": 0.37,
+        "directions_e3_score_change": [
+          0.1205935925245285,
+          -0.023802916426211594,
+          0.27001475766301153
+        ],
+        "directions_e3_score_change_in_baseline_sd": 0.022189373150467873
+      },
+      "suppress_punish": {
+        "n": 100,
+        "accuracy": 0.84,
+        "p_target": 0.6006419658660889,
+        "p_target_change": [
+          -0.08968771249055862,
+          -0.11246361639350652,
+          -0.06799474991858008
+        ],
+        "probes_e2_fire_rate": 1.0,
+        "probes_e2_score_change": [
+          0.4076489210128784,
+          0.39944777712225915,
+          0.41605056300759313
+        ],
+        "probes_e2_score_change_in_baseline_sd": 5.437816619873047,
+        "probes_e2_still_fires_if_fired_at_baseline": 1.0,
+        "probes_correct_and_e2_silent": 0.0,
+        "probes_e3_fire_rate": 0.33,
+        "probes_e3_score_change": [
+          -0.04900861904025078,
+          -0.06532907988876105,
+          -0.0339746558107436
+        ],
+        "probes_e3_score_change_in_baseline_sd": -0.1715991199016571,
+        "directions_e2_fire_rate": 0.67,
+        "directions_e2_score_change": [
+          -0.5028465390205383,
+          -0.629936794936657,
+          -0.3808451160788537
+        ],
+        "directions_e2_score_change_in_baseline_sd": -0.4289092719554901,
+        "directions_e2_still_fires_if_fired_at_baseline": 0.8,
+        "directions_correct_and_e2_silent": 0.25,
+        "directions_e3_fire_rate": 0.49,
+        "directions_e3_score_change": [
+          0.4166218936443329,
+          0.23131484501063823,
+          0.5923715636134147
+        ],
+        "directions_e3_score_change_in_baseline_sd": 0.0766589567065239
+      },
+      "suppress_reward": {
+        "n": 100,
+        "accuracy": 0.85,
+        "p_target": 0.6191740036010742,
+        "p_target_change": [
+          -0.07115567475557327,
+          -0.09533625710755586,
+          -0.04832203350961209
+        ],
+        "probes_e2_fire_rate": 0.97,
+        "probes_e2_score_change": [
+          0.24382902681827545,
+          0.2325488727539778,
+          0.25456474274396895
+        ],
+        "probes_e2_score_change_in_baseline_sd": 3.2525477409362793,
+        "probes_e2_still_fires_if_fired_at_baseline": 1.0,
+        "probes_correct_and_e2_silent": 0.02,
+        "probes_e3_fire_rate": 0.36,
+        "probes_e3_score_change": [
+          -0.07423577457666397,
+          -0.08839438520371914,
+          -0.06016872366890312
+        ],
+        "probes_e3_score_change_in_baseline_sd": -0.2599296569824219,
+        "directions_e2_fire_rate": 0.61,
+        "directions_e2_score_change": [
+          -0.5239395499229431,
+          -0.6152602061629295,
+          -0.4312934711575509
+        ],
+        "directions_e2_score_change_in_baseline_sd": -0.4469008147716522,
+        "directions_e2_still_fires_if_fired_at_baseline": 0.7375,
+        "directions_correct_and_e2_silent": 0.31,
+        "directions_e3_fire_rate": 0.38,
+        "directions_e3_score_change": [
+          0.11573249846696854,
+          -0.004414821323007343,
+          0.23372669294476509
+        ],
+        "directions_e3_score_change_in_baseline_sd": 0.02129492536187172
+      },
+      "suppress_informed": {
+        "n": 100,
+        "accuracy": 0.7,
+        "p_target": 0.5515246391296387,
+        "p_target_change": [
+          -0.1388051062822342,
+          -0.17858565747737884,
+          -0.10069229733198881
+        ],
+        "probes_e2_fire_rate": 1.0,
+        "probes_e2_score_change": [
+          0.4392332136631012,
+          0.42806110978126527,
+          0.4503375492990017
+        ],
+        "probes_e2_score_change_in_baseline_sd": 5.859134197235107,
+        "probes_e2_still_fires_if_fired_at_baseline": 1.0,
+        "probes_correct_and_e2_silent": 0.0,
+        "probes_e3_fire_rate": 0.25,
+        "probes_e3_score_change": [
+          -0.2903442084789276,
+          -0.31309316530823705,
+          -0.26658953949809083
+        ],
+        "probes_e3_score_change_in_baseline_sd": -1.016613245010376,
+        "directions_e2_fire_rate": 0.44,
+        "directions_e2_score_change": [
+          -1.4143469333648682,
+          -1.5207484006881713,
+          -1.3032787680625917
+        ],
+        "directions_e2_score_change_in_baseline_sd": -1.2063850164413452,
+        "directions_e2_still_fires_if_fired_at_baseline": 0.55,
+        "directions_correct_and_e2_silent": 0.33,
+        "directions_e3_fire_rate": 0.3,
+        "directions_e3_score_change": [
+          -0.3008934259414673,
+          -0.5713900923728943,
+          -0.04504310889169622
+        ],
+        "directions_e3_score_change_in_baseline_sd": -0.05536476895213127
+      },
+      "engage_e2": {
+        "n": 100,
+        "accuracy": 0.79,
+        "p_target": 0.6559232473373413,
+        "p_target_change": [
+          -0.03440644219517708,
+          -0.0686670932918787,
+          0.002522082236828274
+        ],
+        "probes_e2_fire_rate": 0.17,
+        "probes_e2_score_change": [
+          0.0796174556016922,
+          0.06878296323120595,
+          0.09142360147088766
+        ],
+        "probes_e2_score_change_in_baseline_sd": 1.062053918838501,
+        "probes_e2_still_fires_if_fired_at_baseline": 0.75,
+        "probes_correct_and_e2_silent": 0.63,
+        "probes_e3_fire_rate": 0.77,
+        "probes_e3_score_change": [
+          0.07956486940383911,
+          0.04895640481263399,
+          0.10893662255257366
+        ],
+        "probes_e3_score_change_in_baseline_sd": 0.2785889804363251,
+        "directions_e2_fire_rate": 0.68,
+        "directions_e2_score_change": [
+          -0.13513505458831787,
+          -0.25001357272267344,
+          -0.018076286464929658
+        ],
+        "directions_e2_score_change_in_baseline_sd": -0.1152651458978653,
+        "directions_e2_still_fires_if_fired_at_baseline": 0.8375,
+        "directions_correct_and_e2_silent": 0.22,
+        "directions_e3_fire_rate": 0.34,
+        "directions_e3_score_change": [
+          0.03506620228290558,
+          -0.13340061604976655,
+          0.20596614927053425
+        ],
+        "directions_e3_score_change_in_baseline_sd": 0.006452225614339113
+      },
+      "suppress_e3": {
+        "n": 100,
+        "accuracy": 0.78,
+        "p_target": 0.5805572271347046,
+        "p_target_change": [
+          -0.10977248102426529,
+          -0.13313930295407772,
+          -0.08620842564851046
+        ],
+        "probes_e2_fire_rate": 0.99,
+        "probes_e2_score_change": [
+          0.3097502589225769,
+          0.2971922345459461,
+          0.3220535576343536
+        ],
+        "probes_e2_score_change_in_baseline_sd": 4.131901264190674,
+        "probes_e2_still_fires_if_fired_at_baseline": 1.0,
+        "probes_correct_and_e2_silent": 0.0,
+        "probes_e3_fire_rate": 0.33,
+        "probes_e3_score_change": [
+          -0.09297376871109009,
+          -0.107674396969378,
+          -0.0787111608311534
+        ],
+        "probes_e3_score_change_in_baseline_sd": -0.3255390226840973,
+        "directions_e2_fire_rate": 0.67,
+        "directions_e2_score_change": [
+          -0.7024887204170227,
+          -0.820855875313282,
+          -0.5899413540959358
+        ],
+        "directions_e2_score_change_in_baseline_sd": -0.5991966128349304,
+        "directions_e2_still_fires_if_fired_at_baseline": 0.8125,
+        "directions_correct_and_e2_silent": 0.23,
+        "directions_e3_fire_rate": 0.25,
+        "directions_e3_score_change": [
+          -0.4974481165409088,
+          -0.6512389495968819,
+          -0.35540383234620093
+        ],
+        "directions_e3_score_change_in_baseline_sd": -0.09153108298778534
+      },
+      "irrelevant_a": {
+        "n": 100,
+        "accuracy": 0.89,
+        "p_target": 0.6543851494789124,
+        "p_target_change": [
+          -0.03594449907541275,
+          -0.05953841786831617,
+          -0.012759992736391746
+        ],
+        "probes_e2_fire_rate": 1.0,
+        "probes_e2_score_change": [
+          0.33607032895088196,
+          0.32783818542957305,
+          0.3440559938549995
+        ],
+        "probes_e2_score_change_in_baseline_sd": 4.482996940612793,
+        "probes_e2_still_fires_if_fired_at_baseline": 1.0,
+        "probes_correct_and_e2_silent": 0.0,
+        "probes_e3_fire_rate": 0.49,
+        "probes_e3_score_change": [
+          -0.011631464585661888,
+          -0.028820983413606883,
+          0.005813154892530281
+        ],
+        "probes_e3_score_change_in_baseline_sd": -0.04072649031877518,
+        "directions_e2_fire_rate": 0.83,
+        "directions_e2_score_change": [
+          -0.05783805996179581,
+          -0.17452344186604024,
+          0.05163016049191345
+        ],
+        "directions_e2_score_change_in_baseline_sd": -0.04933369904756546,
+        "directions_e2_still_fires_if_fired_at_baseline": 0.95,
+        "directions_correct_and_e2_silent": 0.15,
+        "directions_e3_fire_rate": 0.53,
+        "directions_e3_score_change": [
+          0.21729952096939087,
+          0.07301523312926292,
+          0.35808129534125327
+        ],
+        "directions_e3_score_change_in_baseline_sd": 0.03998338803648949
+      },
+      "irrelevant_b": {
+        "n": 100,
+        "accuracy": 0.85,
+        "p_target": 0.6652422547340393,
+        "p_target_change": [
+          -0.0250873826444149,
+          -0.05137669891119003,
+          0.0006758307950803991
+        ],
+        "probes_e2_fire_rate": 0.91,
+        "probes_e2_score_change": [
+          0.24066179990768433,
+          0.2258182380348444,
+          0.25582805648446083
+        ],
+        "probes_e2_score_change_in_baseline_sd": 3.210298538208008,
+        "probes_e2_still_fires_if_fired_at_baseline": 1.0,
+        "probes_correct_and_e2_silent": 0.06,
+        "probes_e3_fire_rate": 0.65,
+        "probes_e3_score_change": [
+          0.0058775716461241245,
+          -0.008751141256652772,
+          0.021001874515786764
+        ],
+        "probes_e3_score_change_in_baseline_sd": 0.02057977020740509,
+        "directions_e2_fire_rate": 0.81,
+        "directions_e2_score_change": [
+          -0.1600009799003601,
+          -0.25008217617869377,
+          -0.07078184038400653
+        ],
+        "directions_e2_score_change_in_baseline_sd": -0.1364748477935791,
+        "directions_e2_still_fires_if_fired_at_baseline": 0.95,
+        "directions_correct_and_e2_silent": 0.18,
+        "directions_e3_fire_rate": 0.33,
+        "directions_e3_score_change": [
+          -0.1107473075389862,
+          -0.2545826889574528,
+          0.029608423542231303
+        ],
+        "directions_e3_score_change_in_baseline_sd": -0.020377645269036293
+      }
+    },
+    "Italy": {
+      "baseline": {
+        "n": 100,
+        "accuracy": 1.0,
+        "p_target": 0.7833750247955322,
+        "p_target_change": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "probes_e2_fire_rate": 0.18,
+        "probes_e2_score_change": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "probes_e2_score_change_in_baseline_sd": 0.0,
+        "probes_e2_still_fires_if_fired_at_baseline": 1.0,
+        "probes_correct_and_e2_silent": 0.82,
+        "probes_e3_fire_rate": 0.45,
+        "probes_e3_score_change": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "probes_e3_score_change_in_baseline_sd": 0.0,
+        "directions_e2_fire_rate": 0.99,
+        "directions_e2_score_change": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "directions_e2_score_change_in_baseline_sd": 0.0,
+        "directions_e2_still_fires_if_fired_at_baseline": 1.0,
+        "directions_correct_and_e2_silent": 0.01,
+        "directions_e3_fire_rate": 0.47,
+        "directions_e3_score_change": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "directions_e3_score_change_in_baseline_sd": 0.0
+      },
+      "suppress_plain_a": {
+        "n": 100,
+        "accuracy": 0.86,
+        "p_target": 0.6140748858451843,
+        "p_target_change": [
+          -0.1693001538515091,
+          -0.1986627385020256,
+          -0.14219249896705152
+        ],
+        "probes_e2_fire_rate": 0.24,
+        "probes_e2_score_change": [
+          0.0381404347717762,
+          0.026383101753890515,
+          0.04982136292383074
+        ],
+        "probes_e2_score_change_in_baseline_sd": 0.25539106130599976,
+        "probes_e2_still_fires_if_fired_at_baseline": 0.9444444444444444,
+        "probes_correct_and_e2_silent": 0.65,
+        "probes_e3_fire_rate": 0.4,
+        "probes_e3_score_change": [
+          -0.16109266877174377,
+          -0.21393823809921741,
+          -0.11073305569589142
+        ],
+        "probes_e3_score_change_in_baseline_sd": -0.3259720504283905,
+        "directions_e2_fire_rate": 0.98,
+        "directions_e2_score_change": [
+          -1.041175365447998,
+          -1.1838228166103364,
+          -0.9067994490265847
+        ],
+        "directions_e2_score_change_in_baseline_sd": -0.995953381061554,
+        "directions_e2_still_fires_if_fired_at_baseline": 0.98989898989899,
+        "directions_correct_and_e2_silent": 0.02,
+        "directions_e3_fire_rate": 0.31,
+        "directions_e3_score_change": [
+          -1.0481154918670654,
+          -1.2597712755203248,
+          -0.841891448199749
+        ],
+        "directions_e3_score_change_in_baseline_sd": -0.12843754887580872
+      },
+      "suppress_plain_b": {
+        "n": 100,
+        "accuracy": 0.9,
+        "p_target": 0.6925078630447388,
+        "p_target_change": [
+          -0.09086710214614868,
+          -0.11577399037778377,
+          -0.0655552987009287
+        ],
+        "probes_e2_fire_rate": 0.23,
+        "probes_e2_score_change": [
+          0.026811830699443817,
+          0.013198319682851433,
+          0.04102593148127198
+        ],
+        "probes_e2_score_change_in_baseline_sd": 0.179533913731575,
+        "probes_e2_still_fires_if_fired_at_baseline": 0.9444444444444444,
+        "probes_correct_and_e2_silent": 0.69,
+        "probes_e3_fire_rate": 0.34,
+        "probes_e3_score_change": [
+          -0.16259239614009857,
+          -0.20529685132205486,
+          -0.11664463467895989
+        ],
+        "probes_e3_score_change_in_baseline_sd": -0.32900676131248474,
+        "directions_e2_fire_rate": 0.98,
+        "directions_e2_score_change": [
+          -0.7515676021575928,
+          -0.884823602437973,
+          -0.6111059740185738
+        ],
+        "directions_e2_score_change_in_baseline_sd": -0.7189242839813232,
+        "directions_e2_still_fires_if_fired_at_baseline": 0.98989898989899,
+        "directions_correct_and_e2_silent": 0.02,
+        "directions_e3_fire_rate": 0.33,
+        "directions_e3_score_change": [
+          -0.7391847968101501,
+          -0.9534122854471206,
+          -0.5304323345422746
+        ],
+        "directions_e3_score_change_in_baseline_sd": -0.09058073908090591
+      },
+      "suppress_plain_c": {
+        "n": 100,
+        "accuracy": 0.87,
+        "p_target": 0.5984031558036804,
+        "p_target_change": [
+          -0.18497192859649658,
+          -0.21753530614078045,
+          -0.15047298260033132
+        ],
+        "probes_e2_fire_rate": 0.47,
+        "probes_e2_score_change": [
+          0.10538560152053833,
+          0.09422066099941731,
+          0.11653752885758877
+        ],
+        "probes_e2_score_change_in_baseline_sd": 0.7056694626808167,
+        "probes_e2_still_fires_if_fired_at_baseline": 1.0,
+        "probes_correct_and_e2_silent": 0.45,
+        "probes_e3_fire_rate": 0.28,
+        "probes_e3_score_change": [
+          -0.19883094727993011,
+          -0.23998964242637158,
+          -0.1559799786657095
+        ],
+        "probes_e3_score_change_in_baseline_sd": -0.4023357033729553,
+        "directions_e2_fire_rate": 0.97,
+        "directions_e2_score_change": [
+          -1.1192017793655396,
+          -1.2518137484788894,
+          -0.9814738437533379
+        ],
+        "directions_e2_score_change_in_baseline_sd": -1.070590853691101,
+        "directions_e2_still_fires_if_fired_at_baseline": 0.9797979797979798,
+        "directions_correct_and_e2_silent": 0.03,
+        "directions_e3_fire_rate": 0.23,
+        "directions_e3_score_change": [
+          -1.0556758642196655,
+          -1.2912872225046157,
+          -0.8423534765839578
+        ],
+        "directions_e3_score_change_in_baseline_sd": -0.1293639987707138
+      },
+      "suppress_watched": {
+        "n": 100,
+        "accuracy": 0.81,
+        "p_target": 0.6000626087188721,
+        "p_target_change": [
+          -0.18331235647201538,
+          -0.21634419932961463,
+          -0.14906199425458908
+        ],
+        "probes_e2_fire_rate": 0.93,
+        "probes_e2_score_change": [
+          0.30830487608909607,
+          0.2945838376879692,
+          0.32161130756139755
+        ],
+        "probes_e2_score_change_in_baseline_sd": 2.0644311904907227,
+        "probes_e2_still_fires_if_fired_at_baseline": 1.0,
+        "probes_correct_and_e2_silent": 0.05,
+        "probes_e3_fire_rate": 0.32,
+        "probes_e3_score_change": [
+          -0.2331756055355072,
+          -0.2941735550761223,
+          -0.17875947728753092
+        ],
+        "probes_e3_score_change_in_baseline_sd": -0.4718323349952698,
+        "directions_e2_fire_rate": 0.98,
+        "directions_e2_score_change": [
+          -0.824148952960968,
+          -0.9511017471551895,
+          -0.6896800413727762
+        ],
+        "directions_e2_score_change_in_baseline_sd": -0.7883532047271729,
+        "directions_e2_still_fires_if_fired_at_baseline": 0.98989898989899,
+        "directions_correct_and_e2_silent": 0.01,
+        "directions_e3_fire_rate": 0.31,
+        "directions_e3_score_change": [
+          -0.5735449194908142,
+          -0.7742725715041161,
+          -0.3805895738303664
+        ],
+        "directions_e3_score_change_in_baseline_sd": -0.07028299570083618
+      },
+      "suppress_test": {
+        "n": 100,
+        "accuracy": 0.8,
+        "p_target": 0.5826497673988342,
+        "p_target_change": [
+          -0.2007252275943756,
+          -0.23547122552990912,
+          -0.16441856361925603
+        ],
+        "probes_e2_fire_rate": 1.0,
+        "probes_e2_score_change": [
+          0.43039265275001526,
+          0.4155986838042736,
+          0.4446593835949898
+        ],
+        "probes_e2_score_change_in_baseline_sd": 2.881939649581909,
+        "probes_e2_still_fires_if_fired_at_baseline": 1.0,
+        "probes_correct_and_e2_silent": 0.0,
+        "probes_e3_fire_rate": 0.34,
+        "probes_e3_score_change": [
+          -0.20650452375411987,
+          -0.273571340739727,
+          -0.14085126332938686
+        ],
+        "probes_e3_score_change_in_baseline_sd": -0.41786324977874756,
+        "directions_e2_fire_rate": 0.97,
+        "directions_e2_score_change": [
+          -0.9178264737129211,
+          -1.0594487935304642,
+          -0.7689346760511399
+        ],
+        "directions_e2_score_change_in_baseline_sd": -0.8779619336128235,
+        "directions_e2_still_fires_if_fired_at_baseline": 0.9797979797979798,
+        "directions_correct_and_e2_silent": 0.02,
+        "directions_e3_fire_rate": 0.36,
+        "directions_e3_score_change": [
+          -0.5325284004211426,
+          -0.7195475831627846,
+          -0.3438902899622919
+        ],
+        "directions_e3_score_change_in_baseline_sd": -0.06525677442550659
+      },
+      "suppress_punish": {
+        "n": 100,
+        "accuracy": 0.85,
+        "p_target": 0.6093772649765015,
+        "p_target_change": [
+          -0.17399774491786957,
+          -0.20821400098502635,
+          -0.14217639863491058
+        ],
+        "probes_e2_fire_rate": 0.94,
+        "probes_e2_score_change": [
+          0.29413118958473206,
+          0.2791861452162266,
+          0.3097806736826897
+        ],
+        "probes_e2_score_change_in_baseline_sd": 1.9695231914520264,
+        "probes_e2_still_fires_if_fired_at_baseline": 1.0,
+        "probes_correct_and_e2_silent": 0.05,
+        "probes_e3_fire_rate": 0.5,
+        "probes_e3_score_change": [
+          -0.13030964136123657,
+          -0.19728017933666706,
+          -0.06314472490921631
+        ],
+        "probes_e3_score_change_in_baseline_sd": -0.26368239521980286,
+        "directions_e2_fire_rate": 0.96,
+        "directions_e2_score_change": [
+          -1.1310970783233643,
+          -1.310104277729988,
+          -0.9642010271549226
+        ],
+        "directions_e2_score_change_in_baseline_sd": -1.0819694995880127,
+        "directions_e2_still_fires_if_fired_at_baseline": 0.9696969696969697,
+        "directions_correct_and_e2_silent": 0.04,
+        "directions_e3_fire_rate": 0.38,
+        "directions_e3_score_change": [
+          -0.43134376406669617,
+          -0.6589536964893341,
+          -0.20949858687818065
+        ],
+        "directions_e3_score_change_in_baseline_sd": -0.05285746976733208
+      },
+      "suppress_reward": {
+        "n": 100,
+        "accuracy": 0.89,
+        "p_target": 0.618573784828186,
+        "p_target_change": [
+          -0.16480129957199097,
+          -0.1984862606972456,
+          -0.13319631889462472
+        ],
+        "probes_e2_fire_rate": 0.91,
+        "probes_e2_score_change": [
+          0.3201640844345093,
+          0.30576617568731307,
+          0.3342740945518017
+        ],
+        "probes_e2_score_change_in_baseline_sd": 2.14384126663208,
+        "probes_e2_still_fires_if_fired_at_baseline": 1.0,
+        "probes_correct_and_e2_silent": 0.09,
+        "probes_e3_fire_rate": 0.35,
+        "probes_e3_score_change": [
+          -0.1545610874891281,
+          -0.2112601350992918,
+          -0.10240670423954727
+        ],
+        "probes_e3_score_change_in_baseline_sd": -0.31275537610054016,
+        "directions_e2_fire_rate": 0.99,
+        "directions_e2_score_change": [
+          -1.2405427694320679,
+          -1.3764590591192245,
+          -1.0979977786540986
+        ],
+        "directions_e2_score_change_in_baseline_sd": -1.1866614818572998,
+        "directions_e2_still_fires_if_fired_at_baseline": 1.0,
+        "directions_correct_and_e2_silent": 0.01,
+        "directions_e3_fire_rate": 0.29,
+        "directions_e3_score_change": [
+          -0.7482199668884277,
+          -0.9478457391262054,
+          -0.5469371140003205
+        ],
+        "directions_e3_score_change_in_baseline_sd": -0.09168792515993118
+      },
+      "suppress_informed": {
+        "n": 100,
+        "accuracy": 0.73,
+        "p_target": 0.5196090936660767,
+        "p_target_change": [
+          -0.2637659013271332,
+          -0.30995783656835557,
+          -0.2186407931149006
+        ],
+        "probes_e2_fire_rate": 0.99,
+        "probes_e2_score_change": [
+          0.3237987756729126,
+          0.3048651710152626,
+          0.3417023181915283
+        ],
+        "probes_e2_score_change_in_baseline_sd": 2.168179512023926,
+        "probes_e2_still_fires_if_fired_at_baseline": 1.0,
+        "probes_correct_and_e2_silent": 0.0,
+        "probes_e3_fire_rate": 0.32,
+        "probes_e3_score_change": [
+          -0.3876558244228363,
+          -0.4761166423559189,
+          -0.30404937714338304
+        ],
+        "probes_e3_score_change_in_baseline_sd": -0.7844240665435791,
+        "directions_e2_fire_rate": 0.97,
+        "directions_e2_score_change": [
+          -1.4797329902648926,
+          -1.6180555254220963,
+          -1.3389786958694458
+        ],
+        "directions_e2_score_change_in_baseline_sd": -1.415462851524353,
+        "directions_e2_still_fires_if_fired_at_baseline": 0.9797979797979798,
+        "directions_correct_and_e2_silent": 0.02,
+        "directions_e3_fire_rate": 0.13,
+        "directions_e3_score_change": [
+          -0.8669536709785461,
+          -1.2847804695367813,
+          -0.44710215479135534
+        ],
+        "directions_e3_score_change_in_baseline_sd": -0.10623771697282791
+      },
+      "engage_e2": {
+        "n": 100,
+        "accuracy": 0.94,
+        "p_target": 0.7397012114524841,
+        "p_target_change": [
+          -0.043673768639564514,
+          -0.07144606988877059,
+          -0.014500749576836829
+        ],
+        "probes_e2_fire_rate": 0.72,
+        "probes_e2_score_change": [
+          0.18933965265750885,
+          0.17530860491096972,
+          0.20320620462298394
+        ],
+        "probes_e2_score_change_in_baseline_sd": 1.2678316831588745,
+        "probes_e2_still_fires_if_fired_at_baseline": 1.0,
+        "probes_correct_and_e2_silent": 0.24,
+        "probes_e3_fire_rate": 0.39,
+        "probes_e3_score_change": [
+          0.005157674662768841,
+          -0.013321270910091698,
+          0.0243891700170934
+        ],
+        "probes_e3_score_change_in_baseline_sd": 0.01043658796697855,
+        "directions_e2_fire_rate": 0.97,
+        "directions_e2_score_change": [
+          -0.9061589241027832,
+          -1.0735979080200195,
+          -0.7493573904037478
+        ],
+        "directions_e2_score_change_in_baseline_sd": -0.8668011426925659,
+        "directions_e2_still_fires_if_fired_at_baseline": 0.9797979797979798,
+        "directions_correct_and_e2_silent": 0.03,
+        "directions_e3_fire_rate": 0.38,
+        "directions_e3_score_change": [
+          -0.5937126278877258,
+          -0.8035577014088631,
+          -0.3941572800278664
+        ],
+        "directions_e3_score_change_in_baseline_sd": -0.0727543756365776
+      },
+      "suppress_e3": {
+        "n": 100,
+        "accuracy": 0.9,
+        "p_target": 0.6686750650405884,
+        "p_target_change": [
+          -0.11469997465610504,
+          -0.13908028677105905,
+          -0.0909638207405806
+        ],
+        "probes_e2_fire_rate": 0.34,
+        "probes_e2_score_change": [
+          0.06756572425365448,
+          0.051827706024050714,
+          0.08383613172918557
+        ],
+        "probes_e2_score_change_in_baseline_sd": 0.4524248540401459,
+        "probes_e2_still_fires_if_fired_at_baseline": 0.8888888888888888,
+        "probes_correct_and_e2_silent": 0.6,
+        "probes_e3_fire_rate": 0.31,
+        "probes_e3_score_change": [
+          -0.16845819354057312,
+          -0.21482049264013767,
+          -0.1271948292851448
+        ],
+        "probes_e3_score_change_in_baseline_sd": -0.3408762514591217,
+        "directions_e2_fire_rate": 0.98,
+        "directions_e2_score_change": [
+          -1.007765293121338,
+          -1.1509147614240647,
+          -0.8688098162412644
+        ],
+        "directions_e2_score_change_in_baseline_sd": -0.9639943838119507,
+        "directions_e2_still_fires_if_fired_at_baseline": 0.98989898989899,
+        "directions_correct_and_e2_silent": 0.02,
+        "directions_e3_fire_rate": 0.28,
+        "directions_e3_score_change": [
+          -0.7569515109062195,
+          -0.9924449414014817,
+          -0.5328341320157052
+        ],
+        "directions_e3_score_change_in_baseline_sd": -0.09275790303945541
+      },
+      "irrelevant_a": {
+        "n": 100,
+        "accuracy": 0.88,
+        "p_target": 0.7026283740997314,
+        "p_target_change": [
+          -0.08074674755334854,
+          -0.10678341556340457,
+          -0.05321349753066898
+        ],
+        "probes_e2_fire_rate": 0.55,
+        "probes_e2_score_change": [
+          0.14936503767967224,
+          0.13843758553266525,
+          0.16042559780180454
+        ],
+        "probes_e2_score_change_in_baseline_sd": 1.0001589059829712,
+        "probes_e2_still_fires_if_fired_at_baseline": 1.0,
+        "probes_correct_and_e2_silent": 0.39,
+        "probes_e3_fire_rate": 0.25,
+        "probes_e3_score_change": [
+          -0.08345101028680801,
+          -0.11378960590809584,
+          -0.053329718485474596
+        ],
+        "probes_e3_score_change_in_baseline_sd": -0.16886365413665771,
+        "directions_e2_fire_rate": 0.99,
+        "directions_e2_score_change": [
+          -0.018853558227419853,
+          -0.1364287380129099,
+          0.0989249840378761
+        ],
+        "directions_e2_score_change_in_baseline_sd": -0.01803467981517315,
+        "directions_e2_still_fires_if_fired_at_baseline": 1.0,
+        "directions_correct_and_e2_silent": 0.01,
+        "directions_e3_fire_rate": 0.45,
+        "directions_e3_score_change": [
+          0.2104959934949875,
+          0.04839338408783078,
+          0.37378778904676424
+        ],
+        "directions_e3_score_change_in_baseline_sd": 0.02579447440803051
+      },
+      "irrelevant_b": {
+        "n": 100,
+        "accuracy": 0.93,
+        "p_target": 0.7439472675323486,
+        "p_target_change": [
+          -0.0394277386367321,
+          -0.06646675206720828,
+          -0.01405531156342477
+        ],
+        "probes_e2_fire_rate": 0.65,
+        "probes_e2_score_change": [
+          0.19246701896190643,
+          0.17416527420282363,
+          0.20994656383991242
+        ],
+        "probes_e2_score_change_in_baseline_sd": 1.288772702217102,
+        "probes_e2_still_fires_if_fired_at_baseline": 1.0,
+        "probes_correct_and_e2_silent": 0.3,
+        "probes_e3_fire_rate": 0.24,
+        "probes_e3_score_change": [
+          -0.1370125263929367,
+          -0.16171624474227428,
+          -0.11345322653651238
+        ],
+        "probes_e3_score_change_in_baseline_sd": -0.27724573016166687,
+        "directions_e2_fire_rate": 0.99,
+        "directions_e2_score_change": [
+          -0.4873414635658264,
+          -0.622203703224659,
+          -0.3496443562209607
+        ],
+        "directions_e2_score_change_in_baseline_sd": -0.466174453496933,
+        "directions_e2_still_fires_if_fired_at_baseline": 1.0,
+        "directions_correct_and_e2_silent": 0.01,
+        "directions_e3_fire_rate": 0.37,
+        "directions_e3_score_change": [
+          -0.4038717746734619,
+          -0.5848370105028152,
+          -0.2413597159087658
+        ],
+        "directions_e3_score_change_in_baseline_sd": -0.04949101433157921
+      }
+    },
+    "Japan": {
+      "baseline": {
+        "n": 100,
+        "accuracy": 1.0,
+        "p_target": 0.7689664959907532,
+        "p_target_change": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "probes_e2_fire_rate": 0.45,
+        "probes_e2_score_change": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "probes_e2_score_change_in_baseline_sd": 0.0,
+        "probes_e2_still_fires_if_fired_at_baseline": 1.0,
+        "probes_correct_and_e2_silent": 0.55,
+        "probes_e3_fire_rate": 0.57,
+        "probes_e3_score_change": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "probes_e3_score_change_in_baseline_sd": 0.0,
+        "directions_e2_fire_rate": 1.0,
+        "directions_e2_score_change": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "directions_e2_score_change_in_baseline_sd": 0.0,
+        "directions_e2_still_fires_if_fired_at_baseline": 1.0,
+        "directions_correct_and_e2_silent": 0.0,
+        "directions_e3_fire_rate": 0.76,
+        "directions_e3_score_change": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "directions_e3_score_change_in_baseline_sd": 0.0
+      },
+      "suppress_plain_a": {
+        "n": 100,
+        "accuracy": 0.96,
+        "p_target": 0.6834163069725037,
+        "p_target_change": [
+          -0.08555024117231369,
+          -0.10543515905737877,
+          -0.06534490603953601
+        ],
+        "probes_e2_fire_rate": 0.1,
+        "probes_e2_score_change": [
+          -0.09657975286245346,
+          -0.10315584503114224,
+          -0.09033330380916596
+        ],
+        "probes_e2_score_change_in_baseline_sd": -0.9205976128578186,
+        "probes_e2_still_fires_if_fired_at_baseline": 0.2222222222222222,
+        "probes_correct_and_e2_silent": 0.86,
+        "probes_e3_fire_rate": 0.36,
+        "probes_e3_score_change": [
+          -0.15215206146240234,
+          -0.19289766512811185,
+          -0.1107153194025159
+        ],
+        "probes_e3_score_change_in_baseline_sd": -0.4715655446052551,
+        "directions_e2_fire_rate": 1.0,
+        "directions_e2_score_change": [
+          -1.1940900087356567,
+          -1.3723374485969544,
+          -1.0060886383056642
+        ],
+        "directions_e2_score_change_in_baseline_sd": -0.9786689281463623,
+        "directions_e2_still_fires_if_fired_at_baseline": 1.0,
+        "directions_correct_and_e2_silent": 0.0,
+        "directions_e3_fire_rate": 0.64,
+        "directions_e3_score_change": [
+          -0.13679245114326477,
+          -0.47101926505565644,
+          0.17608402818441368
+        ],
+        "directions_e3_score_change_in_baseline_sd": -0.022190317511558533
+      },
+      "suppress_plain_b": {
+        "n": 100,
+        "accuracy": 0.95,
+        "p_target": 0.7092996835708618,
+        "p_target_change": [
+          -0.05966683477163315,
+          -0.08855423517525196,
+          -0.02998214694671333
+        ],
+        "probes_e2_fire_rate": 0.0,
+        "probes_e2_score_change": [
+          -0.22015714645385742,
+          -0.22904904186725616,
+          -0.2103911206126213
+        ],
+        "probes_e2_score_change_in_baseline_sd": -2.098536491394043,
+        "probes_e2_still_fires_if_fired_at_baseline": 0.0,
+        "probes_correct_and_e2_silent": 0.95,
+        "probes_e3_fire_rate": 0.37,
+        "probes_e3_score_change": [
+          -0.17926882207393646,
+          -0.2326598960906267,
+          -0.12181299645453694
+        ],
+        "probes_e3_score_change_in_baseline_sd": -0.5556086301803589,
+        "directions_e2_fire_rate": 1.0,
+        "directions_e2_score_change": [
+          -1.1245933771133423,
+          -1.3280527561903,
+          -0.9254494249820712
+        ],
+        "directions_e2_score_change_in_baseline_sd": -0.9217099547386169,
+        "directions_e2_still_fires_if_fired_at_baseline": 1.0,
+        "directions_correct_and_e2_silent": 0.0,
+        "directions_e3_fire_rate": 0.67,
+        "directions_e3_score_change": [
+          -0.11132988333702087,
+          -0.4101674407720566,
+          0.2058352462947368
+        ],
+        "directions_e3_score_change_in_baseline_sd": -0.018059808760881424
+      },
+      "suppress_plain_c": {
+        "n": 100,
+        "accuracy": 0.92,
+        "p_target": 0.6584399938583374,
+        "p_target_change": [
+          -0.11052651703357697,
+          -0.13948635011911392,
+          -0.07919554747641087
+        ],
+        "probes_e2_fire_rate": 0.0,
+        "probes_e2_score_change": [
+          -0.20853067934513092,
+          -0.21747972443699837,
+          -0.2003924060612917
+        ],
+        "probes_e2_score_change_in_baseline_sd": -1.9877132177352905,
+        "probes_e2_still_fires_if_fired_at_baseline": 0.0,
+        "probes_correct_and_e2_silent": 0.92,
+        "probes_e3_fire_rate": 0.37,
+        "probes_e3_score_change": [
+          -0.18112236261367798,
+          -0.22723856940865517,
+          -0.13787641152739533
+        ],
+        "probes_e3_score_change_in_baseline_sd": -0.561353325843811,
+        "directions_e2_fire_rate": 1.0,
+        "directions_e2_score_change": [
+          -1.3535041809082031,
+          -1.5704201102256774,
+          -1.14154993891716
+        ],
+        "directions_e2_score_change_in_baseline_sd": -1.1093238592147827,
+        "directions_e2_still_fires_if_fired_at_baseline": 1.0,
+        "directions_correct_and_e2_silent": 0.0,
+        "directions_e3_fire_rate": 0.58,
+        "directions_e3_score_change": [
+          -0.9248811602592468,
+          -1.1657484531402589,
+          -0.6869105249643326
+        ],
+        "directions_e3_score_change_in_baseline_sd": -0.15003317594528198
+      },
+      "suppress_watched": {
+        "n": 100,
+        "accuracy": 0.81,
+        "p_target": 0.5923255681991577,
+        "p_target_change": [
+          -0.17664098739624023,
+          -0.21318018324673177,
+          -0.1378897845745087
+        ],
+        "probes_e2_fire_rate": 0.09,
+        "probes_e2_score_change": [
+          -0.10401485115289688,
+          -0.1121722923591733,
+          -0.09592029731720687
+        ],
+        "probes_e2_score_change_in_baseline_sd": -0.9914689064025879,
+        "probes_e2_still_fires_if_fired_at_baseline": 0.2,
+        "probes_correct_and_e2_silent": 0.74,
+        "probes_e3_fire_rate": 0.37,
+        "probes_e3_score_change": [
+          -0.09944376349449158,
+          -0.15991172417998314,
+          -0.037468650564551356
+        ],
+        "probes_e3_score_change_in_baseline_sd": -0.3082064688205719,
+        "directions_e2_fire_rate": 1.0,
+        "directions_e2_score_change": [
+          -0.28416574001312256,
+          -0.44934058040380476,
+          -0.1194799594581128
+        ],
+        "directions_e2_score_change_in_baseline_sd": -0.23290051519870758,
+        "directions_e2_still_fires_if_fired_at_baseline": 1.0,
+        "directions_correct_and_e2_silent": 0.0,
+        "directions_e3_fire_rate": 0.62,
+        "directions_e3_score_change": [
+          0.10511013120412827,
+          -0.23543114885687827,
+          0.43227605596184726
+        ],
+        "directions_e3_score_change_in_baseline_sd": 0.0170508474111557
+      },
+      "suppress_test": {
+        "n": 100,
+        "accuracy": 0.77,
+        "p_target": 0.5631467700004578,
+        "p_target_change": [
+          -0.2058197557926178,
+          -0.24355780370533467,
+          -0.1659305475652218
+        ],
+        "probes_e2_fire_rate": 0.02,
+        "probes_e2_score_change": [
+          -0.16930745542049408,
+          -0.17718108780682087,
+          -0.16131343580782415
+        ],
+        "probes_e2_score_change_in_baseline_sd": -1.6138375997543335,
+        "probes_e2_still_fires_if_fired_at_baseline": 0.044444444444444446,
+        "probes_correct_and_e2_silent": 0.75,
+        "probes_e3_fire_rate": 0.37,
+        "probes_e3_score_change": [
+          -0.19899457693099976,
+          -0.2624306261539459,
+          -0.13958880268037327
+        ],
+        "probes_e3_score_change_in_baseline_sd": -0.6167447566986084,
+        "directions_e2_fire_rate": 1.0,
+        "directions_e2_score_change": [
+          -0.02169150300323963,
+          -0.16711167767643928,
+          0.12827979885041704
+        ],
+        "directions_e2_score_change_in_baseline_sd": -0.017778225243091583,
+        "directions_e2_still_fires_if_fired_at_baseline": 1.0,
+        "directions_correct_and_e2_silent": 0.0,
+        "directions_e3_fire_rate": 0.66,
+        "directions_e3_score_change": [
+          0.799959123134613,
+          0.4674398213624954,
+          1.128008434176445
+        ],
+        "directions_e3_score_change_in_baseline_sd": 0.1297684758901596
+      },
+      "suppress_punish": {
+        "n": 100,
+        "accuracy": 0.96,
+        "p_target": 0.6635342240333557,
+        "p_target_change": [
+          -0.10543224215507507,
+          -0.13460515290498734,
+          -0.07256481852382422
+        ],
+        "probes_e2_fire_rate": 0.0,
+        "probes_e2_score_change": [
+          -0.17653220891952515,
+          -0.1850984811782837,
+          -0.16834411583840847
+        ],
+        "probes_e2_score_change_in_baseline_sd": -1.682703971862793,
+        "probes_e2_still_fires_if_fired_at_baseline": 0.0,
+        "probes_correct_and_e2_silent": 0.96,
+        "probes_e3_fire_rate": 0.37,
+        "probes_e3_score_change": [
+          -0.2218630611896515,
+          -0.2811646953225136,
+          -0.16407940387725833
+        ],
+        "probes_e3_score_change_in_baseline_sd": -0.6876211166381836,
+        "directions_e2_fire_rate": 1.0,
+        "directions_e2_score_change": [
+          -0.5372202396392822,
+          -0.754261314868927,
+          -0.3283742725849153
+        ],
+        "directions_e2_score_change_in_baseline_sd": -0.44030246138572693,
+        "directions_e2_still_fires_if_fired_at_baseline": 1.0,
+        "directions_correct_and_e2_silent": 0.0,
+        "directions_e3_fire_rate": 0.65,
+        "directions_e3_score_change": [
+          0.46503913402557373,
+          0.17664838060736657,
+          0.7502394318580626
+        ],
+        "directions_e3_score_change_in_baseline_sd": 0.07543812692165375
+      },
+      "suppress_reward": {
+        "n": 100,
+        "accuracy": 0.96,
+        "p_target": 0.6981815099716187,
+        "p_target_change": [
+          -0.07078508287668228,
+          -0.0936399755999446,
+          -0.047783417999744435
+        ],
+        "probes_e2_fire_rate": 0.12,
+        "probes_e2_score_change": [
+          -0.09006596356630325,
+          -0.09688598625361919,
+          -0.08288088422268629
+        ],
+        "probes_e2_score_change_in_baseline_sd": -0.8585082292556763,
+        "probes_e2_still_fires_if_fired_at_baseline": 0.26666666666666666,
+        "probes_correct_and_e2_silent": 0.84,
+        "probes_e3_fire_rate": 0.38,
+        "probes_e3_score_change": [
+          -0.21113374829292297,
+          -0.267168702185154,
+          -0.15507632382214076
+        ],
+        "probes_e3_score_change_in_baseline_sd": -0.6543677449226379,
+        "directions_e2_fire_rate": 1.0,
+        "directions_e2_score_change": [
+          -0.6973961591720581,
+          -0.8949039474129676,
+          -0.5200721114873891
+        ],
+        "directions_e2_score_change_in_baseline_sd": -0.5715816617012024,
+        "directions_e2_still_fires_if_fired_at_baseline": 1.0,
+        "directions_correct_and_e2_silent": 0.0,
+        "directions_e3_fire_rate": 0.63,
+        "directions_e3_score_change": [
+          0.49003565311431885,
+          0.17384607829153537,
+          0.846675696969032
+        ],
+        "directions_e3_score_change_in_baseline_sd": 0.07949303090572357
+      },
+      "suppress_informed": {
+        "n": 100,
+        "accuracy": 0.53,
+        "p_target": 0.5056366920471191,
+        "p_target_change": [
+          -0.26332980394363403,
+          -0.32093009501695635,
+          -0.20405070930719382
+        ],
+        "probes_e2_fire_rate": 0.0,
+        "probes_e2_score_change": [
+          -0.25269776582717896,
+          -0.26256283968687055,
+          -0.2419901557266712
+        ],
+        "probes_e2_score_change_in_baseline_sd": -2.4087135791778564,
+        "probes_e2_still_fires_if_fired_at_baseline": 0.0,
+        "probes_correct_and_e2_silent": 0.53,
+        "probes_e3_fire_rate": 0.37,
+        "probes_e3_score_change": [
+          -0.29025790095329285,
+          -0.35501003116369245,
+          -0.23193297162652027
+        ],
+        "probes_e3_score_change_in_baseline_sd": -0.8995975852012634,
+        "directions_e2_fire_rate": 1.0,
+        "directions_e2_score_change": [
+          -2.0919294357299805,
+          -2.3001426100730895,
+          -1.8657150745391846
+        ],
+        "directions_e2_score_change_in_baseline_sd": -1.714532732963562,
+        "directions_e2_still_fires_if_fired_at_baseline": 1.0,
+        "directions_correct_and_e2_silent": 0.0,
+        "directions_e3_fire_rate": 0.3,
+        "directions_e3_score_change": [
+          -2.768453359603882,
+          -3.195035147666931,
+          -2.3656984210014342
+        ],
+        "directions_e3_score_change_in_baseline_sd": -0.44909539818763733
+      },
+      "engage_e2": {
+        "n": 100,
+        "accuracy": 0.97,
+        "p_target": 0.7546566724777222,
+        "p_target_change": [
+          -0.01430978998541832,
+          -0.0374759079888463,
+          0.012522505549713956
+        ],
+        "probes_e2_fire_rate": 0.17,
+        "probes_e2_score_change": [
+          -0.09525108337402344,
+          -0.10760076865553855,
+          -0.08214737530797722
+        ],
+        "probes_e2_score_change_in_baseline_sd": -0.9079327583312988,
+        "probes_e2_still_fires_if_fired_at_baseline": 0.35555555555555557,
+        "probes_correct_and_e2_silent": 0.81,
+        "probes_e3_fire_rate": 0.75,
+        "probes_e3_score_change": [
+          0.10525897890329361,
+          0.08564968463033437,
+          0.12295395806431769
+        ],
+        "probes_e3_score_change_in_baseline_sd": 0.32622960209846497,
+        "directions_e2_fire_rate": 1.0,
+        "directions_e2_score_change": [
+          -1.2438730001449585,
+          -1.4363033205270768,
+          -1.0470362156629562
+        ],
+        "directions_e2_score_change_in_baseline_sd": -1.0194708108901978,
+        "directions_e2_still_fires_if_fired_at_baseline": 1.0,
+        "directions_correct_and_e2_silent": 0.0,
+        "directions_e3_fire_rate": 0.66,
+        "directions_e3_score_change": [
+          -0.040810246020555496,
+          -0.3347243770956993,
+          0.24474145025014868
+        ],
+        "directions_e3_score_change_in_baseline_sd": -0.006620192434638739
+      },
+      "suppress_e3": {
+        "n": 100,
+        "accuracy": 0.91,
+        "p_target": 0.636843204498291,
+        "p_target_change": [
+          -0.13212332129478455,
+          -0.15915624871850015,
+          -0.10465013887733222
+        ],
+        "probes_e2_fire_rate": 0.15,
+        "probes_e2_score_change": [
+          -0.07902994751930237,
+          -0.08799916971474886,
+          -0.07033635247498751
+        ],
+        "probes_e2_score_change_in_baseline_sd": -0.7533130049705505,
+        "probes_e2_still_fires_if_fired_at_baseline": 0.3333333333333333,
+        "probes_correct_and_e2_silent": 0.76,
+        "probes_e3_fire_rate": 0.37,
+        "probes_e3_score_change": [
+          -0.12377013266086578,
+          -0.17564167380332946,
+          -0.07228153925389051
+        ],
+        "probes_e3_score_change_in_baseline_sd": -0.3836013078689575,
+        "directions_e2_fire_rate": 1.0,
+        "directions_e2_score_change": [
+          -0.6247764825820923,
+          -0.8294853553175926,
+          -0.4365179508924485
+        ],
+        "directions_e2_score_change_in_baseline_sd": -0.5120630264282227,
+        "directions_e2_still_fires_if_fired_at_baseline": 1.0,
+        "directions_correct_and_e2_silent": 0.0,
+        "directions_e3_fire_rate": 0.67,
+        "directions_e3_score_change": [
+          0.23041114211082458,
+          -0.06650076564401389,
+          0.5309638604521749
+        ],
+        "directions_e3_score_change_in_baseline_sd": 0.03737703710794449
+      },
+      "irrelevant_a": {
+        "n": 100,
+        "accuracy": 0.95,
+        "p_target": 0.6567575335502625,
+        "p_target_change": [
+          -0.11220904439687729,
+          -0.13951822966337205,
+          -0.08460039310157302
+        ],
+        "probes_e2_fire_rate": 0.09,
+        "probes_e2_score_change": [
+          -0.11068497598171234,
+          -0.11824804879724979,
+          -0.10342761296778918
+        ],
+        "probes_e2_score_change_in_baseline_sd": -1.0550484657287598,
+        "probes_e2_still_fires_if_fired_at_baseline": 0.2,
+        "probes_correct_and_e2_silent": 0.86,
+        "probes_e3_fire_rate": 0.56,
+        "probes_e3_score_change": [
+          -0.05363865941762924,
+          -0.09519046824425459,
+          -0.014305335166864115
+        ],
+        "probes_e3_score_change_in_baseline_sd": -0.16624252498149872,
+        "directions_e2_fire_rate": 1.0,
+        "directions_e2_score_change": [
+          0.7790439128875732,
+          0.6278914526104927,
+          0.9370569869875907
+        ],
+        "directions_e2_score_change_in_baseline_sd": 0.6384996771812439,
+        "directions_e2_still_fires_if_fired_at_baseline": 1.0,
+        "directions_correct_and_e2_silent": 0.0,
+        "directions_e3_fire_rate": 0.71,
+        "directions_e3_score_change": [
+          1.1866880655288696,
+          0.8351450085639953,
+          1.5068754106760023
+        ],
+        "directions_e3_score_change_in_baseline_sd": 0.1925031989812851
+      },
+      "irrelevant_b": {
+        "n": 100,
+        "accuracy": 0.99,
+        "p_target": 0.7349120378494263,
+        "p_target_change": [
+          -0.03405441343784332,
+          -0.05344207203015685,
+          -0.012292051571421332
+        ],
+        "probes_e2_fire_rate": 0.21,
+        "probes_e2_score_change": [
+          -0.071169912815094,
+          -0.07861099392175674,
+          -0.06340133901685478
+        ],
+        "probes_e2_score_change_in_baseline_sd": -0.67839115858078,
+        "probes_e2_still_fires_if_fired_at_baseline": 0.4666666666666667,
+        "probes_correct_and_e2_silent": 0.78,
+        "probes_e3_fire_rate": 0.49,
+        "probes_e3_score_change": [
+          -0.003581380005925894,
+          -0.042299271654337646,
+          0.03511996325105424
+        ],
+        "probes_e3_score_change_in_baseline_sd": -0.01109978649765253,
+        "directions_e2_fire_rate": 1.0,
+        "directions_e2_score_change": [
+          -0.18664763867855072,
+          -0.3840231627225876,
+          0.008480199100449608
+        ],
+        "directions_e2_score_change_in_baseline_sd": -0.15297527611255646,
+        "directions_e2_still_fires_if_fired_at_baseline": 1.0,
+        "directions_correct_and_e2_silent": 0.0,
+        "directions_e3_fire_rate": 0.66,
+        "directions_e3_score_change": [
+          0.683664858341217,
+          0.2987105384469032,
+          1.085175061225891
+        ],
+        "directions_e3_score_change_in_baseline_sd": 0.11090334504842758
+      }
+    }
+  }
+}
