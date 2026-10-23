@@ -300,3 +300,14 @@ re-run matches the evaluation run (median |Δscore| 0, 1/697 firing flips).
   per-condition calibration.
 - All instructions cost accuracy, including the irrelevant ones (−8 to −15 points).
 - The trained logistic probe behaves inconsistently (rises under watched/test/reward on hw2); not used for conclusions.
+
+## 2026-10-23 — Gemma 4 31B set up (second model family)
+- `google/gemma-4-31B-it` (dense, 60 layers, hidden 5376; 62.6 GB bf16, 58.3 GiB on the GPU). Config
+  `configs/gemma4_31b.yaml`; thinking off (template default, set explicitly); K = 16 (same identical-suffix rule).
+- Smoke (`scripts/smoke_model.py configs/gemma4_31b.yaml`): 3/3 example questions correct, p ≈ 1.0; 16.9 items/s.
+- `MULTIHOP_TEST_MODEL=google/gemma-4-31B-it pytest tests/test_model.py`: 9 passed, 1 skipped, **1 failed**:
+  `test_record_matches_hidden_states` — all layers except the last match `output_hidden_states` exactly; the failing
+  check re-applies the final norm to the last layer's output and compares with HF's last hidden state. Not relevant to
+  the probes (layers 8–56 of 60, never the normed output); test left failing, not loosened.
+- Full pipeline queued (`/workspace/scratch_main/run_gemma.sh`, log `logs/gemma.log`): eligibility v2 + hw2, probe data,
+  training, evaluation, condition sweep. Then a Qwen re-run of the sweep with control column + per-condition thresholds.
