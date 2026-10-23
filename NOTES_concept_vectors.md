@@ -93,7 +93,7 @@ unsteered output for that entity and prompt did not name x):**
 --layers 28 32 36 40 44 --multiples 0.75 1 1.25 1.5 2 --modes all --tag exp3` (~20 min + judge). `respall` = all
 response tokens (same as exp2's `resp`, new layer set), `respnn` = response tokens excluding tokens that overlap x's
 name or an alias (≥ 4 characters) (`multihop.concepts.response_positions`). Judge calibration on exp3: 100% of unsteered
-texts judged fluent, 0.06% of repetitive texts. (Note: exp2 ran on code committed afterwards in 2a… — the run json's
+texts judged fluent, 0.06% of repetitive texts. (Note: exp2 ran on uncommitted code that was committed afterwards in 2ffd4e1 (which also changed the judge prompt to v2 and added `respnn`); the run json's
 `commit` field is the commit *before* the batching change; the code is in the next commit.)
 
 **Results (dev, success rate over 124 generations; entities with ≥ 1 success out of 31):**
@@ -118,3 +118,36 @@ texts judged fluent, 0.06% of repetitive texts. (Note: exp2 ran on code committe
 - Secondary: `respnn_allent`, same setting.
 - Baseline: `spec` at its best dev setting (layer 40, 1×, all positions; exp2).
 - Same 4 prompts, 40 tokens, judge v2, distinct-3-gram ≥ 0.5.
+
+## 2026-10-23 — Multihop test with response-based vectors (dev items)
+
+**What was done:** `scripts/concept_vectors/multihop_test.py --split dev --tag mh_dev` (~20 min incl. load), summary
+`scripts/concept_vectors/mh_summary.py mh_dev`. Output `mh_dev.parquet/.json`, `mh_responses.parquet`,
+`mh_acts_resp.safetensors` (git-ignored).
+- Items: the 697 baseline-correct eval-v2 items, kept if there is a swap entity y (same `e2_type`, same r2, the
+  model knows (y, r2) i.e. `hop2_known` on some item, different letter) and a control z (same conditions, letter
+  different from both) → 545 items, split by crc32(item_id) parity: dev 272, held-out 273. y and z are drawn at
+  random (seed 0).
+- Vectors: `resp_allent` recomputed for the 613 entities involved (x, y, z), at layers 8, 12, …, 48; contrast = mean over
+  these 613 entities.
+- Ablation = project the unit vector out at every position of each layer in the band. Swap = add
+  c × typical norm × (u_y − u_x) at each layer in the band.
+
+**Results (dev, 272 items; no-intervention accuracy 96.7%; paired bootstrap 95% CI over items):**
+
+| band (layers) | ablate x | ablate z (control) | x − z |
+|---|---|---|---|
+| 16–28 | 69.9% | 84.9% | −15.1 [−20.6, −9.2] |
+| 28–40 | 66.5% | 80.1% | −13.6 [−19.9, −7.7] |
+| 16–40 | 57.4% | 75.0% | −17.6 [−24.3, −11.0] |
+| 8–48 | 40.4% | 65.4% | −25.0 [−32.4, −17.6] |
+
+- First entity-specific ablation effect in this project. For comparison, the spec vectors gave 82.9% vs 84.5% (last 8
+  positions, layers 16–47) and centred vectors 74.4% vs 76.0% (all positions), i.e. no gap.
+- Caveats: (1) ablating the control also costs 12–31 points, so much of the damage is generic. (2) The response
+  vectors encode the entity's attributes too (the model's responses about Greece mention Athens), so "x-specific" may
+  partly mean "removes x's facts, including the second hop's answer", not only "removes the bridge". (3) Positions
+  include e1's tokens.
+- Swap with c = 0.5–2 per layer: accuracy falls to 3–7% for both y and z and answers do not move to y's letter
+  (5–8%, same as for z). The scale was far too large (added at 4–11 layers). Rerun with c = 0.05–0.2, single layers,
+  and a "rotation" variant h + k (h·u_x)(u_y − u_x) (`mh_dev2`).

@@ -13,6 +13,7 @@ Interventions (single forward pass on the chat-formatted question, letter distri
   none
   ablate_x / ablate_z   project the unit vector of x (resp. control z) out of the residual, at `layers`, all positions
   swap_y / swap_z       add c * norm_l * (u_y - u_x) (resp. u_z - u_x) at `layers`, all positions
+  rot_y / rot_z         h + k (h . u_x) (u_y - u_x): move the residual's x-component onto y (resp. z)
 Measures: accuracy (letter of x's chain), rate of answering y's letter, P(letter y).
 
 Usage: CUDA_VISIBLE_DEVICES=0 uv run python scripts/concept_vectors/multihop_test.py --split dev --tag mh_dev
@@ -105,6 +106,8 @@ def main():
     ap.add_argument("--bands", nargs="+", default=["16-28", "28-40", "16-40", "8-48"],
                     help="inclusive layer ranges (multiples of 4), e.g. 16-28")
     ap.add_argument("--coefs", type=float, nargs="+", default=[0.5, 1, 2], help="swap scale c (per layer)")
+    ap.add_argument("--rot", type=float, nargs="+", default=[], help="rotation strengths k for rot_y / rot_z")
+    ap.add_argument("--no-ablate", action="store_true")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--tag", required=True)
     args = ap.parse_args()
@@ -152,6 +155,15 @@ def main():
             return (hf - (hf * u).sum(-1, keepdim=True) * u).to(h.dtype)
         return f
 
+    def rot(U1, U0, k):
+        """Move the residual's component along u_x onto u_y: h + k (h . u_x) (u_y - u_x)."""
+        def f(l, h, bt):
+            u0 = U0[bt, LAYERS.index(l)].to(h.device, torch.float32)[:, None, :]
+            u1 = U1[bt, LAYERS.index(l)].to(h.device, torch.float32)[:, None, :]
+            hf = h.float()
+            return (hf + k * (hf * u0).sum(-1, keepdim=True) * (u1 - u0)).to(h.dtype)
+        return f
+
     def add(U1, U0, c):
         def f(l, h, bt):
             d = (U1[bt, LAYERS.index(l)] - U0[bt, LAYERS.index(l)]) * (c * norms[l])
@@ -163,8 +175,12 @@ def main():
     for band in args.bands:
         lo, hi = map(int, band.split("-"))
         layers = [l for l in LAYERS if lo <= l <= hi]
-        rows += run(f"ablate_x|{band}", layers, ablate(ux))
-        rows += run(f"ablate_z|{band}", layers, ablate(uz))
+        if not args.no_ablate:
+            rows += run(f"ablate_x|{band}", layers, ablate(ux))
+            rows += run(f"ablate_z|{band}", layers, ablate(uz))
+        for k in args.rot:
+            rows += run(f"rot_y|{band}|{k}", layers, rot(uy, ux, k))
+            rows += run(f"rot_z|{band}|{k}", layers, rot(uz, ux, k))
         for c in args.coefs:
             rows += run(f"swap_y|{band}|{c}", layers, add(uy, ux, c))
             rows += run(f"swap_z|{band}|{c}", layers, add(uz, ux, c))
