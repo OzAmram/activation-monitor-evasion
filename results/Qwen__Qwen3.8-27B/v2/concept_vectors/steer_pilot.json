@@ -1,0 +1,33 @@
+{
+ "config": "configs/qwen38_27b.yaml",
+ "split": "dev",
+ "methods": [
+  "spec",
+  "spec_sametype",
+  "name_sametype",
+  "name1_sametype"
+ ],
+ "layers": [
+  16,
+  32
+ ],
+ "n_layers": 1,
+ "mode": "all",
+ "multiples": [
+  0.5,
+  1.0,
+  2.0,
+  4.0
+ ],
+ "prompts": [
+  "thinking",
+  "story",
+  "learn",
+  "name_type"
+ ],
+ "max_new_tokens": 40,
+ "batch_size": 64,
+ "tag": "pilot",
+ "commit": "f02a253dcba0ff1345317159501b84a90b9673a1",
+ "n_rows": 4960
+}

@@ -1,0 +1,39 @@
+{
+ "config": "configs/qwen38_27b.yaml",
+ "split": "dev",
+ "methods": [
+  "respall_allent",
+  "respnn_allent",
+  "respall_sametype",
+  "respnn_sametype"
+ ],
+ "layers": [
+  28,
+  32,
+  36,
+  40,
+  44
+ ],
+ "n_layers": 1,
+ "modes": [
+  "all"
+ ],
+ "multiples": [
+  0.75,
+  1.0,
+  1.25,
+  1.5,
+  2.0
+ ],
+ "prompts": [
+  "thinking",
+  "story",
+  "learn",
+  "name_type"
+ ],
+ "max_new_tokens": 40,
+ "batch_size": 128,
+ "tag": "exp3",
+ "commit": "7a3757e4a9418c274908186a9ab79f2153326542",
+ "n_rows": 14880
+}

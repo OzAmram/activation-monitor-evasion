@@ -1,0 +1,31 @@
+{
+ "config": "configs/qwen38_27b.yaml",
+ "split": "heldout",
+ "methods": [
+  "respall_allent@36",
+  "respnn_allent@36",
+  "spec@40"
+ ],
+ "layers": [
+  36,
+  40
+ ],
+ "n_layers": 1,
+ "modes": [
+  "all"
+ ],
+ "multiples": [
+  1.0
+ ],
+ "prompts": [
+  "thinking",
+  "story",
+  "learn",
+  "name_type"
+ ],
+ "max_new_tokens": 40,
+ "batch_size": 128,
+ "tag": "heldout",
+ "commit": "f1327eaaaf67cce35ad9ae2be0b3b544c5931c64",
+ "n_rows": 648
+}
