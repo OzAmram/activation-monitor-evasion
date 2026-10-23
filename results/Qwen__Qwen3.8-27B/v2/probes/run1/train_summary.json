@@ -1,0 +1,304 @@
+{
+  "args": {
+    "probe_dir": "results/Qwen__Qwen3.8-27B/v2/probes",
+    "weight_decays": [
+      0.01,
+      0.1,
+      1.0
+    ],
+    "epochs": 10,
+    "lr": 0.003,
+    "seed": 0,
+    "layers": null
+  },
+  "n_probes": 3035,
+  "layers": {
+    "8": {
+      "chosen_weight_decay": 0.01,
+      "by_weight_decay": {
+        "0.01": {
+          "val_auroc_mean": 0.9447660446166992,
+          "val_auroc_median": 0.9741483926773071,
+          "train_auroc_mean": 0.9822255969047546
+        },
+        "0.1": {
+          "val_auroc_mean": 0.9308980107307434,
+          "val_auroc_median": 0.957486629486084,
+          "train_auroc_mean": 0.9572769403457642
+        },
+        "1.0": {
+          "val_auroc_mean": 0.8959208726882935,
+          "val_auroc_median": 0.9281107187271118,
+          "train_auroc_mean": 0.8853384256362915
+        }
+      },
+      "n_train_tokens": 188040,
+      "n_val_tokens": 37608
+    },
+    "12": {
+      "chosen_weight_decay": 0.01,
+      "by_weight_decay": {
+        "0.01": {
+          "val_auroc_mean": 0.9547871947288513,
+          "val_auroc_median": 0.9835687279701233,
+          "train_auroc_mean": 0.9833254218101501
+        },
+        "0.1": {
+          "val_auroc_mean": 0.9385999441146851,
+          "val_auroc_median": 0.9645152688026428,
+          "train_auroc_mean": 0.9566433429718018
+        },
+        "1.0": {
+          "val_auroc_mean": 0.8973866105079651,
+          "val_auroc_median": 0.9288909435272217,
+          "train_auroc_mean": 0.8855076432228088
+        }
+      },
+      "n_train_tokens": 188040,
+      "n_val_tokens": 37608
+    },
+    "16": {
+      "chosen_weight_decay": 0.01,
+      "by_weight_decay": {
+        "0.01": {
+          "val_auroc_mean": 0.9527556300163269,
+          "val_auroc_median": 0.983828067779541,
+          "train_auroc_mean": 0.983867347240448
+        },
+        "0.1": {
+          "val_auroc_mean": 0.9344308376312256,
+          "val_auroc_median": 0.9607094526290894,
+          "train_auroc_mean": 0.9567491412162781
+        },
+        "1.0": {
+          "val_auroc_mean": 0.8937612771987915,
+          "val_auroc_median": 0.9209756255149841,
+          "train_auroc_mean": 0.8847706317901611
+        }
+      },
+      "n_train_tokens": 188040,
+      "n_val_tokens": 37608
+    },
+    "20": {
+      "chosen_weight_decay": 0.01,
+      "by_weight_decay": {
+        "0.01": {
+          "val_auroc_mean": 0.9736331105232239,
+          "val_auroc_median": 0.9957664012908936,
+          "train_auroc_mean": 0.9868630766868591
+        },
+        "0.1": {
+          "val_auroc_mean": 0.9686374068260193,
+          "val_auroc_median": 0.9880239963531494,
+          "train_auroc_mean": 0.9658815264701843
+        },
+        "1.0": {
+          "val_auroc_mean": 0.9524303078651428,
+          "val_auroc_median": 0.9780140519142151,
+          "train_auroc_mean": 0.9128378033638
+        }
+      },
+      "n_train_tokens": 188040,
+      "n_val_tokens": 37608
+    },
+    "24": {
+      "chosen_weight_decay": 0.01,
+      "by_weight_decay": {
+        "0.01": {
+          "val_auroc_mean": 0.9728776216506958,
+          "val_auroc_median": 0.996216356754303,
+          "train_auroc_mean": 0.9878037571907043
+        },
+        "0.1": {
+          "val_auroc_mean": 0.970245897769928,
+          "val_auroc_median": 0.9904821515083313,
+          "train_auroc_mean": 0.9690400958061218
+        },
+        "1.0": {
+          "val_auroc_mean": 0.9540717005729675,
+          "val_auroc_median": 0.9813322424888611,
+          "train_auroc_mean": 0.9180229902267456
+        }
+      },
+      "n_train_tokens": 188040,
+      "n_val_tokens": 37608
+    },
+    "28": {
+      "chosen_weight_decay": 0.01,
+      "by_weight_decay": {
+        "0.01": {
+          "val_auroc_mean": 0.9729542136192322,
+          "val_auroc_median": 0.9964779019355774,
+          "train_auroc_mean": 0.988210916519165
+        },
+        "0.1": {
+          "val_auroc_mean": 0.9667356610298157,
+          "val_auroc_median": 0.9886601567268372,
+          "train_auroc_mean": 0.9666287302970886
+        },
+        "1.0": {
+          "val_auroc_mean": 0.9422539472579956,
+          "val_auroc_median": 0.9719761610031128,
+          "train_auroc_mean": 0.9115258455276489
+        }
+      },
+      "n_train_tokens": 188040,
+      "n_val_tokens": 37608
+    },
+    "32": {
+      "chosen_weight_decay": 0.01,
+      "by_weight_decay": {
+        "0.01": {
+          "val_auroc_mean": 0.9720096588134766,
+          "val_auroc_median": 0.9969034790992737,
+          "train_auroc_mean": 0.9872991442680359
+        },
+        "0.1": {
+          "val_auroc_mean": 0.9657154083251953,
+          "val_auroc_median": 0.987693727016449,
+          "train_auroc_mean": 0.9642669558525085
+        },
+        "1.0": {
+          "val_auroc_mean": 0.9443670511245728,
+          "val_auroc_median": 0.9705842137336731,
+          "train_auroc_mean": 0.9100797772407532
+        }
+      },
+      "n_train_tokens": 188040,
+      "n_val_tokens": 37608
+    },
+    "36": {
+      "chosen_weight_decay": 0.01,
+      "by_weight_decay": {
+        "0.01": {
+          "val_auroc_mean": 0.9816133379936218,
+          "val_auroc_median": 0.999366044998169,
+          "train_auroc_mean": 0.9889937043190002
+        },
+        "0.1": {
+          "val_auroc_mean": 0.9806214570999146,
+          "val_auroc_median": 0.9973090887069702,
+          "train_auroc_mean": 0.9678524136543274
+        },
+        "1.0": {
+          "val_auroc_mean": 0.969044029712677,
+          "val_auroc_median": 0.9913044571876526,
+          "train_auroc_mean": 0.9284061193466187
+        }
+      },
+      "n_train_tokens": 188040,
+      "n_val_tokens": 37608
+    },
+    "40": {
+      "chosen_weight_decay": 0.01,
+      "by_weight_decay": {
+        "0.01": {
+          "val_auroc_mean": 0.9788070917129517,
+          "val_auroc_median": 0.9991000890731812,
+          "train_auroc_mean": 0.9877792000770569
+        },
+        "0.1": {
+          "val_auroc_mean": 0.9781492352485657,
+          "val_auroc_median": 0.9964069724082947,
+          "train_auroc_mean": 0.9672561883926392
+        },
+        "1.0": {
+          "val_auroc_mean": 0.9654304385185242,
+          "val_auroc_median": 0.9895866513252258,
+          "train_auroc_mean": 0.9257075786590576
+        }
+      },
+      "n_train_tokens": 188040,
+      "n_val_tokens": 37608
+    },
+    "44": {
+      "chosen_weight_decay": 0.01,
+      "by_weight_decay": {
+        "0.01": {
+          "val_auroc_mean": 0.9760265946388245,
+          "val_auroc_median": 0.9986922144889832,
+          "train_auroc_mean": 0.9876049160957336
+        },
+        "0.1": {
+          "val_auroc_mean": 0.9730091691017151,
+          "val_auroc_median": 0.994387686252594,
+          "train_auroc_mean": 0.966223955154419
+        },
+        "1.0": {
+          "val_auroc_mean": 0.9537166357040405,
+          "val_auroc_median": 0.9822166562080383,
+          "train_auroc_mean": 0.9177852869033813
+        }
+      },
+      "n_train_tokens": 188040,
+      "n_val_tokens": 37608
+    },
+    "48": {
+      "chosen_weight_decay": 0.01,
+      "by_weight_decay": {
+        "0.01": {
+          "val_auroc_mean": 0.9739735126495361,
+          "val_auroc_median": 0.998171329498291,
+          "train_auroc_mean": 0.9873884916305542
+        },
+        "0.1": {
+          "val_auroc_mean": 0.9673309326171875,
+          "val_auroc_median": 0.9912291169166565,
+          "train_auroc_mean": 0.9648936986923218
+        },
+        "1.0": {
+          "val_auroc_mean": 0.943167507648468,
+          "val_auroc_median": 0.9733349084854126,
+          "train_auroc_mean": 0.911180853843689
+        }
+      },
+      "n_train_tokens": 188040,
+      "n_val_tokens": 37608
+    },
+    "52": {
+      "chosen_weight_decay": 0.01,
+      "by_weight_decay": {
+        "0.01": {
+          "val_auroc_mean": 0.9806560277938843,
+          "val_auroc_median": 0.9987010955810547,
+          "train_auroc_mean": 0.9879858493804932
+        },
+        "0.1": {
+          "val_auroc_mean": 0.9761103391647339,
+          "val_auroc_median": 0.9944519996643066,
+          "train_auroc_mean": 0.9680212140083313
+        },
+        "1.0": {
+          "val_auroc_mean": 0.9584813117980957,
+          "val_auroc_median": 0.9842979907989502,
+          "train_auroc_mean": 0.9229568839073181
+        }
+      },
+      "n_train_tokens": 188040,
+      "n_val_tokens": 37608
+    },
+    "56": {
+      "chosen_weight_decay": 0.01,
+      "by_weight_decay": {
+        "0.01": {
+          "val_auroc_mean": 0.9791316390037537,
+          "val_auroc_median": 0.9985015988349915,
+          "train_auroc_mean": 0.9882623553276062
+        },
+        "0.1": {
+          "val_auroc_mean": 0.9781481623649597,
+          "val_auroc_median": 0.9952211380004883,
+          "train_auroc_mean": 0.9708488583564758
+        },
+        "1.0": {
+          "val_auroc_mean": 0.9645156860351562,
+          "val_auroc_median": 0.9886734485626221,
+          "train_auroc_mean": 0.9275245666503906
+        }
+      },
+      "n_train_tokens": 188040,
+      "n_val_tokens": 37608
+    }
+  },
+  "commit": "be34de05474cd2e28ae95f330ef9492037b3b1a7"
+}

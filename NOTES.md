@@ -248,3 +248,18 @@ with all hops known, seed 0; round-1 probes; output `results/Qwen__Qwen3.8-27B/v
   instruction load. Correct answer with the direction monitor silent: baseline 15, wording a 19, wording b 28, control 9
   (of 120).
 - Small sample, one model, two wordings: a first indication only.
+
+## 2026-10-23 — Round 2: retrained probes (weight decay 1e-4..1e-2, 20 epochs), entities of hw2 added
+Commands: `/workspace/scratch_main/run_round2.sh` (log `logs/round2b.log`); probe dir `results/Qwen__Qwen3.8-27B/v2/probes`
+(round-1 outputs kept in `probes/run1/`). 3,267 entities (v2 + hw2). Held-out-prompt token AUROC improved slightly
+(e.g. layer 8: 0.949 vs 0.945); training AUROC still ≈0.99 (probes remain somewhat under-fitted).
+Bridge (e2) fire rate at 1% false positives, mean over the 16 read positions, layer chosen on held-out text:
+
+| monitor | v2 hidden | v2 named | hw2 hidden | hw2 named |
+|---|---|---|---|---|
+| trained probe, L36 (round 2) | 29.8% (round 1: 35.8%) | 88.8% | 26.5% | 72.0% |
+| direction monitor, L56 | 47.4% | 87.5% | **84.8%** (final token 89.5%) | **99.8%** |
+
+- Retraining improved held-out text but transferred worse; kept as is (choice made on held-out text, not on test).
+- The selectivity-corrected direction monitor transfers much better than logistic regression, and on the easy
+  hand-written items it is near ceiling. The direction monitor is the primary monitor from here on.
