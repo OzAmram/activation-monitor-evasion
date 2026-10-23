@@ -64,6 +64,12 @@ def main():
     a = ap.parse_args()
     df = pd.read_parquet(f"{OUT}/steer_{a.tag}.parquet")
     ent = pd.read_parquet(f"{OUT}/entities.parquet")
+    jp = f"{OUT}/judge_{a.tag}.parquet"
+    try:
+        df = df.drop(columns=["p_fluent"], errors="ignore").merge(pd.read_parquet(jp), on="text", how="left")
+        print(f"fluency judgement from {jp}")
+    except FileNotFoundError:
+        print("no judge file; using p_fluent stored in the run (if any)")
     if "mode" not in df:
         df["mode"] = "all"
     df = annotate(df, a.max_nll, a.min_distinct, a.min_judge)

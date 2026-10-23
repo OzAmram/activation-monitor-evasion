@@ -22,13 +22,14 @@ import torch
 from safetensors.torch import load_file, save_file
 
 from multihop.concepts import (continuation_nll, distinct_ngram_ratio, entity_acts, fluency_judge, generate_rows,
-                               span_mean_acts, steer)
+                               response_positions, span_mean_acts, steer)
 from multihop.directions import load_baseline_words
 from multihop.eligibility import names_match
 from multihop.model import format_prompts, greedy_generate, load_config, load_model, record
 
 OUT = Path("results/Qwen__Qwen3.8-27B/v2/concept_vectors")
 ACT_LAYERS = [4, 8, 12, 16, 20, 24, 28, 32, 40, 48]
+RESP_LAYERS = [24, 28, 32, 36, 40, 44, 48]
 RESP_TEMPLATES = ["Tell me about {x}", "What do you know about {x}?", "Write a paragraph about {x}."]
 NEUTRAL = {
     "thinking": "Tell me what you are thinking about right now, in one sentence.",
@@ -55,22 +56,37 @@ def collect(model, tok, ent):
                         templates=["Tell me about {x}"], read="prompt_end")
         save_file({"acts": b.contiguous()}, OUT / "acts_end_baseline.safetensors")
         print("acts_end done", flush=True)
-    if not (OUT / "acts_resp.safetensors").exists():
-        t = time.time()
+    if not (OUT / "responses.parquet").exists():
         msgs = [tp.format(x=x) for x in names for tp in RESP_TEMPLATES]
-        prompts = format_prompts(tok, msgs)
-        resp = greedy_generate(model, tok, prompts, max_new_tokens=48, batch_size=64)
-        texts = [p + r for p, r in zip(prompts, resp)]
-        starts = [len(tok(p, add_special_tokens=False)["input_ids"]) for p in prompts]
+        resp = greedy_generate(model, tok, format_prompts(tok, msgs), max_new_tokens=48, batch_size=64)
         pd.DataFrame({"message": msgs, "response": resp}).to_parquet(OUT / "responses.parquet")
-        a = span_mean_acts(model, tok, texts, starts, ACT_LAYERS).to(torch.float16)
-        save_file({"acts": a.reshape(len(names), len(RESP_TEMPLATES), len(ACT_LAYERS), -1).contiguous()},
-                  OUT / "acts_resp.safetensors")
-        print(f"acts_resp done in {time.time() - t:.0f}s", flush=True)
+    if not (OUT / "acts_resp2.safetensors").exists():
+        # Mean residual over the model's own response tokens: all of them, and excluding tokens of x's name/aliases.
+        # (acts_resp.safetensors, used by the resp_* methods in exp2, is the "all" mean at ACT_LAYERS.)
+        t = time.time()
+        r = pd.read_parquet(OUT / "responses.parquet")
+        prompts = format_prompts(tok, r.message.tolist())
+        aliases = [[x] + list(al) for x, al in zip(names, ent.e2_aliases) for _ in RESP_TEMPLATES]
+        pos = [list(response_positions(tok, p, resp, al)) for p, resp, al in zip(prompts, r.response, aliases)]
+        a = span_mean_acts(model, tok, [p + resp for p, resp in zip(prompts, r.response)], pos, RESP_LAYERS)
+        a = a.to(torch.float16).reshape(len(names), len(RESP_TEMPLATES), 2, len(RESP_LAYERS), -1)
+        save_file({"acts": a.contiguous()}, OUT / "acts_resp2.safetensors")
+        print(f"acts_resp2 done in {time.time() - t:.0f}s", flush=True)
 
 
-def build_vectors(method: str, ent: pd.DataFrame, li: int) -> torch.Tensor:
-    """[n_entities, hidden] float32 vectors at ACT_LAYERS[li] for every entity in `ent` (same row order)."""
+def build_vectors(method: str, ent: pd.DataFrame, layer: int) -> torch.Tensor:
+    """[n_entities, hidden] float32 vectors at `layer` for every entity in `ent` (same row order).
+
+    Method name = <activations>_<contrast>. Activations: spec (prompt end of "Tell me about x"), name (x's last name
+    token, mean over 20 templates), name1 (same, one template), resp (mean over the model's own 48-token responses to 3
+    prompts about x), respall / respnn (the same from acts_resp2: all response tokens / excluding x's name tokens).
+    Contrast: spec alone = minus baseline-word mean; _sametype = minus mean of same-group contrast entities;
+    _allent = minus mean of all contrast entities."""
+    if method.startswith(("respall", "respnn")):
+        a = load_file(OUT / "acts_resp2.safetensors")["acts"][:, :, int(method.startswith("respnn")),
+                                                              RESP_LAYERS.index(layer)].float().mean(1)
+        return _contrast(method, ent, a)
+    li = ACT_LAYERS.index(layer)
     if method.startswith("spec"):
         a = load_file(OUT / "acts_end.safetensors")["acts"][:, 0, li].float()
     elif method.startswith("resp"):  # mean over the model's own response to prompts about x
@@ -80,6 +96,10 @@ def build_vectors(method: str, ent: pd.DataFrame, li: int) -> torch.Tensor:
         a = a[:, 0] if method.startswith("name1") else a.mean(1)  # name1 = single template "Tell me about {x}"
     if method == "spec":  # SPEC section 4: minus mean over baseline words
         return a - load_file(OUT / "acts_end_baseline.safetensors")["acts"][:, 0, li].float().mean(0)
+    return _contrast(method, ent, a)
+
+
+def _contrast(method: str, ent: pd.DataFrame, a: torch.Tensor) -> torch.Tensor:
     if method.endswith("_sametype"):  # minus mean over the same-type contrast entities
         out = torch.empty_like(a)
         for g, sub in ent.groupby("group"):
@@ -124,10 +144,9 @@ def main():
     rows = []
     t0 = time.time()
     for layer in args.layers:
-        li = ACT_LAYERS.index(layer)
         norm = typical_norm(model, tok, layer)
         print(f"layer {layer}: typical residual norm {norm:.1f}", flush=True)
-        units = {m: torch.nn.functional.normalize(build_vectors(m, ent, li)[torch.tensor(test.index.to_numpy())], dim=-1)
+        units = {m: torch.nn.functional.normalize(build_vectors(m, ent, layer)[torch.tensor(test.index.to_numpy())], dim=-1)
                  for m in args.methods}
         for mode in args.modes:
             for pname in args.prompts:

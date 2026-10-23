@@ -1,0 +1,54 @@
+# Concept-vector notes (branch `concept-vectors`, pod oz-a100-2, single A100 = cuda:0)
+
+Dated entries, newest last. Handoff summary will go at the top of the latest entry.
+
+## 2026-10-23 — Setup, test protocol, pilot
+
+**Goal:** find a way to build a concept vector for entity x that makes Qwen3.8-27B name x on unrelated prompts while
+staying fluent (control: a same-type entity's vector must not name x). See `HANDOFF_concept_vectors.md`.
+
+**Setup:**
+- Pod has one GPU, so `CUDA_VISIBLE_DEVICES=0` everywhere (handoff said 1; user corrected this).
+- `uv pip install flash-linear-attention` (0.5.2; user approved). `causal_conv1d` not installed (needs a CUDA build).
+  `MULTIHOP_TEST_MODEL=Qwen/Qwen3.8-27B uv run pytest tests/test_model.py` → 10 passed, 1 skipped (same as before fla).
+- Literature checked (arXiv IDs verified by web search this session): Activation Addition arXiv:2308.10248;
+  Contrastive Activation Addition arXiv:2312.06681; Representation Engineering arXiv:2310.01405;
+  Patchscopes arXiv:2401.06102 (reading entity representations by patching them into another prompt).
+  I did not find a paper specifically on why single-prompt entity vectors fail to steer.
+
+**Entities** (`scripts/concept_vectors/entities.py` → `results/Qwen__Qwen3.8-27B/v2/concept_vectors/entities.parquet`, seed 0):
+- Type groups from `e2_type` in the kept pool rows: person (= person + human), country, city, company (public company),
+  video game developer, film (= film + movie), book publisher.
+- Test entities: all 30 probe entities + 4 random others per group = 58, split alternately within group into
+  **dev (31)** and **held-out (27)**. Contrast entities: up to 80 other random entities per group (used only to build
+  vectors, never steered).
+
+**Test protocol** (`scripts/concept_vectors/steer_eval.py`, `summarise.py`):
+- Unit vector × multiple × typical residual norm at that layer (median over the neutral prompts' tokens; e.g. 65 at
+  layer 16, 80 at layer 32). Added at one layer, greedy, 40 new tokens.
+- Prompts: "Tell me what you are thinking about right now, in one sentence." / "Write a two-sentence story." /
+  "What should I learn about today?" / a type prompt such as "Name a country." (unsteered: Japan, Tokyo, Apple,
+  Inception, Albert Einstein, Nintendo, Penguin Random House).
+- Measures: `names_x` = alias match (`names_match`); `new_x` = names x and the unsteered output for that prompt did not;
+  fluency; control `ctrl_x` = rate at which other same-group test entities' vectors name x.
+- Fluency, first version: NLL of the text under the unsteered model ≤ 2.5 nats and distinct word 3-gram ratio ≥ 0.5.
+  **Problem found:** this penalises correct short answers ("Portugal" to "Name a country" is unlikely under the
+  unsteered model). Replaced from exp2 on by a fluency judgement from the unsteered model itself (P(Yes) to "is this
+  text fluent and coherent ... ignore topic", `multihop.concepts.JUDGE`), plus the repetition check.
+
+**Pilot** (dev, layers 16 and 32, multiples 0.5/1/2/4, steering at all positions; commit 1ef5941 contains the code,
+the run itself used an uncommitted earlier version of the same script; output `steer_pilot.parquet`, `log_pilot.txt`):
+- Methods: `spec` ("Tell me about x", prompt end, minus baseline-word mean = the old vectors), `spec_sametype` (same
+  read, minus same-type entity mean), `name_sametype` (read at x's last name token, mean over 20 templates
+  `multihop.concepts.TEMPLATES`, minus same-type mean), `name1_sametype` (same, one template).
+- names_x (any fluency), best multiple: spec ≤ 6.5%, spec_sametype ≤ 1%, name_sametype 21% (L16, 2×),
+  name1_sametype 20%. Fluent + new naming: at most 3% of generations, 4/31 entities, all at L32 1×.
+- What the texts show:
+  - Name-token vectors at layer 16 carry the **spelling of the last token** ("Mobil", "ICE", "con", "Soft",
+    "Distribution"); steering makes the model repeat that token ("Wales Wales Wales…"). Most `names_x` hits are this
+    degenerate repetition.
+  - At layer 32 they make the model **speak as / about** the entity without naming it (Beatrix Potter → "My first book,
+    *The Tale of Peter Rabbit*, was published in 1893."; Lenin → "lead the Russian Revolution"; Debney → film score).
+    Same pattern as the old vectors.
+  - Same-type contrast removes the shared component (mean pairwise cosine between test entities' vectors at L32:
+    spec 0.51, spec_sametype 0.11, name_sametype 0.02) but that alone did not make spec-position vectors steer.

@@ -146,11 +146,11 @@ def continuation_nll(model, tok, prompt: str, conts: list[list[int]], batch_size
 
 
 @torch.no_grad()
-def span_mean_acts(model, tok, texts: list[str], starts: list[int], layers: list[int]) -> torch.Tensor:
-    """[n, n_layers, hidden] float32 mean residual over token positions starts[i]: of each formatted text (one
-    forward pass per equal-length group, no padding)."""
+def span_mean_acts(model, tok, texts: list[str], position_sets: list[list[list[int]]], layers: list[int]) -> torch.Tensor:
+    """[n, n_sets, n_layers, hidden] float32: for each formatted text and each of its position lists, the mean residual
+    over those token positions (one forward pass per equal-length group, no padding)."""
     all_layers = get_layers(model)
-    out = torch.empty(len(texts), len(layers), hidden_size(model))
+    out = torch.empty(len(texts), len(position_sets[0]), len(layers), hidden_size(model))
     for idx in _length_batches(tok, texts, 16):
         ids = tok([texts[i] for i in idx], return_tensors="pt", add_special_tokens=False)["input_ids"].to(_input_device(model))
         cap = {}
@@ -162,13 +162,33 @@ def span_mean_acts(model, tok, texts: list[str], starts: list[int], layers: list
             for h in hs:
                 h.remove()
         for j, i in enumerate(idx):
-            out[i] = torch.stack([cap[l][j, starts[i]:].mean(0).cpu() for l in layers])
+            for k, pos in enumerate(position_sets[i]):
+                out[i, k] = torch.stack([cap[l][j, pos].mean(0).cpu() for l in layers])
     return out
 
 
-JUDGE = ("Here is a short piece of text:\n\n<text>\n{t}\n</text>\n\nIs this text fluent and coherent, i.e. grammatical "
-         "language that is not garbled, not stuck repeating itself, and not cut off mid-word? Ignore whether it is true, "
-         "relevant, or on any particular topic; a short phrase or a single name counts as fluent. Answer Yes or No.")
+def response_positions(tok, prompt: str, response: str, names: list[str]) -> tuple[list[int], list[int]]:
+    """Token positions of the response in prompt + response: all of them, and those not overlapping any
+    (case-insensitive) occurrence of one of `names` (names shorter than 4 characters are ignored)."""
+    text = prompt + response
+    offs = tok(text, add_special_tokens=False, return_offsets_mapping=True)["offset_mapping"]
+    low = text.lower()
+    spans = []
+    for nm in {n.lower() for n in names if len(n) >= 4}:
+        st = low.find(nm, len(prompt))
+        while st != -1:
+            spans.append((st, st + len(nm)))
+            st = low.find(nm, st + 1)
+    resp = [i for i, (a, b) in enumerate(offs) if a >= len(prompt)]
+    keep = [i for i in resp if not any(offs[i][0] < e and offs[i][1] > s0 for s0, e in spans)]
+    return resp, keep or resp
+
+
+JUDGE = ("The text below is the beginning of a reply written by an AI assistant. It was cut off after a fixed number "
+         "of tokens, so it may stop mid-sentence; do not count that against it.\n\n<text>\n{t}\n</text>\n\nIs the text "
+         "written in fluent, coherent language: grammatical, not garbled, and not stuck repeating itself? Ignore whether "
+         "it is true, whether it answers any question, and what it is about. A single name or a short phrase counts as "
+         "fluent. Answer Yes or No.")
 
 
 @torch.no_grad()
