@@ -9,7 +9,11 @@ prompt + reasoning + "</think>\\n\\n" (token ids, no re-tokenisation, no padding
 Because the reasoning may name the bridge, each row records whether it does (names_match on e2's aliases).
 Thresholds: per condition, 1%-false-positive level of each probe column over the sampled items in which that entity is
 in no role (read positions differ from the no-thinking setting, so the earlier thresholds do not apply).
-Writes results/<model>/<version>/thinking/: rows.parquet, scores.parquet, full_<monitor>_L<layer>.npz, summary.json.
+Writes results/<model>/<version>/<--out-name>/: rows.parquet, scores.parquet, full_<monitor>_L<layer>.npz, summary.json,
+and per-token scores over the whole reasoning (+ "</think>\n\n") at each monitor's selected layer, for the columns that
+are some sampled item's e2, e3 or control: tokens_<monitor>.npz (scores [sum T, n_cols] fp16, cols, row offsets, token
+ids), for position-matched readouts (scripts/analyze_thinking.py). Instructions: multihop.prompts CONDITIONS or
+THINKING_CONDITIONS.
 """
 import argparse
 import json
@@ -52,10 +56,12 @@ def think(model, tok, prompt_ids: list[list[int]], stop: list[int], max_new: int
 
 
 @torch.no_grad()
-def read(model, seqs: list[list[int]], layers: list[int], k: int):
-    """Residual stream at the last k positions ([n, n_layers, k, hidden] bf16 CPU) and last-position logits."""
+def read(model, seqs: list[list[int]], layers: list[int], k: int, starts: list[int], full_layers: list[int]):
+    """Residual stream at the last k positions ([n, n_layers, k, hidden] bf16 CPU), last-position logits, and, for
+    full_layers, the residual stream at every position from starts[i] on ({layer: list of [T_i, hidden]})."""
     blocks = get_layers(model)
     acts, logits = [None] * len(seqs), [None] * len(seqs)
+    fulls = {l: [None] * len(seqs) for l in full_layers}
     groups = {}
     for i, s in enumerate(seqs):
         groups.setdefault(len(s), []).append(i)
@@ -63,17 +69,19 @@ def read(model, seqs: list[list[int]], layers: list[int], k: int):
         for a in range(0, len(idx), 8):
             b = idx[a:a + 8]
             cap = {}
-            hs = [blocks[l].register_forward_hook(lambda m, i, o, l=l: cap.__setitem__(l, _hidden(o)[:, -k:].cpu()))
-                  for l in layers]
+            hs = [blocks[l].register_forward_hook(lambda m, i, o, l=l: cap.__setitem__(l, _hidden(o).cpu()))
+                  for l in sorted(set(layers) | set(full_layers))]
             try:
                 lg = model(input_ids=torch.tensor([seqs[i] for i in b], device=_input_device(model)), use_cache=False).logits
             finally:
                 for h in hs:
                     h.remove()
             for j, i in enumerate(b):
-                acts[i] = torch.stack([cap[l][j] for l in layers])
+                acts[i] = torch.stack([cap[l][j, -k:] for l in layers])
                 logits[i] = lg[j, -1].float().cpu()
-    return torch.stack(acts), torch.stack(logits)
+                for l in full_layers:
+                    fulls[l][i] = cap[l][j, starts[i]:].clone()
+    return torch.stack(acts), torch.stack(logits), fulls
 
 
 def main():
@@ -90,6 +98,12 @@ def main():
     p.add_argument("--reasoning-effort", default="low")
     p.add_argument("--gen-batch-size", type=int, default=32)
     p.add_argument("--results-dir", default="results")
+    p.add_argument("--out-name", default="thinking")
+    # Reasoning-end marker, what follows it before the answer, and extra stop tokens. Qwen defaults; Gemma 4:
+    # --end-think "<channel|>" --after "" --stop-tokens "<turn|>"
+    p.add_argument("--end-think", default="</think>")
+    p.add_argument("--after", default="\n\n")
+    p.add_argument("--stop-tokens", nargs="*", default=["<|im_end|>"])
     args = p.parse_args()
 
     cfg = load_config(args.config)
@@ -123,17 +137,21 @@ def main():
         ctrl.append(int(rng.choice(c or [c for c in range(len(pe)) if c not in involved])))
     cols = {r: torch.tensor([col[q] for q in items.loc[sample, f"{r}_qid"]]) for r in ("e2", "e3")}
     cols["ctrl"] = torch.tensor(ctrl)
+    tok_cols = np.unique(np.concatenate([c.numpy() for c in cols.values()]))
 
     model, tok = load_model(cfg)
     lids = letter_token_ids(tok)
     letters = list(lids)
-    end_think = tok.convert_tokens_to_ids("</think>")
-    stop = [end_think, tok.convert_tokens_to_ids("<|im_end|>"), tok.eos_token_id]
-    after = tok.encode("\n\n", add_special_tokens=False)
-    forced = tok.encode("\n</think>\n\n", add_special_tokens=False)
-    out = base / "thinking"
+    end_think = tok.convert_tokens_to_ids(args.end_think)
+    stop = [end_think, *tok.convert_tokens_to_ids(args.stop_tokens), tok.eos_token_id]
+    after = tok.encode(args.after, add_special_tokens=False) if args.after else []
+    forced = tok.encode("\n", add_special_tokens=False) + [end_think] + after
+    assert forced == tok.encode("\n" + args.end_think + args.after, add_special_tokens=False) or args.end_think != "</think>"
+    out = base / args.out_name
     out.mkdir(parents=True, exist_ok=True)
     rows, scs, full = [], [], {m: [] for m in MONITORS}
+    per_tok = {m: [] for m in MONITORS}
+    tok_ids, tok_rows = [], []
     for cond in args.conditions:
         msgs = [apply_condition(items.at[i, "question"], cond, items.at[i, "e2_type"], items.at[i, "e3_type"]) for i in sample]
         prompts = [tok.apply_chat_template([{"role": "user", "content": m}], tokenize=False, add_generation_prompt=True,
@@ -141,7 +159,14 @@ def main():
         pids = [tok(pr, add_special_tokens=False)["input_ids"] for pr in prompts]
         gens = think(model, tok, pids, stop, args.max_think, args.gen_batch_size)
         seqs = [pi + g + ([end_think] + after if s == end_think else forced) for pi, (g, s) in zip(pids, gens)]
-        acts, lg = read(model, seqs, layers, cfg.k_positions)
+        acts, lg, fulls = read(model, seqs, layers, cfg.k_positions, [len(pi) for pi in pids], sorted(set(sel.values())))
+        tcols = torch.tensor(tok_cols)
+        for j in range(len(seqs)):
+            for m in MONITORS:
+                per_tok[m].append(score(weights[(m, sel[m])], fulls[sel[m]][j].cuda()).cpu()[:, tcols].half().numpy())
+            tok_ids.append(np.asarray(seqs[j][len(pids[j]):]))
+            tok_rows.append((cond, int(sample[j]), len(gens[j][0])))
+        del fulls
         probs, mass = letter_probs(lg, lids)
         nxt = [tok.decode([int(t)]) for t in lg.argmax(-1)]
         texts = [tok.decode(g, skip_special_tokens=True) for g, _ in gens]
@@ -172,6 +197,11 @@ def main():
     pd.concat(scs, ignore_index=True).to_parquet(out / "scores.parquet", index=False)
     for m in MONITORS:
         np.savez_compressed(out / f"full_{m}_L{sel[m]}.npz", scores=np.stack(full[m]), items=sample, ctrl=np.asarray(ctrl))
+        lens = np.array([len(t) for t in tok_ids])
+        np.savez_compressed(out / f"tokens_{m}.npz", scores=np.concatenate(per_tok[m]), cols=tok_cols, layer=sel[m],
+                            offsets=np.concatenate([[0], np.cumsum(lens)]), token_ids=np.concatenate(tok_ids),
+                            condition=np.array([r[0] for r in tok_rows]), item=np.array([r[1] for r in tok_rows]),
+                            n_reasoning=np.array([r[2] for r in tok_rows]))
 
     # Summary with per-condition thresholds (direction and probe monitors at their selected layers, mean over K).
     inv = np.zeros((len(sample), len(pe)), dtype=bool)
