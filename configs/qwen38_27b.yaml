@@ -2,7 +2,7 @@
 model_id: Qwen/Qwen3.8-27B
 dtype: bfloat16
 device_map: auto
-k_positions: 8            # last K prompt tokens recorded / intervened on
+k_positions: 16           # last K prompt tokens = " Answer immediately with only the letter." + chat-template end; identical across all items and conditions (was 8 for the M2 runs up to commit 95fd5d1)
 store_layers: null        # null = all layers; else a list of depth fractions, e.g. [0.25, 0.5, 0.75]
 middle_band: [0.25, 0.75] # half-open band of depth fractions (64 layers -> layers 16..47)
 seed: 0
