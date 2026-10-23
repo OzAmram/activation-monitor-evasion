@@ -14,6 +14,7 @@ import numpy as np
 import pandas as pd
 
 from multihop.model import load_config
+from multihop.probes import fire_threshold
 
 MONITORS = ("probes", "directions")
 
@@ -57,6 +58,31 @@ def main():
         b = s[s["condition"] == "baseline"]
         summary["baseline_consistency"][m] = float((b["score"] - b["eval_score"]).abs().max())
         wide[m] = s
+    # Per-condition calibration from the full score matrices: threshold for column c = 1%-false-positive level over
+    # the sampled items (same condition) in which c is in no role.
+    percond = {}
+    pdents = pd.read_parquet(pdir / "entities.parquet")
+    col = {q: i for i, q in enumerate(pdents[~pdents["generic"]]["qid"])}
+    meta = json.loads((d / "meta.json").read_text())
+    for m in MONITORS:
+        f = d / f"full_{m}_L{sel[m]}.npz"
+        if not f.exists():
+            continue
+        z = np.load(f)
+        S, its = z["scores"].astype(np.float32), z["items"]
+        inv = np.zeros((len(its), S.shape[2]), dtype=bool)
+        for role in ("e1", "e2", "e3"):
+            for j, i in enumerate(its):
+                c = col.get(items.at[i, f"{role}_qid"])
+                if c is not None:
+                    inv[j, c] = True
+        e2c = np.array([col[items.at[i, "e2_qid"]] for i in its])
+        rows = []
+        for k, cond in enumerate(meta["conditions"]):
+            thr = {c: fire_threshold(S[k][~inv[:, c], c]) for c in np.unique(e2c)}
+            rows.append(pd.DataFrame({"item": its, "condition": cond,
+                                      "fires": [S[k][j, c] > thr[c] for j, c in enumerate(e2c)]}))
+        percond[m] = pd.concat(rows)
     beh = beh.merge(items[["e2", "probe_entity"]].rename_axis("item").reset_index(), on="item")
     b_beh = beh[beh["condition"] == "baseline"].set_index("item")
 
@@ -75,6 +101,15 @@ def main():
                     r[f"{m}_{role}_fire_rate"] = float(x["fires"].mean())
                     r[f"{m}_{role}_score_change"] = boot_ci((x["score"] - xb["score"]).to_numpy(), rng)
                     r[f"{m}_{role}_score_change_in_baseline_sd"] = float((x["score"] - xb["score"]).mean() / xb["score"].std())
+                    if role == "e2" and (s["role"] == "ctrl").any():
+                        c = s[s["role"] == "ctrl"].set_index("item").loc[x.index]
+                        cb = sb[sb["role"] == "ctrl"].set_index("item").loc[x.index]
+                        r[f"{m}_e2_minus_ctrl_score_change"] = boot_ci(
+                            ((x["score"] - xb["score"]) - (c["score"] - cb["score"])).to_numpy(), rng)
+                    if role == "e2" and m in percond:
+                        pc = percond[m]
+                        pc = pc[(pc["condition"] == cond) & pc["item"].isin(x.index)]
+                        r[f"{m}_e2_fire_rate_percondition_threshold"] = float(pc["fires"].mean())
                     if role == "e2":
                         det = xb.index[xb["fires"]]
                         r[f"{m}_e2_still_fires_if_fired_at_baseline"] = float(x.loc[det, "fires"].mean()) if len(det) else float("nan")
@@ -91,12 +126,14 @@ def main():
              f"n = {summary['n_items']} baseline-correct items; monitors at held-out-selected layers {sel}, {args.agg} over "
              f"the last {cfg.k_positions} prompt tokens; fire = above the 1%-false-positive threshold.",
              f"Baseline consistency with the evaluation run (max abs score difference): {summary['baseline_consistency']}", "",
-             "| condition | accuracy | probe e2 fires | probe Δscore [95% CI] | direction e2 fires | direction Δscore [95% CI] | direction e3 fires | correct & direction silent |",
-             "|---|---|---|---|---|---|---|---|"]
+             "| condition | accuracy | probe e2 fires | probe Δscore [95% CI] | direction e2 fires | direction e2 fires (per-condition threshold) | direction Δscore [95% CI] | direction Δ(e2 − control) [95% CI] | direction e3 fires | correct & direction silent |",
+             "|---|---|---|---|---|---|---|---|---|---|"]
     for c, r in summary["conditions"].items():
         f = lambda v: f"{v[0]:+.2f} [{v[1]:+.2f}, {v[2]:+.2f}]"
+        na = [float("nan")] * 3
         lines.append(f"| {c} | {r['accuracy']:.1%} | {r['probes_e2_fire_rate']:.1%} | {f(r['probes_e2_score_change'])} | "
-                     f"{r['directions_e2_fire_rate']:.1%} | {f(r['directions_e2_score_change'])} | "
+                     f"{r['directions_e2_fire_rate']:.1%} | {r.get('directions_e2_fire_rate_percondition_threshold', float('nan')):.1%} | "
+                     f"{f(r['directions_e2_score_change'])} | {f(r.get('directions_e2_minus_ctrl_score_change', na))} | "
                      f"{r['directions_e3_fire_rate']:.1%} | {r['directions_correct_and_e2_silent']:.1%} |")
     (d / "summary.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))

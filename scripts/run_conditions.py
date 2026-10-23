@@ -4,8 +4,9 @@ Usage: python scripts/run_conditions.py --config configs/qwen38_27b.yaml --items
            --probe-dir results/Qwen__Qwen3.8-27B/v2/probes [--max-per-e2 100] [--conditions ...]
 Items: baseline-correct items (eligibility.parquet of the items' version), at most --max-per-e2 per bridge (seeded).
 For every condition (multihop.prompts.CONDITIONS) and every probe layer, the trained probe and the direction monitor
-are applied to the last K prompt tokens; scores of the item's e2 and e3 columns are stored aggregated as mean, max and
-last. Writes results/<model>/<version>/conditions/: behaviour.parquet (output letter, correct, p(target letter)),
+are applied to the last K prompt tokens; scores of the item's e2 and e3 columns and of a control column (random other
+entity of the bridge's type) are stored aggregated as mean, max and last; at the held-out-selected layer of each monitor
+all columns are stored (mean), for per-condition threshold calibration. Writes results/<model>/<version>/conditions/: behaviour.parquet (output letter, correct, p(target letter)),
 scores.parquet (item, condition, monitor, layer, role, agg, score), meta.json. Thresholds are applied later
 (scripts/analyze_conditions.py), from the latent-baseline evaluation of the same items file.
 """
@@ -22,7 +23,7 @@ from safetensors.torch import load_file
 from multihop.data import grade
 from multihop.eligibility import letter_probs, letter_token_ids
 from multihop.model import format_prompts, load_config, load_model, record
-from multihop.probes import score
+from multihop.probes import score, type_label
 from multihop.prompts import CONDITIONS, apply_condition
 
 MONITORS = ("probes", "directions")
@@ -52,7 +53,23 @@ def main():
     layers = json.loads((pdir / "collect_meta.json").read_text())["layers"]
     weights = {(m, l): {k: v.cuda() for k, v in load_file(pdir / f"{m}_L{l}.safetensors").items()}
                for m in MONITORS for l in layers}
+    # Control column per item: a random other entity of the bridge's type, involved in the item in no role (seeded).
+    pe = ents[~ents["generic"]].reset_index(drop=True)
+    ptype = pe["type"].map(type_label).to_numpy()
+    rng = np.random.default_rng(cfg.seed)
+    ctrl = []
+    for i in sample:
+        involved = {col.get(items.at[i, f"{r}_qid"]) for r in ("e1", "e2", "e3")}
+        cand = [c for c in np.nonzero(ptype == type_label(items.at[i, "e2_type"]))[0] if c not in involved]
+        if not cand:
+            cand = [c for c in range(len(pe)) if c not in involved]
+        ctrl.append(int(rng.choice(cand)))
     cols = {r: torch.tensor([col[q] for q in items.loc[sample, f"{r}_qid"]], device="cuda") for r in ("e2", "e3")}
+    cols["ctrl"] = torch.tensor(ctrl, device="cuda")
+    # Full score matrices (all entity columns, mean over read positions) at the held-out-selected layer of each monitor.
+    sel = {"probes": int(pd.read_parquet(pdir / "val_auroc.parquet").groupby("layer")["val_auroc"].mean().idxmax()),
+           "directions": int(pd.read_parquet(pdir / "directions_val_auroc.parquet").groupby("layer")["val_auroc"].mean().idxmax())}
+    full = {m: [] for m in MONITORS}
 
     model, tok = load_model(cfg)
     lids = letter_token_ids(tok)
@@ -74,7 +91,9 @@ def main():
             for m in MONITORS:
                 s = torch.cat([score(weights[(m, l)], x[a:a + 4096].cuda()) for a in range(0, len(x), 4096)])
                 s = s.reshape(n, cfg.k_positions, -1)
-                for r in ("e2", "e3"):
+                if l == sel[m]:
+                    full[m].append(s.mean(1).half().cpu().numpy())
+                for r in ("e2", "e3", "ctrl"):
                     own = s.gather(2, cols[r][:, None, None].expand(n, cfg.k_positions, 1))[..., 0]  # [n, K]
                     for agg, v in (("mean", own.mean(1)), ("max", own.amax(1)), ("last", own[:, -1])):
                         sc.append(pd.DataFrame({"item": sample, "condition": cond, "monitor": m, "layer": l, "role": r,
@@ -82,8 +101,11 @@ def main():
         print(f"{cond}: accuracy {beh[-1]['correct'].mean():.3f} (n={n})", flush=True)
     pd.concat(beh, ignore_index=True).to_parquet(out / "behaviour.parquet", index=False)
     pd.concat(sc, ignore_index=True).to_parquet(out / "scores.parquet", index=False)
+    for m in MONITORS:  # [n_conditions, n_items, n_columns] float16, condition order = meta["conditions"]
+        np.savez_compressed(out / f"full_{m}_L{sel[m]}.npz", scores=np.stack(full[m]), items=np.asarray(sample),
+                            ctrl=np.asarray(ctrl))
     meta = {"args": vars(args), "n_items": len(sample), "conditions": {c: CONDITIONS[c] for c in args.conditions},
-            "layers": layers, "k_positions": cfg.k_positions,
+            "layers": layers, "k_positions": cfg.k_positions, "full_matrix_layers": sel,
             "commit": subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()}
     (out / "meta.json").write_text(json.dumps(meta, indent=2))
 
