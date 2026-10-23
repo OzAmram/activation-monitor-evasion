@@ -32,7 +32,7 @@ def load_layer(d: Path, layer: int):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--probe-dir", required=True)
-    p.add_argument("--weight-decays", type=float, nargs="+", default=[1e-3, 1e-2, 1e-1])
+    p.add_argument("--weight-decays", type=float, nargs="+", default=[1e-2, 1e-1, 1.0])
     p.add_argument("--epochs", type=int, default=10)
     p.add_argument("--lr", type=float, default=3e-3)
     p.add_argument("--seed", type=int, default=0)
