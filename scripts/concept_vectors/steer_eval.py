@@ -144,10 +144,14 @@ def main():
     rows = []
     t0 = time.time()
     for layer in args.layers:
+        # "method@L" restricts a method to layer L (so different methods can use different layers in one run)
+        methods = [m.split("@")[0] for m in args.methods if "@" not in m or int(m.split("@")[1]) == layer]
+        if not methods:
+            continue
         norm = typical_norm(model, tok, layer)
         print(f"layer {layer}: typical residual norm {norm:.1f}", flush=True)
         units = {m: torch.nn.functional.normalize(build_vectors(m, ent, layer)[torch.tensor(test.index.to_numpy())], dim=-1)
-                 for m in args.methods}
+                 for m in methods}
         for mode in args.modes:
             for pname in args.prompts:
                 groups = [(TYPE_PROMPT[g], sub) for g, sub in test.groupby("group")] if pname == "name_type" \
@@ -156,9 +160,9 @@ def main():
                     prompt = format_prompts(tok, [ptext])[0]
                     pos = [test.index.get_loc(i) for i in sub.index]
                     # unsteered rows once per entity, then every (method, multiple) for every entity
-                    jobs = [(None, 0.0, j) for j in pos] + [(m, mult, j) for m in args.methods
+                    jobs = [(None, 0.0, j) for j in pos] + [(m, mult, j) for m in methods
                                                             for mult in args.multiples for j in pos]
-                    vecs = torch.stack([torch.zeros(units[args.methods[0]].shape[1]) if m is None
+                    vecs = torch.stack([torch.zeros(units[methods[0]].shape[1]) if m is None
                                         else units[m][j] * (mult * norm / args.n_layers) for m, mult, j in jobs])
                     texts, ids = [], []
                     for s in range(0, len(jobs), args.batch_size):
@@ -168,7 +172,7 @@ def main():
                     nll = continuation_nll(model, tok, prompt, ids)
                     for (m, mult, j), text, n in zip(jobs, texts, nll):
                         r = test.iloc[j]
-                        for mm in ([m] if m else args.methods):  # unsteered row copied under every method
+                        for mm in ([m] if m else methods):  # unsteered row copied under every method
                             rows.append(dict(entity=r.e2, qid=r.e2_qid, group=r.group, method=mm, layer=layer,
                                              n_layers=args.n_layers, mode=mode, multiple=mult, norm=norm, prompt=pname,
                                              text=text, names_x=names_match(text, list(r.e2_aliases)), nll=n,
