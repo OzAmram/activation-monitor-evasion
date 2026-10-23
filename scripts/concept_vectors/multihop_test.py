@@ -99,7 +99,7 @@ def main():
     ap.add_argument("--split", default="dev")
     ap.add_argument("--bands", nargs="+", default=["16-28", "28-40", "16-40", "8-48"],
                     help="inclusive layer ranges (multiples of 4), e.g. 16-28")
-    ap.add_argument("--coefs", type=float, nargs="+", default=[0.5, 1, 2], help="swap scale c (per layer)")
+    ap.add_argument("--coefs", type=float, nargs="*", default=[0.5, 1, 2], help="swap scale c (per layer)")
     ap.add_argument("--rot", type=float, nargs="+", default=[], help="rotation strengths k for rot_y / rot_z")
     ap.add_argument("--no-ablate", action="store_true")
     ap.add_argument("--last-k", type=int, default=0, help="ablate only at the last k prompt positions (0 = all)")
