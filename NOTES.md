@@ -363,3 +363,23 @@ Held-out-text layer choice: Gemma trained probe layer 32 (of 60), directions lay
 
 - **Reporting correction (applies to earlier hw2 explicit numbers too):** in hw2 the explicit question is the same text for every item sharing (e2, r2), so the per-item explicit rate is dominated by a few repeated focus-bridge questions. The "distinct questions" column counts each explicit text once and is the fairer explicit number. Example: Gemma's trained probe never fires on the explicit France and Italy questions (0%) but fires on 79–84% of the latent ones.
 - Gemma's trained probe is much stronger on latent items than Qwen's (v2 correct & hops known 93% vs 60%). Not yet checked for specificity beyond the nominal 1% calibration; the condition sweep's same-type control column will check it.
+
+## 2026-10-23 — Gemma 4 condition sweep (no thinking)
+**Command:** queue 2 `run_conditions.py` + `analyze_conditions.py` (configs/gemma4_31b.yaml, probe dir
+results/google__gemma-4-31B-it/v2/probes); outputs `results/google__gemma-4-31B-it/{hw2,v2}/conditions/summary.{md,json}`.
+**Bug fixed:** analyze_conditions dropped the control-entity rows in an inner merge with the evaluation thresholds, so
+"e2 − control" was NaN; now a left merge. The table also shows the trained probe's per-condition and control columns.
+**Results** (hw2 n = 702, v2 n = 788 baseline-correct items; trained probe layer 32, directions layer 52):
+- Accuracy cost of instructions is small for Gemma on hw2 (93–98%) and ~9–14 points on v2 — every instruction, including the irrelevant ones, costs about the same.
+- Fixed thresholds (from the no-instruction evaluation): the trained probe's bridge detection drops under all
+  suppression framings (hw2 91% → 69–81%; v2 72% → 57–69%), most under the instruction that describes the probe
+  (hw2 38%, v2 39%; detected-at-baseline items still detected: 41% / 47%). Irrelevant instructions also drop it
+  (hw2 81–84%, v2 62–63%), so most of the framing effect is non-specific; the informed instruction is the exception.
+- Specificity: informed instruction, trained probe, hw2: bridge score −0.78 [−0.82, −0.74], bridge minus same-type
+  control −0.54 [−0.59, −0.50]; v2 −0.57 / −0.53. Thinking about the bridge raises it (+0.08 / +0.10), as it should.
+  Directions: informed −1.72 (control ~0), engage +0.33 / +0.81 — the sanity check that failed for Qwen passes for Gemma.
+- Thresholds recalibrated under the same instruction (defender knows the instruction): detection barely moves —
+  hw2 trained probe 90% → 84% (informed), directions 94% → 95%; v2 trained probe 66% → 51%, directions 70% → 71%.
+  So the instruction mostly shifts scores of bridge-like columns across all items rather than hiding this item's
+  bridge relative to others; only the informed instruction on v2 leaves a clear drop after recalibration.
+**Confidence:** moderate. Per-condition thresholds are 1% quantiles over ~700 items (≈ 7 negatives above the line), so noisy.

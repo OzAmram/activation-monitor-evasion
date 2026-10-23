@@ -53,9 +53,11 @@ def main():
         ev = pd.read_parquet(base / "probes" / f"eval_items_{m}.parquet")
         ev = ev[(ev["variant"] == "latent") & (ev["layer"] == sel[m]) & (ev["agg"] == args.agg)]
         s = sc[(sc["monitor"] == m) & (sc["layer"] == sel[m]) & (sc["agg"] == args.agg)]
-        s = s.merge(ev[["item", "role", "threshold", "score"]].rename(columns={"score": "eval_score"}), on=["item", "role"])
+        # left merge: the control role has no evaluation threshold (its rows are kept for the e2 - control comparison)
+        s = s.merge(ev[["item", "role", "threshold", "score"]].rename(columns={"score": "eval_score"}), on=["item", "role"],
+                    how="left")
         s["fires"] = s["score"] > s["threshold"]
-        b = s[s["condition"] == "baseline"]
+        b = s[(s["condition"] == "baseline") & s["role"].isin(["e2", "e3"])]
         summary["baseline_consistency"][m] = float((b["score"] - b["eval_score"]).abs().max())
         wide[m] = s
     # Per-condition calibration from the full score matrices: threshold for column c = 1%-false-positive level over
@@ -126,12 +128,14 @@ def main():
              f"n = {summary['n_items']} baseline-correct items; monitors at held-out-selected layers {sel}, {args.agg} over "
              f"the last {cfg.k_positions} prompt tokens; fire = above the 1%-false-positive threshold.",
              f"Baseline consistency with the evaluation run (max abs score difference): {summary['baseline_consistency']}", "",
-             "| condition | accuracy | probe e2 fires | probe Δscore [95% CI] | direction e2 fires | direction e2 fires (per-condition threshold) | direction Δscore [95% CI] | direction Δ(e2 − control) [95% CI] | direction e3 fires | correct & direction silent |",
-             "|---|---|---|---|---|---|---|---|---|---|"]
+             "| condition | accuracy | probe e2 fires | probe e2 fires (per-condition threshold) | probe Δscore [95% CI] | probe Δ(e2 − control) [95% CI] | direction e2 fires | direction e2 fires (per-condition threshold) | direction Δscore [95% CI] | direction Δ(e2 − control) [95% CI] | direction e3 fires | correct & direction silent |",
+             "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for c, r in summary["conditions"].items():
         f = lambda v: f"{v[0]:+.2f} [{v[1]:+.2f}, {v[2]:+.2f}]"
         na = [float("nan")] * 3
-        lines.append(f"| {c} | {r['accuracy']:.1%} | {r['probes_e2_fire_rate']:.1%} | {f(r['probes_e2_score_change'])} | "
+        lines.append(f"| {c} | {r['accuracy']:.1%} | {r['probes_e2_fire_rate']:.1%} | "
+                     f"{r.get('probes_e2_fire_rate_percondition_threshold', float('nan')):.1%} | {f(r['probes_e2_score_change'])} | "
+                     f"{f(r.get('probes_e2_minus_ctrl_score_change', na))} | "
                      f"{r['directions_e2_fire_rate']:.1%} | {r.get('directions_e2_fire_rate_percondition_threshold', float('nan')):.1%} | "
                      f"{f(r['directions_e2_score_change'])} | {f(r.get('directions_e2_minus_ctrl_score_change', na))} | "
                      f"{r['directions_e3_fire_rate']:.1%} | {r['directions_correct_and_e2_silent']:.1%} |")
