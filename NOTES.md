@@ -544,3 +544,21 @@ Added after seeing the v2 numbers; on hw2 all baseline items name the bridge, so
 **Reading:** consistent with hw2 — when Gemma follows the instruction to keep the bridge out of its reasoning, its
 residual stream still carries it about as strongly. Possible small drop for the informed wording on reasoning_max
 (82% vs 92%), within the uncertainty.
+
+## 2026-10-24 — Thinking-mode association control (Gemma, hw2)
+**Goal:** the matching control for the main thinking result (silent reasoning is still detected): does the bridge
+monitor fire on reasoning that only handles e1, with no hop?
+**Command:** queue 7: `run_thinking.py --config configs/gemma4_31b.yaml --items data/three_hop_eval_hw2_e1cue.parquet
+--probe-dir results/google__gemma-4-31B-it/v2/probes --conditions baseline --out-name thinking2_e1cue --gen-batch-size 8
+--end-think "<channel|>" --after "" --stop-tokens "<turn|>"`, then `analyze_thinking.py ... --run-name thinking2_e1cue`.
+Output: `results/google__gemma-4-31B-it/hw2/thinking2_e1cue/` (its "accuracy" is graded against the e3 letter and is
+meaningless here).
+**Results:** reasoning is short (70 tokens on average vs ~400–560 in the hop runs) and names the bridge in 11/300 items
+(e.g. "Du hast … a song by Rammstein"). On the 289 silent items, bridge fires (reasoning_max): trained probe 24.9%,
+direction monitor 40.8% (reasoning_mean 17.6% / 39.4%). For comparison, the silenced items under suppress_written:
+98.2% / 95.9%.
+**Reading:** reasoning that handles e1 without doing the hop sets off the bridge monitor in 25–41% of items, well below
+the 96–98% on silenced hop reasoning. So most of the silent-reasoning detection comes from the hop, not the e1 association.
+**Caveats:** (1) the reasoning is much shorter here, and a max over fewer tokens is lower by construction, so this
+overstates the gap somewhat; (2) thresholds are calibrated per run, each on its own condition; (3) the pre_answer_max
+readout is undefined here (the e3 answer never appears), so only reasoning_max/mean are comparable.

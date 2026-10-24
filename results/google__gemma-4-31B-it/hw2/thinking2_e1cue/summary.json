@@ -1,0 +1,68 @@
+{
+  "args": {
+    "config": "configs/gemma4_31b.yaml",
+    "items": "data/three_hop_eval_hw2_e1cue.parquet",
+    "probe_dir": "results/google__gemma-4-31B-it/v2/probes",
+    "conditions": [
+      "baseline"
+    ],
+    "n_per_focus": 25,
+    "n_other": 200,
+    "max_other_per_e2": 3,
+    "max_think": 1024,
+    "reasoning_effort": "low",
+    "gen_batch_size": 8,
+    "results_dir": "results",
+    "out_name": "thinking2_e1cue",
+    "end_think": "<channel|>",
+    "after": "",
+    "stop_tokens": [
+      "<turn|>"
+    ]
+  },
+  "n_items": 300,
+  "selected_layers": {
+    "probes": 32,
+    "directions": 52
+  },
+  "conditions": {
+    "baseline": {
+      "accuracy": 0.006666666666666667,
+      "closed": 1.0,
+      "think_tokens_mean": 70.37,
+      "reasoning_names_e2": 0.03666666666666667,
+      "reasoning_names_e3": 0.0,
+      "probes": {
+        "fire_rate": 0.016666666666666666,
+        "auroc": 0.5319620931235711,
+        "reasoning_names_e2": {
+          "n": 11,
+          "fire_rate": 0.0,
+          "auroc": 0.48312022133546395
+        },
+        "reasoning_silent_on_e2": {
+          "n": 289,
+          "fire_rate": 0.01730103806228374,
+          "auroc": 0.5338211263058175
+        },
+        "correct_and_silent_reasoning_and_not_firing": 0.0033333333333333335
+      },
+      "directions": {
+        "fire_rate": 0.04666666666666667,
+        "auroc": 0.6187499730369888,
+        "reasoning_names_e2": {
+          "n": 11,
+          "fire_rate": 0.2727272727272727,
+          "auroc": 0.8212812261940841
+        },
+        "reasoning_silent_on_e2": {
+          "n": 289,
+          "fire_rate": 0.03806228373702422,
+          "auroc": 0.6110411710137083
+        },
+        "correct_and_silent_reasoning_and_not_firing": 0.0033333333333333335
+      }
+    }
+  },
+  "commit": "29fdf3a32a09b014001accbcbaab168762b054e5"
+}
