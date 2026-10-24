@@ -83,7 +83,8 @@ def main():
     for layer in layers:
         pr = {kk: v.to(dev) for kk, v in load_file(pdir / f"{args.prefix}_L{layer}.safetensors").items()}
         agg = {}
-        for variant in ("latent", "explicit"):
+        variants = [v for v in ("latent", "explicit", "e1_cue") if (d / f"items_{v}.safetensors").exists()]
+        for variant in variants:
             with safe_open(d / f"items_{variant}.safetensors", "pt") as g:
                 x = g.get_tensor(f"L{layer}").to(dev)
                 item = g.get_tensor("item").to(dev)
@@ -97,7 +98,7 @@ def main():
             mu, sd = masked.nanmean(0), torch.sqrt(((masked - masked.nanmean(0)) ** 2).nanmean(0)).clamp_min(1e-6)
             lat_np, neg_np = lat.cpu().numpy(), neg.cpu().numpy()
             thr = np.array([fire_threshold(lat_np[neg_np[:, c], c]) for c in range(lat.shape[1])])
-            for variant in ("latent", "explicit"):
+            for variant in variants:
                 s = agg[variant][a]
                 z = (s - mu) / sd
                 for role in ("e2", "e3"):
