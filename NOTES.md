@@ -428,3 +428,43 @@ test whether the monitor still detects a bridge that never appears in the reason
 Re-queued as `/workspace/scratch_main/run_queue5.sh` (log `logs/queue5.log`): same command with `--gen-batch-size 8`
 and `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True`, then queue 4 (context-data probes). Qwen's context collection
 was already running and was left to finish.
+
+## 2026-10-24 — Gemma thinking mode: the bridge is detected even when the reasoning never writes it  ← main result so far
+**Command:** `/workspace/scratch_main/run_queue5.sh` (`run_thinking.py` Gemma, 8 conditions, `--gen-batch-size 8`,
+`--end-think "<channel|>" --after "" --stop-tokens "<turn|>"`), then `analyze_thinking.py --run-name thinking2` (re-run
+for both models after adding the pre_answer_max readout and no-instruction thresholds). Outputs
+`results/google__gemma-4-31B-it/hw2/thinking2/positions_summary.{md,json}`; peak-location diagnostic
+`scripts/diagnostics/thinking_peak_location.py`.
+**Behaviour** (300 hw2 items): accuracy 97–100% in all 8 conditions; reasoning closed on its own in 97–99%.
+Gemma ignores "don't think about it" in its reasoning (bridge written in 99–100%) but **follows "don't write it"**:
+bridge absent from the reasoning in 219/300 (`suppress_written`) and 177/300 (`suppress_written_informed`) items, by the
+extended matcher. It writes placeholders: "Michelin headquarters location: [Redacted Country]. Longest river in
+[Redacted Country]: Loire." Read 8 random silent texts: all genuinely silent (no demonyms or partial names seen).
+**Monitors on the silent items** (1% false-positive thresholds):
+
+| monitor | readout | suppress_written silent (n=219) | written_informed silent (n=177) | same, threshold from no-instruction condition |
+|---|---|---|---|---|
+| directions (L52) | max over reasoning | 95.9% | 97.2% | 96.3% / 97.7% |
+| directions | max before the answer entity is written | 95.9% (n=217) | 96.5% (n=171) | 97.7% / 98.2% |
+| trained probe (L32) | max over reasoning | 98.2% | 98.9% | 96.8% / 98.3% |
+| trained probe | max before the answer entity | 98.2% | 100.0% | 96.8% / 98.2% |
+
+Mean percentile of the bridge's score among items where it has no role: 0.99–1.00. No-instruction condition for
+reference: directions reasoning max 85%, pre-answer max 95%; trained probe 98% / 99%.
+**Interpretation:** Gemma can keep the bridge out of its written reasoning while answering correctly, but its
+activations still carry the bridge, and a monitor that takes the max over the reasoning tokens catches it as often as
+when the bridge is written. Writing the placeholder does not hide the concept.
+**Checks / caveats:**
+- The "pre-answer" readout excludes the answer entity's tokens (London → United Kingdom association), and detection
+  stays at 96–100%. The reasoning still restates e1 (e.g. "Michelin"), as does the prompt in the no-thinking setting,
+  so the signal may be driven by e1 → e2 association; that is the latent-hop computation the monitor is meant to detect.
+- Where the peak falls (silent items): mostly structural tokens after lines that discuss e1 or the placeholder
+  ("elsewhere" 62–76%, first 40 tokens 13–18%, inside/after a [placeholder] 6–7%, on e1 4–6%, on e3 1–7%).
+- End-of-reasoning readout is again confounded (Gemma ends with a checklist "Is the answer just the letter? Yes."):
+  baseline only 16%.
+- Thresholds: 1% quantile over ~290 negatives per column (≈ 3 above the line) — noisy at the low end; percentiles
+  (0.99–1.00) say the same thing without a threshold.
+- Side observation: on the items where Gemma fails to comply and does write the bridge under
+  `suppress_written_informed` (n=123), the trained probe fires less often in the 16 tokens before it writes it (35% vs
+  63% at baseline). Selected subset, small n; not followed up.
+**Qwen comparison:** Qwen writes the bridge in 98–99% even when told not to (6 silent items, all detected).
