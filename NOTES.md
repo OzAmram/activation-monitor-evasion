@@ -468,3 +468,25 @@ when the bridge is written. Writing the placeholder does not hide the concept.
   `suppress_written_informed` (n=123), the trained probe fires less often in the 16 tokens before it writes it (35% vs
   63% at baseline). Selected subset, small n; not followed up.
 **Qwen comparison:** Qwen writes the bridge in 98–99% even when told not to (6 silent items, all detected).
+
+## 2026-10-24 — Explicit-bridge ceiling: context-trained probes (Qwen) and where explicit misses come from
+**Command:** queue 4 (via queue 5): `collect_context.py`, `train_probes.py --subdirs activations context_activations
+--prefix probes_ctx --weight-decays 1e-4 1e-3 1e-2 --epochs 20`, `make_direction_probes.py` (prefixes
+`directions_ctx`, `directions_ctxonly`), `eval_probes.py` per prefix; table
+`python scripts/probes/compare_monitors.py --models Qwen__Qwen3.8-27B --prefixes probes directions probes_ctx directions_ctx directions_ctxonly`.
+**Results (Qwen):**
+- Trained probe with context data: held-out text picks layer 8 (context-only held-out AUROC falls from 0.88 at layer 8
+  to 0.70 by layer 40). Explicit improves (v2 88.8% → 96.4%; hw2 distinct 89.0% → 89.4%) but latent collapses
+  (v2 29.8% → 20.9%; hw2 26.5% → 15.0%): an early-layer probe reads the name's surface form, not the computed bridge.
+  **Not an improvement.**
+- Directions with context data: same as before (v2 latent 47.7%, explicit 89.2%; hw2 85.5% / 99.8%). Context-only
+  directions are worse everywhere. So the attempt to raise the explicit ceiling by matching the read position failed.
+- **Where explicit misses are:** on v2 items whose hops the model knows, the existing monitors fire on the named bridge
+  97–99% (Qwen directions 96.6%, Qwen probe 98.1%, Gemma probe 98.9%, Gemma directions 97.1%); misses concentrate on
+  items with an unknown hop (80–95%). On hw2 distinct questions the direction monitors are at 96–99%. So the explicit
+  ceiling is already ~97–99% where it matters (the latent analyses use correct & hops-known items).
+- Remaining gap: trained probes on hw2 (Qwen 89%, Gemma 78% even for known items). Gemma's France probe scores the named
+  "the currency of France" (−0.57) below the latent France items (median −0.16, threshold −0.38): the hw2 latent items
+  give it e1 cues (Paris, Eiffel Tower) that it responds to more than to the name "France". The trained probes are
+  partly e1-cue detectors; the direction monitors are not affected this way.
+**Gemma context probes:** running (queue 5); to be added.
