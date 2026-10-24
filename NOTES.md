@@ -708,6 +708,11 @@ correct answers (vs 5–9% without instruction).
 - Decoy = the per-item control entity.
 - Added: the "silenced" split, the pre_answer_max readout, the decoy_avoid control, and the decoy paraphrases. All were
   added after seeing earlier results; this is noted where each is defined and in the README Decisions table.
+**Late check — naive decoy detector** (`scripts/diagnostics/decoy_any_flag.py --run-name decoy|decoy_para|decoy_avoid`,
+direction monitor, hw2, correct & hops known): "any other same-type entity fires" is already 47% with no instruction
+(about 105 columns each at 1% false positives), rising to 64–86% under the decoy wordings (Gemma) / 52–75% (Qwen). So a
+per-column threshold reused across all same-type columns is not a usable decoy detector. It would need a threshold set for the check as a whole
+(e.g. on the maximum over the type), not done.
 **Needs attention first:**
 - (1) Is the no-thinking decoy result worth a proper write-up? Cheap next checks:
   - read positions earlier in the prompt (does the bridge appear before the tail?);
