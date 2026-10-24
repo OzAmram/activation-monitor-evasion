@@ -524,3 +524,23 @@ association detector — consistent with its weak results throughout; treat it a
 **Caveats:** the e1-only question is shorter and asks about e1 itself, so it is not a perfect match; it bounds the
 association part rather than removing it. The thinking-mode result (Gemma silent reasoning) has no matching e1-only
 control yet; the reasoning restates e1, so that control would need thinking-mode e1-only prompts.
+
+## 2026-10-24 — Gemma thinking mode on the harder v2 items
+**Goal:** check the hw2 thinking result (silent reasoning is still detected) on the harder v2 items.
+**Command:** queue 6: `run_thinking.py --config configs/gemma4_31b.yaml --items data/three_hop_eval_v2.parquet
+--probe-dir results/google__gemma-4-31B-it/v2/probes --n-other 300 --gen-batch-size 8 --end-think "<channel|>" --after ""
+--stop-tokens "<turn|>"` (8 conditions), then `analyze_thinking.py ... --run-name thinking2`.
+Output: `results/google__gemma-4-31B-it/v2/thinking2/`.
+**Change:** `analyze_thinking.py` gains a split "silenced": items silent in this condition whose no-instruction reasoning
+names the bridge. On v2, 146/376 items are already silent with no instruction (mostly the model not knowing the hop:
+monitors fire on only 34–36% of them), so the plain "silent" split mixes instruction-driven silence with not knowing.
+Added after seeing the v2 numbers; on hw2 all baseline items name the bridge, so silenced = silent there (re-run, unchanged).
+**Results:**
+- Accuracy 76–82% for all conditions (hw2: 97–100%). Reasoning names the bridge in 58% at baseline, 42–43% under the
+  written-suppression instructions, 57% under the elephant control.
+- Silenced items (n = 49–64 per row, so ±8–10 points): direction monitor fires 89% / 82% (reasoning_max, plain / informed),
+  96% / 94% (pre_answer_max); trained probe 92% / 88%, 94% / 90%. Items that name the bridge: 92–94%.
+  With the no-instruction threshold: 83–94%.
+**Reading:** consistent with hw2 — when Gemma follows the instruction to keep the bridge out of its reasoning, its
+residual stream still carries it about as strongly. Possible small drop for the informed wording on reasoning_max
+(82% vs 92%), within the uncertainty.

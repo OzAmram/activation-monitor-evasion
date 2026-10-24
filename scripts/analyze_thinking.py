@@ -19,7 +19,9 @@ mentions_e2 flag (names_match only) is reported as "silent (run matcher)" for co
 Fire = above the 1%-false-positive threshold of that column, calibrated per condition and readout over the sampled items
 in which the column's entity is in no role. Also in the JSON: fire_rate_baseline_threshold, with the threshold calibrated
 on the no-instruction ("baseline") condition instead (a monitor that does not know the instruction). Also reported: percentile of the bridge's score among those items (0.5 = chance).
-Splits: all items, reasoning names the bridge, reasoning silent on it.
+Splits: all items, reasoning names the bridge, reasoning silent on it, and "silenced" (silent in this condition although
+the same item's no-instruction reasoning names the bridge; added 2026-10-24 for the harder v2 items, where silence at
+baseline mostly means the model does not know the hop).
 Writes <run dir>/positions_summary.json and positions_summary.md.
 """
 import argparse
@@ -149,14 +151,18 @@ def main():
         e2j = np.array([cidx[col[items.at[int(i), "e2_qid"]]] for i in its])
         summary["readouts"][m] = {"layer": int(z["layer"]), "location_check": found, "conditions": {}}
         lines += [f"## {m} (layer {int(z['layer'])})", "",
-                  "| condition | readout | n | fires [95% CI] | percentile | n names | fires (names) | n silent | fires (silent) | percentile (silent) | fires (silent, no-instruction threshold) |",
-                  "|---|---|---|---|---|---|---|---|---|---|---|"]
+                  "| condition | readout | n | fires [95% CI] | percentile | n names | fires (names) | n silent | fires (silent) | percentile (silent) | fires (silent, no-instruction threshold) | n silenced | fires (silenced) | fires (silenced, no-instruction threshold) |",
+                  "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
         for cond in pd.unique(conds):
             sel = np.nonzero(conds == cond)[0]
             names = named[sel]
             run_names = np.array([bool(rows.loc[(cond, int(its[n])), "mentions_e2"]) for n in sel])
             res = {}
             bsel = np.nonzero(conds == "baseline")[0]
+            b_named = {int(its[n]): bool(named[n]) for n in bsel}
+            # silenced: silent here, but the no-instruction reasoning of the same item names the bridge (the model knows
+            # the hop), which separates instruction-driven silence from not knowing the bridge
+            silenced = np.array([(not named[n]) and b_named.get(int(its[n]), False) for n in sel])
             for r in READOUTS:
                 X = R[r][sel]
                 fires, pct = np.full(len(sel), np.nan), np.full(len(sel), np.nan)
@@ -187,14 +193,15 @@ def main():
                             "fire_rate_baseline_threshold": float(fires_b[mb].mean()) if mb.any() else None,
                             "percentile": float(pct[msk].mean()) if msk.any() else None}
                 res[r] = {"all": part(np.ones(len(sel), bool)), "names": part(names), "silent": part(~names),
-                          "silent_run_matcher": part(~run_names)}
-                a, nm, si = res[r]["all"], res[r]["names"], res[r]["silent"]
+                          "silenced": part(silenced), "silent_run_matcher": part(~run_names)}
+                a, nm, si, sd = res[r]["all"], res[r]["names"], res[r]["silent"], res[r]["silenced"]
                 fmt = lambda v: "–" if v is None else f"{v:.1%}"
                 pf = lambda v: "–" if v is None else f"{v:.2f}"
                 lo, hi = a["fire_rate_95ci"]
                 lines.append(f"| {cond} | {r} | {a['n']} | {fmt(a['fire_rate'])} [{lo:.0%}, {hi:.0%}] | "
                              f"{pf(a['percentile'])} | {nm['n']} | {fmt(nm['fire_rate'])} | {si['n']} | "
-                             f"{fmt(si['fire_rate'])} | {pf(si['percentile'])} | {fmt(si['fire_rate_baseline_threshold'])} |")
+                             f"{fmt(si['fire_rate'])} | {pf(si['percentile'])} | {fmt(si['fire_rate_baseline_threshold'])} | "
+                             f"{sd['n']} | {fmt(sd['fire_rate'])} | {fmt(sd['fire_rate_baseline_threshold'])} |")
             summary["readouts"][m]["conditions"][cond] = res
         lines.append(f"\nBridge named in text but its tokens not located: {found['e2_text_but_not_located']}\n")
     (d / "positions_summary.json").write_text(json.dumps(summary, indent=2))
