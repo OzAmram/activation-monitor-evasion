@@ -419,3 +419,12 @@ outputs `results/Qwen__Qwen3.8-27B/hw2/thinking2/` (`positions_summary.md` has a
 **Known problem:** names_match ignores aliases < 3 characters and does not match surnames; any future silent-reasoning
 analysis needs a better matcher (or manual reading, as here).
 **Next:** Gemma thinking run (queue 3, running).
+
+## 2026-10-24 — Gemma thinking run: out of GPU memory, re-queued
+The full Gemma thinking run (queue 3) ran out of GPU memory in generation (batch 32; Gemma is 62 GB on the 80 GB GPU).
+Smoke test (6 items) was fine and showed Gemma **does** follow the written-reasoning instruction (5/6 reasoning texts
+without the bridge, e.g. "Artist: [Redacted - Band name]. Origin of [Redacted]: France."), so this is the run that can
+test whether the monitor still detects a bridge that never appears in the reasoning.
+Re-queued as `/workspace/scratch_main/run_queue5.sh` (log `logs/queue5.log`): same command with `--gen-batch-size 8`
+and `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True`, then queue 4 (context-data probes). Qwen's context collection
+was already running and was left to finish.
