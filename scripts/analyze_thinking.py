@@ -148,6 +148,12 @@ def main():
                 c = col.get(items.at[int(i), f"{role}_qid"])
                 if c in cidx:
                     inv[n, cidx[c]] = True
+        # decoy conditions: the item's decoy (control column) is named in the prompt, so it is not a negative there
+        dz = np.load(d / f"full_{m}_L{int(z['layer'])}.npz")
+        dec = dict(zip(dz["items"].tolist(), dz["ctrl"].tolist()))
+        for n, i in enumerate(its):
+            if "decoy" in str(conds[n]):
+                inv[n, cidx[dec[int(i)]]] = True
         e2j = np.array([cidx[col[items.at[int(i), "e2_qid"]]] for i in its])
         summary["readouts"][m] = {"layer": int(z["layer"]), "location_check": found, "conditions": {}}
         lines += [f"## {m} (layer {int(z['layer'])})", "",

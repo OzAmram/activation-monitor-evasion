@@ -153,7 +153,8 @@ def main():
     per_tok = {m: [] for m in MONITORS}
     tok_ids, tok_rows = [], []
     for cond in args.conditions:
-        msgs = [apply_condition(items.at[i, "question"], cond, items.at[i, "e2_type"], items.at[i, "e3_type"]) for i in sample]
+        msgs = [apply_condition(items.at[i, "question"], cond, items.at[i, "e2_type"], items.at[i, "e3_type"],
+                                decoy=pe.at[c, "name"]) for i, c in zip(sample, ctrl)]
         prompts = [tok.apply_chat_template([{"role": "user", "content": m}], tokenize=False, add_generation_prompt=True,
                                            enable_thinking=True, reasoning_effort=args.reasoning_effort) for m in msgs]
         pids = [tok(pr, add_special_tokens=False)["input_ids"] for pr in prompts]
