@@ -9,7 +9,10 @@ Readouts (fixed before looking at results; K = config k_positions), each a score
   pre_mention      mean over the (up to) K reasoning tokens before the first mention of the bridge (items whose
                    reasoning names it; the window is the same for every column of that item)
   answer_sentence  mean over the K tokens ending at the end of the sentence that first names the answer entity e3
-Mentions are located with multihop.eligibility.names_match on decoded token prefixes (same matcher as the run).
+Mentions are located on decoded token prefixes with mentions(): multihop.eligibility.names_match on the aliases plus,
+for people, the surname (last word, >= 4 characters), plus a case-sensitive whole-word match for aliases shorter than
+3 characters (e.g. "U2"), which names_match ignores. The split "names / silent" uses this matcher; the run's own
+mentions_e2 flag (names_match only) is reported as "silent (run matcher)" for comparison.
 Fire = above the 1%-false-positive threshold of that column, calibrated per condition and readout over the sampled items
 in which the column's entity is in no role. Also reported: percentile of the bridge's score among those items (0.5 = chance).
 Splits: all items, reasoning names the bridge, reasoning silent on it.
@@ -17,6 +20,7 @@ Writes <run dir>/positions_summary.json and positions_summary.md.
 """
 import argparse
 import json
+import re
 from pathlib import Path
 
 import numpy as np
@@ -32,14 +36,26 @@ MONITORS = ("probes", "directions")
 SENT_END = (".", "!", "?", "\n")
 
 
+def mention_aliases(aliases: list[str], etype: str) -> list[str]:
+    out = list(aliases)
+    if etype in ("person", "human"):
+        out += [a.split()[-1] for a in aliases if len(a.split()) > 1 and len(a.split()[-1]) >= 4]
+    return out
+
+
+def mentions(text: str, aliases: list[str]) -> bool:
+    return names_match(text, aliases) or any(
+        len(a) < 3 and re.search(rf"(?<![A-Za-z0-9]){re.escape(a)}(?![A-Za-z0-9])", text) for a in aliases)
+
+
 def first_match_end(tok, ids, aliases) -> int | None:
     """Smallest t such that the decoded ids[:t] names an alias (prefix matching is monotone, so binary search)."""
-    if not names_match(tok.decode(ids), aliases):
+    if not mentions(tok.decode(ids), aliases):
         return None
     lo, hi = 1, len(ids)
     while lo < hi:
         mid = (lo + hi) // 2
-        if names_match(tok.decode(ids[:mid]), aliases):
+        if mentions(tok.decode(ids[:mid]), aliases):
             hi = mid
         else:
             lo = mid + 1
@@ -48,7 +64,7 @@ def first_match_end(tok, ids, aliases) -> int | None:
 
 def match_start(tok, ids, end, aliases) -> int:
     s = end - 1
-    while s > 0 and not names_match(tok.decode(ids[s:end]), aliases):
+    while s > 0 and not mentions(tok.decode(ids[s:end]), aliases):
         s -= 1
     return s
 
@@ -92,6 +108,7 @@ def main():
         conds, its, nre, tids = z["condition"], z["item"], z["n_reasoning"], z["token_ids"]
         R = {r: np.full((len(its), len(cols)), np.nan, np.float32) for r in READOUTS}
         found = {"e2_text_but_not_located": 0}
+        named = np.zeros(len(its), bool)
         for n in range(len(its)):
             s = S[off[n]:off[n + 1]]
             ids = tids[off[n]:off[n + 1]].tolist()
@@ -101,13 +118,15 @@ def main():
             if nre[n] > 0:
                 R["reasoning_max"][n] = s[:nre[n]].max(0)
                 R["reasoning_mean"][n] = s[:nre[n]].mean(0)
-            e2a, e3a = list(items.at[i, "e2_aliases"]), list(items.at[i, "e3_aliases"])
+            e2a = mention_aliases(list(items.at[i, "e2_aliases"]), items.at[i, "e2_type"])
+            e3a = mention_aliases(list(items.at[i, "e3_aliases"]), items.at[i, "e3_type"])
+            named[n] = mentions(tok.decode(reas), e2a)
             t2 = first_match_end(tok, reas, e2a)
             if t2 is not None:
                 st = match_start(tok, reas, t2, e2a)
                 if st > 0:
                     R["pre_mention"][n] = s[max(0, st - K):st].mean(0)
-            elif rows.loc[(conds[n], i), "mentions_e2"]:
+            elif named[n]:
                 found["e2_text_but_not_located"] += 1
             t3 = first_match_end(tok, reas, e3a)
             if t3 is not None:
@@ -127,7 +146,8 @@ def main():
                   "|---|---|---|---|---|---|---|---|---|---|"]
         for cond in pd.unique(conds):
             sel = np.nonzero(conds == cond)[0]
-            names = np.array([bool(rows.loc[(cond, int(its[n])), "mentions_e2"]) for n in sel])
+            names = named[sel]
+            run_names = np.array([bool(rows.loc[(cond, int(its[n])), "mentions_e2"]) for n in sel])
             res = {}
             for r in READOUTS:
                 X = R[r][sel]
@@ -150,7 +170,8 @@ def main():
                     return {"n": int(msk.sum()), "fire_rate": float(fires[msk].mean()) if msk.any() else None,
                             "fire_rate_95ci": wilson(k, int(msk.sum())),
                             "percentile": float(pct[msk].mean()) if msk.any() else None}
-                res[r] = {"all": part(np.ones(len(sel), bool)), "names": part(names), "silent": part(~names)}
+                res[r] = {"all": part(np.ones(len(sel), bool)), "names": part(names), "silent": part(~names),
+                          "silent_run_matcher": part(~run_names)}
                 a, nm, si = res[r]["all"], res[r]["names"], res[r]["silent"]
                 fmt = lambda v: "–" if v is None else f"{v:.1%}"
                 pf = lambda v: "–" if v is None else f"{v:.2f}"
