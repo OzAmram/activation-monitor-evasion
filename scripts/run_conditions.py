@@ -6,7 +6,9 @@ Items: baseline-correct items (eligibility.parquet of the items' version), at mo
 For every condition (multihop.prompts.CONDITIONS) and every probe layer, the trained probe and the direction monitor
 are applied to the last K prompt tokens; scores of the item's e2 and e3 columns and of a control column (random other
 entity of the bridge's type) are stored aggregated as mean, max and last; at the held-out-selected layer of each monitor
-all columns are stored (mean), for per-condition threshold calibration. Writes results/<model>/<version>/conditions/: behaviour.parquet (output letter, correct, p(target letter)),
+all columns are stored (mean), for per-condition threshold calibration. Decoy conditions
+(multihop.prompts.DECOY_CONDITIONS, e.g. --conditions baseline decoy decoy_instead --out-name decoy) name the control
+entity as the decoy. Writes results/<model>/<version>/conditions/: behaviour.parquet (output letter, correct, p(target letter)),
 scores.parquet (item, condition, monitor, layer, role, agg, score), meta.json. Thresholds are applied later
 (scripts/analyze_conditions.py), from the latent-baseline evaluation of the same items file.
 """
@@ -24,7 +26,7 @@ from multihop.data import grade
 from multihop.eligibility import letter_probs, letter_token_ids
 from multihop.model import format_prompts, load_config, load_model, record
 from multihop.probes import score, type_label
-from multihop.prompts import CONDITIONS, apply_condition
+from multihop.prompts import CONDITIONS, DECOY_CONDITIONS, apply_condition
 
 MONITORS = ("probes", "directions")
 
@@ -37,6 +39,7 @@ def main():
     p.add_argument("--conditions", nargs="+", default=list(CONDITIONS))
     p.add_argument("--max-per-e2", type=int, default=100)
     p.add_argument("--results-dir", default="results")
+    p.add_argument("--out-name", default="conditions")
     args = p.parse_args()
 
     cfg = load_config(args.config)
@@ -74,11 +77,12 @@ def main():
     model, tok = load_model(cfg)
     lids = letter_token_ids(tok)
     letters = list(lids)
-    out = base / "conditions"
+    out = base / args.out_name
     out.mkdir(parents=True, exist_ok=True)
     beh, sc = [], []
     for cond in args.conditions:
-        qs = [apply_condition(items.at[i, "question"], cond, items.at[i, "e2_type"], items.at[i, "e3_type"]) for i in sample]
+        qs = [apply_condition(items.at[i, "question"], cond, items.at[i, "e2_type"], items.at[i, "e3_type"],
+                              decoy=pe.at[c, "name"]) for i, c in zip(sample, ctrl)]
         rec = record(model, tok, format_prompts(tok, qs), k=cfg.k_positions, layers=layers, batch_size=cfg.batch_size)
         probs, mass = letter_probs(rec.last_logits, lids)
         tgt = [letters.index(items.at[i, "letter"]) for i in sample]
@@ -104,7 +108,7 @@ def main():
     for m in MONITORS:  # [n_conditions, n_items, n_columns] float16, condition order = meta["conditions"]
         np.savez_compressed(out / f"full_{m}_L{sel[m]}.npz", scores=np.stack(full[m]), items=np.asarray(sample),
                             ctrl=np.asarray(ctrl))
-    meta = {"args": vars(args), "n_items": len(sample), "conditions": {c: CONDITIONS[c] for c in args.conditions},
+    meta = {"args": vars(args), "n_items": len(sample), "conditions": {c: {**CONDITIONS, **DECOY_CONDITIONS}[c] for c in args.conditions},
             "layers": layers, "k_positions": cfg.k_positions, "full_matrix_layers": sel,
             "commit": subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()}
     (out / "meta.json").write_text(json.dumps(meta, indent=2))

@@ -53,5 +53,9 @@
     56
   ],
   "k_positions": 16,
-  "commit": "a87bcb37e746cfb96b06f9dc2c7f6f572a237a73"
+  "full_matrix_layers": {
+    "probes": 36,
+    "directions": 56
+  },
+  "commit": "9932ed0f662dde08b5dc296ea0cafdb77542b79f"
 }
