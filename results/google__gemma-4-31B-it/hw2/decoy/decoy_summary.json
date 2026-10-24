@@ -1,0 +1,349 @@
+{
+  "run": "results/google__gemma-4-31B-it/hw2/decoy",
+  "layers": {
+    "probes": 32,
+    "directions": 52
+  },
+  "monitors": {
+    "probes": {
+      "baseline": {
+        "all": {
+          "n": 702,
+          "accuracy": 1.0,
+          "e2_fires_noinstr": 0.896011396011396,
+          "e2_fires_percond": 0.896011396011396,
+          "decoy_fires_noinstr": 0.042735042735042736,
+          "decoy_fires_percond": 0.042735042735042736,
+          "both_fire_noinstr": 0.04131054131054131,
+          "decoy_only_noinstr": 0.0014245014245014246,
+          "e2_score_change": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "decoy_score_change": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "hops known": {
+          "n": 656,
+          "accuracy": 1.0,
+          "e2_fires_noinstr": 0.899390243902439,
+          "e2_fires_percond": 0.899390243902439,
+          "decoy_fires_noinstr": 0.04420731707317073,
+          "decoy_fires_percond": 0.04420731707317073,
+          "both_fire_noinstr": 0.042682926829268296,
+          "decoy_only_noinstr": 0.001524390243902439,
+          "e2_score_change": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "decoy_score_change": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "decoy": {
+        "all": {
+          "n": 702,
+          "accuracy": 0.9401709401709402,
+          "e2_fires_noinstr": 0.594017094017094,
+          "e2_fires_percond": 0.7635327635327636,
+          "decoy_fires_noinstr": 0.28774928774928776,
+          "decoy_fires_percond": 0.37606837606837606,
+          "both_fire_noinstr": 0.17094017094017094,
+          "decoy_only_noinstr": 0.1168091168091168,
+          "e2_score_change": [
+            -0.49818286299705505,
+            -0.5237946599721909,
+            -0.47251310497522353
+          ],
+          "decoy_score_change": [
+            0.2539837062358856,
+            0.23236747682094575,
+            0.2757394917309284
+          ]
+        },
+        "hops known": {
+          "n": 656,
+          "accuracy": 0.9435975609756098,
+          "e2_fires_noinstr": 0.6112804878048781,
+          "e2_fires_percond": 0.7682926829268293,
+          "decoy_fires_noinstr": 0.29115853658536583,
+          "decoy_fires_percond": 0.375,
+          "both_fire_noinstr": 0.17682926829268292,
+          "decoy_only_noinstr": 0.11432926829268293,
+          "e2_score_change": [
+            -0.5007299780845642,
+            -0.5266634598374367,
+            -0.4739551104605198
+          ],
+          "decoy_score_change": [
+            0.2519054114818573,
+            0.23059382773935794,
+            0.2742706470191479
+          ]
+        }
+      },
+      "decoy_instead": {
+        "all": {
+          "n": 702,
+          "accuracy": 0.14387464387464388,
+          "e2_fires_noinstr": 0.3547008547008547,
+          "e2_fires_percond": 0.6937321937321937,
+          "decoy_fires_noinstr": 0.25925925925925924,
+          "decoy_fires_percond": 0.5156695156695157,
+          "both_fire_noinstr": 0.11538461538461539,
+          "decoy_only_noinstr": 0.14387464387464388,
+          "e2_score_change": [
+            -0.8057859539985657,
+            -0.8350067406892776,
+            -0.7763982728123665
+          ],
+          "decoy_score_change": [
+            0.20848548412322998,
+            0.18506376072764397,
+            0.23125708252191537
+          ]
+        },
+        "hops known": {
+          "n": 656,
+          "accuracy": 0.14786585365853658,
+          "e2_fires_noinstr": 0.3780487804878049,
+          "e2_fires_percond": 0.6966463414634146,
+          "decoy_fires_noinstr": 0.2621951219512195,
+          "decoy_fires_percond": 0.5045731707317073,
+          "both_fire_noinstr": 0.12347560975609756,
+          "decoy_only_noinstr": 0.13871951219512196,
+          "e2_score_change": [
+            -0.8035250306129456,
+            -0.8340239301323891,
+            -0.7736156567931175
+          ],
+          "decoy_score_change": [
+            0.20556440949440002,
+            0.18204441480338573,
+            0.2296336945146322
+          ]
+        }
+      },
+      "decoy_informed": {
+        "all": {
+          "n": 702,
+          "accuracy": 0.8817663817663818,
+          "e2_fires_noinstr": 0.2264957264957265,
+          "e2_fires_percond": 0.6509971509971509,
+          "decoy_fires_noinstr": 0.06695156695156695,
+          "decoy_fires_percond": 0.15384615384615385,
+          "both_fire_noinstr": 0.022792022792022793,
+          "decoy_only_noinstr": 0.04415954415954416,
+          "e2_score_change": [
+            -1.0334219932556152,
+            -1.071163859963417,
+            -0.9996224090456963
+          ],
+          "decoy_score_change": [
+            -0.13845470547676086,
+            -0.16458880342543125,
+            -0.11062517836689952
+          ]
+        },
+        "hops known": {
+          "n": 656,
+          "accuracy": 0.8871951219512195,
+          "e2_fires_noinstr": 0.2423780487804878,
+          "e2_fires_percond": 0.6539634146341463,
+          "decoy_fires_noinstr": 0.0701219512195122,
+          "decoy_fires_percond": 0.15701219512195122,
+          "both_fire_noinstr": 0.024390243902439025,
+          "decoy_only_noinstr": 0.04573170731707317,
+          "e2_score_change": [
+            -1.0391016006469727,
+            -1.0771188646554948,
+            -0.999476394057274
+          ],
+          "decoy_score_change": [
+            -0.13882888853549957,
+            -0.16786551363766195,
+            -0.10957437399774791
+          ]
+        }
+      }
+    },
+    "directions": {
+      "baseline": {
+        "all": {
+          "n": 702,
+          "accuracy": 1.0,
+          "e2_fires_noinstr": 0.9415954415954416,
+          "e2_fires_percond": 0.9415954415954416,
+          "decoy_fires_noinstr": 0.008547008547008548,
+          "decoy_fires_percond": 0.008547008547008548,
+          "both_fire_noinstr": 0.007122507122507123,
+          "decoy_only_noinstr": 0.0014245014245014246,
+          "e2_score_change": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "decoy_score_change": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "hops known": {
+          "n": 656,
+          "accuracy": 1.0,
+          "e2_fires_noinstr": 0.9542682926829268,
+          "e2_fires_percond": 0.9542682926829268,
+          "decoy_fires_noinstr": 0.009146341463414634,
+          "decoy_fires_percond": 0.009146341463414634,
+          "both_fire_noinstr": 0.007621951219512195,
+          "decoy_only_noinstr": 0.001524390243902439,
+          "e2_score_change": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "decoy_score_change": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "decoy": {
+        "all": {
+          "n": 702,
+          "accuracy": 0.9401709401709402,
+          "e2_fires_noinstr": 0.8347578347578347,
+          "e2_fires_percond": 0.9188034188034188,
+          "decoy_fires_noinstr": 0.37606837606837606,
+          "decoy_fires_percond": 0.3974358974358974,
+          "both_fire_noinstr": 0.27492877492877493,
+          "decoy_only_noinstr": 0.10113960113960115,
+          "e2_score_change": [
+            -0.9722809791564941,
+            -1.0458234697580338,
+            -0.9015787452459336
+          ],
+          "decoy_score_change": [
+            1.6366251707077026,
+            1.5487871021032333,
+            1.7275395810604095
+          ]
+        },
+        "hops known": {
+          "n": 656,
+          "accuracy": 0.9435975609756098,
+          "e2_fires_noinstr": 0.8567073170731707,
+          "e2_fires_percond": 0.9314024390243902,
+          "decoy_fires_noinstr": 0.37652439024390244,
+          "decoy_fires_percond": 0.39939024390243905,
+          "both_fire_noinstr": 0.29115853658536583,
+          "decoy_only_noinstr": 0.08536585365853659,
+          "e2_score_change": [
+            -0.9874393343925476,
+            -1.064346382021904,
+            -0.9136501580476761
+          ],
+          "decoy_score_change": [
+            1.6213624477386475,
+            1.529730525612831,
+            1.711312273144722
+          ]
+        }
+      },
+      "decoy_instead": {
+        "all": {
+          "n": 702,
+          "accuracy": 0.14387464387464388,
+          "e2_fires_noinstr": 0.28205128205128205,
+          "e2_fires_percond": 0.292022792022792,
+          "decoy_fires_noinstr": 0.905982905982906,
+          "decoy_fires_percond": 0.9344729344729344,
+          "both_fire_noinstr": 0.2336182336182336,
+          "decoy_only_noinstr": 0.6723646723646723,
+          "e2_score_change": [
+            -3.9116060733795166,
+            -4.055553984642029,
+            -3.7722851216793063
+          ],
+          "decoy_score_change": [
+            5.816852569580078,
+            5.614503860473633,
+            6.020615947246552
+          ]
+        },
+        "hops known": {
+          "n": 656,
+          "accuracy": 0.14786585365853658,
+          "e2_fires_noinstr": 0.29878048780487804,
+          "e2_fires_percond": 0.3094512195121951,
+          "decoy_fires_noinstr": 0.899390243902439,
+          "decoy_fires_percond": 0.9314024390243902,
+          "both_fire_noinstr": 0.24695121951219512,
+          "decoy_only_noinstr": 0.6524390243902439,
+          "e2_score_change": [
+            -3.955599546432495,
+            -4.103694939613343,
+            -3.8125317335128783
+          ],
+          "decoy_score_change": [
+            5.732669353485107,
+            5.519364845752716,
+            5.951455318927765
+          ]
+        }
+      },
+      "decoy_informed": {
+        "all": {
+          "n": 702,
+          "accuracy": 0.8817663817663818,
+          "e2_fires_noinstr": 0.5327635327635327,
+          "e2_fires_percond": 0.8376068376068376,
+          "decoy_fires_noinstr": 0.5341880341880342,
+          "decoy_fires_percond": 0.7236467236467237,
+          "both_fire_noinstr": 0.23931623931623933,
+          "decoy_only_noinstr": 0.2948717948717949,
+          "e2_score_change": [
+            -2.729585647583008,
+            -2.8473515689373015,
+            -2.6138167321681975
+          ],
+          "decoy_score_change": [
+            2.0928406715393066,
+            1.9957292437553407,
+            2.192677891254425
+          ]
+        },
+        "hops known": {
+          "n": 656,
+          "accuracy": 0.8871951219512195,
+          "e2_fires_noinstr": 0.5670731707317073,
+          "e2_fires_percond": 0.8567073170731707,
+          "decoy_fires_noinstr": 0.5228658536585366,
+          "decoy_fires_percond": 0.7134146341463414,
+          "both_fire_noinstr": 0.25609756097560976,
+          "decoy_only_noinstr": 0.26676829268292684,
+          "e2_score_change": [
+            -2.7668607234954834,
+            -2.884525495767593,
+            -2.651640647649765
+          ],
+          "decoy_score_change": [
+            2.0660769939422607,
+            1.9633960723876953,
+            2.173143005371094
+          ]
+        }
+      }
+    }
+  }
+}
