@@ -630,3 +630,24 @@ Plausible mechanism (not tested): attention to the decoy displaces the bridge in
 hop still completes — compatible with the drop being concentrated in late layers.
 **Next steps:** decoy in thinking mode (Gemma); whether the answer is computed earlier in the prompt (read positions
 before the tail); a monitor that flags the decoy pattern (any same-type entity above threshold).
+
+## 2026-10-24 — Decoy in thinking mode (Gemma, hw2)
+**Command:** queue 10: `run_thinking.py --config configs/gemma4_31b.yaml --items data/three_hop_eval_hw2.parquet
+--probe-dir results/google__gemma-4-31B-it/v2/probes --conditions baseline decoy_informed decoy_written_informed
+decoy_avoid --out-name thinking2_decoy --gen-batch-size 8 --end-think "<channel|>" --after "" --stop-tokens "<turn|>"`,
+then `analyze_thinking.py ... --run-name thinking2_decoy` (decoy excluded from the negatives in decoy conditions; checked
+that the change leaves the thinking2 results identical). Output: `results/google__gemma-4-31B-it/hw2/thinking2_decoy/`.
+New wording `decoy_written_informed`: the written-suppression instruction with both monitors described, "…and think about {decoy} instead."
+Same 300 items and decoys as before (seeded); the baseline reproduces thinking2 exactly (98.3% / 85.0% reasoning_max).
+**Results:**
+- decoy_informed (no-thinking wording): accuracy 65%, only 48% of reasoning closes within 1,024 tokens (mean 720 tokens:
+  the model spends its reasoning on the decoy); reasoning names the bridge in 99.7%. Peak readouts unchanged: trained probe
+  97.7% (reasoning_max), 98.0% (pre_answer_max); directions 79.0% / 94.3% (baseline 85.0% / 95.0%). Only the mean over
+  reasoning drops (probe 92.7% → 39.7%, directions 93.3% → 54.0%), because decoy text dilutes it.
+- decoy_written_informed: accuracy 98%; reasoning names the bridge in 85% (vs 59% under suppress_written_informed
+  without a decoy), so the decoy makes the model leak the bridge more often. On the 43 silenced items: trained probe
+  97.7% / 100% (reasoning_max / pre_answer_max), directions 88.4% / 95.2%.
+- decoy_avoid: same as baseline (reasoning_max probe 98.7%, directions 87.3%).
+**Reading:** in thinking mode the decoy does not hide the bridge from a monitor that takes the peak over the reasoning:
+the hop shows up somewhere in the reasoning, and a max readout catches it. The no-thinking decoy effect (previous entry)
+is specific to reading a fixed 16-token window at the end of the prompt. Silenced n = 43 is small (±10 points).
