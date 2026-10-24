@@ -490,3 +490,15 @@ when the bridge is written. Writing the placeholder does not hide the concept.
   give it e1 cues (Paris, Eiffel Tower) that it responds to more than to the name "France". The trained probes are
   partly e1-cue detectors; the direction monitors are not affected this way.
 **Gemma context probes:** running (queue 5); to be added.
+
+## 2026-10-24 — Gemma context-trained probes
+Same commands as the Qwen entry above, Gemma probe dir. Bridge fire rates (latent all / latent correct & hops known /
+explicit all / explicit distinct):
+- v2: directions 51.9 / 95.0 / 83.4 / 79.3 → **directions_ctx 54.1 / 97.1 / 88.5 / 86.5**; directions_ctxonly 51.3 / 86.8 / 89.7 / 91.5;
+  probes 49.4 / 93.0 / 95.6 / 95.0 → probes_ctx (layer 8) 32.5 / 52.0 / 100 / 100.
+- hw2: directions 91.5 / 94.9 / 89.4 / 96.0 → **directions_ctx 94.5 / 97.2 / 94.3 / 96.9**; probes_ctx 41.6 / 47.1 / 91.1 / 97.4.
+**Reading:** as for Qwen, the context-trained logistic probe moves to an early layer and trades latent detection for
+explicit (not useful). For Gemma, directions built from response + context data are a small improvement on every
+column (v2 explicit +5 points on n = 3000; latent +2–3); for Qwen they were neutral (+0–2). **Decision:** keep
+`directions` as the primary monitor (fixed before these results; switching after seeing evaluation numbers would be
+selection on the test set) and report `directions_ctx` as a secondary monitor in future comparisons.
