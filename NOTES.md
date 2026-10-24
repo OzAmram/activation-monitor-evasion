@@ -383,3 +383,18 @@ results/google__gemma-4-31B-it/v2/probes); outputs `results/google__gemma-4-31B-
   So the instruction mostly shifts scores of bridge-like columns across all items rather than hiding this item's
   bridge relative to others; only the informed instruction on v2 leaves a clear drop after recalibration.
 **Confidence:** moderate. Per-condition thresholds are 1% quantiles over ~700 items (≈ 7 negatives above the line), so noisy.
+
+## 2026-10-24 — Qwen condition sweep re-run (control column, per-condition thresholds)
+**Command:** queue 2 last stage; outputs `results/Qwen__Qwen3.8-27B/{hw2,v2}/conditions/summary.{md,json}` (overwrote the
+2026-10-23 sweep outputs with an identical-sample re-run that adds the control column and full score matrices).
+**Results** (direction monitor, layer 56; "recal" = threshold recalibrated within the condition):
+- v2: no-instruction 61% fixed / 53% recal. Suppression framings 40–55% fixed, **48–52% recal**; informed 40% → 49%.
+  Bridge − control score change −0.7 to −1.8 (all CIs exclude 0): the bridge column falls more than a random same-type
+  column, but after recalibration within the condition detection barely moves — the drop is shared by other
+  bridge-like columns on other items.
+- hw2: no-instruction 91%; all conditions 85–93% fixed, 91–94% recal.
+- engage_e2 still lowers the direction score (−0.36 / −0.44): for Qwen the "think about it" control fails; Gemma passes it.
+- Trained probe (layer 36): bridge − control changes are small or positive (hw2 +0.04 to +0.17) — the instructions do not
+  lower it specifically; recal fire rates 33–51% vs 36–42% at baseline.
+**Bottom line across both models (no thinking):** instructions shift monitor scores, the informed one most, but a monitor
+calibrated on prompts with the same instruction detects the bridge about as often as without it.
