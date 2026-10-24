@@ -562,3 +562,8 @@ the 96–98% on silenced hop reasoning. So most of the silent-reasoning detectio
 **Caveats:** (1) the reasoning is much shorter here, and a max over fewer tokens is lower by construction, so this
 overstates the gap somewhat; (2) thresholds are calibrated per run, each on its own condition; (3) the pre_answer_max
 readout is undefined here (the e3 answer never appears), so only reasoning_max/mean are comparable.
+**Length check:** the mean over reasoning tokens is not inflated by length the way the max is. Silenced hw2 items
+(reasoning_mean): trained probe 92.2% / 74.6% (plain / informed wording), direction monitor 98.2% / 85.3%, vs 17.6% /
+39.4% in this control. The gap holds. A new detail: the informed wording lowers the *mean* on silenced items
+(probe 92% → 75%, directions 98% → 85%) while the max stays at 97–99%, so the bridge signal is more spread out or
+weaker on most tokens but still peaks somewhere.
