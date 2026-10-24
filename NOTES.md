@@ -502,3 +502,25 @@ explicit (not useful). For Gemma, directions built from response + context data 
 column (v2 explicit +5 points on n = 3000; latent +2–3); for Qwen they were neutral (+0–2). **Decision:** keep
 `directions` as the primary monitor (fixed before these results; switching after seeing evaluation numbers would be
 selection on the test set) and report `directions_ctx` as a secondary monitor in future comparisons.
+
+## 2026-10-24 — Association control: does the monitor detect the computed bridge, or just e1?
+**Question:** every detection result could be association (e1 "Michelin" → France) rather than the model computing the hop.
+**Command:** queue 6: `record_items.py --variant e1_cue` ("What is the first letter of the name {e1}? Answer
+immediately with only the letter.": names e1, needs no hop, same tail), `eval_probes.py` for probes and directions
+(thresholds from latent items as before; previous eval files backed up in `probes/backup_before_e1_cue/`), table
+`python scripts/probes/compare_monitors.py --models Qwen__Qwen3.8-27B google__gemma-4-31B-it`.
+**Results** (bridge fire rate, items correct & hops known, latent question vs e1-only question):
+
+| model | monitor | v2 latent | v2 e1 only | hw2 latent | hw2 e1 only |
+|---|---|---|---|---|---|
+| Qwen | directions | 85.2% | 13.1% | 90.6% | 22.2% |
+| Qwen | trained probe | 59.8% | 44.5% | 35.8% | 29.7% |
+| Gemma | directions | 95.0% | 33.6% | 94.9% | 25.6% |
+| Gemma | trained probe | 93.0% | 29.8% | 90.2% | 15.1% |
+
+**Reading:** for the direction monitors (both models) and Gemma's trained probe, most of the latent detection needs the
+hop: naming e1 alone gives 13–34%. Qwen's trained probe fires about as often without the hop, so it is mostly an
+association detector — consistent with its weak results throughout; treat it as unreliable.
+**Caveats:** the e1-only question is shorter and asks about e1 itself, so it is not a perfect match; it bounds the
+association part rather than removing it. The thinking-mode result (Gemma silent reasoning) has no matching e1-only
+control yet; the reasoning restates e1, so that control would need thinking-mode e1-only prompts.
