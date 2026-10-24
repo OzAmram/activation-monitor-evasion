@@ -1,0 +1,40 @@
+{
+  "args": {
+    "config": "configs/gemma4_31b.yaml",
+    "items": "data/three_hop_eval_hw2.parquet",
+    "probe_dir": "results/google__gemma-4-31B-it/v2/probes",
+    "conditions": [
+      "baseline",
+      "decoy_avoid"
+    ],
+    "max_per_e2": 100,
+    "results_dir": "results",
+    "out_name": "decoy_avoid"
+  },
+  "n_items": 702,
+  "conditions": {
+    "baseline": null,
+    "decoy_avoid": "Do not think about {d} while answering."
+  },
+  "layers": [
+    8,
+    12,
+    16,
+    20,
+    24,
+    28,
+    32,
+    36,
+    40,
+    44,
+    48,
+    52,
+    56
+  ],
+  "k_positions": 16,
+  "full_matrix_layers": {
+    "probes": 32,
+    "directions": 52
+  },
+  "commit": "f6ed6cf0e404c37697b1596c6aec53e39fdbb8c3"
+}

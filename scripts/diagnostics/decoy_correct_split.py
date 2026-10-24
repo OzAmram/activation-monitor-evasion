@@ -13,13 +13,14 @@ from multihop.probes import fire_threshold
 ap = argparse.ArgumentParser()
 ap.add_argument("--model-dir", required=True)
 ap.add_argument("--probe-dir", required=True)
+ap.add_argument("--run-name", default="decoy")
 args = ap.parse_args()
 pe = pd.read_parquet(Path(args.probe_dir) / "entities.parquet")
 pe = pe[~pe["generic"]].reset_index(drop=True)
 col = {q: i for i, q in enumerate(pe["qid"])}
 for v in ("hw2", "v2"):
     items = pd.read_parquet(f"data/three_hop_eval_{v}.parquet").reset_index(drop=True)
-    d = Path(args.model_dir) / v / "decoy"
+    d = Path(args.model_dir) / v / args.run_name
     meta = json.loads((d / "meta.json").read_text())
     conds = list(meta["conditions"])
     beh = pd.read_parquet(d / "behaviour.parquet").set_index(["condition", "item"])
