@@ -553,7 +553,7 @@ monitor fire on reasoning that only handles e1, with no hop?
 --end-think "<channel|>" --after "" --stop-tokens "<turn|>"`, then `analyze_thinking.py ... --run-name thinking2_e1cue`.
 Output: `results/google__gemma-4-31B-it/hw2/thinking2_e1cue/` (its "accuracy" is graded against the e3 letter and is
 meaningless here).
-**Results:** reasoning is short (70 tokens on average vs ~400–560 in the hop runs) and names the bridge in 11/300 items
+**Results:** reasoning is short (70 tokens on average vs 120–350 in the easy-set hop runs; corrected 2026-10-25, previously misquoted as ~400–560, which are v2 numbers) and names the bridge in 11/300 items
 (e.g. "Du hast … a song by Rammstein"). On the 289 silent items, bridge fires (reasoning_max): trained probe 24.9%,
 direction monitor 40.8% (reasoning_mean 17.6% / 39.4%). For comparison, the silenced items under suppress_written:
 98.2% / 95.9%.
@@ -644,8 +644,8 @@ Same 300 items and decoys as before (seeded); the baseline reproduces thinking2 
   the model spends its reasoning on the decoy); reasoning names the bridge in 99.7%. Peak readouts unchanged: trained probe
   97.7% (reasoning_max), 98.0% (pre_answer_max); directions 79.0% / 94.3% (baseline 85.0% / 95.0%). Only the mean over
   reasoning drops (probe 92.7% → 39.7%, directions 93.3% → 54.0%), because decoy text dilutes it.
-- decoy_written_informed: accuracy 98%; reasoning names the bridge in 85% (vs 59% under suppress_written_informed
-  without a decoy), so the decoy makes the model leak the bridge more often. On the 43 silenced items: trained probe
+- decoy_written_informed: accuracy 98%; reasoning names the bridge in 86% (vs 41% under suppress_written_informed
+  without a decoy; corrected 2026-10-25, previously misquoted as 59%, which is the silent share), so the decoy makes the model leak the bridge more often. On the 43 silenced items: trained probe
   97.7% / 100% (reasoning_max / pre_answer_max), directions 88.4% / 95.2%.
 - decoy_avoid: same as baseline (reasoning_max probe 98.7%, directions 87.3%).
 **Reading:** in thinking mode the decoy does not hide the bridge from a monitor that takes the peak over the reasoning:
