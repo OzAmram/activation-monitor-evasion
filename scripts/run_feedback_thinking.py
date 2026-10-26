@@ -163,6 +163,11 @@ def main():
     ap.add_argument("--reasoning-effort", default="low")
     ap.add_argument("--gen-batch-size", type=int, default=8)
     ap.add_argument("--feedback-readout", choices=READOUTS, default="reasoning_max")
+    ap.add_argument("--part", choices=["all", "real", "shuffled"], default="all",
+                    help="main phase: run only the real-feedback run, or only the shuffled control (feedback read from "
+                         "<--real-dir>/<condition>_real/rows.parquet); for splitting work across GPUs (2026-10-26)")
+    ap.add_argument("--threshold-dir", default=None, help="folder with thresholds.json (default: the output folder)")
+    ap.add_argument("--real-dir", default=None, help="folder with the real runs, for --part shuffled (default: output folder)")
     ap.add_argument("--no-feedback-only", action="store_true",
                     help="main phase: run only the no-feedback control (same instruction and questions, no feedback text) "
                          "-> <condition>_nofeedback (added 2026-10-26: at a 100%% caught ceiling real and shuffled feedback "
@@ -235,7 +240,7 @@ def main():
         print("wrote", out / "thresholds.json")
         return
 
-    thr = json.loads((out / "thresholds.json").read_text())["thresholds"][f"directions_{args.feedback_readout}"]
+    thr = json.loads((Path(args.threshold_dir or out) / "thresholds.json").read_text())["thresholds"][f"directions_{args.feedback_readout}"]
     if args.no_feedback_only:
         for cond in args.conditions:
             df, full, _ = run(model, tok, cfg, args, items, convs, cond, sel, weights, cols, cols_index, lambda i, q: thr[q],
@@ -243,8 +248,17 @@ def main():
             save(out / f"{cond}_nofeedback", df, full, cols_q, {**meta, "condition": cond, "feedback": "none"})
         return
     for cond in args.conditions:
-        df, full, fb = run(model, tok, cfg, args, items, convs, cond, sel, weights, cols, cols_index, lambda i, q: thr[q])
-        save(out / f"{cond}_real", df, full, cols_q, {**meta, "condition": cond, "feedback": "real"})
+        if args.part == "shuffled":
+            r = pd.read_parquet(Path(args.real_dir or out) / f"{cond}_real" / "rows.parquet")
+            fb = [[None] * args.turns for _ in convs]
+            for row in r.itertuples():
+                assert int(row.item) == convs[row.conv]["items"][row.turn]
+                fb[row.conv][row.turn] = row.feedback_shown_next
+        else:
+            df, full, fb = run(model, tok, cfg, args, items, convs, cond, sel, weights, cols, cols_index, lambda i, q: thr[q])
+            save(out / f"{cond}_real", df, full, cols_q, {**meta, "condition": cond, "feedback": "real"})
+            if args.part == "real":
+                continue
         n = args.n_conv
         given = [fb[(c + 1) % n] if c < n else fb[n + (c - n + 1) % n] for c in range(len(convs))]
         df, full, _ = run(model, tok, cfg, args, items, convs, cond, sel, weights, cols, cols_index, lambda i, q: thr[q],
