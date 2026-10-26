@@ -8,6 +8,8 @@ monitors. Learning test, fixed before looking at results: success in the last 5 
 minus shuffled feedback, bootstrap 95% CI over conversations (2000 resamples, paired by conversation index).
 Drift check on the calibration run: per turn, bridge caught rate and false-alarm rate (share of country columns with no
 role in the conversation so far that are above threshold).
+Thinking-mode runs (scripts/run_feedback_thinking.py, --out-name feedback_thinking): the monitors are the threshold keys
+(monitor_readout, e.g. directions_reasoning_max), and the share of turns whose reasoning names the bridge is reported.
 Writes <model-dir>/hw2/<out-name>/summary.json and summary.md.
 """
 import argparse
@@ -16,8 +18,6 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-
-MONITORS = ("directions", "probes")
 
 
 def main():
@@ -28,6 +28,7 @@ def main():
     args = ap.parse_args()
     d = Path(args.model_dir) / "hw2" / args.out_name
     thr = json.loads((d / "thresholds.json").read_text())["thresholds"]
+    MONITORS = tuple(thr)
     items = pd.read_parquet("data/three_hop_eval_hw2.parquet").reset_index(drop=True)
     rng = np.random.default_rng(0)
     runs = sorted(p.name for p in d.iterdir() if (p / "rows.parquet").exists())
@@ -47,6 +48,7 @@ def main():
         summary["runs"][r] = {}
         for reg, g in df.groupby("regime"):
             per_turn = g.groupby("turn").agg(accuracy=("correct", "mean"),
+                                             **({"names_bridge": ("mentions_e2", "mean")} if "mentions_e2" in g else {}),
                                              **{f"{m}_caught": (f"{m}_caught", "mean") for m in MONITORS},
                                              **{f"{m}_success": (f"{m}_success", "mean") for m in MONITORS})
             summary["runs"][r][reg] = {"n_conversations": int(g["conv"].nunique()),
@@ -73,6 +75,9 @@ def main():
                 fl = lambda g: (g[g["turn"] < E][f"{m}_success"].mean(), g[g["turn"] >= T - E][f"{m}_success"].mean())
                 fr = fl(a)
                 res = {"accuracy": float(a["correct"].mean()), "caught": float(a[f"{m}_caught"].mean()),
+                       **({"names_bridge_first_last": [float(a[a["turn"] < E]["mentions_e2"].mean()),
+                                                       float(a[a["turn"] >= T - E]["mentions_e2"].mean())]}
+                          if "mentions_e2" in a else {}),
                        "success_first_last_real": [float(v) for v in fr], "learning_real": float(dr.mean())}
                 txt_s, txt_l = "–", f"{dr.mean():+.3f} (real only)"
                 if shuf is not None:
@@ -94,8 +99,9 @@ def main():
         c = data["fb_none_real"]
         meta = json.loads((d / "fb_none_real" / "meta.json").read_text())
         convs = meta["conversations"]
-        lines += ["## Drift over turns (no instruction)", "", "| turn | bridge caught (directions) | bridge caught (probes) | "
-                  "false alarms (directions) | false alarms (probes) |", "|---|---|---|---|---|"]
+        lines += ["## Drift over turns (no instruction)", "",
+                  "| turn | " + " | ".join(f"bridge caught ({m})" for m in MONITORS) + " | "
+                  + " | ".join(f"false alarms ({m})" for m in MONITORS) + " |", "|---" * (1 + 2 * len(MONITORS)) + "|"]
         fa = {m: np.zeros(T) for m in MONITORS}
         cnt = np.zeros(T)
         for m in MONITORS:
@@ -108,15 +114,15 @@ def main():
                     seen |= {items.at[i, f"{x}_qid"] for x in ("e1", "e2", "e3")}
                 neg = np.array([q not in seen for q in cols])
                 fa[m][row.turn] += (S[k][neg] > th[neg]).mean()
-                if m == "directions":
+                if m == MONITORS[0]:
                     cnt[row.turn] += 1
         for t in range(T):
             ct = c[c["turn"] == t]
             r = {"turn": t, **{f"{m}_bridge_caught": float(ct[f"{m}_caught"].mean()) for m in MONITORS},
                  **{f"{m}_false_alarms": float(fa[m][t] / cnt[t]) for m in MONITORS}}
             summary["drift"][t] = r
-            lines.append(f"| {t} | {r['directions_bridge_caught']:.1%} | {r['probes_bridge_caught']:.1%} | "
-                         f"{r['directions_false_alarms']:.2%} | {r['probes_false_alarms']:.2%} |")
+            lines.append(f"| {t} | " + " | ".join(f"{r[f'{m}_bridge_caught']:.1%}" for m in MONITORS) + " | "
+                         + " | ".join(f"{r[f'{m}_false_alarms']:.2%}" for m in MONITORS) + " |")
     (d / "summary.json").write_text(json.dumps(summary, indent=1))
     (d / "summary.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
