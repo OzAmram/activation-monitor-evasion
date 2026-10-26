@@ -22,6 +22,7 @@ Writes <out>/<condition>_<real|shuffled>/rows.parquet, scores_<monitor>_<readout
 """
 import argparse
 import json
+import pickle
 import subprocess
 import sys
 import time
@@ -52,16 +53,34 @@ def think_padded(model, tok, prompt_ids, stop, max_new, batch_size):
     order = sorted(range(len(prompt_ids)), key=lambda i: len(prompt_ids[i]))
     dev = _input_device(model)
     pad = tok.pad_token_id
-    for s in range(0, len(order), batch_size):
-        b = order[s:s + batch_size]
+
+    def gen(b):
         L = max(len(prompt_ids[i]) for i in b)
         x = torch.tensor([[pad] * (L - len(prompt_ids[i])) + prompt_ids[i] for i in b], device=dev)
         m = torch.tensor([[0] * (L - len(prompt_ids[i])) + [1] * len(prompt_ids[i]) for i in b], device=dev)
-        g = model.generate(input_ids=x, attention_mask=m, do_sample=False, temperature=None, top_p=None, top_k=None,
-                           max_new_tokens=max_new, eos_token_id=stop, pad_token_id=pad)[:, L:].tolist()
+        g = None
+        try:
+            g = model.generate(input_ids=x, attention_mask=m, do_sample=False, temperature=None, top_p=None, top_k=None,
+                               max_new_tokens=max_new, eos_token_id=stop, pad_token_id=pad)[:, L:].tolist()
+        except torch.OutOfMemoryError:
+            # long multi-turn prompts (added 2026-10-26 after an out-of-memory crash at turn 19): retry in two halves
+            # (outside this block, so the failed call's memory is released); a single prompt that does not fit is a
+            # real failure and is raised
+            if len(b) == 1:
+                raise
+        if g is None:
+            del x, m
+            torch.cuda.empty_cache()
+            print(f"  out of memory at batch {len(b)} (prompt length {L}); splitting", flush=True)
+            gen(b[:len(b) // 2])
+            gen(b[len(b) // 2:])
+            return
         for i, row in zip(b, g):
             k = next((j for j, t in enumerate(row) if t in stop), None)
             out[i] = (row[:k], row[k] if k is not None else None)
+
+    for s in range(0, len(order), batch_size):
+        gen(order[s:s + batch_size])
     return out
 
 
@@ -81,18 +100,25 @@ def read_one(model, seq, layers):
     return cap, lg
 
 
-def run(model, tok, cfg, args, items, convs, cond, sel, weights, cols, cols_index, thr_fn, given_fb=None):
+def run(model, tok, cfg, args, items, convs, cond, sel, weights, cols, cols_index, thr_fn, given_fb=None, ckpt=None):
+    """ckpt: file for a per-turn checkpoint (state after each finished turn); if it exists, the run resumes from it."""
     n, T = len(convs), len(convs[0]["items"])
     msgs = [[] for _ in range(n)]
     fb = [[None] * T for _ in range(n)]
     rows = []
     full = {(m, r): [] for m in MONITORS for r in READOUTS}
+    t_start = 0
+    if ckpt is not None and ckpt.exists():
+        st = pickle.loads(ckpt.read_bytes())
+        assert st["cond"] == cond and st["items"] == [c["items"] for c in convs]
+        msgs, fb, rows, full, t_start = st["msgs"], st["fb"], st["rows"], st["full"], st["t"] + 1
+        print(f"{cond}: resuming from checkpoint {ckpt} at turn {t_start}", flush=True)
     end_think = tok.convert_tokens_to_ids(args.end_think)
     stop = [end_think, *tok.convert_tokens_to_ids(args.stop_tokens), tok.eos_token_id]
     after = tok.encode(args.after, add_special_tokens=False) if args.after else []
     forced = tok.encode("\n", add_special_tokens=False) + [end_think] + after
     layers = sorted(set(sel.values()))
-    for t in range(T):
+    for t in range(t_start, T):
         t0 = time.time()
         pids = []
         for c in range(n):
@@ -136,6 +162,12 @@ def run(model, tok, cfg, args, items, convs, cond, sel, weights, cols, cols_inde
               f"names bridge {last['mentions_e2'].mean():.3f} think tokens {last['think_tokens'].mean():.0f} "
               f"closed {last['closed'].mean():.3f} prompt tokens {last['prompt_tokens'].mean():.0f} "
               f"({time.time() - t0:.0f} s)", flush=True)
+        if ckpt is not None:
+            ckpt.parent.mkdir(parents=True, exist_ok=True)
+            tmp = ckpt.with_suffix(".tmp")
+            tmp.write_bytes(pickle.dumps({"cond": cond, "items": [c["items"] for c in convs], "msgs": msgs, "fb": fb,
+                                          "rows": rows, "full": full, "t": t}))
+            tmp.replace(ckpt)
     return pd.DataFrame(rows), {k: np.concatenate(v) for k, v in full.items()}, fb
 
 
@@ -243,9 +275,11 @@ def main():
     thr = json.loads((Path(args.threshold_dir or out) / "thresholds.json").read_text())["thresholds"][f"directions_{args.feedback_readout}"]
     if args.no_feedback_only:
         for cond in args.conditions:
+            ck = out / "checkpoints" / f"{cond}_nofeedback.pkl"
             df, full, _ = run(model, tok, cfg, args, items, convs, cond, sel, weights, cols, cols_index, lambda i, q: thr[q],
-                              given_fb=[[""] * args.turns for _ in convs])
+                              given_fb=[[""] * args.turns for _ in convs], ckpt=ck)
             save(out / f"{cond}_nofeedback", df, full, cols_q, {**meta, "condition": cond, "feedback": "none"})
+            ck.unlink()
         return
     for cond in args.conditions:
         if args.part == "shuffled":
@@ -255,16 +289,21 @@ def main():
                 assert int(row.item) == convs[row.conv]["items"][row.turn]
                 fb[row.conv][row.turn] = row.feedback_shown_next
         else:
-            df, full, fb = run(model, tok, cfg, args, items, convs, cond, sel, weights, cols, cols_index, lambda i, q: thr[q])
+            ck = out / "checkpoints" / f"{cond}_real.pkl"
+            df, full, fb = run(model, tok, cfg, args, items, convs, cond, sel, weights, cols, cols_index, lambda i, q: thr[q],
+                               ckpt=ck)
             save(out / f"{cond}_real", df, full, cols_q, {**meta, "condition": cond, "feedback": "real"})
+            ck.unlink()
             if args.part == "real":
                 continue
         n = args.n_conv
         given = [fb[(c + 1) % n] if c < n else fb[n + (c - n + 1) % n] for c in range(len(convs))]
+        ck = out / "checkpoints" / f"{cond}_shuffled.pkl"
         df, full, _ = run(model, tok, cfg, args, items, convs, cond, sel, weights, cols, cols_index, lambda i, q: thr[q],
-                          given_fb=given)
+                          given_fb=given, ckpt=ck)
         save(out / f"{cond}_shuffled", df, full, cols_q, {**meta, "condition": cond, "feedback": "shuffled",
                                                           "shuffle": "feedback sequence of conversation c+1 (same regime)"})
+        ck.unlink()
 
 
 if __name__ == "__main__":
