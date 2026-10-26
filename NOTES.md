@@ -780,3 +780,45 @@ per-column threshold reused across all same-type columns is not a usable decoy d
 **Next steps:**
 - Gemma thinking-mode feedback run, about 4–8 h.
 - Optionally, a multi-turn-trained monitor for the same-bridge regime.
+
+## 2026-10-26 — Thinking-mode feedback experiment (Gemma 4 31B): setup, smoke test, launch
+
+**Goal (user request):** the in-context feedback experiment of 2026-10-25, with thinking mode on, Gemma only.
+
+**What was done:**
+- New script `scripts/run_feedback_thinking.py` (commits 720ce2a, d649617).
+  - Same conversations, feedback text and shuffled control as `run_feedback.py`.
+  - The model reasons before each answer, greedy, up to 1024 tokens.
+  - Generation uses left-padded batches. Checked against one-at-a-time generation on 8 prompts: 7 identical, 1 diverges at token 25 (bf16 batch noise).
+  - Activations are read without padding, one sequence at a time.
+- Readouts, both monitors:
+  - `end`: mean over the last 16 tokens after the reasoning.
+  - `reasoning_max`: peak over the reasoning tokens.
+- New condition `fb_written_informed_learn`: the thinking-mode "don't name, write or think about it" wording with the monitors described, plus the use-the-feedback sentence. It runs next to `fb_informed_learn`.
+- Smoke run (`--n-conv 16 --turns 4`, written_informed_learn only; output `hw2/feedback_thinking_smoke`). The pipeline works:
+  - no missing thresholds;
+  - the shuffled feedback equals the next conversation's real feedback.
+- Full run: `/workspace/scratch_main/queue13.sh` → `logs/queue13.log`. Then the no-feedback control: `queue14.sh` → `logs/queue14.log`. Output in `results/google__gemma-4-31B-it/hw2/feedback_thinking/`.
+
+**Decisions made on the user's behalf (logged in README):**
+1. **Feedback readout = `reasoning_max`, not the read after the reasoning.**
+   - In the single-question thinking run (thinking2, hw2, no instruction), the after-reasoning read caught the bridge in 15.7% of items; reasoning_max caught 85%.
+   - Feedback from the end read would almost always say "not detected".
+   - Calibration feedback uses the thinking2 no-instruction reasoning_max thresholds.
+2. **The history keeps only the answer letters.** Gemma's chat template drops earlier reasoning from the context, so the model doesn't see what it wrote before.
+3. **Scale cut to 24 conversations per regime (from 48), generation batch 16.**
+   - In the smoke run, instructed turns took 400–535 s per 32 conversations: about 650 reasoning tokens, and 10–28% of turns hit the cap.
+   - 48 per regime would have taken over 30 h. Expected now: about 8–10 h, plus about 4 h for the control.
+4. **Added after seeing the smoke run:**
+   - Under the written wording, reasoning_max caught 100% of bridges, so success is stuck at 0.
+   - With feedback always "detected", real and shuffled feedback are the same text and the control is uninformative. In the different-bridge regime the two runs were identical.
+   - So I added secondary measures (continuous bridge score; share of turns whose reasoning names the bridge) and a no-feedback control: same instruction and questions, no feedback text.
+   - These are labeled secondary in `analyze_feedback.py`.
+
+**Smoke observation (n=16 conversations per regime, 4 turns; not a result):** the share of turns whose reasoning names the bridge fell from 59–63% in turns 0–1 to 16–47% in turns 2–3. It fell equally with real and shuffled feedback.
+
+**Next steps:**
+- Analyse with `uv run python scripts/analyze_feedback.py --model-dir results/google__gemma-4-31B-it --out-name feedback_thinking`.
+
+**Not done:**
+- A stray partial download (12 GB) is in `~/.cache/huggingface/hub/blobs/86/`, created by a command run without HF_HOME set. Left for the user to delete.
