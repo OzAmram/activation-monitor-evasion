@@ -845,3 +845,34 @@ per-column threshold reused across all same-type columns is not a usable decoy d
 **Main GPU keeps:** `fb_informed_learn` real + shuffled, in `hw2/feedback_thinking/`. After that, `queue13` will repeat the written wording, and `queue14` the no-feedback controls. Those repeats are redundant, written to different folders, so there's no conflict. The root-owned queues can't be killed by the agent; asked the user.
 
 **Estimated cost:** about 4 pods × 5–6 h ≈ $35–45.
+
+## 2026-10-26 (21:15 UTC) — Out-of-memory crash, fixes, new run layout
+
+**What failed:** pod vnde3i7wdluodj (`fb_written_informed_learn` no-feedback control) crashed with an out-of-memory error at turn 19 of 20, during generation (`logs/pod_w_nofb_oom.log`).
+- The prompt reaches about 2250 tokens by turn 18, and batches of 8 no longer fit in 80 GB.
+- The script saved only at the end, so the whole run was lost.
+- The other runs were at 70–76 GB and would have hit the same limit.
+
+**Fixes** (commit 5252402, `scripts/run_feedback_thinking.py`):
+1. A generation batch that runs out of memory is retried in two halves, recursively. A single prompt that doesn't fit is still an error. Tested with a fake model: a batch of 4 split into 2+2, outputs in the right order, and a single-prompt failure raised.
+2. Per-turn checkpoint `<out>/checkpoints/<run>.pkl`, resumed automatically and deleted after the final save. Tested on a GPU (`/workspace/scratch_main/cktest.sh`, `logs/cktest.log`, 2 conversations per regime, 3 turns): a run killed after turn 0 and resumed gives the same 12 rows as an uninterrupted run (identical reasoning text, score difference 0.0). Test output folders `hw2/cktest_a`, `hw2/cktest_b` are disposable.
+
+**Runs restarted:**
+- The root-owned main-GPU run (`fb_informed_learn` real, at turn 14, 75.6 GB, old code) was killed by the user, along with `queue14.sh`.
+- The pod-1 run with old code (`w_real`, turn 7) was killed by the agent.
+
+**Current layout (fixed code unless noted):**
+
+| GPU | job | log | output |
+|---|---|---|---|
+| main GPU | `fb_informed_learn` real then shuffled | `logs/main_i.log` | `hw2/feedback_thinking_i/` |
+| pod x9nu44i3hqsv6b | `fb_written_informed_learn` real | `logs/pod_w_real.log` | `hw2/feedback_thinking_w_real/` |
+| pod eerdnvgk9898yw | `fb_informed_learn` no feedback (OLD code; rerun as i_nofb2 if it fails) | `logs/pod_i_nofb.log` | `hw2/feedback_thinking_i_nofb/` |
+| pod 6d5hw1rw8g39xr | `fb_written_informed_learn` no feedback (rerun) | `logs/pod_w_nofb.log` | `hw2/feedback_thinking_w_nofb/` |
+| fresh pod, after w_real | `fb_written_informed_learn` shuffled | `logs/pod_w_shuf.log` | `hw2/feedback_thinking_w_shuf/` |
+
+- Watcher: `/workspace/scratch_main/pod_watch2.sh`, log `logs/pod_watch2.log`. The first watcher, `pod_watch.sh`, was stopped.
+- Every run uses the calibration in `hw2/feedback_thinking/thresholds.json` (calibration rows in `hw2/feedback_thinking/fb_none_real/`).
+- For analysis, the run folders need to be gathered into one folder (or analyze_feedback.py extended to read several).
+
+**Spend:** $11 by 21:00 UTC.
