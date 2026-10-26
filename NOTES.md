@@ -822,3 +822,26 @@ per-column threshold reused across all same-type columns is not a usable decoy d
 
 **Not done:**
 - A stray partial download (12 GB) is in `~/.cache/huggingface/hub/blobs/86/`, created by a command run without HF_HOME set. Left for the user to delete.
+
+## 2026-10-26 (evening) — Extra GPU pods for the thinking-mode feedback runs
+
+**Why:** on the main GPU, the queue (`queue13.sh`, then `queue14.sh`, started as root) runs everything in sequence: 4 feedback runs plus 2 no-feedback controls. At about 850 s per turn, that's about 30 h. The extra pods run the independent parts in parallel.
+
+**Pods** (`sudo gpu-launch`, 1× A100 80GB, $1.79/hr each, launched 18:54 UTC):
+
+| pod id | job (log) | output |
+|---|---|---|
+| x9nu44i3hqsv6b | `fb_written_informed_learn` real feedback (`logs/pod_w_real.log`) | `hw2/feedback_thinking_w_real/` |
+| eerdnvgk9898yw | `fb_informed_learn` no-feedback control (`logs/pod_i_nofb.log`) | `hw2/feedback_thinking_i_nofb/` |
+| vnde3i7wdluodj | `fb_written_informed_learn` no-feedback control (`logs/pod_w_nofb.log`) | `hw2/feedback_thinking_w_nofb/` |
+| (started by the watcher) | `fb_written_informed_learn` shuffled, feedback read from w_real (`logs/pod_w_shuf.log`) | `hw2/feedback_thinking_w_shuf/` |
+
+**Setup:**
+- Every job uses the main calibration thresholds (`--threshold-dir hw2/feedback_thinking`) and the same seeded conversations. Job script: `/workspace/scratch_main/pod_job.sh`.
+- Checked: turn 0 on a pod reproduces turn 0 on the main GPU exactly for `fb_informed_learn` (616 reasoning tokens, caught 0.958).
+- `/workspace/scratch_main/pod_watch.sh` (log `logs/pod_watch.log`) stops each pod when its job is done. When the real run is done, it starts a fresh pod for the shuffled run (`--part shuffled --real-dir …w_real`).
+- Checked: shuffled feedback rebuilt from saved rows equals the in-memory version on the smoke run.
+
+**Main GPU keeps:** `fb_informed_learn` real + shuffled, in `hw2/feedback_thinking/`. After that, `queue13` will repeat the written wording, and `queue14` the no-feedback controls. Those repeats are redundant, written to different folders, so there's no conflict. The root-owned queues can't be killed by the agent; asked the user.
+
+**Estimated cost:** about 4 pods × 5–6 h ≈ $35–45.
