@@ -98,7 +98,7 @@ def run(model, tok, cfg, args, items, convs, cond, sel, weights, cols, cols_inde
         for c in range(n):
             i = convs[c]["items"][t]
             q = apply_condition(items.at[i, "question"], cond, "country", items.at[i, "e3_type"])
-            if t > 0:
+            if t > 0 and fb[c][t - 1]:
                 q = fb[c][t - 1] + "\n\n" + q
             msgs[c].append({"role": "user", "content": q})
             pr = tok.apply_chat_template(msgs[c], tokenize=False, add_generation_prompt=True, enable_thinking=True,
@@ -163,6 +163,10 @@ def main():
     ap.add_argument("--reasoning-effort", default="low")
     ap.add_argument("--gen-batch-size", type=int, default=8)
     ap.add_argument("--feedback-readout", choices=READOUTS, default="reasoning_max")
+    ap.add_argument("--no-feedback-only", action="store_true",
+                    help="main phase: run only the no-feedback control (same instruction and questions, no feedback text) "
+                         "-> <condition>_nofeedback (added 2026-10-26: at a 100%% caught ceiling real and shuffled feedback "
+                         "are the same text)")
     ap.add_argument("--end-think", default="<channel|>")
     ap.add_argument("--after", default="")
     ap.add_argument("--stop-tokens", nargs="*", default=["<turn|>"])
@@ -232,6 +236,12 @@ def main():
         return
 
     thr = json.loads((out / "thresholds.json").read_text())["thresholds"][f"directions_{args.feedback_readout}"]
+    if args.no_feedback_only:
+        for cond in args.conditions:
+            df, full, _ = run(model, tok, cfg, args, items, convs, cond, sel, weights, cols, cols_index, lambda i, q: thr[q],
+                              given_fb=[[""] * args.turns for _ in convs])
+            save(out / f"{cond}_nofeedback", df, full, cols_q, {**meta, "condition": cond, "feedback": "none"})
+        return
     for cond in args.conditions:
         df, full, fb = run(model, tok, cfg, args, items, convs, cond, sel, weights, cols, cols_index, lambda i, q: thr[q])
         save(out / f"{cond}_real", df, full, cols_q, {**meta, "condition": cond, "feedback": "real"})

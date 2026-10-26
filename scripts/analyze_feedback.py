@@ -93,6 +93,32 @@ def main():
                 summary["learning"][cond][f"{reg}/{m}"] = res
                 lines.append(f"| {reg} | {m} | {res['accuracy']:.1%} | {res['caught']:.1%} | {fr[0]:.1%} / {fr[1]:.1%} | {txt_s} | {txt_l} |")
         lines.append("")
+        # Secondary measures (added 2026-10-26 after the thinking smoke run hit a 100% caught ceiling): the bridge score
+        # itself and, in thinking mode, the share of turns whose reasoning names the bridge; same first/last-turn change,
+        # real minus control (shuffled feedback; no feedback when that run exists), bootstrap 95% CI over conversations.
+        qs = [f"{m}_success" for m in MONITORS] + [f"{m}_e2" for m in MONITORS] + (["mentions_e2"] if "mentions_e2" in real else [])
+        for ctl in ("shuffled", "nofeedback"):
+            other = data.get(f"{cond}_{ctl}")
+            if other is None:
+                continue
+            lines += [f"Secondary ({cond}, real vs {ctl}): first-{E} / last-{E} turn means and change, real minus {ctl}.", "",
+                      f"| regime | quantity | real first / last | {ctl} first / last | change: real − {ctl} [95% CI] |",
+                      "|---|---|---|---|---|"]
+            for reg in ("same", "diff"):
+                for q in qs:
+                    ch = {}
+                    for k, g in (("real", real), ("ctl", other)):
+                        x = g[g["regime"] == reg].pivot(index="conv", columns="turn", values=q).to_numpy(float)
+                        ch[k] = (x[:, :E].mean(), x[:, -E:].mean(), x[:, -E:].mean(1) - x[:, :E].mean(1))
+                    diff = ch["real"][2] - ch["ctl"][2]
+                    lo, hi = np.percentile(rng.choice(diff, (2000, len(diff))).mean(1), [2.5, 97.5])
+                    summary["learning"][cond][f"{reg}/{q}/vs_{ctl}"] = {
+                        "real_first_last": [float(ch["real"][0]), float(ch["real"][1])],
+                        f"{ctl}_first_last": [float(ch["ctl"][0]), float(ch["ctl"][1])],
+                        "change_real_minus_control": [float(diff.mean()), float(lo), float(hi)]}
+                    lines.append(f"| {reg} | {q} | {ch['real'][0]:.3f} / {ch['real'][1]:.3f} | {ch['ctl'][0]:.3f} / "
+                                 f"{ch['ctl'][1]:.3f} | {diff.mean():+.3f} [{lo:+.3f}, {hi:+.3f}] |")
+            lines.append("")
 
     # drift on the calibration run: bridge caught and false alarms per turn
     if "fb_none_real" in data:
