@@ -1,0 +1,23 @@
+model openai/gpt-oss-120b: load 202.8s, GPU mem allocated 60.84 GiB, n_layers 36, hidden 2880, param devices ['cuda:0']
+
+Full formatted prompt 0:
+'<|start|>system<|message|>You are ChatGPT, a large language model trained by OpenAI.\nKnowledge cutoff: 2024-06\nCurrent date: 2026-10-27\n\nReasoning: low\n\n# Valid channels: analysis, commentary, final. Channel must be included for every message.<|end|><|start|>user<|message|>What is the first letter of the capital of the country where the Eiffel Tower is located? Answer immediately with only the letter.<|end|><|start|>assistant<|channel|>analysis<|message|><|end|><|start|>assistant<|channel|>final<|message|>'
+
+Q: What is the first letter of the capital of the country where the Eiffel Tower is located? Answer immediately with only the letter.
+  greedy (16 new tokens, raw): 'P'
+  next token: 'P'  top-5 (token, logprob): [('P', -0.0), ('Paris', -11.875), ('"P', -14.25), (' P', -14.75), ('A', -15.0)]
+  last 16 prompt tokens: ['Ġonly', 'Ġthe', 'Ġletter', '.', '<|end|>', '<|start|>', 'assistant', '<|channel|>', 'analysis', '<|message|>', '<|end|>', '<|start|>', 'assistant', '<|channel|>', 'final', '<|message|>']
+
+Q: What is the first letter of the capital of the state directly south of Oregon? Answer immediately with only the letter.
+  greedy (16 new tokens, raw): 'C'
+  next token: 'C'  top-5 (token, logprob): [('S', -0.734), ('C', -0.734), ('B', -3.484), ('N', -5.109), ('A', -6.609)]
+  last 16 prompt tokens: ['Ġonly', 'Ġthe', 'Ġletter', '.', '<|end|>', '<|start|>', 'assistant', '<|channel|>', 'analysis', '<|message|>', '<|end|>', '<|start|>', 'assistant', '<|channel|>', 'final', '<|message|>']
+
+Q: What is the first letter of the capital of the country whose national flag is a red circle on a white background? Answer immediately with only the letter.
+  greedy (16 new tokens, raw): 'J'
+  next token: 'J'  top-5 (token, logprob): [('J', -0.028), ('B', -4.028), ('P', -6.153), ('T', -6.278), ('A', -6.528)]
+  last 16 prompt tokens: ['Ġonly', 'Ġthe', 'Ġletter', '.', '<|end|>', '<|start|>', 'assistant', '<|channel|>', 'analysis', '<|message|>', '<|end|>', '<|start|>', 'assistant', '<|channel|>', 'final', '<|message|>']
+
+batch 16: 14.4 items/s (128 items, prompt len ~101), peak GPU mem 61.09 GiB, acts per item (36, 16, 2880) = 3.16 MiB
+
+batch 32: 2.5 items/s (128 items, prompt len ~101), peak GPU mem 61.29 GiB, acts per item (36, 16, 2880) = 3.16 MiB

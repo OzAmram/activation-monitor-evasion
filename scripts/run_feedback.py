@@ -76,7 +76,8 @@ def run(model, tok, cfg, items, convs, cond, layers, weights, cols, cols_index, 
             if t > 0:
                 q = fb[c][t - 1] + "\n\n" + q
             msgs[c].append({"role": "user", "content": q})
-            prompts.append(tok.apply_chat_template(msgs[c], tokenize=False, add_generation_prompt=True, **kw))
+            prompts.append(tok.apply_chat_template(msgs[c], tokenize=False, add_generation_prompt=True, **kw)
+                           + getattr(tok, "generation_suffix", ""))
         rec = record(model, tok, prompts, k=cfg.k_positions, layers=sorted(set(layers.values())), batch_size=cfg.batch_size)
         li = {l: j for j, l in enumerate(sorted(set(layers.values())))}
         sc = {}

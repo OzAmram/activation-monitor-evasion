@@ -1,0 +1,18 @@
+# GPT-OSS-120B (mixture of experts, 36 layers, hidden 2880; native 4-bit expert weights, 61 GB on one A100 80GB).
+# Needs the `kernels` package, or transformers silently expands the weights to 16-bit (~230 GB).
+# The template always opens a reasoning section; for the no-thinking pipeline an empty one is appended
+# (generation_suffix), so the model answers in its final channel straight away. The template's "Current date" line
+# is fixed so prompts don't change from day to day. Thinking-mode scripts pass reasoning_effort themselves.
+model_id: openai/gpt-oss-120b
+dtype: bfloat16
+device_map: auto
+k_positions: 16
+store_layers: null
+middle_band: [0.25, 0.75]
+seed: 0
+batch_size: 16
+chat_template_kwargs:
+  reasoning_effort: low
+chat_template_replace:
+  'strftime_now("%Y-%m-%d")': '"2026-10-27"'
+generation_suffix: "<|channel|>analysis<|message|><|end|><|start|>assistant<|channel|>final<|message|>"
