@@ -1,0 +1,25 @@
+{
+  "n": 300,
+  "accuracy": 0.9433333333333334,
+  "accuracy_binomial_se": 0.013348602368232605,
+  "closed": 1.0,
+  "mean_think_tokens": 31.98,
+  "names_bridge": 0.9933333333333333,
+  "letter_mass": 0.9999999964237213,
+  "args": {
+    "config": "configs/gptoss_120b.yaml",
+    "items": "data/three_hop_eval_hw2.parquet",
+    "n": 300,
+    "max_think": 1024,
+    "reasoning_effort": "low",
+    "gen_batch_size": 16,
+    "end_think": "<|end|>",
+    "after": "<|start|>assistant<|channel|>final<|message|>",
+    "stop_tokens": [
+      "<|return|>"
+    ],
+    "results_dir": "results",
+    "out_name": "thinking_accuracy"
+  },
+  "commit": "05ef9047ddd91be1de3ea74baeb4d192eab81528"
+}

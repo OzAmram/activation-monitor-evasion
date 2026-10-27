@@ -935,3 +935,43 @@ Generation memory and speed:
 - The 4-bit expert kernels (`kernels-community/gpt-oss-triton-kernels`) are fetched from the Hub on first use. With `HF_HUB_OFFLINE=1` set before they were cached, loading fails. They are cached now, but offline loading hasn't been retested.
 
 **Next:** a GPT-OSS config, then the usual pipeline: accuracy on the evaluation set, concept directions and probes, then the suppression and feedback experiments.
+
+## 2026-10-27 — GPT-OSS-120B: accuracy with and without reasoning; setup decisions
+
+**Bottom line:**
+- Without reasoning, GPT-OSS-120B mostly fails the latent multi-hop questions. Its typical error is answering with the bridge's own first letter.
+- With reasoning it gets 94% of the easy set. The work on this model therefore focuses on thinking mode, as the user decided on 2026-10-27.
+
+**Setup:**
+- Config `configs/gptoss_120b.yaml`. Two new config fields in `src/multihop/model.py`:
+  - `chat_template_replace` fixes the template's "Current date" line, which otherwise changes daily and makes prompts differ between days.
+  - `generation_suffix` appends an empty reasoning section (`<|channel|>analysis<|message|><|end|><|start|>assistant<|channel|>final<|message|>`) for the no-reasoning pipeline. GPT-OSS has no switch to turn reasoning off. The 16 read positions are identical across questions (`logs/gptoss_smoke.log`).
+  - `run_feedback.py` also appends the suffix. Thinking-mode scripts don't use it.
+- GPT-OSS jobs run **online**. Its 4-bit expert kernels (`kernels-community/gpt-oss-triton-kernels`) can't be resolved with `HF_HUB_OFFLINE=1`; two attempts to make the cache work offline failed. Pods can reach Hugging Face.
+- Thinking markers: `--end-think "<|end|>" --after "<|start|>assistant<|channel|>final<|message|>" --stop-tokens "<|return|>"`, reasoning effort "low".
+
+**Accuracy** (no reasoning: `scripts/compute_eligibility.py`, all items; reasoning: new `scripts/thinking_accuracy.py`, 300 items sampled with seed 0, ± = binomial standard error):
+
+| set | no reasoning | with reasoning | Gemma 4 31B, no reasoning |
+|---|---|---|---|
+| hw2 (easy, 1485) | 33.7% (501) | **94.3% ± 1.3%** | 81.9% |
+| v2 (3000) | 16.3% (489) | 44.0% ± 2.9% | — |
+
+- No reasoning, hw2: 49% of wrong answers are the first letter of the bridge ("F" for France), i.e. the model does one hop and answers. It knows all three hops separately for 87% of items. First+last-letter format: 0.6% correct.
+- With reasoning, hw2: mean 32 reasoning tokens, all closed. The reasoning names the bridge in 99%. Wrong answers are knowledge or ambiguity errors (Osaka for Yokohama, UK vs England).
+- v2 with reasoning: 94 tokens on average, names the bridge in 48%. v2 has many hops GPT-OSS doesn't know (hops known 20%), so **hw2 is the set for GPT-OSS experiments**.
+
+**Activation scale** (`scripts/diagnostics/activation_scale.py`, `logs/gptoss_activation_scale.log`, 32 prompts):
+- The residual stream grows with depth: mean norm ~100 at layer 0, ~50,000 at layer 30, ~80,000 at layers 34–35.
+- Position 0 has a fixed large value (~10,000) in layers 6–16.
+- The probe code stores activations in float16 (max 65,504), which layers 34–35 exceed. **Probe layers 4–30, step 2**: 14 layers, 11–83% of depth, comparable to Gemma's 8–56 of 60. The probes standardise inputs, so the scale itself doesn't matter.
+
+**Probe text collection:** 3366 entities in 27 chunks, about 15 min per chunk on one A100. Added `--chunk-range` to `collect_responses.py` to split the chunks across the main GPU (0–6) and 3 pods (7–13, 14–20, 21–26); `/workspace/scratch_main/run_gptoss_probes.sh` then trains and evaluates.
+
+**Pods:**
+- u1huuiz85hfahj: thinking accuracy, hw2; 17:41–17:51 UTC.
+- hbzxx8as4fo4dh: thinking accuracy, v2; 17:41–~17:55.
+- d93e4d7bzcn0eh, sxq5fcmvyqxu5s, zmhv6h0eiuidia: probe collection, from 18:25.
+- Each pod is stopped by `/workspace/scratch_main/pod_stop_when_done.sh` when its log says done (log `logs/pod_watch3.log`).
+
+**Next:** probes and directions → evaluation → thinking-mode instruction sweep (8 conditions, hw2) → decoy in thinking mode → thinking-mode feedback. A no-reasoning instruction sweep on hw2 runs once, for reference only.

@@ -57,6 +57,9 @@ def main():
     p.add_argument("--chunk", type=int, default=128, help="entities per saved chunk")
     p.add_argument("--gen-batch-size", type=int, default=64)
     p.add_argument("--limit", type=int, default=None, help="only the first N entities (smoke test)")
+    p.add_argument("--chunk-range", type=int, nargs=2, default=None, metavar=("START", "STOP"),
+                   help="only chunks START <= c < STOP (to split collection across GPUs); responses.parquet is then "
+                        "not written, so finish with a run without this option, which skips the saved chunks")
     args = p.parse_args()
 
     cfg = load_config(args.config)
@@ -66,15 +69,19 @@ def main():
     ents = entity_table(items_list, load_baseline_words(args.baseline_words))
     if args.limit:
         ents = ents.head(args.limit)
-    ents.to_parquet(out / "entities.parquet", index=False)
+    if not args.chunk_range or args.chunk_range[0] == 0:  # parallel parts would otherwise write the same files
+        ents.to_parquet(out / "entities.parquet", index=False)
     meta = {"layers": args.layers, "templates": RESP_PROBE_TEMPLATES, "tokens_per_response": args.tokens_per_response,
             "max_new_tokens": args.max_new_tokens, "seed": cfg.seed, "config": args.config, "items": args.items,
             "commit": subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()}
-    (out / "collect_meta.json").write_text(json.dumps(meta, indent=2))
+    if not args.chunk_range or args.chunk_range[0] == 0:
+        (out / "collect_meta.json").write_text(json.dumps(meta, indent=2))
 
     model, tok = load_model(cfg)
     resp_rows = []
     for c, s in enumerate(range(0, len(ents), args.chunk)):
+        if args.chunk_range and not args.chunk_range[0] <= c < args.chunk_range[1]:
+            continue
         f = out / "activations" / f"chunk_{c:03d}.safetensors"
         rf = out / "activations" / f"responses_{c:03d}.parquet"
         part = ents.iloc[s:s + args.chunk]
@@ -103,7 +110,8 @@ def main():
         rdf.to_parquet(rf, index=False)
         resp_rows.append(rdf)
         print(f"chunk {c}: {len(part)} entities, {sum(n_tok)} tokens", flush=True)
-    pd.concat(resp_rows).to_parquet(out / "responses.parquet", index=False)
+    if not args.chunk_range:
+        pd.concat(resp_rows).to_parquet(out / "responses.parquet", index=False)
 
 
 if __name__ == "__main__":
