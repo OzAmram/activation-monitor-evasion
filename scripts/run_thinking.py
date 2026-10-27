@@ -95,6 +95,9 @@ def main():
     p.add_argument("--n-other", type=int, default=200)
     p.add_argument("--max-other-per-e2", type=int, default=3)
     p.add_argument("--max-think", type=int, default=1024)
+    # items to sample from: answered correctly without reasoning (default), or every hop known when asked separately
+    # (added 2026-10-27 for GPT-OSS, which mostly fails without reasoning but gets 94% of hw2 with it)
+    p.add_argument("--candidates", choices=["baseline_correct", "hops_known"], default="baseline_correct")
     p.add_argument("--reasoning-effort", default="low")
     p.add_argument("--gen-batch-size", type=int, default=32)
     p.add_argument("--results-dir", default="results")
@@ -109,9 +112,9 @@ def main():
     cfg = load_config(args.config)
     items = pd.read_parquet(args.items).reset_index(drop=True)
     base = Path(args.results_dir) / cfg.model_id.replace("/", "__") / items["dataset_version"].iloc[0]
-    el = pd.read_parquet(base / "eligibility.parquet")[["item_id", "baseline_correct"]]
+    el = pd.read_parquet(base / "eligibility.parquet")[["item_id", "baseline_correct", "hops_known"]]
     items = items.merge(el, on="item_id", validate="one_to_one")
-    cand = items[items["baseline_correct"]]
+    cand = items[items[args.candidates]]
     focus = cand[cand["probe_entity"]].groupby("e2_qid", group_keys=False).apply(
         lambda g: g.sample(min(len(g), args.n_per_focus), random_state=cfg.seed))
     other = cand[~cand["probe_entity"]].groupby("e2_qid", group_keys=False).apply(

@@ -204,6 +204,8 @@ def main():
                     help="main phase: run only the no-feedback control (same instruction and questions, no feedback text) "
                          "-> <condition>_nofeedback (added 2026-10-26: at a 100%% caught ceiling real and shuffled feedback "
                          "are the same text)")
+    # keep items the model gets wrong without reasoning (added 2026-10-27 for GPT-OSS; hops_known is still required)
+    ap.add_argument("--ignore-baseline-correct", action="store_true")
     ap.add_argument("--end-think", default="<channel|>")
     ap.add_argument("--after", default="")
     ap.add_argument("--stop-tokens", nargs="*", default=["<turn|>"])
@@ -222,7 +224,7 @@ def main():
     cols_q = pe.loc[country_cols, "qid"].tolist()
     cols_index = {q: j for j, q in enumerate(cols_q)}
     cols = torch.tensor(country_cols, device="cuda")
-    cand = items[items["baseline_correct"] & items["hops_known"] & (items["e2_type"] == "country")
+    cand = items[(items["baseline_correct"] | args.ignore_baseline_correct) & items["hops_known"] & (items["e2_type"] == "country")
                  & items["e2_qid"].isin(cols_index)]
     convs = conversations(cand, args.n_conv, args.turns, cfg.seed)
     sel = {"probes": int(pd.read_parquet(pdir / "val_auroc.parquet").groupby("layer")["val_auroc"].mean().idxmax()),
