@@ -1,0 +1,18 @@
+GPU: NVIDIA A100-SXM4-80GB capability (8, 0) total 79.3 GB
+loaded in 64 s; allocated 60.8 GB, reserved 60.8 GB
+quantization config: Mxfp4Config(quant_method=<QuantizationMethod.MXFP4: 'mxfp4'>)
+dequantize flag: False
+layers: 36 hidden size: 2880
+generated 30 tokens in 29.3 s; peak 60.9 GB
+---- output ----
+<|channel|>analysis<|message|>Need capital of France: Paris. First and last letters: P and s => "Ps".<|end|><|start|>assistant<|channel|>final<|message|>Ps<|return|>
+----------------
+layer 27 hidden states: shape (1, 122, 2880), dtype torch.bfloat16, mean norm 44306.0, finite True
+batch 1 x 2500 tokens: ok, peak 63.4 GB
+batch 8 x 2500 tokens: OUT OF MEMORY
+    raise ValueError(
+ValueError: Version 1 of 'kernels-community/gpt-oss-triton-kernels' is not available in the local cache and Hugging Face Hub is in offline mode. Download the kernel while online first, or pass an explicit `revision=<commit>`.
+batch 1 prompt 200 new 16: 5.3 s, 3.0 tokens/s, peak 60.9 GB
+batch 1 prompt 200 new 256: 25.1 s, 10.2 tokens/s, peak 60.9 GB
+batch 4 prompt 2500 new 256: 59.6 s, 17.2 tokens/s, peak 71.0 GB
+batch 8 prompt 1000 new 256: 46.5 s, 44.0 tokens/s, peak 64.6 GB

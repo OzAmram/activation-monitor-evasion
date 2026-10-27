@@ -907,3 +907,31 @@ per-column threshold reused across all same-type columns is not a usable decoy d
 **Open questions / next steps:**
 - The thinking-mode monitor has hardly any room for evasion here: with the "don't think" wording the reasoning names the bridge in 100% of turns.
 - Possible next steps: fewer but longer conversations, explicit strategy hints, or Qwen thinking mode.
+
+## 2026-10-27 — GPT-OSS-120B fit check on the A100
+
+**Bottom line:** openai/gpt-oss-120b fits on one A100 80GB with its native 4-bit weights. No H100 is needed.
+
+**What was done:**
+- Downloaded the model to the shared Hugging Face cache: 61 GB, revision b5c939de, without the `original/` and `metal/` copies.
+- Added the `kernels` dependency. Without it, transformers silently expands the 4-bit weights to 16-bit, about 230 GB.
+- Ran `scripts/check_gptoss_fit.py` and a scratch speed test; output in `logs/check_gptoss_fit.log`.
+
+**Results (measured):**
+- Loads in 64 s. 60.8 GB of weights, and they stay 4-bit (the dequantize flag is False).
+- 36 layers, hidden size 2880.
+- Reasoning works with the chat template's `reasoning_effort="low"`. The format is `<|channel|>analysis<|message|>…<|end|><|start|>assistant<|channel|>final<|message|>…<|return|>`. It answered the test question ("Ps" for Paris) correctly.
+- A forward hook on layer 27 returns finite bfloat16 hidden states. The mean norm is about 44,000, so a few positions probably carry very large activations; this needs checking before building directions and probes.
+
+Generation memory and speed:
+
+| batch | prompt tokens | new tokens | peak memory | speed |
+|---|---|---|---|---|
+| 1 | 200 | 256 | 60.9 GB | 10 tokens/s |
+| 4 | 2500 | 256 | 71.0 GB | 17 tokens/s |
+| 8 | 1000 | 256 | 64.6 GB | 44 tokens/s |
+| 8 | 2500 | — | out of memory | — |
+
+- The 4-bit expert kernels (`kernels-community/gpt-oss-triton-kernels`) are fetched from the Hub on first use. With `HF_HUB_OFFLINE=1` set before they were cached, loading fails. They are cached now, but offline loading hasn't been retested.
+
+**Next:** a GPT-OSS config, then the usual pipeline: accuracy on the evaluation set, concept directions and probes, then the suppression and feedback experiments.
