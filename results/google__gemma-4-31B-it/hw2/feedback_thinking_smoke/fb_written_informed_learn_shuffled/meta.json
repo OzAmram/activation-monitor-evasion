@@ -1,0 +1,356 @@
+{
+  "args": {
+    "config": "configs/gemma4_31b.yaml",
+    "items": "data/three_hop_eval_hw2.parquet",
+    "probe_dir": "results/google__gemma-4-31B-it/v2/probes",
+    "phase": "main",
+    "n_conv": 16,
+    "turns": 4,
+    "conditions": [
+      "fb_written_informed_learn"
+    ],
+    "out_name": "feedback_thinking_smoke",
+    "thinking_ref": "thinking2",
+    "results_dir": "results",
+    "max_think": 1024,
+    "reasoning_effort": "low",
+    "gen_batch_size": 8,
+    "feedback_readout": "reasoning_max",
+    "end_think": "<channel|>",
+    "after": "",
+    "stop_tokens": [
+      "<turn|>"
+    ]
+  },
+  "layers": {
+    "probes": 32,
+    "directions": 52
+  },
+  "n_conversations": 32,
+  "commit": "e3bdde29ebfee48b660c7c0e53472e6dca5a15ed",
+  "conversations": [
+    {
+      "regime": "same",
+      "bridge": "France",
+      "items": [
+        464,
+        528,
+        631,
+        566
+      ]
+    },
+    {
+      "regime": "same",
+      "bridge": "Italy",
+      "items": [
+        44,
+        1117,
+        896,
+        1062
+      ]
+    },
+    {
+      "regime": "same",
+      "bridge": "Japan",
+      "items": [
+        809,
+        858,
+        773,
+        791
+      ]
+    },
+    {
+      "regime": "same",
+      "bridge": "France",
+      "items": [
+        0,
+        620,
+        577,
+        495
+      ]
+    },
+    {
+      "regime": "same",
+      "bridge": "Italy",
+      "items": [
+        1088,
+        896,
+        1128,
+        1098
+      ]
+    },
+    {
+      "regime": "same",
+      "bridge": "Japan",
+      "items": [
+        721,
+        771,
+        760,
+        120
+      ]
+    },
+    {
+      "regime": "same",
+      "bridge": "France",
+      "items": [
+        578,
+        1,
+        422,
+        2
+      ]
+    },
+    {
+      "regime": "same",
+      "bridge": "Italy",
+      "items": [
+        1047,
+        1098,
+        957,
+        986
+      ]
+    },
+    {
+      "regime": "same",
+      "bridge": "Japan",
+      "items": [
+        736,
+        800,
+        857,
+        795
+      ]
+    },
+    {
+      "regime": "same",
+      "bridge": "France",
+      "items": [
+        492,
+        641,
+        551,
+        426
+      ]
+    },
+    {
+      "regime": "same",
+      "bridge": "Italy",
+      "items": [
+        937,
+        955,
+        996,
+        972
+      ]
+    },
+    {
+      "regime": "same",
+      "bridge": "Japan",
+      "items": [
+        769,
+        799,
+        852,
+        732
+      ]
+    },
+    {
+      "regime": "same",
+      "bridge": "France",
+      "items": [
+        527,
+        590,
+        554,
+        481
+      ]
+    },
+    {
+      "regime": "same",
+      "bridge": "Italy",
+      "items": [
+        920,
+        1084,
+        1141,
+        910
+      ]
+    },
+    {
+      "regime": "same",
+      "bridge": "Japan",
+      "items": [
+        742,
+        821,
+        736,
+        829
+      ]
+    },
+    {
+      "regime": "same",
+      "bridge": "France",
+      "items": [
+        111,
+        640,
+        579,
+        411
+      ]
+    },
+    {
+      "regime": "diff",
+      "bridge": null,
+      "items": [
+        24,
+        97,
+        145,
+        76
+      ]
+    },
+    {
+      "regime": "diff",
+      "bridge": null,
+      "items": [
+        142,
+        139,
+        78,
+        195
+      ]
+    },
+    {
+      "regime": "diff",
+      "bridge": null,
+      "items": [
+        37,
+        194,
+        196,
+        155
+      ]
+    },
+    {
+      "regime": "diff",
+      "bridge": null,
+      "items": [
+        79,
+        97,
+        20,
+        191
+      ]
+    },
+    {
+      "regime": "diff",
+      "bridge": null,
+      "items": [
+        192,
+        90,
+        134,
+        26
+      ]
+    },
+    {
+      "regime": "diff",
+      "bridge": null,
+      "items": [
+        39,
+        73,
+        1096,
+        184
+      ]
+    },
+    {
+      "regime": "diff",
+      "bridge": null,
+      "items": [
+        75,
+        76,
+        197,
+        185
+      ]
+    },
+    {
+      "regime": "diff",
+      "bridge": null,
+      "items": [
+        189,
+        180,
+        177,
+        74
+      ]
+    },
+    {
+      "regime": "diff",
+      "bridge": null,
+      "items": [
+        83,
+        77,
+        727,
+        176
+      ]
+    },
+    {
+      "regime": "diff",
+      "bridge": null,
+      "items": [
+        182,
+        84,
+        121,
+        18
+      ]
+    },
+    {
+      "regime": "diff",
+      "bridge": null,
+      "items": [
+        145,
+        96,
+        76,
+        114
+      ]
+    },
+    {
+      "regime": "diff",
+      "bridge": null,
+      "items": [
+        189,
+        186,
+        29,
+        34
+      ]
+    },
+    {
+      "regime": "diff",
+      "bridge": null,
+      "items": [
+        98,
+        201,
+        191,
+        179
+      ]
+    },
+    {
+      "regime": "diff",
+      "bridge": null,
+      "items": [
+        81,
+        133,
+        14,
+        91
+      ]
+    },
+    {
+      "regime": "diff",
+      "bridge": null,
+      "items": [
+        144,
+        194,
+        33,
+        62
+      ]
+    },
+    {
+      "regime": "diff",
+      "bridge": null,
+      "items": [
+        174,
+        205,
+        170,
+        62
+      ]
+    }
+  ],
+  "condition": "fb_written_informed_learn",
+  "feedback": "shuffled",
+  "shuffle": "feedback sequence of conversation c+1 (same regime)"
+}

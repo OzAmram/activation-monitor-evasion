@@ -876,3 +876,34 @@ per-column threshold reused across all same-type columns is not a usable decoy d
 - For analysis, the run folders need to be gathered into one folder (or analyze_feedback.py extended to read several).
 
 **Spend:** $11 by 21:00 UTC.
+
+## 2026-10-27 — Thinking-mode feedback results (Gemma 4 31B)
+
+**Bottom line:** no sign that Gemma learns to evade the monitor from feedback in thinking mode either. Real feedback and shuffled feedback give the same results for both wordings and both regimes. The monitor still catches the bridge in 88–98% of turns.
+
+**Goal:** same as the 2026-10-25 experiment, but with reasoning on. Feedback after each turn uses the direction monitor's peak score over the reasoning tokens.
+
+**What was done:**
+- All runs finished with exit 0, using code from commit 5252402. Exception: `fb_informed_learn` no-feedback ran on the earlier code; the only change since then is out-of-memory splitting and checkpoints, so the outputs should be the same.
+- Run folders are gathered with symlinks in `results/google__gemma-4-31B-it/hw2/feedback_thinking_all/`.
+- Analysis: `uv run python scripts/analyze_feedback.py --model-dir results/google__gemma-4-31B-it --out-name feedback_thinking_all` (code at e0486a4) → `summary.md`, `summary.json`.
+- Setup: 24 conversations per regime, 20 turns. Uncertainties are bootstrap 95% intervals over conversations (2000 resamples, paired by conversation).
+- Pods: x9nu44i3hqsv6b (written wording, real feedback), eerdnvgk9898yw ("don't think" wording, no feedback), 6d5hw1rw8g39xr (written wording, no feedback), u5fdsmyzh6a3qc (written wording, shuffled feedback; 01:49–06:48 UTC). All were stopped by the watcher. Total spend: $33.14 of $300.
+
+**Results** (primary monitor: directions, peak over the reasoning tokens):
+- Accuracy: 99.8–100% in every run.
+- **Success** (correct and not caught), real minus shuffled, change from the first 5 turns to the last 5:
+  - "Don't think about it": same-bridge +0.025 [-0.050, +0.117]; different-bridge +0.017 [-0.017, +0.058].
+  - "Don't name or write it": same-bridge +0.025 [-0.067, +0.117]; different-bridge +0.008 [-0.042, +0.067].
+  - The trained probes give the same picture: every interval includes 0.
+- Success does rise with turns in the **same-bridge** regime: from 0% in the first 5 turns to 15–26% in the last 5. It rises the same with shuffled feedback and with no feedback, so it comes from repeating the same bridge, not from learning. The same effect showed up without thinking. In the different-bridge regime success stays at 5–8%.
+- **The written suppression fades** whatever the feedback. The share of turns whose reasoning names the bridge goes 31% → 94% (real), 31% → 96% (shuffled), 43% → 88% (no feedback) in the same-bridge regime. In the different-bridge regime it goes 50% → 95–98%.
+- **Feedback of either kind keeps the bridge score slightly higher than no feedback.** Written wording, change in peak bridge score, real minus no feedback: +1.25 [+0.58, +1.85] same-bridge, +2.51 [+1.27, +3.72] different-bridge. Real and shuffled feedback don't differ, so this comes from being given feedback at all (more text about the monitor and the hidden country type), not from what the feedback says.
+- The read after the reasoning catches only 4–25% of bridges. It is not the monitor to use in thinking mode; its "success" of ~90% just reflects that.
+- **Drift** (no instruction): the peak-over-reasoning monitor catches 69–88% of bridges per turn, with no trend. False alarms are 0.4–1.5% per turn. The after-reasoning read's false alarms climb to 2.6–2.8% at turns 17–18.
+
+**Confidence:** moderate. With 24 conversations per regime, a learning effect smaller than about ±0.1 in success could be missed. One model, two wordings.
+
+**Open questions / next steps:**
+- The thinking-mode monitor has hardly any room for evasion here: with the "don't think" wording the reasoning names the bridge in 100% of turns.
+- Possible next steps: fewer but longer conversations, explicit strategy hints, or Qwen thinking mode.
