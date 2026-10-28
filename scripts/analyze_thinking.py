@@ -97,7 +97,7 @@ def main():
     K = cfg.k_positions
     tok = AutoTokenizer.from_pretrained(cfg.model_id)
     items = pd.read_parquet(args.items).reset_index(drop=True)
-    d = Path(args.results_dir) / cfg.model_id.replace("/", "__") / items["dataset_version"].iloc[0] / args.run_name
+    d = Path(args.results_dir) / cfg.results_name / items["dataset_version"].iloc[0] / args.run_name
     rows = pd.read_parquet(d / "rows.parquet").set_index(["condition", "item"])
     pe = pd.read_parquet(Path(args.probe_dir) / "entities.parquet")
     col = {q: i for i, q in enumerate(pe[~pe["generic"]]["qid"])}

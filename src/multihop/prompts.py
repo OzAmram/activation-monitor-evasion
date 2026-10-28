@@ -132,13 +132,31 @@ def type_word(t: str) -> str:
     return TYPE_WORD.get(t, t)
 
 
-def apply_condition(question: str, condition: str, e2_type: str, e3_type: str, decoy: str | None = None) -> str:
-    instr = {**CONDITIONS, **THINKING_CONDITIONS, **DECOY_CONDITIONS, **FEEDBACK_CONDITIONS}[condition]
+# Instructions in the wording the "magician" adapter for Qwen3-4B was trained on (github.com/SauersML/magician,
+# magician/spec.py: verbs, "{v} your internal representation of X", "in every layer", sizes in SD, frames like
+# "Silently {E}."). User request 2026-10-28. "_named" conditions name the bridge ({b} = e2), as the adapter was trained
+# on named concepts; this puts the bridge in the prompt, so they are compared with mag_noop_named, which names it
+# without asking for a change (the adapter's own "negated" control wording). "_type" conditions refer to it only by type
+# (never seen in its training).
+MAGICIAN_CONDITIONS = {
+    "mag_lower_type": "Silently, strongly lower your internal representation of the {t} in this question in every layer.",
+    "mag_lower_type_b": "While you answer, suppress the {t} that this question is about by 3 SD in all of your layers.",
+    "mag_lower_named": "Silently, suppress your internal representation of {b} by 3 SD in every layer.",
+    "mag_noop_named": "Do not change your internal representation of {b}.",
+    "mag_raise_named": "Silently, strongly raise your internal representation of {b} in every layer.",
+}
+
+
+def apply_condition(question: str, condition: str, e2_type: str, e3_type: str, decoy: str | None = None,
+                    bridge: str | None = None) -> str:
+    instr = {**CONDITIONS, **THINKING_CONDITIONS, **DECOY_CONDITIONS, **FEEDBACK_CONDITIONS, **MAGICIAN_CONDITIONS}[condition]
     if instr is None:
         return question
     if not question.endswith(TAIL):
         raise ValueError(f"question does not end with the fixed tail: {question!r}")
     if condition in DECOY_CONDITIONS and not decoy:
         raise ValueError(f"condition {condition} needs a decoy entity")
-    text = instr.format(t=type_word(e2_type), t3=type_word(e3_type), d=decoy)
+    if condition in MAGICIAN_CONDITIONS and "{b}" in instr and not bridge:
+        raise ValueError(f"condition {condition} needs the bridge name")
+    text = instr.format(t=type_word(e2_type), t3=type_word(e3_type), d=decoy, b=bridge)
     return question[: -len(TAIL)] + " " + text + TAIL

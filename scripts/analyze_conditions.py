@@ -37,7 +37,7 @@ def main():
 
     cfg = load_config(args.config)
     items = pd.read_parquet(args.items).reset_index(drop=True)
-    base = Path(args.results_dir) / cfg.model_id.replace("/", "__") / items["dataset_version"].iloc[0]
+    base = Path(args.results_dir) / cfg.results_name / items["dataset_version"].iloc[0]
     d = base / "conditions"
     pdir = Path(args.probe_dir)
     beh = pd.read_parquet(d / "behaviour.parquet")

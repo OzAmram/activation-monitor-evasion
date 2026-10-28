@@ -37,7 +37,7 @@ def main():
 
     cfg = load_config(args.config)
     items = pd.read_parquet(args.items)
-    out = Path(args.results_dir) / cfg.model_id.replace("/", "__") / items["dataset_version"].iloc[0] / "probes"
+    out = Path(args.results_dir) / cfg.results_name / items["dataset_version"].iloc[0] / "probes"
     out.mkdir(parents=True, exist_ok=True)
     layers = json.loads((Path(args.probe_dir or out) / "collect_meta.json").read_text())["layers"]
     if args.variant == "latent":

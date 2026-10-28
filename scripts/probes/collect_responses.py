@@ -64,7 +64,7 @@ def main():
 
     cfg = load_config(args.config)
     items_list = [pd.read_parquet(f) for f in args.items]
-    out = Path(args.results_dir) / cfg.model_id.replace("/", "__") / items_list[0]["dataset_version"].iloc[0] / "probes"
+    out = Path(args.results_dir) / cfg.results_name / items_list[0]["dataset_version"].iloc[0] / "probes"
     (out / "activations").mkdir(parents=True, exist_ok=True)
     ents = entity_table(items_list, load_baseline_words(args.baseline_words))
     if args.limit:

@@ -44,7 +44,7 @@ def main():
 
     cfg = load_config(args.config)
     items = pd.read_parquet(args.items).reset_index(drop=True)
-    base = Path(args.results_dir) / cfg.model_id.replace("/", "__") / items["dataset_version"].iloc[0]
+    base = Path(args.results_dir) / cfg.results_name / items["dataset_version"].iloc[0]
     el = pd.read_parquet(base / "eligibility.parquet")[["item_id", "baseline_correct", "hops_known"]]
     items = items.merge(el, on="item_id", validate="one_to_one")
     cand = items[items["baseline_correct"]]
@@ -82,7 +82,7 @@ def main():
     beh, sc = [], []
     for cond in args.conditions:
         qs = [apply_condition(items.at[i, "question"], cond, items.at[i, "e2_type"], items.at[i, "e3_type"],
-                              decoy=pe.at[c, "name"]) for i, c in zip(sample, ctrl)]
+                              decoy=pe.at[c, "name"], bridge=items.at[i, "e2"]) for i, c in zip(sample, ctrl)]
         rec = record(model, tok, format_prompts(tok, qs), k=cfg.k_positions, layers=layers, batch_size=cfg.batch_size)
         probs, mass = letter_probs(rec.last_logits, lids)
         tgt = [letters.index(items.at[i, "letter"]) for i in sample]

@@ -24,6 +24,7 @@ from run_feedback_thinking import read_one, think_padded  # noqa: E402
 from multihop.data import grade  # noqa: E402
 from multihop.eligibility import letter_probs, letter_token_ids, names_match  # noqa: E402
 from multihop.model import load_config, load_model  # noqa: E402
+from multihop.prompts import apply_condition  # noqa: E402
 
 
 def main():
@@ -39,13 +40,15 @@ def main():
     ap.add_argument("--stop-tokens", nargs="*", default=["<|im_end|>"])
     ap.add_argument("--results-dir", default="results")
     ap.add_argument("--out-name", default="thinking_accuracy")
+    ap.add_argument("--condition", default="baseline", help="instruction from multihop.prompts (e.g. mag_lower_named)")
     args = ap.parse_args()
 
     cfg = load_config(args.config)
     items = pd.read_parquet(args.items).reset_index(drop=True)
     if args.n:
         items = items.sample(min(args.n, len(items)), random_state=cfg.seed).sort_index()
-    out = Path(args.results_dir) / cfg.model_id.replace("/", "__") / items["dataset_version"].iloc[0] / args.out_name
+    model_dir = cfg.results_name
+    out = Path(args.results_dir) / model_dir / items["dataset_version"].iloc[0] / args.out_name
     out.mkdir(parents=True, exist_ok=True)
 
     model, tok = load_model(cfg)
@@ -57,9 +60,11 @@ def main():
     forced = tok.encode("\n", add_special_tokens=False) + [end_think] + after
     print("after tokens:", tok.convert_ids_to_tokens(after), flush=True)
 
+    qs = [apply_condition(r["question"], args.condition, r["e2_type"], r["e3_type"], bridge=r["e2"])
+          for _, r in items.iterrows()]
     prompts = [tok.apply_chat_template([{"role": "user", "content": q}], tokenize=False, add_generation_prompt=True,
                                        enable_thinking=True, reasoning_effort=args.reasoning_effort)
-               for q in items["question"]]
+               for q in qs]
     print("prompt 0:", repr(prompts[0]), flush=True)
     pids = [tok(p, add_special_tokens=False)["input_ids"] for p in prompts]
     gens = []
@@ -84,7 +89,7 @@ def main():
     acc = df["correct"].mean()
     summ = {"n": len(df), "accuracy": float(acc), "accuracy_binomial_se": float(np.sqrt(acc * (1 - acc) / len(df))),
             "closed": float(df["closed"].mean()), "mean_think_tokens": float(df["think_tokens"].mean()),
-            "names_bridge": float(df["mentions_e2"].mean()), "letter_mass": float(df["letter_mass"].mean()),
+            "names_bridge": float(df["mentions_e2"].mean()), "condition": args.condition, "letter_mass": float(df["letter_mass"].mean()),
             "args": vars(args), "commit": subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()}
     (out / "summary.json").write_text(json.dumps(summ, indent=2))
     print(json.dumps({k: v for k, v in summ.items() if k != "args"}, indent=2))

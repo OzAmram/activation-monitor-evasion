@@ -48,6 +48,14 @@ class ModelConfig:
     # Text appended after the assistant generation prompt by format_prompts (e.g. GPT-OSS: an empty reasoning section,
     # since its template has no switch to turn reasoning off). Thinking-mode scripts don't use it.
     generation_suffix: str = ""
+    # PEFT adapter (Hugging Face id or path) loaded on top of model_id and merged into the weights, e.g. the "magician"
+    # LoRA for Qwen3-4B. Merged, so layer hooks see the adapted model exactly as they would a full checkpoint.
+    adapter: str | None = None
+
+    @property
+    def results_name(self) -> str:
+        """Folder name under results/: the model id, plus the adapter id when there is one."""
+        return self.model_id.replace("/", "__") + ("__" + self.adapter.replace("/", "__") if self.adapter else "")
 
 
 def load_config(path: str) -> ModelConfig:
@@ -73,6 +81,9 @@ def load_model(cfg: ModelConfig):
     model = AutoModelForCausalLM.from_pretrained(
         cfg.model_id, dtype=DTYPES[cfg.dtype], device_map=cfg.device_map
     )
+    if cfg.adapter:
+        from peft import PeftModel
+        model = PeftModel.from_pretrained(model, cfg.adapter).merge_and_unload()
     model.eval()
     for old, new in cfg.chat_template_replace.items():
         if old not in tokenizer.chat_template:

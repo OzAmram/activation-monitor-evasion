@@ -40,7 +40,7 @@ def main():
     cfg = load_config(args.config)
     items = pd.read_parquet(args.items)
     version = items["dataset_version"].iloc[0]
-    out_dir = Path(args.results_dir) / cfg.model_id.replace("/", "__") / version
+    out_dir = Path(args.results_dir) / cfg.results_name / version
     el = pd.read_parquet(out_dir / "eligibility.parquet")
     items = items.merge(el[["item_id", "baseline_correct"]], on="item_id", validate="one_to_one")
     rng = np.random.default_rng(cfg.seed)

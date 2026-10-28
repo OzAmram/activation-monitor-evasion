@@ -27,7 +27,7 @@ def main():
     if args.limit:
         items = items.head(args.limit)
     version = items["dataset_version"].iloc[0]
-    out_dir = Path(args.results_dir) / cfg.model_id.replace("/", "__") / version
+    out_dir = Path(args.results_dir) / cfg.results_name / version
     out = out_dir / ("eligibility.parquet" if not args.limit else f"eligibility_limit{args.limit}.parquet")
     if out.exists() and not args.force:
         print(f"{out} exists; skipping")
