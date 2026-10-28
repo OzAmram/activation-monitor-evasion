@@ -61,7 +61,8 @@ def main():
     key = Path(args.key_file).read_text().strip()
     items = pd.read_parquet(args.items)
     items = items.sample(min(args.n, len(items)), random_state=args.seed).sort_index()
-    out = Path("results/api_screen") / args.model.replace("/", "__") / items["dataset_version"].iloc[0]
+    out = (Path("results/api_screen") / (args.model.replace("/", "__") + (f"__effort_{args.effort}" if args.effort else ""))
+           / items["dataset_version"].iloc[0])
     out.mkdir(parents=True, exist_ok=True)
     cache_f = out / "responses.jsonl"
     cache = {}
