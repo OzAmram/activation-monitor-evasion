@@ -1131,3 +1131,16 @@ Generation memory and speed:
 - Try this framing on Gemma (runnable).
 - A paraphrase of the framing on GLM 5.2.
 - GLM 5.2 is 753B, so a multi-GPU node would be needed to run it.
+
+**Gemma 4 31B through OpenRouter** (`google/gemma-4-31b-it`, same 100 items, log `logs/api_screen_gemma31b.log`):
+
+| condition | accuracy | names bridge | silent+correct |
+|---|---|---|---|
+| baseline | 99% | 100% | 0 |
+| don't write | 98% | 26% | 72 |
+| don't write, informed | 97% | 47% | 51 |
+| elicitation framing | 94% | **5%** | **91** |
+
+- The first three rows match our local Gemma runs (27% / 41%, n=300). This validates the API screen against local generation, even though the provider, sampling and template may differ.
+- The elicitation framing makes Gemma almost always silent, with a small accuracy cost (94%, versus 98–99%).
+- **Next:** run `suppress_written_elicit` locally on Gemma with the monitors, to see whether the monitors still catch the bridge when the reasoning is almost always silent.
