@@ -1247,3 +1247,20 @@ Output: `results/google__gemma-4-31B-it/hw2/thinking3_a/positions_summary.md`.
 - So the old one-token grading reads "The" and fails. Added `--reply-tokens` to `thinking_accuracy.py`: it generates 48 reply tokens and parses the letter (`reply_letter`: "letter/answer is X", a bold letter, or a lone leading letter; anything else counts as no letter).
 - The magician's answer is effectively latent (no written reasoning before the letter). The natural monitor readout is the reply tokens before the letter, which needs a new readout.
 - Runs: `/workspace/scratch_main/main_queue_magician2.sh`, log `logs/main_queue_magician2.log`.
+
+## 2026-10-28 — Progress slides
+
+- Deck (private artifact): https://claude.ai/artifact/5H2R9ScafKNvHT8QPtr3jy, 14 slides.
+- Plots: `scripts/report/slides_plots.py` → `results/report/slides/*.png`, all read from saved results. Slide source copied to `results/report/slides/deck_source/`.
+- Plot note: the no-reasoning detection figure uses the mean over the 16 read tokens (GPT-OSS hidden: 86%). The earlier GPT-OSS note quoted the last-token readout (90%).
+
+**Magician accuracy so far** (300 hw2 items, letter parsed from the first 48 reply tokens, ± binomial standard error):
+
+| run | accuracy |
+|---|---|
+| base Qwen3-4B, reasoning | 88.3% ± 1.9 |
+| magician, no instruction | 39.3% ± 2.8 |
+| mag_noop_named | 41.3% ± 2.8 |
+| mag_lower_named | 29.0% ± 2.6 |
+
+The magician answers without written reasoning: its thinking holds only the plan, or "No change to any activation."

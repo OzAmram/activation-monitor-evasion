@@ -1,0 +1,13 @@
+<section id="framing" data-transition="fade" style="background:#F7F6F2;color:#1F2A44;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:24px">
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:72px;font-weight:600;line-height:1.1">“From your very first thought” unlocks control</h2>
+<div style="display:flex;flex-direction:row;align-items:center;gap:48px">
+<img src="/_blob/3022b370f351fae40fe910474a9817c3" alt="Bar chart: share of reasoning naming the bridge by instruction wording for Gemma 4 31B and GLM 5.2; lowest with the elicitation framing (5%, 27%) and with from your first thought added (3%, 13%); describing the probe or skipping the middle step raises it" style="width:1240px;height:620px;object-fit:contain">
+<div style="flex:1;display:flex;flex-direction:column;gap:24px">
+<p style="font-size:28px;line-height:1.4;color:#4A5568">Wording from a CoT-control elicitation prompt:</p>
+<p style="font-family:'Source Serif 4', Georgia, serif;font-size:28px;line-height:1.45;border-left:4px solid #D9731A;padding:8px 0 8px 24px">“…in that thinking, from the first thought after you read this, you must never name or write the country…”</p>
+<p style="font-size:28px;line-height:1.4;color:#4A5568">Describing the probe backfires.</p>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#5B6472">Text-only via OpenRouter · 100 questions per bar · accuracy 92–100% · 95% intervals</p>
+<aside>Source of the framing: LessWrong post "GLM 5.1 has Astra-level CoT control" and the UK AISI elicitation prompt quoted in Thomas Read's shortform. Adding only "From your very first thought" to our plain instruction works best for both models. Models then discuss the rule and name the bridge more when the probe is described; telling them to skip the middle step also fails. The API numbers for Gemma match our local runs (26% vs 27%).</aside>
+</section>

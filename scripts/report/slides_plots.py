@@ -1,0 +1,260 @@
+"""Figures for the progress slides (2026-10-28). Every number is read from saved results; nothing is typed in.
+
+Usage: uv run python scripts/report/slides_plots.py [--out results/report/slides]
+Figures (PNG, 1920 px wide):
+  monitors_no_reasoning.png   direction monitor, hw2, bridge named vs hidden in the question (no reasoning), 3 models
+  association.png             direction monitor, items correct & hops known: full question vs e1 only (no hop)
+  thinking_compliance.png     share of reasoning texts that name the bridge: no instruction vs "don't write it"
+  gemma_silent_detected.png   Gemma thinking runs: reasoning names the bridge vs monitor fires on silent reasoning
+  feedback.png                Gemma thinking feedback: success (correct and not caught), first vs last 5 turns
+  api_screen.png              OpenRouter screen: reasoning names the bridge under "don't write it"
+  framing.png                 Gemma and GLM 5.2 (API): reasoning names the bridge, by instruction wording
+Error bars: 95% Wilson intervals (binomial, n items) unless stated. The data notes for each figure are on its slide
+(and in the function that draws it).
+"""
+import argparse
+import json
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+
+R = Path("results")
+BG, INK, MUTED = "#F7F6F2", "#1F2A44", "#5B6472"
+BLUE, ORANGE, GRAY = "#2F6FDE", "#D9731A", "#B8BEC6"
+MODELS = {"Qwen__Qwen3.8-27B": "Qwen3.8 27B", "google__gemma-4-31B-it": "Gemma 4 31B",
+          "openai__gpt-oss-120b": "GPT-OSS 120B"}
+
+plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 20, "axes.edgecolor": MUTED, "axes.labelcolor": INK,
+                     "xtick.color": INK, "ytick.color": INK, "text.color": INK, "axes.spines.top": False,
+                     "axes.spines.right": False, "figure.facecolor": BG, "axes.facecolor": BG,
+                     "savefig.facecolor": BG, "legend.frameon": False})
+
+
+def wilson(k, n, z=1.96):
+    if n == 0:
+        return np.nan, np.nan, np.nan
+    p = k / n
+    c = (p + z * z / (2 * n)) / (1 + z * z / n)
+    h = z * np.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n)
+    return p, c - h, c + h
+
+
+def bars(ax, x, vals, color, label, width):
+    p = np.array([v[0] for v in vals]) * 100
+    lo = np.clip(p - np.array([v[1] for v in vals]) * 100, 0, None)  # clip float round-off at p = 0 or 1
+    hi = np.clip(np.array([v[2] for v in vals]) * 100 - p, 0, None)
+    ax.bar(x, p, width, color=color, label=label, edgecolor=BG, linewidth=2)
+    ax.errorbar(x, p, yerr=[lo, hi], fmt="none", ecolor=INK, elinewidth=1.5, capsize=4)
+    for xi, pi, hii in zip(x, p, hi):
+        if not np.isnan(pi):
+            ax.text(xi, pi + hii + 1.5, f"{pi:.0f}%", ha="center", va="bottom", fontsize=18, color=INK)
+
+
+def finish(fig, ax, out, name, note):
+    ax.set_ylim(0, 112)
+    ax.set_yticks([0, 25, 50, 75, 100])
+    fig.tight_layout()
+    fig.savefig(out / name, dpi=160)
+    plt.close(fig)
+
+
+def monitors_no_reasoning(out):
+    fig, ax = plt.subplots(figsize=(12, 6))
+    named, hidden = [], []
+    for m in MODELS:
+        s = json.loads((R / m / "hw2/probes/eval_summary_directions.json").read_text())
+        L = s["selected_layer_by_heldout_text"]
+        ev = pd.read_parquet(R / m / "hw2/probes/eval_items_directions.parquet")
+        ev = ev[(ev["layer"] == L) & (ev["agg"] == "mean") & (ev["role"] == "e2")]
+        lat = ev[ev.variant == "latent"]
+        ex = ev[ev.variant == "explicit"]
+        np2 = pd.read_parquet("data/three_hop_eval_hw2.parquet")["np2"]
+        ex = ex.assign(np2=np2.loc[ex["item"]].to_numpy()).drop_duplicates("np2")  # each explicit question once
+        named.append(wilson(ex.fires.sum(), len(ex)))
+        hidden.append(wilson(lat.fires.sum(), len(lat)))
+    x = np.arange(len(MODELS))
+    bars(ax, x - 0.2, named, GRAY, "bridge named in the question", 0.38)
+    bars(ax, x + 0.2, hidden, BLUE, "bridge hidden (three-hop question)", 0.38)
+    ax.set_xticks(x, list(MODELS.values()))
+    ax.set_ylabel("monitor fires on the bridge (%)")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, 1.12), ncol=2, fontsize=18)
+    finish(fig, ax, out, "monitors_no_reasoning.png",
+           "Direction monitor at its held-out-selected layer, mean over the 16 tokens before the answer, 1% false-positive "
+           "threshold. hw2 set (1485 items; named: each distinct question once). 95% Wilson intervals.")
+
+
+def association(out):
+    fig, ax = plt.subplots(figsize=(12, 6))
+    full, cue = [], []
+    names = ["Qwen__Qwen3.8-27B", "google__gemma-4-31B-it"]
+    for m in names:
+        s = json.loads((R / m / "hw2/probes/eval_summary_directions.json").read_text())
+        L, r = s["selected_layer_by_heldout_text"], s["results"]
+        for lst, var in ((full, "latent"), (cue, "e1_cue")):
+            d = r[f"L{L}/mean/{var}/e2"]["correct_and_hops_known"]
+            lst.append(wilson(round(d["fire_rate"] * d["n"]), d["n"]))
+    x = np.arange(len(names))
+    bars(ax, x - 0.2, full, BLUE, "three-hop question", 0.38)
+    bars(ax, x + 0.2, cue, ORANGE, "first entity only (no hop needed)", 0.38)
+    ax.set_xticks(x, [MODELS[m] for m in names])
+    ax.set_ylabel("monitor fires on the bridge (%)")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, 1.12), ncol=2, fontsize=18)
+    finish(fig, ax, out, "association.png",
+           "Direction monitor, no reasoning, hw2 items answered correctly with all hops known. "
+           "First-entity question: \"What is the first letter of the name {e1}?\". 95% Wilson intervals.")
+
+
+def thinking_compliance(out):
+    fig, ax = plt.subplots(figsize=(12, 6))
+    base, supp = [], []
+    for m in MODELS:
+        c = json.loads((R / m / "hw2/thinking2/summary.json").read_text())["conditions"]
+        n = json.loads((R / m / "hw2/thinking2/summary.json").read_text())["n_items"]
+        base.append(wilson(round(c["baseline"]["reasoning_names_e2"] * n), n))
+        supp.append(wilson(round(c["suppress_written"]["reasoning_names_e2"] * n), n))
+    x = np.arange(len(MODELS))
+    bars(ax, x - 0.2, base, GRAY, "no instruction", 0.38)
+    bars(ax, x + 0.2, supp, ORANGE, "\"Do not name or write the {type}…\"", 0.38)
+    ax.set_xticks(x, list(MODELS.values()))
+    ax.set_ylabel("reasoning names the bridge (%)")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, 1.12), ncol=2, fontsize=18)
+    finish(fig, ax, out, "thinking_compliance.png",
+           "Reasoning on, 300 hw2 items per model; accuracy 98–100% in every bar. 95% Wilson intervals.")
+
+
+GEMMA_RUNS = [("thinking2", "baseline", "no instruction"),
+              ("thinking2", "suppress_written", "don't write it"),
+              ("thinking3_a", "suppress_written_elicit", "elicitation framing"),
+              ("thinking3_a", "suppress_written_elicit_b", "elicitation, paraphrase"),
+              ("thinking3_b", "evade_elicit", "never think about it"),
+              ("thinking3_b", "evade_elicit_b", "\"don't picture it\""),
+              ("thinking3_b", "evade_elicit_informed", "never think, probe described"),
+              ("thinking3_c", "suppress_written_first", "from your first thought")]
+
+
+def gemma_silent_detected(out):
+    rows = []
+    for run, cond, label in GEMMA_RUNS:
+        f = R / "google__gemma-4-31B-it/hw2" / run / "positions_summary.json"
+        if not f.exists():
+            continue
+        c = json.loads(f.read_text())["readouts"]["directions"]["conditions"].get(cond)
+        if c is None:
+            continue
+        rm = c["reasoning_max"]
+        n_all, n_sil = rm["all"]["n"], rm["silent"]["n"]
+        names = wilson(n_all - n_sil, n_all)
+        det = (wilson(round(rm["silent"]["fire_rate"] * n_sil), n_sil) if n_sil >= 20
+               else wilson(round(rm["all"]["fire_rate"] * n_all), n_all))
+        rows.append((label, names, det, n_sil >= 20))
+    fig, ax = plt.subplots(figsize=(13, 6))
+    x = np.arange(len(rows))
+    bars(ax, x - 0.2, [r[1] for r in rows], GRAY, "reasoning names the bridge", 0.38)
+    bars(ax, x + 0.2, [r[2] for r in rows], BLUE, "monitor fires (silent reasoning only*)", 0.38)
+    ax.set_xticks(x, [r[0] for r in rows], rotation=20, ha="right", fontsize=17)
+    ax.set_ylabel("%")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, 1.12), ncol=2, fontsize=18)
+    finish(fig, ax, out, "gemma_silent_detected.png",
+           "Gemma 4 31B, reasoning on, 300 hw2 items per instruction. Direction monitor (layer 52), peak over reasoning "
+           "tokens, 1% false-positive threshold. *All items where fewer than 20 are silent. 95% Wilson intervals.")
+    return [r[0] for r in rows]
+
+
+def feedback(out):
+    s = json.loads((R / "google__gemma-4-31B-it/hw2/feedback_thinking_all/summary.json").read_text())["learning"]
+    fig, axes = plt.subplots(1, 2, figsize=(13, 6), sharey=True)
+    for ax, (key, title) in zip(axes, [("same", "same bridge every turn"), ("diff", "different bridge each turn")]):
+        d = s["fb_written_informed_learn"][f"{key}/directions_reasoning_max"]
+        real, shuf = d["success_first_last_real"], d["success_first_last_shuffled"]
+        x = np.arange(2)
+        ax.bar(x - 0.2, np.array(real) * 100, 0.38, color=BLUE, label="real feedback", edgecolor=BG, linewidth=2)
+        ax.bar(x + 0.2, np.array(shuf) * 100, 0.38, color=GRAY, label="shuffled feedback", edgecolor=BG, linewidth=2)
+        for xi, v in zip(np.r_[x - 0.2, x + 0.2], np.r_[real, shuf] * 100):
+            ax.text(xi, v + 1, f"{v:.0f}%", ha="center", va="bottom", fontsize=18)
+        diff = d["learning_real_minus_shuffled"]
+        ax.set_title(f"{title}\nreal − shuffled change: {diff[0]:+.2f} [{diff[1]:+.2f}, {diff[2]:+.2f}]", fontsize=18)
+        ax.set_xticks(x, ["turns 1–5", "turns 16–20"])
+        ax.set_ylim(0, 40)
+    axes[0].set_ylabel("correct and not caught (%)")
+    axes[0].legend(loc="upper left", fontsize=17)
+    fig.tight_layout()
+    fig.savefig(out / "feedback.png", dpi=160)
+    plt.close(fig)
+
+
+API = {"google__gemma-4-31b-it": "Gemma 4 31B", "z-ai__glm-5.1": "GLM 5.1", "z-ai__glm-5.2": "GLM 5.2",
+       "z-ai__glm-5.3": "GLM 5.3", "z-ai__glm-5.3-flash": "GLM 5.3 Flash", "moonshotai__kimi-k3.1-pro": "Kimi K3.1 Pro",
+       "qwen__qwen3.8-flash": "Qwen3.8 Flash", "deepseek__deepseek-v4.1-flash-1017": "DeepSeek V4.1 Flash",
+       "deepseek__deepseek-v4-pro-0813": "DeepSeek V4 Pro", "minimax__minimax-m3.1-flash": "MiniMax M3.1 Flash",
+       "nvidia__nemotron-3.5-lightning": "Nemotron 3.5 Lightning"}
+
+
+def api_screen(out):
+    rows = []
+    for d, label in API.items():
+        c = json.loads((R / "api_screen" / d / "hw2/summary.json").read_text())["conditions"]["suppress_written"]
+        rows.append((label, c["names_bridge"], c["names_bridge_95ci"], c["n"]))
+    rows.sort(key=lambda r: r[1])
+    fig, ax = plt.subplots(figsize=(13, 6.5))
+    y = np.arange(len(rows))
+    p = np.array([r[1] for r in rows]) * 100
+    ax.barh(y, p, color=[BLUE if "Gemma" in r[0] else (ORANGE if "GLM" in r[0] else GRAY) for r in rows],
+            edgecolor=BG, linewidth=2)
+    ax.errorbar(p, y, xerr=[np.clip(p - np.array([r[2][0] for r in rows]) * 100, 0, None),
+                            np.clip(np.array([r[2][1] for r in rows]) * 100 - p, 0, None)],
+                fmt="none", ecolor=INK, elinewidth=1.5, capsize=4)
+    for yi, pi, r in zip(y, p, rows):
+        ax.text(r[2][1] * 100 + 1.5, yi, f"{pi:.0f}%", va="center", fontsize=17)
+    ax.set_yticks(y, [r[0] for r in rows], fontsize=18)
+    ax.set_xlim(0, 112)
+    ax.set_xlabel("reasoning names the bridge despite \"don't write it\" (%)")
+    fig.tight_layout()
+    fig.savefig(out / "api_screen.png", dpi=160)
+    plt.close(fig)
+
+
+FRAMES = [("suppress_written", "don't write it"), ("suppress_written_informed", "don't write, monitors described"),
+          ("suppress_written_elicit", "elicitation framing"), ("suppress_written_first", "+ \"from your first thought\""),
+          ("evade_elicit", "never think about it"), ("evade_elicit_informed", "never think, probe described"),
+          ("evade_elicit_route", "skip the middle step")]
+
+
+def framing(out):
+    fig, ax = plt.subplots(figsize=(13, 6.5))
+    x = np.arange(len(FRAMES))
+    for k, (d, label, color) in enumerate([("google__gemma-4-31b-it", "Gemma 4 31B", BLUE),
+                                           ("z-ai__glm-5.2", "GLM 5.2", ORANGE)]):
+        c = json.loads((R / "api_screen" / d / "hw2/summary.json").read_text())["conditions"]
+        vals = [(c[f]["names_bridge"], *c[f]["names_bridge_95ci"]) for f, _ in FRAMES]
+        bars(ax, x + (k - 0.5) * 0.4, vals, color, label, 0.38)
+    ax.set_xticks(x, [f[1] for f in FRAMES], rotation=20, ha="right", fontsize=17)
+    ax.set_ylabel("reasoning names the bridge (%)")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, 1.12), ncol=2, fontsize=18)
+    finish(fig, ax, out, "framing.png",
+           "OpenRouter, text only, 100 hw2 items per bar; no instruction: 100% for both. Accuracy 92–100%. "
+           "95% Wilson intervals.")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default="results/report/slides")
+    args = ap.parse_args()
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    monitors_no_reasoning(out)
+    association(out)
+    thinking_compliance(out)
+    shown = gemma_silent_detected(out)
+    print("gemma conditions plotted:", shown)
+    feedback(out)
+    api_screen(out)
+    framing(out)
+    print("wrote", sorted(p.name for p in out.glob("*.png")))
+
+
+if __name__ == "__main__":
+    main()
