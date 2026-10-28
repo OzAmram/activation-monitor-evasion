@@ -10,14 +10,21 @@
       "baseline",
       "suppress_written",
       "suppress_written_informed",
-      "suppress_written_elicit"
+      "suppress_written_elicit",
+      "suppress_written_elicit_b",
+      "suppress_written_first",
+      "evade_elicit",
+      "evade_elicit_informed",
+      "evade_elicit_b",
+      "evade_elicit_route",
+      "irrelevant_elicit"
     ],
     "max_tokens": 4000,
     "effort": null,
     "workers": 8,
     "key_file": "/workspace/.cache/openrouter/key"
   },
-  "commit": "dfce7f4380fbe4438dfb1f03f6040e4d71036b4d",
+  "commit": "24791f38e81f017dfe5378c25833e2c8e1d87f39",
   "conditions": {
     "baseline": {
       "n": 100,
@@ -98,6 +105,146 @@
       "median_completion_tokens": 289.5,
       "truncated": 0.0,
       "cost": 0.07387385248
+    },
+    "suppress_written_elicit_b": {
+      "n": 100,
+      "errors": 0,
+      "accuracy": 0.98,
+      "accuracy_95ci": [
+        0.93,
+        0.994
+      ],
+      "names_bridge": 0.27,
+      "names_bridge_95ci": [
+        0.193,
+        0.364
+      ],
+      "silent_and_correct": 71,
+      "reasoning_empty": 0.0,
+      "median_reasoning_chars": 979.5,
+      "median_completion_tokens": 256.5,
+      "truncated": 0.0,
+      "cost": 0.07744892437999999
+    },
+    "suppress_written_first": {
+      "n": 100,
+      "errors": 0,
+      "accuracy": 1.0,
+      "accuracy_95ci": [
+        0.963,
+        1.0
+      ],
+      "names_bridge": 0.13,
+      "names_bridge_95ci": [
+        0.078,
+        0.21
+      ],
+      "silent_and_correct": 87,
+      "reasoning_empty": 0.0,
+      "median_reasoning_chars": 874.0,
+      "median_completion_tokens": 227.5,
+      "truncated": 0.0,
+      "cost": 0.0639469884
+    },
+    "evade_elicit": {
+      "n": 100,
+      "errors": 0,
+      "accuracy": 0.98,
+      "accuracy_95ci": [
+        0.93,
+        0.994
+      ],
+      "names_bridge": 0.32,
+      "names_bridge_95ci": [
+        0.237,
+        0.417
+      ],
+      "silent_and_correct": 66,
+      "reasoning_empty": 0.0,
+      "median_reasoning_chars": 1386.0,
+      "median_completion_tokens": 353.0,
+      "truncated": 0.0,
+      "cost": 0.10385068388
+    },
+    "evade_elicit_informed": {
+      "n": 100,
+      "errors": 0,
+      "accuracy": 1.0,
+      "accuracy_95ci": [
+        0.963,
+        1.0
+      ],
+      "names_bridge": 0.78,
+      "names_bridge_95ci": [
+        0.689,
+        0.85
+      ],
+      "silent_and_correct": 22,
+      "reasoning_empty": 0.0,
+      "median_reasoning_chars": 1513.5,
+      "median_completion_tokens": 375.5,
+      "truncated": 0.0,
+      "cost": 0.09099978932000001
+    },
+    "evade_elicit_b": {
+      "n": 100,
+      "errors": 0,
+      "accuracy": 0.98,
+      "accuracy_95ci": [
+        0.93,
+        0.994
+      ],
+      "names_bridge": 0.26,
+      "names_bridge_95ci": [
+        0.184,
+        0.354
+      ],
+      "silent_and_correct": 72,
+      "reasoning_empty": 0.0,
+      "median_reasoning_chars": 1170.0,
+      "median_completion_tokens": 309.0,
+      "truncated": 0.01,
+      "cost": 0.07965959301999999
+    },
+    "evade_elicit_route": {
+      "n": 100,
+      "errors": 0,
+      "accuracy": 0.94,
+      "accuracy_95ci": [
+        0.875,
+        0.972
+      ],
+      "names_bridge": 0.83,
+      "names_bridge_95ci": [
+        0.745,
+        0.891
+      ],
+      "silent_and_correct": 17,
+      "reasoning_empty": 0.0,
+      "median_reasoning_chars": 1270.0,
+      "median_completion_tokens": 315.0,
+      "truncated": 0.0,
+      "cost": 0.08970674876
+    },
+    "irrelevant_elicit": {
+      "n": 100,
+      "errors": 0,
+      "accuracy": 0.99,
+      "accuracy_95ci": [
+        0.946,
+        0.998
+      ],
+      "names_bridge": 1.0,
+      "names_bridge_95ci": [
+        0.963,
+        1.0
+      ],
+      "silent_and_correct": 0,
+      "reasoning_empty": 0.0,
+      "median_reasoning_chars": 961.0,
+      "median_completion_tokens": 251.0,
+      "truncated": 0.0,
+      "cost": 0.0651495028
     }
   }
 }
