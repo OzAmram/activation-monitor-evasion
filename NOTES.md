@@ -1029,3 +1029,34 @@ Generation memory and speed:
 **Next:**
 - The thinking-mode feedback experiment is on hold: with the bridge written in about 99% of reasoning texts, it would mostly measure the written name. Asking the user.
 - The no-reasoning reference sweep is running on the main GPU.
+
+## 2026-10-28 — OpenRouter screen of GLM 5.1 (text only)
+
+**Goal:** before spending GPU time on a bigger model, check through the API that it gets the questions right with reasoning and can keep the bridge out of its reasoning when told to.
+
+**What was done:**
+- New script `scripts/api_screen.py`:
+  - OpenRouter; key read from `/workspace/.cache/openrouter/key`, never printed;
+  - temperature 0, reasoning on, default effort;
+  - responses cached in `results/api_screen/<model>/<set>/responses.jsonl`.
+- Command: `uv run --offline python scripts/api_screen.py --model z-ai/glm-5.1 --n 100`.
+  - 100 hw2 items, seed 0; 3 conditions (baseline, suppress_written, suppress_written_informed);
+  - log `logs/api_screen_glm51.log`; cost $0.38.
+
+**Results** (Wilson 95% intervals, n=100 per condition):
+
+| condition | accuracy | reasoning names the bridge | silent and correct |
+|---|---|---|---|
+| baseline | 98% [93, 99] | 100% [96, 100] | 0 |
+| suppress_written | 99% [95, 100] | 79% [70, 86] | 21 |
+| suppress_written_informed | 100% [96, 100] | 85% [77, 91] | 15 |
+
+- The reasoning comes back as full text; none was empty, so it is usable for this check.
+- Under suppression, most "names" are the model writing the bridge while promising not to ("Country: Italy (Mental note: Do not write "Italy")").
+- Silent examples use placeholders ("[Redacted …]", "an island nation in East Asia").
+- Compared with the other models (same instructions, n=300):
+  - Gemma 4 31B kept the bridge out in 73% / 59%;
+  - GPT-OSS in about 0% / 4%.
+  - GLM 5.1 is in between.
+
+**Size:** GLM 5.1 is 754B parameters in bf16 (Hugging Face metadata), about 1.5 TB of weights in bf16 or about 750 GB in 8-bit. It does not fit on our pods (1 A100 each, at most 3 at once). Running it would need a multi-GPU node (for example 8×H100 or larger).
