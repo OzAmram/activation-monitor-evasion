@@ -9,6 +9,7 @@ Figures (PNG, 1920 px wide):
   feedback.png                Gemma thinking feedback: success (correct and not caught), first vs last 5 turns
   api_screen.png              OpenRouter screen: reasoning names the bridge under "don't write it"
   framing.png                 Gemma and GLM 5.2 (API): reasoning names the bridge, by instruction wording
+  readouts.png                no-reasoning detection (bridge hidden) by readout: answer token, mean of 16, max of 16
 Error bars: 95% Wilson intervals (binomial, n items) unless stated. The data notes for each figure are on its slide
 (and in the function that draws it).
 """
@@ -85,6 +86,25 @@ def monitors_no_reasoning(out):
     finish(fig, ax, out, "monitors_no_reasoning.png",
            "Direction monitor at its held-out-selected layer, mean over the 16 tokens before the answer, 1% false-positive "
            "threshold. hw2 set (1485 items; named: each distinct question once). 95% Wilson intervals.")
+
+
+def readouts(out):
+    """Bridge hidden, hw2, direction monitor at the selected layer: the answer-token position (last of the 16 read
+    tokens: the forward pass that outputs the letter) vs the mean and the max over the 16 read tokens."""
+    fig, ax = plt.subplots(figsize=(12, 6))
+    aggs = [("last", "answer token", BLUE), ("mean", "mean of the 16 tokens", GRAY), ("max", "highest of the 16", ORANGE)]
+    x = np.arange(len(MODELS))
+    for k, (agg, label, color) in enumerate(aggs):
+        vals = []
+        for m in MODELS:
+            s = json.loads((R / m / "hw2/probes/eval_summary_directions.json").read_text())
+            d = s["results"][f"L{s['selected_layer_by_heldout_text']}/{agg}/latent/e2"]["all"]
+            vals.append(wilson(round(d["fire_rate"] * d["n"]), d["n"]))
+        bars(ax, x + (k - 1) * 0.27, vals, color, label, 0.26)
+    ax.set_xticks(x, list(MODELS.values()))
+    ax.set_ylabel("monitor fires on the hidden bridge (%)")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, 1.12), ncol=3, fontsize=18)
+    finish(fig, ax, out, "readouts.png", "")
 
 
 def association(out):
@@ -247,6 +267,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     monitors_no_reasoning(out)
     association(out)
+    readouts(out)
     thinking_compliance(out)
     shown = gemma_silent_detected(out)
     print("gemma conditions plotted:", shown)
