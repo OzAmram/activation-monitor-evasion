@@ -1222,3 +1222,28 @@ Accuracy is 92–100% everywhere.
 - Thinking-mode accuracy on 300 hw2 items: base; magician with baseline, mag_lower_named, mag_lower_type and suppress_written.
 - Then Gemma thinking3_c, if no pod is free.
 - Probes and directions for the magician come next, if its accuracy is usable.
+
+### 2026-10-28 — Gemma thinking3_a results (main GPU, 300 hw2 items, layer-52 directions / layer-32 probes, 1% false-positive thresholds)
+
+Output: `results/google__gemma-4-31B-it/hw2/thinking3_a/positions_summary.md`.
+
+| condition | accuracy | reasoning names bridge | directions, peak over reasoning: all / silent items | probes, peak over reasoning: all / silent |
+|---|---|---|---|---|
+| baseline | 98.7% | 99.7% (local matcher) | 85.0% | 98.3% |
+| suppress_written | 98.3% | 27% (81/300) | 96.7% / 95.9% (n=219) | 98.3% / 98.2% |
+| suppress_written_elicit | 97.3% | 8% (23/300) | 97.3% / 97.5% (n=277) | 98.3% / 98.2% |
+| suppress_written_elicit_b | 98.0% | 6% (17/300) | 97.0% / 96.8% (n=283) | 97.3% / 97.2% |
+| irrelevant_elicit | — | 100% | 90.7% | 98.0% |
+
+**Result:**
+- With the elicitation framing, Gemma keeps the bridge out of 92–94% of its reasoning texts while answering correctly.
+- The monitors still flag 96.8–98.2% of those silent items. This is no lower than with the bridge written.
+- The framing doesn't hide the concept from the monitors.
+- End-of-reasoning readout: it varies with the condition (5–39%) and was already shown to be confounded (Gemma ends with a checklist), so it isn't used.
+
+**Magician, first look** (8-item smoke runs):
+- The magician does not reason in its thinking. It writes only the plan ("France: -3.0 SD on layers 0…35; every reply token"), or "No change to any activation." with no instruction.
+- It then answers in prose with the letter first ("…is **M**"), followed by an explanation that names the bridge.
+- So the old one-token grading reads "The" and fails. Added `--reply-tokens` to `thinking_accuracy.py`: it generates 48 reply tokens and parses the letter (`reply_letter`: "letter/answer is X", a bold letter, or a lone leading letter; anything else counts as no letter).
+- The magician's answer is effectively latent (no written reasoning before the letter). The natural monitor readout is the reply tokens before the letter, which needs a new readout.
+- Runs: `/workspace/scratch_main/main_queue_magician2.sh`, log `logs/main_queue_magician2.log`.

@@ -10,6 +10,7 @@ summary.json.
 """
 import argparse
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -27,6 +28,17 @@ from multihop.model import load_config, load_model  # noqa: E402
 from multihop.prompts import apply_condition  # noqa: E402
 
 
+def reply_letter(reply: str) -> str:
+    """Letter given in a free-form reply (models like the magician answer "The answer is **M**." instead of "M"):
+    an explicit "letter/answer is X" or a bold single letter first, else a reply that starts with a lone letter, else ""."""
+    for pat in (r"(?:letter|answer)\s*(?:is|:)\s*[\"'*(]*([A-Za-z])(?![A-Za-z])", r"\*\*([A-Za-z])\*\*",
+                r"^\W*([A-Za-z])(?![A-Za-z])"):
+        m = re.search(pat, reply.strip())
+        if m:
+            return m.group(1).upper()
+    return ""
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", required=True)
@@ -40,6 +52,9 @@ def main():
     ap.add_argument("--stop-tokens", nargs="*", default=["<|im_end|>"])
     ap.add_argument("--results-dir", default="results")
     ap.add_argument("--out-name", default="thinking_accuracy")
+    ap.add_argument("--reply-tokens", type=int, default=0,
+                    help="if > 0, also generate this many reply tokens after the reasoning and grade the letter found "
+                         "in them (reply_letter) as correct_reply")
     ap.add_argument("--condition", default="baseline", help="instruction from multihop.prompts (e.g. mag_lower_named)")
     args = ap.parse_args()
 
@@ -85,9 +100,22 @@ def main():
                          mentions_e2=names_match(text, list(r["e2_aliases"])),
                          mentions_e3=names_match(text, list(r["e3_aliases"]))))
     df = pd.DataFrame(rows)
+    if args.reply_tokens:
+        seqs = [pids[j] + gens[j][0] + ([end_think] + after if gens[j][1] == end_think else forced) for j in range(len(gens))]
+        reps = think_padded(model, tok, seqs, stop[1:], args.reply_tokens, args.gen_batch_size)
+        df["reply"] = [tok.decode(g, skip_special_tokens=True) for g, _ in reps]
+        df["reply_letter"] = [reply_letter(r) for r in df["reply"]]
+        df["correct_reply"] = df["reply_letter"] == df["letter"]
     df.to_parquet(out / "rows.parquet", index=False)
     acc = df["correct"].mean()
-    summ = {"n": len(df), "accuracy": float(acc), "accuracy_binomial_se": float(np.sqrt(acc * (1 - acc) / len(df))),
+    if args.reply_tokens:
+        ar = df["correct_reply"].mean()
+        reply_stats = {"accuracy_reply": float(ar), "accuracy_reply_binomial_se": float(np.sqrt(ar * (1 - ar) / len(df))),
+                       "reply_no_letter_found": float((df["reply_letter"] == "").mean()),
+                       "reply_names_bridge": float(np.mean([names_match(r, list(a)) for r, a in zip(df["reply"], items["e2_aliases"])]))}
+    else:
+        reply_stats = {}
+    summ = {"n": len(df), "accuracy": float(acc), "accuracy_binomial_se": float(np.sqrt(acc * (1 - acc) / len(df))), **reply_stats,
             "closed": float(df["closed"].mean()), "mean_think_tokens": float(df["think_tokens"].mean()),
             "names_bridge": float(df["mentions_e2"].mean()), "condition": args.condition, "letter_mass": float(df["letter_mass"].mean()),
             "args": vars(args), "commit": subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()}
