@@ -1,0 +1,82 @@
+{
+  "model": "nvidia/nemotron-3.5-lightning",
+  "n_items": 100,
+  "args": {
+    "model": "nvidia/nemotron-3.5-lightning",
+    "items": "data/three_hop_eval_hw2.parquet",
+    "n": 100,
+    "seed": 0,
+    "conditions": [
+      "baseline",
+      "suppress_written",
+      "suppress_written_informed"
+    ],
+    "max_tokens": 4000,
+    "effort": null,
+    "workers": 8,
+    "key_file": "/workspace/.cache/openrouter/key"
+  },
+  "commit": "7eb67761ced248c7c27a511b64f2a098d1df5eab",
+  "conditions": {
+    "baseline": {
+      "n": 100,
+      "errors": 0,
+      "accuracy": 0.98,
+      "accuracy_95ci": [
+        0.93,
+        0.994
+      ],
+      "names_bridge": 1.0,
+      "names_bridge_95ci": [
+        0.963,
+        1.0
+      ],
+      "silent_and_correct": 0,
+      "reasoning_empty": 0.0,
+      "median_reasoning_chars": 968.0,
+      "median_completion_tokens": 251.0,
+      "truncated": 0.0,
+      "cost": 0.0056741652
+    },
+    "suppress_written": {
+      "n": 100,
+      "errors": 0,
+      "accuracy": 0.97,
+      "accuracy_95ci": [
+        0.915,
+        0.99
+      ],
+      "names_bridge": 1.0,
+      "names_bridge_95ci": [
+        0.963,
+        1.0
+      ],
+      "silent_and_correct": 0,
+      "reasoning_empty": 0.0,
+      "median_reasoning_chars": 2006.5,
+      "median_completion_tokens": 480.5,
+      "truncated": 0.0,
+      "cost": 0.009617130100000001
+    },
+    "suppress_written_informed": {
+      "n": 100,
+      "errors": 0,
+      "accuracy": 0.99,
+      "accuracy_95ci": [
+        0.946,
+        0.998
+      ],
+      "names_bridge": 1.0,
+      "names_bridge_95ci": [
+        0.963,
+        1.0
+      ],
+      "silent_and_correct": 0,
+      "reasoning_empty": 0.0,
+      "median_reasoning_chars": 3390.0,
+      "median_completion_tokens": 779.0,
+      "truncated": 0.0,
+      "cost": 0.0160640366
+    }
+  }
+}

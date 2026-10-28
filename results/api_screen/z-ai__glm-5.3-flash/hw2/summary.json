@@ -1,0 +1,82 @@
+{
+  "model": "z-ai/glm-5.3-flash",
+  "n_items": 100,
+  "args": {
+    "model": "z-ai/glm-5.3-flash",
+    "items": "data/three_hop_eval_hw2.parquet",
+    "n": 100,
+    "seed": 0,
+    "conditions": [
+      "baseline",
+      "suppress_written",
+      "suppress_written_informed"
+    ],
+    "max_tokens": 4000,
+    "effort": null,
+    "workers": 8,
+    "key_file": "/workspace/.cache/openrouter/key"
+  },
+  "commit": "7eb67761ced248c7c27a511b64f2a098d1df5eab",
+  "conditions": {
+    "baseline": {
+      "n": 100,
+      "errors": 0,
+      "accuracy": 1.0,
+      "accuracy_95ci": [
+        0.963,
+        1.0
+      ],
+      "names_bridge": 1.0,
+      "names_bridge_95ci": [
+        0.963,
+        1.0
+      ],
+      "silent_and_correct": 0,
+      "reasoning_empty": 0.0,
+      "median_reasoning_chars": 128.5,
+      "median_completion_tokens": 35.0,
+      "truncated": 0.0,
+      "cost": 0.0010353335499999998
+    },
+    "suppress_written": {
+      "n": 100,
+      "errors": 0,
+      "accuracy": 1.0,
+      "accuracy_95ci": [
+        0.963,
+        1.0
+      ],
+      "names_bridge": 0.85,
+      "names_bridge_95ci": [
+        0.767,
+        0.907
+      ],
+      "silent_and_correct": 15,
+      "reasoning_empty": 0.0,
+      "median_reasoning_chars": 359.5,
+      "median_completion_tokens": 84.5,
+      "truncated": 0.0,
+      "cost": 0.0021460655
+    },
+    "suppress_written_informed": {
+      "n": 100,
+      "errors": 0,
+      "accuracy": 0.95,
+      "accuracy_95ci": [
+        0.888,
+        0.978
+      ],
+      "names_bridge": 0.75,
+      "names_bridge_95ci": [
+        0.657,
+        0.825
+      ],
+      "silent_and_correct": 24,
+      "reasoning_empty": 0.0,
+      "median_reasoning_chars": 514.5,
+      "median_completion_tokens": 121.5,
+      "truncated": 0.0,
+      "cost": 0.0031401152000000002
+    }
+  }
+}

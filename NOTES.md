@@ -1060,3 +1060,40 @@ Generation memory and speed:
   - GLM 5.1 is in between.
 
 **Size:** GLM 5.1 is 754B parameters in bf16 (Hugging Face metadata), about 1.5 TB of weights in bf16 or about 750 GB in 8-bit. It does not fit on our pods (1 A100 each, at most 3 at once). Running it would need a multi-GPU node (for example 8×H100 or larger).
+
+## 2026-10-28 — OpenRouter screen of 10 more models
+
+**Goal:** find a model that is accurate on hw2 with reasoning and can keep the bridge out of its written reasoning.
+
+**What was done:**
+- `scripts/api_screen.py --model <m> --n 100 --workers 8` for 10 models. Same 100 hw2 items (seed 0), 3 conditions, temperature 0.
+- Logs: `logs/api_screen_<model>.log`.
+- Table: `scripts/api_screen_table.py` → `results/api_screen/table_hw2.md`.
+- Total cost about $1.4.
+
+**Literature:** "Reasoning Models Struggle to Control their Chains of Thought", arXiv:2603.05706 (https://arxiv.org/abs/2603.05706).
+- It finds chain-of-thought controllability low in all 13 models tested: 0.1% (DeepSeek R1) to about 15%.
+- GPT-OSS-120B scored 5.9% and Qwen3 32B 2.3%.
+- Controllability rises with model size and falls with more RL training.
+- No open-weight model in it stands out as good.
+
+**Results** (n=100 per cell; 95% Wilson intervals in `results/api_screen/table_hw2.md`):
+
+| model | accuracy (none) | names bridge: don't write / informed | silent+correct: don't write / informed | open weights, size |
+|---|---|---|---|---|
+| z-ai/glm-5.3-flash | 100% | 85% / 75% | 15 / 24 | 321B |
+| z-ai/glm-5.2 | 97% | 84% / 80% | 16 / 20 | 753B |
+| z-ai/glm-5.1 | 98% | 79% / 85% | 21 / 15 | 754B |
+| moonshotai/kimi-k3.1-pro | 97% | 94% / 97% | 6 / 3 | about 2.8T (Kimi K3) |
+| qwen/qwen3.8-flash | 96% | 97% / 93% | 2 / 5 | Flash-Next 180B (unsure if the same model) |
+| deepseek/deepseek-v4.1-flash-1017 | 97% | 99% / 95% | 1 / 5 | 763B |
+| minimax/minimax-m3.1-flash | 98% | 99% / 97% | 1 / 3 | M3 is 427B; M3.1 Flash size unknown |
+| z-ai/glm-5.3 | 97% | 99% / 99% | 1 / 1 | 753B |
+| deepseek/deepseek-v4-pro-0813 | 97% | 100% / 99% | 0 / 1 | weights not found |
+| nvidia/nemotron-3.5-lightning | 98% | 100% / 100% | 0 / 0 | 30B |
+| reference: Gemma 4 31B (local, n=300) | 98% | 27% / 41% | about 73% / 59% silent | 31B |
+
+- **Claude Sonnet 5.5 is excluded.** Its reasoning through OpenRouter is empty in 51–100% of calls and otherwise looks like a short summary, and it often answers in prose (graded wrong). So this check doesn't work for it, and it's closed anyway.
+- Silent GLM texts read as genuinely silent, using circumlocutions ("a country in Southern Europe", "a country I must not name").
+- **No candidate comes close to Gemma.** The GLM 5.x family is second (15–24% silent).
+- **Hardware:** nothing better than Gemma fits on one A100. GLM 5.3 Flash (321B) needs about 160 GB even at 4-bit, which is several GPUs on one machine; our pods are one A100 each.
