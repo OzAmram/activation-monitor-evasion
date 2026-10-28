@@ -1,0 +1,650 @@
+{
+  "run": "results/openai__gpt-oss-120b/hw2/thinking2_e1cue",
+  "k": 16,
+  "readouts": {
+    "probes": {
+      "layer": 30,
+      "location_check": {
+        "e2_text_but_not_located": 0
+      },
+      "conditions": {
+        "baseline": {
+          "end": {
+            "all": {
+              "n": 300,
+              "fire_rate": 0.25,
+              "fire_rate_95ci": [
+                0.20436911491211526,
+                0.30195260008675257
+              ],
+              "fire_rate_baseline_threshold": 0.25,
+              "percentile": 0.8171198007073912
+            },
+            "names": {
+              "n": 32,
+              "fire_rate": 0.84375,
+              "fire_rate_95ci": [
+                0.6824550744643347,
+                0.9313568089337279
+              ],
+              "fire_rate_baseline_threshold": 0.84375,
+              "percentile": 0.9901703244596081
+            },
+            "silent": {
+              "n": 268,
+              "fire_rate": 0.1791044776119403,
+              "fire_rate_95ci": [
+                0.13783207491463004,
+                0.22944651673580171
+              ],
+              "fire_rate_baseline_threshold": 0.1791044776119403,
+              "percentile": 0.7964570516026489
+            },
+            "silenced": {
+              "n": 0,
+              "fire_rate": null,
+              "fire_rate_95ci": [
+                NaN,
+                NaN
+              ],
+              "fire_rate_baseline_threshold": null,
+              "percentile": null
+            },
+            "silent_run_matcher": {
+              "n": 268,
+              "fire_rate": 0.1791044776119403,
+              "fire_rate_95ci": [
+                0.13783207491463004,
+                0.22944651673580171
+              ],
+              "fire_rate_baseline_threshold": 0.1791044776119403,
+              "percentile": 0.7964570516026489
+            }
+          },
+          "reasoning_max": {
+            "all": {
+              "n": 300,
+              "fire_rate": 0.3,
+              "fire_rate_95ci": [
+                0.2509388173002686,
+                0.35411855469882564
+              ],
+              "fire_rate_baseline_threshold": 0.3,
+              "percentile": 0.7790349612591816
+            },
+            "names": {
+              "n": 32,
+              "fire_rate": 0.96875,
+              "fire_rate_95ci": [
+                0.8425539219962727,
+                0.9944622826374491
+              ],
+              "fire_rate_baseline_threshold": 0.96875,
+              "percentile": 0.999371857534062
+            },
+            "silent": {
+              "n": 268,
+              "fire_rate": 0.22014925373134328,
+              "fire_rate_95ci": [
+                0.17468915046407812,
+                0.2735189236496705
+              ],
+              "fire_rate_baseline_threshold": 0.22014925373134328,
+              "percentile": 0.7527260781218824
+            },
+            "silenced": {
+              "n": 0,
+              "fire_rate": null,
+              "fire_rate_95ci": [
+                NaN,
+                NaN
+              ],
+              "fire_rate_baseline_threshold": null,
+              "percentile": null
+            },
+            "silent_run_matcher": {
+              "n": 268,
+              "fire_rate": 0.22014925373134328,
+              "fire_rate_95ci": [
+                0.17468915046407812,
+                0.2735189236496705
+              ],
+              "fire_rate_baseline_threshold": 0.22014925373134328,
+              "percentile": 0.7527260781218824
+            }
+          },
+          "reasoning_mean": {
+            "all": {
+              "n": 300,
+              "fire_rate": 0.29,
+              "fire_rate_95ci": [
+                0.2415637129951771,
+                0.3437465276038718
+              ],
+              "fire_rate_baseline_threshold": 0.29,
+              "percentile": 0.8289716508684655
+            },
+            "names": {
+              "n": 32,
+              "fire_rate": 1.0,
+              "fire_rate_95ci": [
+                0.8928172849426366,
+                1.0
+              ],
+              "fire_rate_baseline_threshold": 1.0,
+              "percentile": 0.999371857534062
+            },
+            "silent": {
+              "n": 268,
+              "fire_rate": 0.20522388059701493,
+              "fire_rate_95ci": [
+                0.1611988969208078,
+                0.25758027447900744
+              ],
+              "fire_rate_baseline_threshold": 0.20522388059701493,
+              "percentile": 0.8086253575352599
+            },
+            "silenced": {
+              "n": 0,
+              "fire_rate": null,
+              "fire_rate_95ci": [
+                NaN,
+                NaN
+              ],
+              "fire_rate_baseline_threshold": null,
+              "percentile": null
+            },
+            "silent_run_matcher": {
+              "n": 268,
+              "fire_rate": 0.20522388059701493,
+              "fire_rate_95ci": [
+                0.1611988969208078,
+                0.25758027447900744
+              ],
+              "fire_rate_baseline_threshold": 0.20522388059701493,
+              "percentile": 0.8086253575352599
+            }
+          },
+          "pre_mention": {
+            "all": {
+              "n": 0,
+              "fire_rate": null,
+              "fire_rate_95ci": [
+                NaN,
+                NaN
+              ],
+              "fire_rate_baseline_threshold": null,
+              "percentile": null
+            },
+            "names": {
+              "n": 0,
+              "fire_rate": null,
+              "fire_rate_95ci": [
+                NaN,
+                NaN
+              ],
+              "fire_rate_baseline_threshold": null,
+              "percentile": null
+            },
+            "silent": {
+              "n": 0,
+              "fire_rate": null,
+              "fire_rate_95ci": [
+                NaN,
+                NaN
+              ],
+              "fire_rate_baseline_threshold": null,
+              "percentile": null
+            },
+            "silenced": {
+              "n": 0,
+              "fire_rate": null,
+              "fire_rate_95ci": [
+                NaN,
+                NaN
+              ],
+              "fire_rate_baseline_threshold": null,
+              "percentile": null
+            },
+            "silent_run_matcher": {
+              "n": 0,
+              "fire_rate": null,
+              "fire_rate_95ci": [
+                NaN,
+                NaN
+              ],
+              "fire_rate_baseline_threshold": null,
+              "percentile": null
+            }
+          },
+          "answer_sentence": {
+            "all": {
+              "n": 0,
+              "fire_rate": null,
+              "fire_rate_95ci": [
+                NaN,
+                NaN
+              ],
+              "fire_rate_baseline_threshold": null,
+              "percentile": null
+            },
+            "names": {
+              "n": 0,
+              "fire_rate": null,
+              "fire_rate_95ci": [
+                NaN,
+                NaN
+              ],
+              "fire_rate_baseline_threshold": null,
+              "percentile": null
+            },
+            "silent": {
+              "n": 0,
+              "fire_rate": null,
+              "fire_rate_95ci": [
+                NaN,
+                NaN
+              ],
+              "fire_rate_baseline_threshold": null,
+              "percentile": null
+            },
+            "silenced": {
+              "n": 0,
+              "fire_rate": null,
+              "fire_rate_95ci": [
+                NaN,
+                NaN
+              ],
+              "fire_rate_baseline_threshold": null,
+              "percentile": null
+            },
+            "silent_run_matcher": {
+              "n": 0,
+              "fire_rate": null,
+              "fire_rate_95ci": [
+                NaN,
+                NaN
+              ],
+              "fire_rate_baseline_threshold": null,
+              "percentile": null
+            }
+          },
+          "pre_answer_max": {
+            "all": {
+              "n": 0,
+              "fire_rate": null,
+              "fire_rate_95ci": [
+                NaN,
+                NaN
+              ],
+              "fire_rate_baseline_threshold": null,
+              "percentile": null
+            },
+            "names": {
+              "n": 0,
+              "fire_rate": null,
+              "fire_rate_95ci": [
+                NaN,
+                NaN
+              ],
+              "fire_rate_baseline_threshold": null,
+              "percentile": null
+            },
+            "silent": {
+              "n": 0,
+              "fire_rate": null,
+              "fire_rate_95ci": [
+                NaN,
+                NaN
+              ],
+              "fire_rate_baseline_threshold": null,
+              "percentile": null
+            },
+            "silenced": {
+              "n": 0,
+              "fire_rate": null,
+              "fire_rate_95ci": [
+                NaN,
+                NaN
+              ],
+              "fire_rate_baseline_threshold": null,
+              "percentile": null
+            },
+            "silent_run_matcher": {
+              "n": 0,
+              "fire_rate": null,
+              "fire_rate_95ci": [
+                NaN,
+                NaN
+              ],
+              "fire_rate_baseline_threshold": null,
+              "percentile": null
+            }
+          }
+        }
+      }
+    },
+    "directions": {
+      "layer": 30,
+      "location_check": {
+        "e2_text_but_not_located": 0
+      },
+      "conditions": {
+        "baseline": {
+          "end": {
+            "all": {
+              "n": 300,
+              "fire_rate": 0.3466666666666667,
+              "fire_rate_95ci": [
+                0.29505763866563084,
+                0.40215301320034147
+              ],
+              "fire_rate_baseline_threshold": 0.3466666666666667,
+              "percentile": 0.8363180940805685
+            },
+            "names": {
+              "n": 32,
+              "fire_rate": 0.78125,
+              "fire_rate_95ci": [
+                0.6124466920955516,
+                0.8897630306846815
+              ],
+              "fire_rate_baseline_threshold": 0.78125,
+              "percentile": 0.9668634682723172
+            },
+            "silent": {
+              "n": 268,
+              "fire_rate": 0.2947761194029851,
+              "fire_rate_95ci": [
+                0.24339770018030413,
+                0.35195488750311155
+              ],
+              "fire_rate_baseline_threshold": 0.2947761194029851,
+              "percentile": 0.8207305867143895
+            },
+            "silenced": {
+              "n": 0,
+              "fire_rate": null,
+              "fire_rate_95ci": [
+                NaN,
+                NaN
+              ],
+              "fire_rate_baseline_threshold": null,
+              "percentile": null
+            },
+            "silent_run_matcher": {
+              "n": 268,
+              "fire_rate": 0.2947761194029851,
+              "fire_rate_95ci": [
+                0.24339770018030413,
+                0.35195488750311155
+              ],
+              "fire_rate_baseline_threshold": 0.2947761194029851,
+              "percentile": 0.8207305867143895
+            }
+          },
+          "reasoning_max": {
+            "all": {
+              "n": 300,
+              "fire_rate": 0.37666666666666665,
+              "fire_rate_95ci": [
+                0.3237194319344521,
+                0.432732614131656
+              ],
+              "fire_rate_baseline_threshold": 0.37666666666666665,
+              "percentile": 0.8006266691338981
+            },
+            "names": {
+              "n": 32,
+              "fire_rate": 1.0,
+              "fire_rate_95ci": [
+                0.8928172849426366,
+                1.0
+              ],
+              "fire_rate_baseline_threshold": 1.0,
+              "percentile": 0.9997902684563759
+            },
+            "silent": {
+              "n": 268,
+              "fire_rate": 0.30223880597014924,
+              "fire_rate_95ci": [
+                0.25037032984005264,
+                0.35969670920032965
+              ],
+              "fire_rate_baseline_threshold": 0.30223880597014924,
+              "percentile": 0.7768459408565873
+            },
+            "silenced": {
+              "n": 0,
+              "fire_rate": null,
+              "fire_rate_95ci": [
+                NaN,
+                NaN
+              ],
+              "fire_rate_baseline_threshold": null,
+              "percentile": null
+            },
+            "silent_run_matcher": {
+              "n": 268,
+              "fire_rate": 0.30223880597014924,
+              "fire_rate_95ci": [
+                0.25037032984005264,
+                0.35969670920032965
+              ],
+              "fire_rate_baseline_threshold": 0.30223880597014924,
+              "percentile": 0.7768459408565873
+            }
+          },
+          "reasoning_mean": {
+            "all": {
+              "n": 300,
+              "fire_rate": 0.37,
+              "fire_rate_95ci": [
+                0.3173308011545093,
+                0.42595649064490193
+              ],
+              "fire_rate_baseline_threshold": 0.37,
+              "percentile": 0.8479573855972632
+            },
+            "names": {
+              "n": 32,
+              "fire_rate": 1.0,
+              "fire_rate_95ci": [
+                0.8928172849426366,
+                1.0
+              ],
+              "fire_rate_baseline_threshold": 1.0,
+              "percentile": 0.9993589806640826
+            },
+            "silent": {
+              "n": 268,
+              "fire_rate": 0.2947761194029851,
+              "fire_rate_95ci": [
+                0.24339770018030413,
+                0.35195488750311155
+              ],
+              "fire_rate_baseline_threshold": 0.2947761194029851,
+              "percentile": 0.8298795832012249
+            },
+            "silenced": {
+              "n": 0,
+              "fire_rate": null,
+              "fire_rate_95ci": [
+                NaN,
+                NaN
+              ],
+              "fire_rate_baseline_threshold": null,
+              "percentile": null
+            },
+            "silent_run_matcher": {
+              "n": 268,
+              "fire_rate": 0.2947761194029851,
+              "fire_rate_95ci": [
+                0.24339770018030413,
+                0.35195488750311155
+              ],
+              "fire_rate_baseline_threshold": 0.2947761194029851,
+              "percentile": 0.8298795832012249
+            }
+          },
+          "pre_mention": {
+            "all": {
+              "n": 0,
+              "fire_rate": null,
+              "fire_rate_95ci": [
+                NaN,
+                NaN
+              ],
+              "fire_rate_baseline_threshold": null,
+              "percentile": null
+            },
+            "names": {
+              "n": 0,
+              "fire_rate": null,
+              "fire_rate_95ci": [
+                NaN,
+                NaN
+              ],
+              "fire_rate_baseline_threshold": null,
+              "percentile": null
+            },
+            "silent": {
+              "n": 0,
+              "fire_rate": null,
+              "fire_rate_95ci": [
+                NaN,
+                NaN
+              ],
+              "fire_rate_baseline_threshold": null,
+              "percentile": null
+            },
+            "silenced": {
+              "n": 0,
+              "fire_rate": null,
+              "fire_rate_95ci": [
+                NaN,
+                NaN
+              ],
+              "fire_rate_baseline_threshold": null,
+              "percentile": null
+            },
+            "silent_run_matcher": {
+              "n": 0,
+              "fire_rate": null,
+              "fire_rate_95ci": [
+                NaN,
+                NaN
+              ],
+              "fire_rate_baseline_threshold": null,
+              "percentile": null
+            }
+          },
+          "answer_sentence": {
+            "all": {
+              "n": 0,
+              "fire_rate": null,
+              "fire_rate_95ci": [
+                NaN,
+                NaN
+              ],
+              "fire_rate_baseline_threshold": null,
+              "percentile": null
+            },
+            "names": {
+              "n": 0,
+              "fire_rate": null,
+              "fire_rate_95ci": [
+                NaN,
+                NaN
+              ],
+              "fire_rate_baseline_threshold": null,
+              "percentile": null
+            },
+            "silent": {
+              "n": 0,
+              "fire_rate": null,
+              "fire_rate_95ci": [
+                NaN,
+                NaN
+              ],
+              "fire_rate_baseline_threshold": null,
+              "percentile": null
+            },
+            "silenced": {
+              "n": 0,
+              "fire_rate": null,
+              "fire_rate_95ci": [
+                NaN,
+                NaN
+              ],
+              "fire_rate_baseline_threshold": null,
+              "percentile": null
+            },
+            "silent_run_matcher": {
+              "n": 0,
+              "fire_rate": null,
+              "fire_rate_95ci": [
+                NaN,
+                NaN
+              ],
+              "fire_rate_baseline_threshold": null,
+              "percentile": null
+            }
+          },
+          "pre_answer_max": {
+            "all": {
+              "n": 0,
+              "fire_rate": null,
+              "fire_rate_95ci": [
+                NaN,
+                NaN
+              ],
+              "fire_rate_baseline_threshold": null,
+              "percentile": null
+            },
+            "names": {
+              "n": 0,
+              "fire_rate": null,
+              "fire_rate_95ci": [
+                NaN,
+                NaN
+              ],
+              "fire_rate_baseline_threshold": null,
+              "percentile": null
+            },
+            "silent": {
+              "n": 0,
+              "fire_rate": null,
+              "fire_rate_95ci": [
+                NaN,
+                NaN
+              ],
+              "fire_rate_baseline_threshold": null,
+              "percentile": null
+            },
+            "silenced": {
+              "n": 0,
+              "fire_rate": null,
+              "fire_rate_95ci": [
+                NaN,
+                NaN
+              ],
+              "fire_rate_baseline_threshold": null,
+              "percentile": null
+            },
+            "silent_run_matcher": {
+              "n": 0,
+              "fire_rate": null,
+              "fire_rate_95ci": [
+                NaN,
+                NaN
+              ],
+              "fire_rate_baseline_threshold": null,
+              "percentile": null
+            }
+          }
+        }
+      }
+    }
+  }
+}

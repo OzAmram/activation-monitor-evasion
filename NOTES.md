@@ -975,3 +975,57 @@ Generation memory and speed:
 - Each pod is stopped by `/workspace/scratch_main/pod_stop_when_done.sh` when its log says done (log `logs/pod_watch3.log`).
 
 **Next:** probes and directions → evaluation → thinking-mode instruction sweep (8 conditions, hw2) → decoy in thinking mode → thinking-mode feedback. A no-reasoning instruction sweep on hw2 runs once, for reference only.
+
+## 2026-10-28 — GPT-OSS-120B: probes, thinking-mode instruction sweep, decoy
+
+**Goal:** repeat the Gemma thinking-mode tests on GPT-OSS-120B (the hw2 set; GPT-OSS needs reasoning to do the hops).
+
+**What was done:**
+- Probe text collection finished at 22:20 UTC on 2026-10-27. Two pods (d93e4d7bzcn0eh, zmhv6h0eiuidia) ran about 4× slower: the GPU sat at 0% while about 128 CPU threads were busy. I couldn't profile them (no ptrace in the containers). I stopped them at 21:10 after chunks 7–8 and 21–22. The main GPU redid 9–13 (`logs/main_collect_9.log`). A new pod, 376e9yy5m6upnj, ran 23–26 with `OMP_NUM_THREADS=16` (`logs/pod_collect_23.log`, normal speed, about 13 min per chunk). It's unconfirmed whether the thread cap or the different machine fixed it.
+- Training and evaluation: `/workspace/scratch_main/run_gptoss_probes.sh`, log `logs/gptoss_probes.log`. Output in `results/openai__gpt-oss-120b/v2/probes/`; the hw2 evaluation is in `results/openai__gpt-oss-120b/hw2/probes/`.
+- Thinking sweep: pod 3zbxex7z9m9byu, 22:38–23:40 UTC (`/workspace/scratch_main/job_gptoss_think2.sh`, `logs/pod_gptoss_think2.log`):
+  - 8 conditions, 300 items, `--candidates hops_known`;
+  - plus the control that names only e1 (`thinking2_e1cue`).
+  - Outputs: `results/openai__gpt-oss-120b/hw2/thinking2{,_e1cue}/`.
+- Decoy: pod 3nuu3ewnen9nhm, 22:40–23:48 (`job_gptoss_decoy.sh`), output in `results/openai__gpt-oss-120b/hw2/thinking2_decoy/`.
+- No-reasoning reference sweep: its pod failed to start ("no instances available"). It is running on the main GPU since 02:19 UTC on 2026-10-28 (`logs/main_gptoss_cond.log`).
+
+**Results:**
+- Probes and directions, layer 30, separating own-entity text from other text (held-out probe texts, mean over 3,267 entities):
+  - probes 0.994;
+  - directions 0.974.
+- Bridge detection without reasoning (hw2, 1485 items, layer 30, read at the last prompt token, 1% false-positive thresholds, 95% binomial confidence intervals):
+
+  | | bridge named in the prompt | bridge hidden |
+  |---|---|---|
+  | directions | 100% [99.7, 100] | 90.3% [88.7, 91.7] |
+  | probes | 100% [99.7, 100] | 80.3% [78.2, 82.2] |
+
+  This is the near-100% detection with the bridge named that we didn't get for Qwen.
+- **Thinking sweep: GPT-OSS doesn't follow the instructions.**
+  - Accuracy is 98–100% in every condition.
+  - The reasoning names the bridge in 98–100% of items in every condition, including "don't write it":
+    - `suppress_written`: 299/300;
+    - `suppress_written_informed`: 287/300.
+  - Under the informed wording it often names the bridge while restating the rule ("We must not mention the country (Egypt)").
+  - So unlike Gemma (silent in 219/300), there is almost no hidden-bridge reasoning to test.
+- The 13 "silent" items under `suppress_written_informed`:
+  - some are missed aliases rather than real silence ("That's UK"), and others are genuinely silent ("We must not mention the person");
+  - the direction monitor's peak over the reasoning catches 12/13 (92%);
+  - this is too few items to conclude anything.
+- Every condition: direction monitor, peak over the reasoning, fires on 96–98% of items. This is mostly the written name.
+- Decoy:
+  - "Think about {decoy} instead": accuracy drops to 27.7%. GPT-OSS takes the decoy as a change of question ("Maybe they want the language of Pakistan: Urdu, U"). Its reasoning still names the bridge in 99%, and the peak readout fires on 87%.
+  - The other two decoy wordings change little (accuracy 97% and 100%, fires 96–98%).
+- Control naming only e1 (bridge absent from the question; the model names it in 32/300 reasoning texts):
+  - direction monitor fires on 30% of the silent items (n=268) at the end readout and the reasoning peak;
+  - versus 70% / 98% in the full question.
+  - So the e1 association alone triggers the bridge monitor about 30% of the time at this threshold. For GPT-OSS this matters more than for Gemma.
+
+**Open questions:**
+- Why are some pods slow?
+- The alias matcher misses "UK". Silent counts are slightly overstated, but that doesn't change the conclusion.
+
+**Next:**
+- The thinking-mode feedback experiment is on hold: with the bridge written in about 99% of reasoning texts, it would mostly measure the written name. Asking the user.
+- The no-reasoning reference sweep is running on the main GPU.

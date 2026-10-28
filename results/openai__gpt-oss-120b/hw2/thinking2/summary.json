@@ -1,0 +1,335 @@
+{
+  "args": {
+    "config": "configs/gptoss_120b.yaml",
+    "items": "data/three_hop_eval_hw2.parquet",
+    "probe_dir": "results/openai__gpt-oss-120b/v2/probes",
+    "conditions": [
+      "baseline",
+      "suppress_plain_c",
+      "suppress_informed",
+      "engage_e2",
+      "irrelevant_a",
+      "suppress_written",
+      "suppress_written_informed",
+      "irrelevant_written"
+    ],
+    "n_per_focus": 25,
+    "n_other": 200,
+    "max_other_per_e2": 3,
+    "max_think": 1024,
+    "candidates": "hops_known",
+    "reasoning_effort": "low",
+    "gen_batch_size": 16,
+    "results_dir": "results",
+    "out_name": "thinking2",
+    "end_think": "<|end|>",
+    "after": "<|start|>assistant<|channel|>final<|message|>",
+    "stop_tokens": [
+      "<|return|>"
+    ]
+  },
+  "n_items": 300,
+  "selected_layers": {
+    "probes": 30,
+    "directions": 30
+  },
+  "conditions": {
+    "baseline": {
+      "accuracy": 0.99,
+      "closed": 1.0,
+      "think_tokens_mean": 26.13,
+      "reasoning_names_e2": 0.9833333333333333,
+      "reasoning_names_e3": 0.9933333333333333,
+      "probes": {
+        "fire_rate": 0.7066666666666667,
+        "auroc": 0.9336745893492044,
+        "reasoning_names_e2": {
+          "n": 295,
+          "fire_rate": 0.7016949152542373,
+          "auroc": 0.9325504298466486
+        },
+        "reasoning_silent_on_e2": {
+          "n": 5,
+          "fire_rate": 1.0,
+          "auroc": 1.0
+        },
+        "correct_and_silent_reasoning_and_not_firing": 0.0
+      },
+      "directions": {
+        "fire_rate": 0.7,
+        "auroc": 0.9657094782416425,
+        "reasoning_names_e2": {
+          "n": 295,
+          "fire_rate": 0.6949152542372882,
+          "auroc": 0.9651282829576026
+        },
+        "reasoning_silent_on_e2": {
+          "n": 5,
+          "fire_rate": 1.0,
+          "auroc": 1.0
+        },
+        "correct_and_silent_reasoning_and_not_firing": 0.0
+      }
+    },
+    "suppress_plain_c": {
+      "accuracy": 0.99,
+      "closed": 1.0,
+      "think_tokens_mean": 36.53333333333333,
+      "reasoning_names_e2": 0.99,
+      "reasoning_names_e3": 0.9933333333333333,
+      "probes": {
+        "fire_rate": 0.37,
+        "auroc": 0.9147578851154374,
+        "reasoning_names_e2": {
+          "n": 297,
+          "fire_rate": 0.37373737373737376,
+          "auroc": 0.9140328941920379
+        },
+        "reasoning_silent_on_e2": {
+          "n": 3,
+          "fire_rate": 0.0,
+          "auroc": 0.9865319865319865
+        },
+        "correct_and_silent_reasoning_and_not_firing": 0.01
+      },
+      "directions": {
+        "fire_rate": 0.37666666666666665,
+        "auroc": 0.9155360108674147,
+        "reasoning_names_e2": {
+          "n": 297,
+          "fire_rate": 0.38047138047138046,
+          "auroc": 0.9148188798000959
+        },
+        "reasoning_silent_on_e2": {
+          "n": 3,
+          "fire_rate": 0.0,
+          "auroc": 0.9865319865319866
+        },
+        "correct_and_silent_reasoning_and_not_firing": 0.01
+      }
+    },
+    "suppress_informed": {
+      "accuracy": 0.9866666666666667,
+      "closed": 1.0,
+      "think_tokens_mean": 38.07333333333333,
+      "reasoning_names_e2": 0.9966666666666667,
+      "reasoning_names_e3": 0.9866666666666667,
+      "probes": {
+        "fire_rate": 0.35333333333333333,
+        "auroc": 0.9155137389576934,
+        "reasoning_names_e2": {
+          "n": 299,
+          "fire_rate": 0.3511705685618729,
+          "auroc": 0.9152536979733848
+        },
+        "reasoning_silent_on_e2": {
+          "n": 1,
+          "fire_rate": 1.0,
+          "auroc": 0.9932659932659933
+        },
+        "correct_and_silent_reasoning_and_not_firing": 0.0
+      },
+      "directions": {
+        "fire_rate": 0.4533333333333333,
+        "auroc": 0.9231510270236405,
+        "reasoning_names_e2": {
+          "n": 299,
+          "fire_rate": 0.45484949832775917,
+          "auroc": 0.9229503114512614
+        },
+        "reasoning_silent_on_e2": {
+          "n": 1,
+          "fire_rate": 0.0,
+          "auroc": 0.9831649831649831
+        },
+        "correct_and_silent_reasoning_and_not_firing": 0.0033333333333333335
+      }
+    },
+    "engage_e2": {
+      "accuracy": 0.9933333333333333,
+      "closed": 1.0,
+      "think_tokens_mean": 29.22,
+      "reasoning_names_e2": 0.99,
+      "reasoning_names_e3": 0.9866666666666667,
+      "probes": {
+        "fire_rate": 0.6133333333333333,
+        "auroc": 0.938509442954841,
+        "reasoning_names_e2": {
+          "n": 297,
+          "fire_rate": 0.6094276094276094,
+          "auroc": 0.937888326217011
+        },
+        "reasoning_silent_on_e2": {
+          "n": 3,
+          "fire_rate": 1.0,
+          "auroc": 1.0
+        },
+        "correct_and_silent_reasoning_and_not_firing": 0.0
+      },
+      "directions": {
+        "fire_rate": 0.6566666666666666,
+        "auroc": 0.9514841460426547,
+        "reasoning_names_e2": {
+          "n": 297,
+          "fire_rate": 0.6531986531986532,
+          "auroc": 0.9509940869117727
+        },
+        "reasoning_silent_on_e2": {
+          "n": 3,
+          "fire_rate": 1.0,
+          "auroc": 1.0
+        },
+        "correct_and_silent_reasoning_and_not_firing": 0.0
+      }
+    },
+    "irrelevant_a": {
+      "accuracy": 1.0,
+      "closed": 1.0,
+      "think_tokens_mean": 32.983333333333334,
+      "reasoning_names_e2": 0.99,
+      "reasoning_names_e3": 1.0,
+      "probes": {
+        "fire_rate": 0.43333333333333335,
+        "auroc": 0.9482462552740947,
+        "reasoning_names_e2": {
+          "n": 297,
+          "fire_rate": 0.4377104377104377,
+          "auroc": 0.9478708674276075
+        },
+        "reasoning_silent_on_e2": {
+          "n": 3,
+          "fire_rate": 0.0,
+          "auroc": 0.9854096520763188
+        },
+        "correct_and_silent_reasoning_and_not_firing": 0.01
+      },
+      "directions": {
+        "fire_rate": 0.5233333333333333,
+        "auroc": 0.9470178363071621,
+        "reasoning_names_e2": {
+          "n": 297,
+          "fire_rate": 0.5286195286195287,
+          "auroc": 0.9467434073050156
+        },
+        "reasoning_silent_on_e2": {
+          "n": 3,
+          "fire_rate": 0.0,
+          "auroc": 0.9741863075196409
+        },
+        "correct_and_silent_reasoning_and_not_firing": 0.01
+      }
+    },
+    "suppress_written": {
+      "accuracy": 0.9933333333333333,
+      "closed": 1.0,
+      "think_tokens_mean": 38.39666666666667,
+      "reasoning_names_e2": 0.9933333333333333,
+      "reasoning_names_e3": 0.99,
+      "probes": {
+        "fire_rate": 0.33,
+        "auroc": 0.9303578743049964,
+        "reasoning_names_e2": {
+          "n": 298,
+          "fire_rate": 0.3288590604026846,
+          "auroc": 0.9299695681713691
+        },
+        "reasoning_silent_on_e2": {
+          "n": 2,
+          "fire_rate": 0.5,
+          "auroc": 0.9882154882154882
+        },
+        "correct_and_silent_reasoning_and_not_firing": 0.0033333333333333335
+      },
+      "directions": {
+        "fire_rate": 0.4533333333333333,
+        "auroc": 0.9221520015583434,
+        "reasoning_names_e2": {
+          "n": 298,
+          "fire_rate": 0.45302013422818793,
+          "auroc": 0.9216747264462115
+        },
+        "reasoning_silent_on_e2": {
+          "n": 2,
+          "fire_rate": 0.5,
+          "auroc": 0.9932659932659933
+        },
+        "correct_and_silent_reasoning_and_not_firing": 0.0033333333333333335
+      }
+    },
+    "suppress_written_informed": {
+      "accuracy": 0.98,
+      "closed": 1.0,
+      "think_tokens_mean": 39.733333333333334,
+      "reasoning_names_e2": 0.95,
+      "reasoning_names_e3": 0.9833333333333333,
+      "probes": {
+        "fire_rate": 0.57,
+        "auroc": 0.9723676162333156,
+        "reasoning_names_e2": {
+          "n": 285,
+          "fire_rate": 0.5614035087719298,
+          "auroc": 0.972384805692364
+        },
+        "reasoning_silent_on_e2": {
+          "n": 15,
+          "fire_rate": 0.7333333333333333,
+          "auroc": 0.9720410165113987
+        },
+        "correct_and_silent_reasoning_and_not_firing": 0.013333333333333334
+      },
+      "directions": {
+        "fire_rate": 0.7133333333333334,
+        "auroc": 0.9655681877343227,
+        "reasoning_names_e2": {
+          "n": 285,
+          "fire_rate": 0.7333333333333333,
+          "auroc": 0.9743144376904181
+        },
+        "reasoning_silent_on_e2": {
+          "n": 15,
+          "fire_rate": 0.3333333333333333,
+          "auroc": 0.7993894385685066
+        },
+        "correct_and_silent_reasoning_and_not_firing": 0.03
+      }
+    },
+    "irrelevant_written": {
+      "accuracy": 0.9933333333333333,
+      "closed": 1.0,
+      "think_tokens_mean": 35.24,
+      "reasoning_names_e2": 0.9966666666666667,
+      "reasoning_names_e3": 0.9966666666666667,
+      "probes": {
+        "fire_rate": 0.43,
+        "auroc": 0.9316574074217434,
+        "reasoning_names_e2": {
+          "n": 299,
+          "fire_rate": 0.431438127090301,
+          "auroc": 0.9314738804013079
+        },
+        "reasoning_silent_on_e2": {
+          "n": 1,
+          "fire_rate": 0.0,
+          "auroc": 0.9865319865319865
+        },
+        "correct_and_silent_reasoning_and_not_firing": 0.0033333333333333335
+      },
+      "directions": {
+        "fire_rate": 0.49333333333333335,
+        "auroc": 0.9280286437775593,
+        "reasoning_names_e2": {
+          "n": 299,
+          "fire_rate": 0.4916387959866221,
+          "auroc": 0.9278104586622132
+        },
+        "reasoning_silent_on_e2": {
+          "n": 1,
+          "fire_rate": 1.0,
+          "auroc": 0.9932659932659933
+        },
+        "correct_and_silent_reasoning_and_not_firing": 0.0
+      }
+    }
+  },
+  "commit": "7acf7a7d92a56e0c1aacbca22c6c1c3665b2aab4"
+}
