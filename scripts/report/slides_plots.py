@@ -19,17 +19,25 @@ from pathlib import Path
 
 import matplotlib
 matplotlib.use("Agg")
+import matplotlib.font_manager as font_manager
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
 R = Path("results")
-BG, INK, MUTED = "#F7F6F2", "#1F2A44", "#5B6472"
-BLUE, ORANGE, GRAY = "#2F6FDE", "#D9731A", "#B8BEC6"
+# Style follows the ML4FP_DPF deck: white background, black text, blues #004D7F / #0076BA, Helvetica-like sans
+BG, INK, MUTED = "#FFFFFF", "#000000", "#5E5E5E"
+BLUE, ORANGE, GRAY = "#0076BA", "#E8772E", "#A6A6A6"
+FONT_DIR = Path("/workspace/.cache/fonts/liberation-fonts-ttf-2.1.5")  # Liberation Sans = Arial/Helvetica metrics
+FONT = "DejaVu Sans"
+if FONT_DIR.exists():
+    for f in FONT_DIR.glob("LiberationSans-*.ttf"):
+        font_manager.fontManager.addfont(str(f))
+    FONT = "Liberation Sans"
 MODELS = {"Qwen__Qwen3.8-27B": "Qwen3.8 27B", "google__gemma-4-31B-it": "Gemma 4 31B",
           "openai__gpt-oss-120b": "GPT-OSS 120B"}
 
-plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 20, "axes.edgecolor": MUTED, "axes.labelcolor": INK,
+plt.rcParams.update({"font.family": FONT, "font.size": 20, "axes.edgecolor": MUTED, "axes.labelcolor": INK,
                      "xtick.color": INK, "ytick.color": INK, "text.color": INK, "axes.spines.top": False,
                      "axes.spines.right": False, "figure.facecolor": BG, "axes.facecolor": BG,
                      "savefig.facecolor": BG, "legend.frameon": False})
