@@ -1358,3 +1358,16 @@ data/three_hop_eval_hw3.parquet --probe-dir results/google__gemma-4-31B-it/v2/pr
   −1.27 → −1.72 diff).
 - **Reading:** without reasoning, repetition alone weakens detection of a repeated bridge (mostly people); the
   instruction's (description-driven) drop does not grow with practice.
+
+## 2026-10-29 — Repeated-bridge run with reasoning (hw3)
+`scripts/run_repeat.py ... --conv-per-bridge 3 --n-diff 12 --thinking` → results/google__gemma-4-31B-it/hw3/repeat_thinking/
+(summary.md from analyze_repeat.py). Readout: peak over reasoning tokens. Same 39 conversations as the no-reasoning run.
+- Accuracy 100% in turns 1–5, 94–95% in turns 16–20 (same bridge). The reasoning names the bridge 93–100% in both arms
+  (this wording asks not to think about it, not to keep it out of the text). The instruction makes the reasoning longer
+  (263 vs 84 tokens in turns 1–5; 156 vs 99 in turns 16–20).
+- Score above each bridge's 1% threshold, SD of no-instruction score (concept vector SD 8.52, trained probe 2.34),
+  turns 1–5 → 16–20, same bridge: concept vector, no instruction +1.37 → +1.18 (fires 100% → 95%); probe described
+  +1.35 → +0.95 (99% → 93%). Trained probe: +2.21 → +2.01 (100% → 94%); +2.17 → +1.64 (98% → 87%). Different bridges:
+  flat, 90–100% fire. Per bridge (concept vector, same bridge) every bridge ≥ 80% in turns 16–20.
+- **Reading:** with reasoning, no erosion from repetition and no meaningful effect of the instruction; the monitors
+  stay 1–2 SD above threshold. The no-reasoning erosion (people, 100% → 20–27%) does not appear here.
