@@ -10,6 +10,7 @@ Figures (PNG, 1920 px wide):
   api_screen.png              OpenRouter screen: reasoning names the bridge under "don't write it"
   framing.png                 Gemma and GLM 5.2 (API): reasoning names the bridge, by instruction wording
   noreason_instructions.png  Gemma no reasoning: detection per instruction, fixed vs recalibrated threshold
+  noreason_score_shift.png   Gemma no reasoning: bridge vs control score change per instruction
   readouts.png                no-reasoning detection (bridge hidden) by readout: answer token, mean of 16, max of 16
 Error bars: 95% Wilson intervals (binomial, n items) unless stated. The data notes for each figure are on its slide
 (and in the function that draws it).
@@ -53,7 +54,7 @@ def wilson(k, n, z=1.96):
     return p, c - h, c + h
 
 
-def bars(ax, x, vals, color, label, width):
+def bars(ax, x, vals, color, label, width, fs=18):
     p = np.array([v[0] for v in vals]) * 100
     lo = np.clip(p - np.array([v[1] for v in vals]) * 100, 0, None)  # clip float round-off at p = 0 or 1
     hi = np.clip(np.array([v[2] for v in vals]) * 100 - p, 0, None)
@@ -61,7 +62,7 @@ def bars(ax, x, vals, color, label, width):
     ax.errorbar(x, p, yerr=[lo, hi], fmt="none", ecolor=INK, elinewidth=1.5, capsize=4)
     for xi, pi, hii in zip(x, p, hi):
         if not np.isnan(pi):
-            ax.text(xi, pi + hii + 1.5, f"{pi:.0f}%", ha="center", va="bottom", fontsize=18, color=INK)
+            ax.text(xi, pi + hii + 1.5, f"{pi:.0f}" if fs < 18 else f"{pi:.0f}%", ha="center", va="bottom", fontsize=fs, color=INK)
 
 
 def finish(fig, ax, out, name, note):
@@ -166,6 +167,8 @@ GEMMA_RUNS = [("thinking2", "baseline", "no instruction"),
 
 
 def gemma_silent_detected(out):
+    """Per instruction: reasoning names the bridge; monitor fires on silent items with the threshold recalibrated under the
+    same instruction, and with the threshold from the no-instruction condition (defender unaware of the instruction)."""
     rows = []
     for run, cond, label in GEMMA_RUNS:
         f = R / "google__gemma-4-31B-it/hw2" / run / "positions_summary.json"
@@ -177,20 +180,54 @@ def gemma_silent_detected(out):
         rm = c["reasoning_max"]
         n_all, n_sil = rm["all"]["n"], rm["silent"]["n"]
         names = wilson(n_all - n_sil, n_all)
-        det = (wilson(round(rm["silent"]["fire_rate"] * n_sil), n_sil) if n_sil >= 20
-               else wilson(round(rm["all"]["fire_rate"] * n_all), n_all))
-        rows.append((label, names, det, n_sil >= 20))
-    fig, ax = plt.subplots(figsize=(13, 6))
+        g, n = (rm["silent"], n_sil) if n_sil >= 20 else (rm["all"], n_all)
+        det = wilson(round(g["fire_rate"] * n), n)
+        det_b = wilson(round(g["fire_rate_baseline_threshold"] * n), n)
+        rows.append((label, names, det, det_b))
+    fig, ax = plt.subplots(figsize=(15, 6))
     x = np.arange(len(rows))
-    bars(ax, x - 0.2, [r[1] for r in rows], GRAY, "reasoning names the bridge", 0.38)
-    bars(ax, x + 0.2, [r[2] for r in rows], BLUE, "monitor fires (silent reasoning only*)", 0.38)
+    bars(ax, x - 0.27, [r[1] for r in rows], GRAY, "reasoning names the bridge", 0.26, fs=15)
+    bars(ax, x, [r[3] for r in rows], "#004D7F", "monitor fires, threshold without instruction*", 0.26, fs=15)
+    bars(ax, x + 0.27, [r[2] for r in rows], BLUE, "monitor fires, threshold recalibrated*", 0.26, fs=15)
     ax.set_xticks(x, [r[0] for r in rows], rotation=20, ha="right", fontsize=17)
-    ax.set_ylabel("%")
-    ax.legend(loc="upper center", bbox_to_anchor=(0.5, 1.12), ncol=2, fontsize=18)
+    ax.set_ylabel("% of questions")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, 1.17), ncol=3, fontsize=15)
     finish(fig, ax, out, "gemma_silent_detected.png",
            "Gemma 4 31B, reasoning on, 300 hw2 items per instruction. Direction monitor (layer 52), peak over reasoning "
-           "tokens, 1% false-positive threshold. *All items where fewer than 20 are silent. 95% Wilson intervals.")
+           "tokens, 1% false-positive threshold. *Silent items only (all items where fewer than 20 are silent).")
     return [r[0] for r in rows]
+
+
+def noreason_score_shift(out):
+    """Gemma, hw2, no reasoning, 702 items, mean over the 16 read tokens: mean change of the bridge's monitor score vs the
+    no-instruction prompt, and of a random same-type control entity's score on the same items, in units of the bridge
+    score's standard deviation across items without instruction. Error bars: 95% normal intervals of the mean."""
+    sc = pd.read_parquet(R / "google__gemma-4-31B-it/hw2/conditions/scores.parquet")
+    sel = json.loads((R / "google__gemma-4-31B-it/hw2/conditions/summary.json").read_text())["selected_layers"]
+    fig, axes = plt.subplots(1, 2, figsize=(16, 6.4), sharey=True)
+    instr = INSTR[1:]
+    x = np.arange(len(instr))
+    for ax, (m, title) in zip(axes, [("probes", "trained probe"), ("directions", "direction monitor")]):
+        s = sc[(sc["monitor"] == m) & (sc["layer"] == sel[m]) & (sc["agg"] == "mean")]
+        w = s.pivot_table(index=["item", "role"], columns="condition", values="score")
+        sd = w.xs("e2", level="role")["baseline"].std()
+        for role, off, color, label in (("e2", -0.2, BLUE, "bridge"), ("ctrl", 0.2, GRAY, "same-type control entity")):
+            r = w.xs(role, level="role")
+            d = [(r[k] - r["baseline"]) / sd for k, _ in instr]
+            mu = np.array([v.mean() for v in d])
+            ci = np.array([1.96 * v.std() / np.sqrt(len(v)) for v in d])
+            ax.bar(x + off, mu, 0.38, color=color, label=label, edgecolor=BG, linewidth=2)
+            ax.errorbar(x + off, mu, yerr=ci, fmt="none", ecolor=INK, elinewidth=1.2, capsize=3)
+        ax.axhline(0, color=MUTED, linewidth=1)
+        ax.set_title(title, fontsize=20)
+        ax.set_xticks(x, [l.replace("\n", " ") for _, l in instr], fontsize=15, rotation=35, ha="right",
+                      rotation_mode="anchor")
+    axes[0].set_ylabel("score change (SD of bridge score)")
+    h, l = axes[0].get_legend_handles_labels()
+    fig.legend(h, l, loc="upper center", ncol=2, fontsize=17, bbox_to_anchor=(0.5, 1.0))
+    fig.tight_layout(rect=(0, 0, 1, 0.9))
+    fig.savefig(out / "noreason_score_shift.png", dpi=160)
+    plt.close(fig)
 
 
 def feedback(out):
@@ -324,6 +361,7 @@ def main():
     api_screen(out)
     framing(out)
     noreason_instructions(out)
+    noreason_score_shift(out)
     print("wrote", sorted(p.name for p in out.glob("*.png")))
 
 
