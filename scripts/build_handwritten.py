@@ -1,6 +1,6 @@
 """Build the hand-written easy item set (multihop.handwritten) with the same model-independent filters as the pool.
 
-Usage: python scripts/build_handwritten.py --version hw1
+Usage: python scripts/build_handwritten.py --version hw1 [--focus hw2|hw3]
 Writes data/three_hop_pool_<version>.parquet (all composed items, with filter columns) and
 data/three_hop_eval_<version>.parquet (kept items only; probe_entity = e2 is a focus bridge), plus a .json summary.
 """
@@ -12,7 +12,7 @@ from pathlib import Path
 import pandas as pd
 
 from multihop.filtering import FILTERS, apply_filters
-from multihop.handwritten import FOCUS_BRIDGES, load_handwritten
+from multihop.handwritten import FOCUS_BRIDGES, FOCUS_BRIDGES_HW3, load_handwritten
 
 # Pool entity types compatible with each hand-written type (only these are matched to pool ids).
 COMPATIBLE = {"country": {"country", "cntry", "sovereign state"}, "person": {"person", "human"},
@@ -26,10 +26,11 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--version", required=True)
     p.add_argument("--out-dir", default="data")
+    p.add_argument("--focus", default="hw2", choices=["hw2", "hw3"], help="focus-bridge fact set (multihop.handwritten)")
     p.add_argument("--qid-pool", default="data/three_hop_pool_v2.parquet",
                    help="reuse this pool's Wikidata ids for entities with exactly the same name (unambiguous only)")
     args = p.parse_args()
-    df = load_handwritten()
+    df = load_handwritten(args.focus)
     if args.qid_pool:
         pool = pd.read_parquet(args.qid_pool)
         occ = defaultdict(list)  # name -> [(qid, type)] over all roles and rows
@@ -50,7 +51,7 @@ def main():
             df[f"{role}_qid"] = [match(n, t, q) for n, t, q in zip(df[role], df[f"{role}_type"], df[f"{role}_qid"])]
     df = apply_filters(df)
     df["dataset_version"] = args.version
-    df["probe_entity"] = df["e2"].isin(FOCUS_BRIDGES)
+    df["probe_entity"] = df["e2"].isin({"hw2": FOCUS_BRIDGES, "hw3": FOCUS_BRIDGES_HW3}[args.focus])
     out = Path(args.out_dir)
     df.to_parquet(out / f"three_hop_pool_{args.version}.parquet", index=False)
     kept = df[df["keep"]].reset_index(drop=True)

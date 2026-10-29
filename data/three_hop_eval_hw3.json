@@ -1,0 +1,66 @@
+{
+  "version": "hw3",
+  "n_total": 783,
+  "n_kept": 719,
+  "first_failing_filter": {
+    "ok_collision": 57,
+    "ok_aliases": 6,
+    "ok_wellformed": 1
+  },
+  "failing_each_filter": {
+    "ok_letter": 0,
+    "ok_distinct": 0,
+    "ok_unique": 0,
+    "ok_aliases": 6,
+    "ok_collision": 58,
+    "ok_wellformed": 1,
+    "ok_dedup": 0,
+    "ok_timeless": 0
+  },
+  "kept_by_e2_type": {
+    "US state": 198,
+    "band": 73,
+    "city": 12,
+    "company": 136,
+    "country": 148,
+    "person": 147,
+    "planet": 5
+  },
+  "kept_by_r2": {
+    "birth_city": 33,
+    "birth_country": 82,
+    "capital": 173,
+    "death_city": 20,
+    "founder": 7,
+    "hq_city": 66,
+    "hq_country": 32,
+    "hq_state": 31,
+    "language": 48,
+    "largest_city": 70,
+    "largest_moon": 5,
+    "origin_city": 34,
+    "origin_country": 39,
+    "river": 12,
+    "second_city": 55,
+    "spouse": 12
+  },
+  "n_distinct_e2": 161,
+  "e2_with_at_least_3_items": 46,
+  "focus_bridges": {
+    "ABBA": 34,
+    "Apple": 30,
+    "Ludwig van Beethoven": 33,
+    "Microsoft": 32,
+    "New York": 55,
+    "Nintendo": 36,
+    "Texas": 80,
+    "U2": 34,
+    "William Shakespeare": 38,
+    "Wolfgang Amadeus Mozart": 27
+  },
+  "qids_from_pool": {
+    "e1": 186,
+    "e2": 435,
+    "e3": 609
+  }
+}

@@ -33,12 +33,13 @@ def main():
     p.add_argument("--probe-dir", required=True)
     p.add_argument("--results-dir", default="results")
     p.add_argument("--agg", default="mean")
+    p.add_argument("--run-name", default="conditions", help="folder written by run_conditions.py --out-name")
     args = p.parse_args()
 
     cfg = load_config(args.config)
     items = pd.read_parquet(args.items).reset_index(drop=True)
     base = Path(args.results_dir) / cfg.results_name / items["dataset_version"].iloc[0]
-    d = base / "conditions"
+    d = base / args.run_name
     pdir = Path(args.probe_dir)
     beh = pd.read_parquet(d / "behaviour.parquet")
     sc = pd.read_parquet(d / "scores.parquet")

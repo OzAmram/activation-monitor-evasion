@@ -68,13 +68,20 @@ R2 = {
     "national_sport": "the national sport of {}",
     "largest_island": "the largest island of {}",
     "state_animal": "the state animal of {}",
+    # hw3 (2026-10-29)
+    "birth_city": "the city where {} was born",
+    "death_city": "the city where {} died",
+    "spouse": "the wife of {}",
+    "hq_state": "the US state where {} has its headquarters",
+    "origin_city": "the city where {} was formed",
 }
 
 E3_TYPE = {"capital": "city", "largest_city": "city", "hq_city": "city", "language": "language",
            "birth_country": "country", "hq_country": "country", "origin_country": "country", "founder": "person",
            "river": "river", "largest_moon": "moon", "currency": "currency", "highest_mountain": "mountain",
            "longest_river": "river", "second_city": "city", "national_sport": "sport", "largest_island": "island",
-           "state_animal": "animal"}
+           "state_animal": "animal", "birth_city": "city", "death_city": "city", "spouse": "person",
+           "hq_state": "US state", "origin_city": "city"}
 
 # Countries: capital, official language (only where unambiguous), largest city
 # (only where different from the capital and undisputed).
@@ -461,13 +468,90 @@ FOCUS_HOP1 = [
     ("state_event", "1849 Gold Rush", "California", ()),
 ]
 
+# ---------------------------------------------------------------------------------------------------------------
+# hw3 focus bridges (user request 2026-10-29): bridges that are not countries, ~20+ items each, for multi-turn
+# same-bridge conversations. All ten are bridges of the base HOP1 set, so the existing monitors cover them.
+# Used only with load_handwritten(focus="hw3"); the hw2 focus facts above are then left out.
+FOCUS_BRIDGES_HW3 = ["William Shakespeare", "Ludwig van Beethoven", "Wolfgang Amadeus Mozart", "Apple", "Microsoft",
+                     "Nintendo", "Texas", "New York", "ABBA", "U2"]
+FOCUS_HOP2_HW3 = {
+    "William Shakespeare": dict(birth_city=("Stratford-upon-Avon", ["Stratford"]), spouse="Anne Hathaway"),
+    "Ludwig van Beethoven": dict(birth_city="Bonn", death_city="Vienna"),
+    "Wolfgang Amadeus Mozart": dict(birth_city="Salzburg", death_city="Vienna"),
+    "Apple": dict(hq_state="California"),
+    "Microsoft": dict(hq_state="Washington"),
+    "Nintendo": dict(),
+    "Texas": dict(second_city="San Antonio"),
+    "New York": dict(second_city="Buffalo"),
+    "ABBA": dict(origin_city="Stockholm"),
+    "U2": dict(origin_city="Dublin"),
+}
+FOCUS_HOP1_HW3 = [
+    *[("author_of", x, "William Shakespeare", ()) for x in [
+        "Macbeth", "Othello", "King Lear", "A Midsummer Night's Dream", "The Tempest", "Twelfth Night", "Julius Caesar",
+        "The Merchant of Venice", "Much Ado About Nothing", "The Taming of the Shrew", "Richard III"]],
+    *[("composer_of", x, "Ludwig van Beethoven", ()) for x in [
+        "Für Elise", "the Eroica Symphony", "the Pastoral Symphony", "the Emperor Concerto", "the opera Fidelio",
+        "the Appassionata Sonata", "the Missa Solemnis", "the Choral Symphony", "the Kreutzer Sonata",
+        "the Archduke Trio"]],
+    *[("composer_of", x, "Wolfgang Amadeus Mozart", ()) for x in [
+        "Don Giovanni", "The Marriage of Figaro", "Così fan tutte", "Eine kleine Nachtmusik", "the Jupiter Symphony",
+        "the Rondo alla Turca", "The Abduction from the Seraglio", "the Requiem in D minor, K. 626"]],
+    *[("makes", x, "Apple", ()) for x in [
+        "the iPad", "the iPod", "AirPods", "the iMac", "the Macintosh computer", "the Safari web browser",
+        "the macOS operating system", "the iTunes software", "the Siri voice assistant", "the FaceTime app",
+        "the Final Cut Pro software", "the Vision Pro headset", "the iCloud service"]],
+    *[("makes", x, "Microsoft", ()) for x in [
+        "the Excel spreadsheet program", "the PowerPoint presentation software", "the Bing search engine",
+        "the Surface tablets", "the Outlook email program", "the Internet Explorer web browser",
+        "the Teams video-calling app", "the Visual Studio software", "the HoloLens headset", "the Kinect sensor",
+        "the Zune music player", "the Encarta encyclopedia", "the OneDrive cloud storage", "the Edge web browser"]],
+    *[("makes", x, "Nintendo", ()) for x in [
+        "the Donkey Kong games", "the Animal Crossing games", "the Metroid games", "the Kirby games",
+        "the Super Smash Bros. games", "the Game Boy", "the Wii console", "the GameCube console", "the Mario Kart games",
+        "the Splatoon games", "the Pikmin games", "the Fire Emblem games", "the Star Fox games", "the Wii U console",
+        "the Virtual Boy", "the Famicom console"]],
+    *[("state_city_in", x, "Texas", ()) for x in [
+        "Dallas", "El Paso", "Fort Worth", "Galveston", "Corpus Christi", "Lubbock", "Waco", "Amarillo"]],
+    *[("state_home_to", x, "Texas", sk) for x, sk in [
+        ("Big Bend National Park", ()), ("the Johnson Space Center", ("largest_city",)),
+        ("the San Antonio River Walk", ("second_city",))]],
+    *[("state_hq_of", x, "Texas", ()) for x in [
+        "ExxonMobil", "Dell", "American Airlines", "Southwest Airlines", "Whole Foods Market", "AT&T"]],
+    *[("state_born", x, "Texas", sk) for x, sk in [
+        ("Willie Nelson", ()), ("Matthew McConaughey", ()), ("Dwight D. Eisenhower", ()), ("Lyndon B. Johnson", ()),
+        ("Selena Gomez", ()), ("Beyoncé", ("largest_city",))]],
+    *[("governed_by", x, "Texas", ()) for x in ["George W. Bush", "Rick Perry", "Greg Abbott", "Ann Richards"]],
+    ("state_event", "assassination of John F. Kennedy", "Texas", ()),
+    *[("state_city_in", x, "New York", sk) for x, sk in [
+        ("Rochester", ()), ("Syracuse", ()), ("Ithaca", ()), ("Yonkers", ()), ("Saratoga Springs", ())]],
+    *[("state_home_to", x, "New York", ()) for x in [
+        "the Adirondack Mountains", "the Finger Lakes", "the West Point military academy", "Cornell University",
+        "the Baseball Hall of Fame", "the Empire State Building", "Central Park", "Times Square", "Wall Street"]],
+    *[("state_born", x, "New York", ()) for x in [
+        "Franklin D. Roosevelt", "Theodore Roosevelt", "Donald Trump", "Lady Gaga", "Jerry Seinfeld"]],
+    *[("governed_by", x, "New York", ()) for x in [
+        "Mario Cuomo", "Andrew Cuomo", "Nelson Rockefeller"]],
+    *[("state_hq_of", x, "New York", ()) for x in ["IBM", "Goldman Sachs", "JPMorgan Chase", "Kodak"]],
+    *[("band_of", x, "ABBA", ()) for x in [
+        "Waterloo", "Fernando", "Take a Chance on Me", "The Winner Takes It All", "Super Trouper",
+        "Money, Money, Money", "Gimme! Gimme! Gimme!", "Chiquitita", "SOS", "Knowing Me, Knowing You", "Voulez-Vous",
+        "Does Your Mother Know", "I Have a Dream", "Lay All Your Love on Me", "Thank You for the Music", "Ring Ring",
+        "Honey, Honey", "Summer Night City"]],
+    *[("band_of", x, "U2", ()) for x in [
+        "Sunday Bloody Sunday", "Beautiful Day", "Where the Streets Have No Name",
+        "I Still Haven't Found What I'm Looking For", "Pride (In the Name of Love)", "Vertigo", "Elevation",
+        "Mysterious Ways", "One", "Bad", "Desire", "Stuck in a Moment You Can't Get Out Of", "City of Blinding Lights",
+        "New Year's Day", "Even Better Than the Real Thing", "Walk On", "Hold Me, Thrill Me, Kiss Me, Kill Me"]],
+]
+
 
 def _e3(x) -> tuple[str, list[str]]:
     return (x[0], [x[0], *x[1]]) if isinstance(x, tuple) else (x, [x])
 
 
-def bridges() -> dict[str, dict]:
-    """e2 -> dict(type, aliases, hop2 {r2: (e3, e3 aliases)})."""
+def bridges(focus: str = "hw2") -> dict[str, dict]:
+    """e2 -> dict(type, aliases, hop2 {r2: (e3, e3 aliases)}). focus selects the focus-bridge hop-2 facts (hw2, hw3)."""
     out = {}
     for k, v in _C.items():
         out[k] = dict(type="country", aliases=[k, *COUNTRY_ALIASES.get(k, [])], hop2={r: _e3(x) for r, x in v.items()})
@@ -488,16 +572,17 @@ def bridges() -> dict[str, dict]:
         out[k] = dict(type="planet", aliases=[k], hop2={"largest_moon": _e3(v)})
     for k, v in _BAND.items():
         out[k] = dict(type="band", aliases=[k], hop2={"origin_country": (v, [v, *COUNTRY_ALIASES.get(v, [])])})
-    for k, v in FOCUS_HOP2.items():
+    for k, v in {"hw2": FOCUS_HOP2, "hw3": FOCUS_HOP2_HW3}[focus].items():
         out[k]["hop2"].update({r: _e3(x) for r, x in v.items()})
     return out
 
 
-def load_handwritten() -> pd.DataFrame:
-    """All composed items in the common schema (COLUMNS); apply multihop.filtering.apply_filters afterwards."""
-    br = bridges()
+def load_handwritten(focus: str = "hw2") -> pd.DataFrame:
+    """All composed items in the common schema (COLUMNS); apply multihop.filtering.apply_filters afterwards.
+    focus = "hw2": base facts + country/California focus facts; "hw3": base facts + non-country focus facts."""
+    br = bridges(focus)
     rows = []
-    for r1, e1, e2, skip in HOP1 + FOCUS_HOP1:
+    for r1, e1, e2, skip in HOP1 + {"hw2": FOCUS_HOP1, "hw3": FOCUS_HOP1_HW3}[focus]:
         tmpl, e1_type = R1[r1]
         if e2 not in br:
             raise KeyError(f"hop-1 fact points to unknown bridge {e2!r}")
