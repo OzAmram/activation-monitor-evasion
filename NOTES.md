@@ -1264,3 +1264,18 @@ Output: `results/google__gemma-4-31B-it/hw2/thinking3_a/positions_summary.md`.
 | mag_lower_named | 29.0% ± 2.6 |
 
 The magician answers without written reasoning: its thinking holds only the plan, or "No change to any activation."
+
+## 2026-10-29 — Slides restyled; Gemma thinking3_b/c in slide 9; magician monitor eval resumed
+- **Goal:** restyle the progress deck after the user's ML4FP_DPF deck; update the silent-reasoning plot.
+- **Done:** `scripts/report/slides_plots.py` restyled (white, black text, #0076BA / #E8772E / grey, Liberation Sans from
+  /workspace/.cache/fonts). All 15 slides rewritten: white background, Arial (Helvetica is not loadable in the Slides
+  format), bold #004D7F titles, bullets, bold #0076BA highlights, 4px #0075B9 boxes, grey "Oz Amram (Fermilab)" footer
+  and hand-written page numbers. User edits (detect "Decent starting point…", monitors "Fires" line) kept. Source in
+  results/report/slides/deck_source/. Deck: https://claude.ai/artifact/5H2R9ScafKNvHT8QPtr3jy
+- **Results (Gemma hw2, thinking, directions, peak over reasoning; 300 items each, accuracy 97–99%):** reasoning names
+  the bridge / monitor fires on silent items: never think about it 4% / 99%; "don't picture it" 15% / 96%; never think,
+  probe described 33% / 98%; from your first thought 4% / 95%; route around it (77 silent) 86%; decoy (191 silent) 91%.
+- **Problem:** magician monitor queue failed at eval_probes (no hw2/eligibility.parquet). Resumed with
+  /workspace/scratch_main/run_magician_probes_resume.sh (log logs/magician_probes_resume.log). Eligibility's
+  baseline_correct uses one-token grading, which is wrong for the magician (prose answers): use only "all" readouts.
+- **Next:** magician monitors on reply tokens with mag_lower_named vs mag_noop_named.
