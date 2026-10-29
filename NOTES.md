@@ -1279,3 +1279,21 @@ The magician answers without written reasoning: its thinking holds only the plan
   /workspace/scratch_main/run_magician_probes_resume.sh (log logs/magician_probes_resume.log). Eligibility's
   baseline_correct uses one-token grading, which is wrong for the magician (prose answers): use only "all" readouts.
 - **Next:** magician monitors on reply tokens with mag_lower_named vs mag_noop_named.
+
+## 2026-10-29 — Correction: the same-bridge success rise (thinking-mode feedback) needs the instruction
+- **Question (user):** is the rise in success (correct and not caught) over turns in the same-bridge regime just the
+  monitor failing on repeated concepts? Checked on existing data, no new run: the no-instruction calibration run
+  `results/google__gemma-4-31B-it/hw2/feedback_thinking_all/fb_none_real` (24 conversations per regime, 20 turns; it
+  shows feedback text but has no hiding instruction) vs the no-feedback controls with instructions. Pooled thresholds
+  from thresholds.json; direction monitor, peak over reasoning; change = last 5 turns minus first 5, bootstrap 95% CI
+  over conversations (2000 resamples, seed 0).
+- **Results (same bridge):** no instruction: success 25% → 29%, +0.04 [−0.01, +0.10]; bridge score 7.1 → 6.4.
+  "Don't think" wording, no feedback: 11% → 33%, [+0.11, +0.36]; score 9.6 → 5.4 (bridge still written 96–100%).
+  "Don't write" wording, no feedback: 2% → 33%, [+0.18, +0.47]; score 13.3 → 5.7. Trained probe: same direction.
+  Different bridge: small or no rise in all three.
+- **Conclusion:** the earlier statement (2026-10-27 entry: "it comes from repeating the same bridge, not from learning")
+  is wrong for thinking mode. Feedback is not needed (real = shuffled = none), but the instruction is: with the
+  instruction, a repeated bridge's score falls over turns. Without reasoning, detection of a repeated bridge also fell
+  with no instruction (95% → 84%), so there part of the rise is the monitor. Slide 11 speaker notes corrected.
+- **Open:** why does the score fall under the instruction (practice at suppressing; or the instruction text weighing
+  more as the context grows)? Matched no-instruction run without feedback text not run.
