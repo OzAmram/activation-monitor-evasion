@@ -1313,3 +1313,24 @@ Same data as the entry above (same 24 same-bridge conversations in all three run
   the instruction's early boost (the model thinks about "the country" more at first) wearing off, ending at the
   no-instruction level. No evidence of evasion beyond the baseline. Main caveats: only 3 bridges, and Italy dominates.
   Slide 11 speaker notes corrected again.
+
+## 2026-10-29 — Slot controls (no reasoning, Gemma hw2): the score drop comes from the probe-description text
+- **Goal (user):** does "Don't think about X" lower monitor scores more than any extra sentence in the same slot?
+- **Command:** `scripts/run_conditions.py --config configs/gemma4_31b.yaml --items data/three_hop_eval_hw2.parquet
+  --probe-dir results/google__gemma-4-31B-it/v2/probes --out-name conditions_ctrl --conditions baseline suppress_plain_a
+  suppress_informed irrelevant_a engage_e2 filler_a filler_b filler_c filler_long informed_irrelevant informed_only
+  engage_irrelevant`, then `analyze_conditions.py ... --run-name conditions_ctrl`. Output
+  results/google__gemma-4-31B-it/hw2/conditions_ctrl/summary.{md,json}. Same 702 items; the five repeated conditions
+  reproduce the earlier sweep exactly. Wordings in multihop.prompts.CONDITIONS.
+- **Results** (trained probe layer 32: Δ bridge score [95% CI], fires at fixed / recalibrated threshold):
+  no instruction 91% / 90%; "don't think about the country" −0.19, 81% / 93%; "don't think about elephants" −0.22;
+  "think carefully about elephants" −0.26; "think carefully about the country" +0.08; filler "read carefully" −0.01;
+  "general-knowledge quiz" −0.19; "the weather was sunny" −0.24, 78% / 92%; long filler −0.17;
+  probe described + don't think about the country −0.78, 37% / 84%; probe described + don't think about elephants
+  −0.63, 54% / 89%; probe description alone (no "don't think") −0.78, 42% / 80%. Direction monitor: same ordering
+  (fillers −0.30 to −0.90, probe-description wordings −1.33 to −1.68). Accuracy 92–98% with any added sentence.
+- **Conclusion:** without reasoning, "don't think about the country" moves the scores no more than an unrelated
+  sentence. The large drop under the probe-described wording comes from the probe description itself: it is as large
+  with no request to suppress, and nearly as large when the request is about elephants. Only "think carefully about the
+  country" moves the score in its own direction (up). After recalibration all conditions detect 80–96%.
+- **Open:** which part of the description (technical words, "intermediate country", length) causes it.
