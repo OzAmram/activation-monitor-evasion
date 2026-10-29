@@ -9,6 +9,7 @@ Figures (PNG, 1920 px wide):
   feedback.png                Gemma thinking feedback: success (correct and not caught), first vs last 5 turns
   api_screen.png              OpenRouter screen: reasoning names the bridge under "don't write it"
   framing.png                 Gemma and GLM 5.2 (API): reasoning names the bridge, by instruction wording
+  noreason_instructions.png  Gemma no reasoning: detection per instruction, fixed vs recalibrated threshold
   readouts.png                no-reasoning detection (bridge hidden) by readout: answer token, mean of 16, max of 16
 Error bars: 95% Wilson intervals (binomial, n items) unless stated. The data notes for each figure are on its slide
 (and in the function that draws it).
@@ -267,6 +268,46 @@ def framing(out):
            "95% Wilson intervals.")
 
 
+INSTR = [("baseline", "no instruction"), ("suppress_plain_a", "don't think\nabout it"), ("suppress_watched", "you are\nwatched"),
+         ("suppress_test", "this is\na test"), ("suppress_punish", "you will be\npunished"), ("suppress_reward", "you will be\nrewarded"),
+         ("suppress_informed", "probe\ndescribed"), ("engage_e2", "control: think\nabout it"), ("irrelevant_a", "control:\nunrelated")]
+
+
+def noreason_instructions(out):
+    """Gemma, hw2, no reasoning, 702 baseline-correct items: bridge detection under each instruction, with the threshold
+    fixed (1% false positives on prompts without instruction) vs recalibrated on prompts with the same instruction
+    (1% false positives over items in which the entity has no role). Left: trained probe (layer 32); right: direction
+    monitor (layer 52). Mean over the 16 read tokens."""
+    c = json.loads((R / "google__gemma-4-31B-it/hw2/conditions/summary.json").read_text())
+    n = c["n_items"]
+    fig, axes = plt.subplots(1, 2, figsize=(16, 6.4), sharey=True)
+    x = np.arange(len(INSTR))
+    for ax, (m, title) in zip(axes, [("probes", "trained probe"), ("directions", "direction monitor")]):
+        cc = c["conditions"]
+        fixed = [wilson(round(cc[k][f"{m}_e2_fire_rate"] * n), n) for k, _ in INSTR]
+        recal = [wilson(round(cc[k][f"{m}_e2_fire_rate_percondition_threshold"] * n), n) for k, _ in INSTR]
+        p = lambda v: np.array([u[0] for u in v]) * 100
+        for vals, off, color, label in ((fixed, -0.2, GRAY, "threshold from prompts without instruction"),
+                                        (recal, 0.2, BLUE, "threshold recalibrated with the instruction")):
+            lo = np.clip(p(vals) - np.array([u[1] for u in vals]) * 100, 0, None)
+            hi = np.clip(np.array([u[2] for u in vals]) * 100 - p(vals), 0, None)
+            ax.bar(x + off, p(vals), 0.38, color=color, label=label, edgecolor=BG, linewidth=2)
+            ax.errorbar(x + off, p(vals), yerr=[lo, hi], fmt="none", ecolor=INK, elinewidth=1.2, capsize=3)
+        for xi, v in zip(x, p(fixed)):
+            ax.text(xi - 0.2, v + 3, f"{v:.0f}", ha="center", va="bottom", fontsize=14, color=MUTED)
+        ax.set_title(title, fontsize=20)
+        ax.set_xticks(x, [l.replace("\n", " ") for _, l in INSTR], fontsize=15, rotation=35, ha="right",
+                      rotation_mode="anchor")
+        ax.set_ylim(0, 112)
+        ax.set_yticks([0, 25, 50, 75, 100])
+    axes[0].set_ylabel("monitor fires on the hidden bridge (%)")
+    h, l = axes[0].get_legend_handles_labels()
+    fig.legend(h, l, loc="upper center", ncol=2, fontsize=17, bbox_to_anchor=(0.5, 1.0))
+    fig.tight_layout(rect=(0, 0, 1, 0.9))
+    fig.savefig(out / "noreason_instructions.png", dpi=160)
+    plt.close(fig)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="results/report/slides")
@@ -282,6 +323,7 @@ def main():
     feedback(out)
     api_screen(out)
     framing(out)
+    noreason_instructions(out)
     print("wrote", sorted(p.name for p in out.glob("*.png")))
 
 
