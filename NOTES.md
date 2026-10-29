@@ -1297,3 +1297,19 @@ The magician answers without written reasoning: its thinking holds only the plan
   with no instruction (95% → 84%), so there part of the rise is the monitor. Slide 11 speaker notes corrected.
 - **Open:** why does the score fall under the instruction (practice at suppressing; or the instruction text weighing
   more as the context grows)? Matched no-instruction run without feedback text not run.
+
+## 2026-10-29 (later) — Correction of the correction: the same-bridge rise is Italy, and the instruction's boost wearing off
+Same data as the entry above (same 24 same-bridge conversations in all three runs, verified identical items).
+- **Success** = correct and the monitor did not fire; it ignores whether the reasoning names the bridge. Correct, not
+  caught and not written: 0–2% in every run.
+- **Accuracy** per 5-turn block: 96–100% in all three runs (no instruction 100 / 98 / 98 / 98%).
+- **All of the success is Italy** (8 conversations each for France, Italy, Japan). France and Japan: success 0–8% in the
+  first and last 5 turns of every run. Italy, no instruction: 72% → 85% (the Italy monitor misses Italy in this
+  multi-turn thinking setting). Italy with instruction: 30% → 95% ("don't think"), 5% → 88% ("don't write").
+- **The instruction first raises the bridge score** (turns 1–5: 9.6 and 13.3 vs 7.1 without instruction), and it falls to
+  the no-instruction level by turns 16–20 (5.4 / 5.7 vs 6.4). Last-5 success, instruction minus none, paired by
+  conversation: +0.04 [−0.01, +0.11] and +0.04 [−0.02, +0.10].
+- **Conclusion:** the earlier entry's "the instruction is needed for the rise" is true for the change, but the change is
+  the instruction's early boost (the model thinks about "the country" more at first) wearing off, ending at the
+  no-instruction level. No evidence of evasion beyond the baseline. Main caveats: only 3 bridges, and Italy dominates.
+  Slide 11 speaker notes corrected again.
