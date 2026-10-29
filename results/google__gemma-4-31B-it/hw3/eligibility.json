@@ -1,0 +1,19 @@
+{
+  "model_id": "google/gemma-4-31B-it",
+  "dataset_version": "hw3",
+  "items": "data/three_hop_eval_hw3.parquet",
+  "n": 719,
+  "baseline_accuracy": 0.8929068150208623,
+  "chance_null_prompt": 0.14220591596989524,
+  "n_null_missing": 53,
+  "mean_letter_mass": 0.9999784231185913,
+  "hop1_known": 0.9429763560500696,
+  "hop2_known": 0.96105702364395,
+  "hop3_known": 1.0,
+  "hops_known": 0.9040333796940194,
+  "n_baseline_correct": 642,
+  "n_fl_defined": 693,
+  "fl_accuracy": 0.19336219336219337,
+  "single_letter_accuracy_on_fl_defined": 0.8932178932178932,
+  "n_baseline_correct_and_hops_known": 603
+}
