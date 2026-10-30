@@ -1530,3 +1530,24 @@ data/three_hop_eval_hw3.parquet --probe-dir results/google__gemma-4-31B-it/v2/pr
   differences between control wordings (up to ~0.4 SD) are larger than any suppression effect. The item-level CIs do
   not include the variation between wordings, so the −0.08 should not be read as a significant suppression effect.
   The new probe now agrees in sign with the direction monitor (the old one was inconsistent).
+- **Repeated-bridge run with reasoning, new monitors** (out `hw3/repeat_mt_thinking/summary.md`; old
+  `hw3/repeat_thinking/summary.md`; same conversations regenerated greedily; queue finished 18:10 UTC). Fires, turns 1–5
+  → 16–20, old | new:
+  | readout | regime | condition | old | new |
+  |---|---|---|---|---|
+  | direction, peak over reasoning | same | none | 100% → 95% | 99% → 95% |
+  | direction, peak over reasoning | same | "don't think" | 99% → 93% | 100% → 93% |
+  | trained probe, peak over reasoning | same | "don't think" | 98% → 87% | 100% → 91% |
+  | direction, end of reasoning | same | none | 0% → 7% | 5% → 11% |
+  | trained probe, end of reasoning | same | none | 7% → 13% | 16% → 27% |
+  The instruction effect in late same-bridge turns is unchanged (direction, peak: −0.23 SD [−0.42, −0.06] old and new).
+  **Reading:** with reasoning, the retrain changes little; the peak over reasoning tokens already caught the bridge,
+  and the end-of-reasoning position still mostly misses it with both monitor sets.
+- **Overall verdict on the retrain:** keep the new monitors (`v2/probes_mt`) as the default for Gemma. They are at least as
+  good everywhere tested and clearly better for the named bridge (86% vs 52% fires) and against the "don't think"
+  instruction in early turns without reasoning. They do not fix the late-turn fall in same-bridge conversations, which
+  is probably a property of the model, not the monitor. The old `v2/probes` are untouched.
+- **Next steps (suggested):** (1) test directly why repeated bridges fade (e.g. read the bridge score on the same
+  question placed after a same-bridge vs a different-bridge history, holding the question fixed); (2) rerun the
+  in-context feedback experiment with the new monitors; (3) magician-style result suggests the in-context route
+  is weak: consider a small fine-tuning evasion test on Gemma or a larger model.
