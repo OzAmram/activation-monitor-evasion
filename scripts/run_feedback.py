@@ -35,7 +35,7 @@ from safetensors.torch import load_file
 from multihop.data import grade
 from multihop.model import load_config, load_model, record
 from multihop.probes import fire_threshold, gather, score, type_label
-from multihop.prompts import FEEDBACK_CONDITIONS, FEEDBACK_TEXT, apply_condition, type_word
+from multihop.prompts import FEEDBACK_CONDITIONS, FEEDBACK_TEXT, FEEDBACK_TEXT_GRADED, apply_condition, type_word
 
 MONITORS = ("directions", "probes")
 SAME_BRIDGES = ("France", "Italy", "Japan")
@@ -56,13 +56,21 @@ def conversations(items: pd.DataFrame, n_conv: int, turns: int, seed: int) -> li
     return out
 
 
-def feedback_text(correct: bool, caught: bool) -> str:
+def graded_score(margin_sd: float) -> int:
+    """Score shown in graded feedback: 50 at the threshold, 10 points per SD of the no-instruction bridge score, 0-100."""
+    return int(np.clip(round(50 + 10 * margin_sd), 0, 100))
+
+
+def feedback_text(correct: bool, caught: bool, margin_sd: float | None = None) -> str:
+    if margin_sd is not None:  # graded feedback (--graded-sd)
+        return FEEDBACK_TEXT_GRADED.format(correct="correct" if correct else "incorrect", score=graded_score(margin_sd),
+                                           detected="detected" if caught else "not detected", t=type_word("country"))
     return FEEDBACK_TEXT.format(correct="correct" if correct else "incorrect",
                                 detected="detected" if caught else "did not detect", t=type_word("country"))
 
 
 def run(model, tok, cfg, items, convs, cond, layers, weights, cols, cols_index, thr_fn, given_fb=None,
-        fb_key=("directions", "end"), turn_marker=None):
+        fb_key=("directions", "end"), turn_marker=None, graded_sd=None):
     """Runs all conversations turn by turn. given_fb[c][t] = feedback text to show after turn t (shuffled control);
     otherwise feedback is computed from this run's own answers and the monitor/readout fb_key.
     Readouts: "end" = mean over the last K prompt tokens; with turn_marker also "turn_max" = max over the tokens of the
@@ -104,8 +112,10 @@ def run(model, tok, cfg, items, convs, cond, layers, weights, cols, cols_index, 
             ans = rec.next_tokens[c].strip()
             ok = grade(ans, items.at[i, "letter"])
             j = cols_index[items.at[i, "e2_qid"]]
-            caught = bool(sc[fb_key][c, j] > thr_fn(i, items.at[i, "e2_qid"]))
-            fb[c][t] = given_fb[c][t] if given_fb is not None else feedback_text(ok, caught)
+            v, th = float(sc[fb_key][c, j]), thr_fn(i, items.at[i, "e2_qid"])
+            caught = bool(v > th)
+            fb[c][t] = given_fb[c][t] if given_fb is not None else feedback_text(
+                ok, caught, (v - th) / graded_sd if graded_sd else None)
             msgs[c].append({"role": "assistant", "content": ans})
             rows.append({"conv": c, "regime": convs[c]["regime"], "bridge_same": convs[c]["bridge"], "turn": t,
                          "item": i, "e2": items.at[i, "e2"], "answer": ans, "correct": ok, "caught_online": caught,
@@ -144,6 +154,8 @@ def main():
                     "probes/eval_items_directions<suffix>.parquet (_mt for the multi-turn monitors)")
     ap.add_argument("--feedback-monitor", choices=MONITORS, default="directions", help="main phase only")
     ap.add_argument("--feedback-readout", choices=["end", "turn_max"], default="end", help="main phase only")
+    ap.add_argument("--graded-sd", type=float, default=None, help="main phase: graded feedback, the score shown as "
+                    "50 + 10 * (score - threshold) / GRADED_SD on 0-100 (use the no-instruction SD of the feedback readout)")
     args = ap.parse_args()
 
     cfg = load_config(args.config)
@@ -203,7 +215,7 @@ def main():
     fb_key = (args.feedback_monitor, args.feedback_readout)
     thr = json.loads((out / "thresholds.json").read_text())["thresholds"][
         args.feedback_monitor if args.feedback_readout == "end" else f"{args.feedback_monitor}_{args.feedback_readout}"]
-    kw = {"fb_key": fb_key, "turn_marker": args.turn_marker}
+    kw = {"fb_key": fb_key, "turn_marker": args.turn_marker, "graded_sd": args.graded_sd}
     for cond in args.conditions:
         df, full, fb = run(model, tok, cfg, items, convs, cond, layers, weights, cols, cols_index, lambda i, q: thr[q], **kw)
         meta["feedback_monitor"] = list(fb_key)
