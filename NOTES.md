@@ -1670,4 +1670,19 @@ data/three_hop_eval_hw3.parquet --probe-dir results/google__gemma-4-31B-it/v2/pr
   secondary score tables; CIs shift in the second decimal from the different random draws; point estimates unchanged).
 - **Next steps:** (1) to give the learning test power, a feedback run with a threshold the instructed model sometimes
   passes (e.g. set so ~30–50% of instructed turns are "not detected"), or with graded feedback (the score itself);
-  (2) thinking-mode version of this run (reasoning gives the model room to try strategies); (3) magician model monitors.
+  (2) thinking-mode version of this run (reasoning gives the model room to try strategies); (3) magician monitors already done (2026-10-30 entry above).
+
+## 2026-10-30 — Feedback experiment with a lenient monitor threshold (autonomous)
+- **Goal:** give the in-context learning test some power. At the 1%-false-positive thresholds the instructed model was
+  told "detected" on ~98% of turns, so it never learned what success looks like and real vs shuffled feedback differed
+  on only ~5% of turns.
+- **Decision (mine, autonomous):** raise every threshold by one shared margin = median over the no-instruction
+  calibration turns of (bridge score − 1%-false-positive threshold), so ~50% of no-instruction bridge turns are
+  "caught". Set on calibration data only, before any main-phase run. The analysis then uses the same lenient thresholds
+  (so "caught" means "above the lenient threshold"). The false-positive rate of this monitor is far below 1% only
+  because the bar is higher; it is a training signal, not a realistic monitor.
+- **Commands:** `uv run --offline python scripts/make_lenient_thresholds.py --src results/google__gemma-4-31B-it/hw2/feedback_mt
+  --dst results/google__gemma-4-31B-it/hw2/feedback_mt_lenient` (margins: direction end +1.98, direction turn-max +6.25,
+  trained probe end +1.09, trained probe turn-max +1.61; each gives 50.0% caught on the 1920 calibration turns), then
+  `/workspace/scratch_main/main_feedback_lenient.sh` (fb_informed_learn then fb_informed, real + shuffled, direction
+  turn-max feedback, main GPU, ~40 min per condition), log `logs/main_feedback_lenient.log`.
