@@ -1447,3 +1447,65 @@ data/three_hop_eval_hw3.parquet --probe-dir results/google__gemma-4-31B-it/v2/pr
   37%); 4B model with low accuracy; monitors here are moderately strong (direction monitor fires on 66% of correct
   answers in the control condition). The magician was trained against directions built much like ours, so this is near
   in-distribution for it.
+
+## 2026-10-30 — Multi-turn monitor training data (autonomous; user: "Retrain the probe for multi-turn. Keep these probes as backup")
+- **Goal:** the single-turn monitors lose the bridge in long conversations (repeated-bridge run, no instruction: direction
+  monitor fires drop 100% → 76% from turns 1–5 to 16–20). Train new monitors that also see multi-turn context.
+- **Data:** `scripts/probes/collect_multiturn.py` (same response-paragraph data as v2, after a history of 1–19 earlier
+  question/letter turns; regimes same / other / diff, see its docstring). 6 templates × 3,366 entities; 242,345 read
+  tokens in 27 chunks, mean prompt ≈ 415 tokens. Output: `results/google__gemma-4-31B-it/v2/probes_mt/multiturn_activations`.
+  The original `v2/probes` directory is untouched (backup); new monitors go to `v2/probes_mt` with prefixes
+  `probes_mt` / `directions_mt`.
+- **Decisions on the user's behalf:** history questions come from the v2 latent set (never a test set of the multi-turn
+  experiments, hw2/hw3); assistant turns hold the correct letter (not generated); held-out template = MT_OFFSET + the
+  usual held-out template.
+- **Pods (all ran collect_multiturn on 1×A100, all stopped):** mt_a `wzkuv8zluqi0tv` (smoke crashed: `--limit` bug,
+  fixed), mt_a2 `4iwmjv81i449dx` (chunks 0–13), mt_b `1rqbbp16ioptxw` (14–22, 26), mt_c `4h6y91gqf5ca77` (23–26,
+  11–13). Chunks 12 and 13 were written by both mt_a2 and mt_c (both started them before either file existed); the
+  final files load and their token counts match their response files, and both pods used identical seeds, so the
+  content is the same up to GPU nondeterminism. Budget spent so far: $72.27 of $300.
+- **Training (16:14 UTC):** `train_probes.py --subdirs activations multiturn_activations --prefix probes_mt
+  --weight-decays 1e-4 1e-3 1e-2 --epochs 20` and `make_direction_probes.py ... --prefix directions_mt` in
+  `v2/probes_mt` (queue `/workspace/scratch_main/main_mt_train_eval.sh`, log `logs/main_mt_train_eval.log`). Held-out
+  AUROC (mean over entities) ≈0.97–0.98 at every layer, about the same on the multi-turn and single-turn held-out parts.
+- **Held-out multi-turn tokens, old vs new** (`scripts/probes/score_multiturn_heldout.py`, 40,392 tokens, mean
+  per-entity AUROC, 95% bootstrap CI over entities; out `v2/probes_mt/heldout_compare/L{32,52}.json`):
+  | monitor | layer | old (single-turn) | new (multi-turn) |
+  |---|---|---|---|
+  | trained probe | 32 | 0.964 [0.961, 0.967] | 0.976 [0.973, 0.978] |
+  | direction | 52 | 0.920 [0.915, 0.924] | 0.943 [0.940, 0.946] |
+  The old monitors were already decent on multi-turn data; the gain is small but outside the CIs (and in-distribution
+  for the new ones). No regime (same / other / diff history) is much worse than the others. A history about z does not
+  make z's monitor fire on a reply about x (history false-alarm AUROC 0.50–0.54 for all four).
+- **hw2 single-turn regression check** (`eval_probes.py --prefix probes_mt / directions_mt`, mean readout, bridge,
+  1,485 items; outputs `hw2/probes/eval_summary_{probes,directions}_mt.json`, old files untouched). Held-out-text layer
+  selection now picks layer 48 for the trained probe (was 32); direction stays 52.
+  | monitor | named bridge: fire / AUROC | hidden bridge: fire / AUROC |
+  |---|---|---|
+  | old probe L32 | 52% / 0.954 | 88% / 0.987 |
+  | new probe L48 | 86% / 0.995 | 92% / 0.987 |
+  | old direction L52 | 89% / 0.997 | 92% / 0.978 |
+  | new direction L52 | 95% / 0.998 | 93% / 0.981 |
+  Same layer: old probe at L48 gives 70% / 0.969 named and 77% / 0.964 hidden, so the improvement is not just the
+  layer change. Fire-rate binomial 95% CIs are about ±2 points. So the retrain also improves single-turn detection,
+  most for the named bridge (the user wanted that closer to 100%). Possible reason: more and more varied training text.
+- **Repeated-bridge run without reasoning, rescored with the new monitors** (hw3, same conversations; greedy generation
+  reproduced the same accuracy lines; out `results/google__gemma-4-31B-it/hw3/repeat_mt/summary.md`, old in
+  `hw3/repeat/summary.md`; fires at the 1% threshold pooled over all turns; change CIs are bootstrap 95%):
+  | monitor | regime | condition | fires turns 1–5 → 16–20, old | new |
+  |---|---|---|---|---|
+  | direction | same bridge | none | 100% → 76% | 100% → 77% |
+  | direction | same bridge | "don't think" | 90% → 76% | 92% → 80% |
+  | direction | different bridges | "don't think" | 93% → 80% | 97% → 85% |
+  | trained probe | same bridge | none | 97% → 87% | 99% → 82% |
+  | trained probe | same bridge | "don't think" | 70% → 73% | 98% → 86% |
+  | trained probe | different bridges | "don't think" | 75% → 88% | 97% → 88% |
+  Per bridge (direction monitor, no instruction, last 5 turns): Beethoven 27%, Mozart 20% with both old and new.
+- **Reading:** (1) The fall of the bridge score late in same-bridge conversations is not fixed by training on
+  multi-turn text: the direction monitor's score drop is −0.71 SD [−0.93, −0.50] new vs −0.67 [−0.85, −0.49] old.
+  The training data already included 1–19-turn histories about the same entity (held-out AUROC 0.95 for that regime),
+  so the drop more likely reflects the model itself representing a repeated bridge less at the read positions (e.g.
+  answering partly from the earlier turns) than a blind spot of the monitor. This is a guess; not tested directly.
+  (2) The new trained probe is much more robust to the "don't think" instruction in early turns (fires 98% vs 70%), so
+  part of the earlier instruction effect on the trained probe was a weakness of that probe, not hidden thinking. The
+  instruction effect on the score is still present in the different-bridge regime (−0.79 SD first 5 turns, both monitors).
