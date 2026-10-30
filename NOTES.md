@@ -1371,3 +1371,16 @@ data/three_hop_eval_hw3.parquet --probe-dir results/google__gemma-4-31B-it/v2/pr
   flat, 90–100% fire. Per bridge (concept vector, same bridge) every bridge ≥ 80% in turns 16–20.
 - **Reading:** with reasoning, no erosion from repetition and no meaningful effect of the instruction; the monitors
   stay 1–2 SD above threshold. The no-reasoning erosion (people, 100% → 20–27%) does not appear here.
+
+## 2026-10-30 — "Don't think" vs the probe description + sunny-day sentence (paired, no new run)
+- **Question (user):** control with the probe description but no "don't think" clause, using the weather sentence.
+  Data: results/google__gemma-4-31B-it/hw2/conditions_ctrl2/scores.parquet (informed_weather was already run there).
+  Paired by question, mean of last 16 tokens, change in SD of the no-instruction bridge score, bootstrap 95% CI over
+  702 items (2000 resamples, seed 0). Inline pandas, not saved as a script.
+- **Results:** trained probe (layer 32): description + don't think − description + weather +0.06 [+0.03, +0.09]
+  (both ≈ −1.2 SD vs no instruction). Direction monitor (layer 52): −0.16 [−0.17, −0.15]; vs no instruction the
+  weather version is −0.26, the "don't think" version −0.42.
+- **Reading:** for the trained probe the "don't think" clause adds nothing beyond the description. For the direction
+  monitor it adds a small extra drop (0.16 SD); after per-condition recalibration both still detect about 95%.
+- **Multi-turn monitors:** only thresholds pooled over all turns have been used; a monitor trained or calibrated on
+  multi-turn data (proposed 2026-10-26) has not been built.
