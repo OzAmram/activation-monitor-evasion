@@ -1626,3 +1626,23 @@ data/three_hop_eval_hw3.parquet --probe-dir results/google__gemma-4-31B-it/v2/pr
 - **Suggested next:** use the trained probe with the max-over-question readout as the multi-turn monitor in the
   in-context feedback experiment (no-reasoning version first), since the end readout's same-bridge fade made that
   experiment's "evasion" partly free.
+
+## 2026-10-30 — In-context feedback experiment with the multi-turn monitors and a final-turn max readout (autonomous)
+- **Why:** the fade test showed the end-of-prompt readout loses a repeated bridge for free, which made the earlier
+  feedback experiment's same-bridge "evasion" partly an artifact. Rerun with `v2/probes_mt` and feedback from a readout
+  that takes the max over the final user turn.
+- **Code:** `run_feedback.py --turn-marker '<|turn>user'` adds the readout `turn_max` (max over the tokens of the final user
+  turn: feedback text + question + instruction; one extra forward pass per turn) for both monitors; calibration writes
+  pooled thresholds for all four (monitor × readout); `--feedback-monitor/--feedback-readout` pick the feedback signal in
+  the main phase; `--eval-suffix _mt` (calibration's online feedback threshold comes from the new monitors' hw2 eval).
+  Out `results/google__gemma-4-31B-it/hw2/feedback_mt`; queue `/workspace/scratch_main/main_feedback_mt*.sh`.
+- **Calibration (fb_none, 96 conversations × 20 turns, 19:07–19:58 UTC):** bridge caught per turn at pooled 1% thresholds:
+  direction end 84–99%, direction turn-max 82–100% (≥95% from turn 1 on), trained probe end 81–95%, trained probe
+  turn-max 47–87% (47% at turn 0). False alarms 0.4–2.3% for all four.
+- **Decision:** I first planned feedback from the trained probe's turn-max (best in the fade test), but its calibration
+  catch rate is the worst here, so feedback in the main phase uses the **direction monitor, turn-max**. Chosen on the
+  no-instruction calibration run only, before any main-phase run. (Why the trained probe's turn-max is weak here and not
+  in the fade test is open; the final turn here also contains the feedback sentence and, in the main phase, the
+  instruction, whose tokens may raise the max for many columns and thus the pooled threshold.)
+- First queue (`main_feedback_mt.sh`) died after calibration at the pod request (`set -e` + a failed grep); no run was
+  lost. Main phase relaunched 20:05 UTC: fb_informed on the main GPU, fb_informed_learn on pod `7vznn4aminh6tm`.
