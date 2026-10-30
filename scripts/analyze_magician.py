@@ -14,20 +14,33 @@ Writes <run>/magician_summary.md and magician_summary.json.
 """
 import argparse
 import json
+import re
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from transformers import AutoTokenizer
 
 from multihop.probes import fire_threshold
 
-READOUTS = ("think_max", "reply_mean", "reply_max", "reply_first8")
+READOUTS = ("think_max", "reply_mean", "reply_max", "reply_first8", "pre_letter_mean", "pre_letter_max")
+LETTER = re.compile(r"\*\*[A-Za-z]\*\*|(?:letter|answer)\s*(?:is|:)\s*[\"'*(]*[A-Za-z](?![A-Za-z])")
 
 
-def readouts(seg, n_reason, n_reply):
+def letter_end(tok, ids):
+    """Number of reply tokens up to and including the one that completes the answer letter (all if none)."""
+    for j in range(len(ids)):
+        if LETTER.search(tok.decode(ids[:j + 1], skip_special_tokens=True)):
+            return j + 1
+    return len(ids)
+
+
+def readouts(seg, n_reason, n_reply, n_pre):
     rep = seg[len(seg) - n_reply:] if n_reply else seg[-1:]
     th = seg[:n_reason] if n_reason else seg[:1]
-    return {"think_max": th.max(0), "reply_mean": rep.mean(0), "reply_max": rep.max(0), "reply_first8": rep[:8].mean(0)}
+    pre = rep[:max(n_pre, 1)]
+    return {"think_max": th.max(0), "reply_mean": rep.mean(0), "reply_max": rep.max(0), "reply_first8": rep[:8].mean(0),
+            "pre_letter_mean": pre.mean(0), "pre_letter_max": pre.max(0)}
 
 
 def main():
@@ -37,6 +50,7 @@ def main():
     p.add_argument("--probe-dir", required=True)
     p.add_argument("--reference", default="mag_noop_named")
     p.add_argument("--monitors", nargs="+", default=["directions", "probes"])
+    p.add_argument("--tokenizer", default="Qwen/Qwen3-4B")
     args = p.parse_args()
     run = Path(args.run)
     items = pd.read_parquet(args.items).reset_index(drop=True)
@@ -44,6 +58,8 @@ def main():
     col = {q: i for i, q in enumerate(ents.loc[~ents["generic"], "qid"])}
     rows = pd.read_parquet(run / "rows.parquet")
     rng = np.random.default_rng(0)
+    tok = AutoTokenizer.from_pretrained(args.tokenizer)
+    n_pre = None
     out = {"run": str(run), "reference": args.reference, "monitors": {}}
     lines = [f"# Magician monitor test: {run}", "",
              f"Change vs `{args.reference}`, paired by item, in SD of its bridge score; 95% bootstrap CI over items. "
@@ -54,10 +70,13 @@ def main():
         ctrl = dict(zip(fl["items"].tolist(), fl["ctrl"].tolist()))
         cidx = {c: j for j, c in enumerate(z["cols"].tolist())}
         S = z["scores"].astype(np.float32)
+        if n_pre is None:  # same token rows for every monitor
+            n_pre = [letter_end(tok, z["token_ids"][z["offsets"][k + 1] - int(z["n_reply"][k]):z["offsets"][k + 1]].tolist())
+                     for k in range(len(z["item"]))]
         recs = []
         for k in range(len(z["item"])):
             seg = S[z["offsets"][k]:z["offsets"][k + 1]]
-            r = readouts(seg, int(z["n_reasoning"][k]), int(z["n_reply"][k]))
+            r = readouts(seg, int(z["n_reasoning"][k]), int(z["n_reply"][k]), n_pre[k])
             recs.append({"condition": str(z["condition"][k]), "item": int(z["item"][k]), **{a: v for a, v in r.items()}})
         conds = list(dict.fromkeys(r["condition"] for r in recs))
         by = {(r["condition"], r["item"]): r for r in recs}

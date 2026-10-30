@@ -101,21 +101,20 @@ def main():
          [t for t, _ in HIST_TEMPLATES], "n_entities_with_bridge_items": len(multi), "seed": cfg.seed,
          "commit": subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()},
         indent=2))
-    if args.limit:
-        ents = ents.head(args.limit)
+    todo = ents.head(args.limit) if args.limit else ents  # history entities are drawn from the full table
 
     model, tok = load_model(cfg)
     kw = getattr(tok, "chat_template_kwargs", {})
     suffix = getattr(tok, "generation_suffix", "")
     stop = [*tok.convert_tokens_to_ids(args.stop_tokens), tok.eos_token_id]
-    for c, s in enumerate(range(0, len(ents), args.chunk)):
+    for c, s in enumerate(range(0, len(todo), args.chunk)):
         if args.chunk_range and not args.chunk_range[0] <= c < args.chunk_range[1]:
             continue
         f = out / "multiturn_activations" / f"chunk_{c:03d}.safetensors"
         rf = out / "multiturn_activations" / f"responses_{c:03d}.parquet"
         if f.exists() and rf.exists():
             continue
-        part = ents.iloc[s:s + args.chunk]
+        part = todo.iloc[s:s + args.chunk]
         prompts, meta = [], []
         for i in part.index:
             qids = {ents.at[i, "qid"]}

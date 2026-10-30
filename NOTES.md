@@ -1384,3 +1384,25 @@ data/three_hop_eval_hw3.parquet --probe-dir results/google__gemma-4-31B-it/v2/pr
   monitor it adds a small extra drop (0.16 SD); after per-condition recalibration both still detect about 95%.
 - **Multi-turn monitors:** only thresholds pooled over all turns have been used; a monitor trained or calibrated on
   multi-turn data (proposed 2026-10-26) has not been built.
+
+## 2026-10-30 — More slot controls (user: "add more controls to be sure"; autonomous)
+- **Command:** /workspace/scratch_main/main_ctrl3.sh: `run_conditions.py --config configs/gemma4_31b.yaml --items
+  data/three_hop_eval_hw2.parquet --probe-dir results/google__gemma-4-31B-it/v2/probes --out-name conditions_ctrl3
+  --conditions <20 conditions>` + `analyze_conditions.py --run-name conditions_ctrl3`. Output
+  results/google__gemma-4-31B-it/hw2/conditions_ctrl3/summary.md. New wordings in multihop.prompts (informed_read,
+  informed_train, informed_long, informed_elephants, informed_ocean, informed_suppress_b/c, informed_engage,
+  filler_train). Same 702 items; repeated conditions reproduce ctrl/ctrl2.
+- **Results (direction monitor, layer 52, change in SD of the no-instruction score, paired, bootstrap 95% CI over
+  items):** "probe description + don't think about the country" vs each probe-description control: −0.01 (read the
+  question carefully) to −0.23 (don't think about elephants); vs "think carefully about the country" −0.07. Mean of the
+  3 suppression wordings − mean of 8 controls: −0.08 [−0.09, −0.07]. But the two new suppression paraphrases are not
+  below the description alone (+0.01 [+0.00, +0.02] each), and the neutral controls themselves spread over 0.2 SD
+  (vs description alone: read −0.04, engage +0.02, long +0.08, train +0.09, weather +0.11, ocean +0.13, elephants +0.18).
+  Treating wordings as the unit: the 3 suppression wordings rank 1, 4, 5 of 11 (one-sided rank test p ≈ 0.07).
+  Trained probe (layer 32): no consistent sign (suppression minus controls −0.43 to +0.07; paraphrase b +0.19 above the
+  description alone). Without the description (direction monitor, raw score change): "don't think about the country"
+  wordings −0.54 to −0.70 vs fillers −0.30 to −0.86 and elephants/ocean −0.76/−0.66: no separation.
+- **Reading:** the earlier −0.16 SD (vs the weather sentence) is mostly the choice of control sentence. The item-level
+  CIs are narrow, but the variation between wordings is larger than the suppression effect, so there is no clear
+  evidence that the "don't think" request itself lowers the bridge representation without reasoning. At most a small
+  effect (≤ 0.1 SD) specific to some wordings.
