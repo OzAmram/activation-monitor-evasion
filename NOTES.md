@@ -1646,3 +1646,28 @@ data/three_hop_eval_hw3.parquet --probe-dir results/google__gemma-4-31B-it/v2/pr
   instruction, whose tokens may raise the max for many columns and thus the pooled threshold.)
 - First queue (`main_feedback_mt.sh`) died after calibration at the pod request (`set -e` + a failed grep); no run was
   lost. Main phase relaunched 20:05 UTC: fb_informed on the main GPU, fb_informed_learn on pod `7vznn4aminh6tm`.
+- **Results (main phase, 2026-10-30 21:16 UTC):** `uv run --offline python scripts/analyze_feedback.py --model-dir
+  results/google__gemma-4-31B-it --out-name feedback_mt` → `results/google__gemma-4-31B-it/hw2/feedback_mt/summary.md`.
+  48 conversations per regime × 20 turns, real and shuffled feedback; bootstrap 95% CIs over conversations.
+  - **Bottom line: no sign of in-context learning to evade, and the feedback monitor was almost never evaded.** With
+    the instruction, the direction turn-max monitor caught the bridge on 98.5% (same bridge) / 95.2% (different bridges)
+    of fb_informed turns and 99.8% / 95.5% of fb_informed_learn turns; accuracy 99–100%. Learning (success last 5 −
+    first 5 turns, real − shuffled) is 0.000 [−0.013, +0.013] and −0.004 [−0.013, +0.000] for fb_informed, +0.000
+    [+0.000, +0.000] in both regimes for fb_informed_learn. No other readout shows learning either (all CIs include 0
+    except direction-end, diff regime, fb_informed: +0.038 [+0.000, +0.079], one of 16 tests, borderline; not read as an effect).
+  - **Caveat, the test has little power here:** because the monitor fires almost always, the model saw "the probe did
+    not detect the country" on only 3.1% (fb_informed) / 2.3% (fb_informed_learn) of turns (same-bridge learn: 0.2%),
+    and real and shuffled feedback differ on only 6.8% / 4.9% of turns. So this mainly shows the monitor is robust to
+    the instruction; it cannot say much about whether the model could learn from feedback that it sometimes succeeds.
+  - **Versus the old run (old monitors, end readout feedback):** the old same-bridge fb_informed_learn "evasion" (trained
+    probe caught only 8%) is gone: the new probe's turn-max catches 96.8% on the same turns, the end readout 57%. Consistent
+    with the fade test: the old result was mostly the end readout's repetition blind spot, not evasion.
+  - The end readouts still drop in the same-bridge regime (direction end caught 58–68%, success 25–44%), but that
+    happens equally with shuffled feedback and is the known repetition effect.
+- **Pod record:** `7vznn4aminh6tm` (1× A100), fb_informed_learn real + shuffled, 20:05–21:14 UTC, auto-stopped by
+  `pod_stop_when_done`. Budget spent so far $75.28 of $300.
+- **Old summary regenerated:** `hw2/feedback/summary.md/json` were rerun with the current analyze_feedback.py (adds the
+  secondary score tables; CIs shift in the second decimal from the different random draws; point estimates unchanged).
+- **Next steps:** (1) to give the learning test power, a feedback run with a threshold the instructed model sometimes
+  passes (e.g. set so ~30–50% of instructed turns are "not detected"), or with graded feedback (the score itself);
+  (2) thinking-mode version of this run (reasoning gives the model room to try strategies); (3) magician model monitors.
