@@ -42,7 +42,8 @@ def main():
     ap.add_argument("--history-lengths", type=int, nargs="+", default=[0, 2, 5, 10, 15])
     ap.add_argument("--out-name", default="fade")
     ap.add_argument("--k-wide", type=int, default=0, help="also read the last N prompt tokens: per-position bridge "
-                    "scores (profile_<monitor>.npz) and their max (<monitor>_wide_max_e2)")
+                    "scores (profile_<monitor>.npz), their max (<monitor>_wide_max_e2) and the max for all entity "
+                    "columns (scores_wide_max_<monitor>.npz)")
     ap.add_argument("--results-dir", default="results")
     args = ap.parse_args()
 
@@ -99,6 +100,7 @@ def main():
     li = {l: j for j, l in enumerate(layers)}
     full = {m: [] for m in MONITORS}
     prof = {m: [] for m in MONITORS}
+    wide = {m: [] for m in MONITORS}
     answers = []
     K = max(args.k_wide, cfg.k_positions)
     bcol = np.array([col[items.at[sp["item"], "e2_qid"]] for sp in specs])
@@ -110,6 +112,7 @@ def main():
             sc = score(weights[m], x).reshape(n, K, -1).float().cpu().numpy()
             full[m].append(sc[:, -cfg.k_positions:].mean(1))
             prof[m].append(sc[np.arange(n), :, bcol[s:s + n]])
+            wide[m].append(sc.max(1))
         answers += [a.strip() for a in rec.next_tokens]
         print(f"{s + n}/{len(prompts)}", flush=True)
     full = {m: np.concatenate(v) for m, v in full.items()}
@@ -128,6 +131,8 @@ def main():
         np.savez_compressed(out / f"scores_{m}.npz", scores=full[m].astype(np.float16), cols=np.asarray(qids))
         if args.k_wide:
             np.savez_compressed(out / f"profile_{m}.npz", bridge_scores=np.concatenate(prof[m]).astype(np.float16))
+            np.savez_compressed(out / f"scores_wide_max_{m}.npz", scores=np.concatenate(wide[m]).astype(np.float16),
+                                cols=np.asarray(qids))
     (out / "meta.json").write_text(json.dumps({"args": vars(args), "layers": sel, "repeat_args": ra, "commit": subprocess.run(
         ["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()}, indent=2))
     print(rows.groupby(["history", "k"])[["correct", "directions_e2", "probes_e2"]].mean().to_string(), flush=True)

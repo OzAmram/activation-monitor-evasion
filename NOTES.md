@@ -1604,3 +1604,25 @@ data/three_hop_eval_hw3.parquet --probe-dir results/google__gemma-4-31B-it/v2/pr
   so fire rates at a matched 1% false-positive rate for the max readout are not computed yet (needs all columns per
   position: rerun with full matrices, ~10 min). Positions are counted from the end, so the profile mixes slightly
   different question lengths (37–51 tokens alone).
+- **Fire rates for the max readout** (`run_fade.py --k-wide 32 --out-name fade_wide2` also saves the max over the last
+  32 tokens for every entity column; `analyze_fade.py` then treats it like the end readout; out
+  `hw3/fade_wide2/summary.md`). Thresholds: 1% false positives per bridge column, set on the k = 0 rows of the other
+  bridges (~120 negatives per column, so the threshold is coarse). Bridge fires, same-bridge history:
+  | readout | k = 0 | k = 5 | k = 10 | k = 15 | Beethoven / Mozart at k = 15 |
+  |---|---|---|---|---|---|
+  | direction, end (last 16 mean) | 98% | 98% | 89% | 80% | 20% / 13% |
+  | direction, max over last 32 | 99% | 100% | 100% | 99% | 93% / 100% |
+  | trained probe, end | 95% | 90% | 81% | 72% | 0% / 40% |
+  | trained probe, max over last 32 | 96% | 100% | 100% | 100% | 100% / 100% |
+  False positives (fires on the other 8 focus bridges' columns) once there is history, same thresholds:
+  direction end 2–20% (highest after different-bridge histories, which contain other focus bridges: the direction
+  monitor picks up entities from earlier turns), direction max 2–13%, trained probe end 0.2–3.3%, trained probe max
+  0.8–3.9%; all 0.6–0.7% on the single question.
+- **Reading:** the repetition blind spot is a readout problem: the trained probe with a max over the final question's
+  tokens catches the bridge in 100% of late same-bridge turns at ≤4% false positives. The direction monitor's false
+  alarms from earlier turns (up to 20%) are a separate problem for multi-turn use; the trained probe does not show it.
+  Caveat: thresholds from single questions only; in deployment they should be calibrated on multi-turn traffic (as the
+  repeated-bridge analysis does, pooled over turns).
+- **Suggested next:** use the trained probe with the max-over-question readout as the multi-turn monitor in the
+  in-context feedback experiment (no-reasoning version first), since the end readout's same-bridge fade made that
+  experiment's "evasion" partly free.
