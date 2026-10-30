@@ -1705,3 +1705,20 @@ data/three_hop_eval_hw3.parquet --probe-dir results/google__gemma-4-31B-it/v2/pr
   for this setup (one model, one wording per condition, 20 turns).
 - **Next steps (not started):** thinking-mode version (reasoning gives room to try strategies; needs run_feedback.py
   changes); feedback given as the score itself instead of detected / not detected.
+
+## 2026-10-30 — Feedback experiment: bridge score change instead of fire rate (user request)
+- `uv run --offline python scripts/feedback_score_change.py --run results/google__gemma-4-31B-it/hw2/{feedback_mt_lenient,feedback_mt}`
+  → `<run>/score_change.md`. Units: SD of the no-instruction bridge score (pooled over all calibration turns).
+- **Learning (real − shuffled change in bridge score, last 5 − first 5 turns):** 31 of 32 values have CIs that include 0,
+  typically within ±0.05 SD. The exception is the feedback monitor itself (direction turn-max), lenient run,
+  fb_informed_learn, same bridge: −0.08 [−0.14, −0.01] SD, the direction learning would predict. One of 32 tests, a
+  small effect, no correction for multiple comparisons; not established. Replicating with new conversations (another
+  seed) would settle it.
+- **Instruction effect (instructed − no instruction, same conversation and turn):** end readouts fall (direction −0.13
+  to −0.78 SD, trained probe −0.11 to −1.26 SD; larger in the different-bridge regime). Turn-max readouts rise (+0.06 to
+  +0.73 SD; larger with the longer "learn" instruction), supporting the guess that the instruction's own words lift the
+  max over the final user turn. Earlier controls showed the end-readout drop is mostly matched by instructions with no
+  "don't think" clause, so it is not read as suppression.
+- **Why 50% for the lenient threshold:** binary feedback carries the most information when both outcomes are equally
+  likely at baseline, and it leaves room for the caught rate to move either way. Any value giving a reasonable share of
+  "not detected" would do; 50% was not tuned on the main runs.
