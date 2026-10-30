@@ -33,6 +33,8 @@ def main():
     p.add_argument("--probe-dir", required=True)
     p.add_argument("--results-dir", default="results")
     p.add_argument("--agg", default="mean")
+    p.add_argument("--eval-suffix", default="", help="read eval_items_<monitor><suffix>.parquet (e.g. _mt for monitors "
+                   "evaluated with eval_probes.py --prefix probes_mt / directions_mt)")
     p.add_argument("--run-name", default="conditions", help="folder written by run_conditions.py --out-name")
     args = p.parse_args()
 
@@ -51,7 +53,7 @@ def main():
                "baseline_consistency": {}, "by_focus_bridge": {}}
     wide = {}
     for m in MONITORS:
-        ev = pd.read_parquet(base / "probes" / f"eval_items_{m}.parquet")
+        ev = pd.read_parquet(base / "probes" / f"eval_items_{m}{args.eval_suffix}.parquet")
         ev = ev[(ev["variant"] == "latent") & (ev["layer"] == sel[m]) & (ev["agg"] == args.agg)]
         s = sc[(sc["monitor"] == m) & (sc["layer"] == sel[m]) & (sc["agg"] == args.agg)]
         # left merge: the control role has no evaluation threshold (its rows are kept for the e2 - control comparison)

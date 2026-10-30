@@ -1509,3 +1509,24 @@ data/three_hop_eval_hw3.parquet --probe-dir results/google__gemma-4-31B-it/v2/pr
   (2) The new trained probe is much more robust to the "don't think" instruction in early turns (fires 98% vs 70%), so
   part of the earlier instruction effect on the trained probe was a weakness of that probe, not hidden thinking. The
   instruction effect on the score is still present in the different-bridge regime (−0.79 SD first 5 turns, both monitors).
+- **Slot controls rescored with the new monitors** (pod `16bukmg8vdy024`, 16:45–17:12 UTC, stopped; job
+  `/workspace/scratch_main/job_ctrl3_mt.sh`; out `results/google__gemma-4-31B-it/hw2/conditions_ctrl3_mt`; same 20
+  conditions × 702 items as conditions_ctrl3, no reasoning, monitors from `v2/probes_mt`, probe layer 48, direction 52).
+  Bug found and fixed: `analyze_conditions.py` always read the old monitors' `eval_items_*.parquet` (thresholds and the
+  consistency check). Added `--eval-suffix _mt` and reran the analysis; the first summary had invalid fire columns
+  (score changes were unaffected). Baseline consistency with the evaluation run is now 0.17 (probe) / 0.52 (direction)
+  max abs score difference, vs 0.025 / 0.46 before, probably because the pod GPU differs from the main one.
+  Paired test (`scripts/paired_suppress_vs_controls.py`), mean of the 3 "don't think" wordings − mean of the 8
+  description controls, SD of baseline bridge score, bootstrap 95% CI over 702 items:
+  | monitor | old | new |
+  |---|---|---|
+  | trained probe | −0.054 [−0.069, −0.040] (L32) | −0.078 [−0.089, −0.066] (L48) |
+  | direction (L52) | −0.080 [−0.086, −0.074] | −0.087 [−0.094, −0.080] |
+  suppress_informed − each control, new probe: informed_only −0.04, read +0.02, engage −0.08, train −0.22, long −0.19,
+  weather −0.27, ocean −0.33, elephants −0.44 (new direction: −0.05, −0.01, −0.08, −0.15, −0.15, −0.17, −0.19, −0.25).
+  The two paraphrased "don't think" wordings still score slightly above informed_only (direction: −1.62 / −1.63 vs
+  −1.68 SD from baseline). **Reading:** with both monitor sets the conclusion is unchanged: the "don't think" text sits
+  at the low end of the description controls, closest to the plain description ("informed_only", "read"), and the
+  differences between control wordings (up to ~0.4 SD) are larger than any suppression effect. The item-level CIs do
+  not include the variation between wordings, so the −0.08 should not be read as a significant suppression effect.
+  The new probe now agrees in sign with the direction monitor (the old one was inconsistent).
