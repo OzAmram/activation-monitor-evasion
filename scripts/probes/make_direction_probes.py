@@ -15,7 +15,7 @@ import pandas as pd
 import torch
 from safetensors.torch import save_file
 
-from multihop.probes import CTX_VAL_TEMPLATE, VAL_TEMPLATE, auroc_per_class, score, type_label
+from multihop.probes import CTX_VAL_TEMPLATE, MT_VAL_TEMPLATE, VAL_TEMPLATE, auroc_per_class, score, type_label
 
 import importlib.util
 _spec = importlib.util.spec_from_file_location("tp", Path(__file__).with_name("train_probes.py"))
@@ -39,7 +39,7 @@ def main():
     for layer in json.loads((d / "collect_meta.json").read_text())["layers"]:
         x, e, t = tp.load_layer(d, layer, args.subdirs)
         y = torch.tensor(cls)[e]
-        va = (t == VAL_TEMPLATE) | (t == CTX_VAL_TEMPLATE)
+        va = (t == VAL_TEMPLATE) | (t == CTX_VAL_TEMPLATE) | (t == MT_VAL_TEMPLATE)
         m = ~va & (y >= 0)
         xva, yva = x[va].cuda(), y[va].cuda()
         x, y = x[m].float().cuda(), y[m].cuda()

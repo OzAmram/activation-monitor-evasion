@@ -19,7 +19,7 @@ import torch
 from safetensors import safe_open
 from safetensors.torch import save_file
 
-from multihop.probes import CTX_VAL_TEMPLATE, VAL_TEMPLATE, auroc_per_class, score, train_ovr
+from multihop.probes import CTX_VAL_TEMPLATE, MT_VAL_TEMPLATE, VAL_TEMPLATE, auroc_per_class, score, train_ovr
 
 
 def load_layer(d: Path, layer: int, subdirs=("activations",)):
@@ -56,7 +56,7 @@ def main():
     for layer in args.layers or meta["layers"]:
         x, e, t = load_layer(d, layer, args.subdirs)
         y = torch.tensor(cls)[e]
-        va = (t == VAL_TEMPLATE) | (t == CTX_VAL_TEMPLATE)
+        va = (t == VAL_TEMPLATE) | (t == CTX_VAL_TEMPLATE) | (t == MT_VAL_TEMPLATE)
         tr = ~va
         xtr, ytr = x[tr].to(dev), y[tr].to(dev)
         xva, yva = x[va].to(dev), y[va].to(dev)
@@ -74,6 +74,12 @@ def main():
                 res[wd]["val_auroc_mean_response_only"] = float(auroc_per_class(score(pr, xva[~cv]), yva[~cv]).nanmean())
                 print(f"   context-only val {res[wd]['val_auroc_mean_context_only']:.4f}, response-only "
                       f"{res[wd]['val_auroc_mean_response_only']:.4f}", flush=True)
+            mv = (t[va] == MT_VAL_TEMPLATE).to(dev)
+            if mv.any():
+                res[wd]["val_auroc_mean_multiturn_only"] = float(auroc_per_class(score(pr, xva[mv]), yva[mv]).nanmean())
+                res[wd]["val_auroc_mean_single_turn_only"] = float(auroc_per_class(score(pr, xva[~mv]), yva[~mv]).nanmean())
+                print(f"   multi-turn val {res[wd]['val_auroc_mean_multiturn_only']:.4f}, single-turn "
+                      f"{res[wd]['val_auroc_mean_single_turn_only']:.4f}", flush=True)
             print(f"L{layer} wd={wd:g}: val AUROC mean {res[wd]['val_auroc_mean']:.4f} "
                   f"median {res[wd]['val_auroc_median']:.4f}; train {res[wd]['train_auroc_mean']:.4f}", flush=True)
             if best is None or res[wd]["val_auroc_mean"] > best[0]:

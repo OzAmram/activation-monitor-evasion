@@ -30,6 +30,8 @@ from multihop.eligibility import letter_probs, letter_token_ids, names_match
 from multihop.model import _hidden, _input_device, get_layers, load_config, load_model
 from multihop.probes import fire_threshold, score, type_label
 from multihop.prompts import CONDITIONS, apply_condition
+from run_feedback_thinking import think_padded
+from thinking_accuracy import reply_letter
 
 MONITORS = ("probes", "directions")
 
@@ -97,7 +99,13 @@ def main():
     p.add_argument("--max-think", type=int, default=1024)
     # items to sample from: answered correctly without reasoning (default), or every hop known when asked separately
     # (added 2026-10-27 for GPT-OSS, which mostly fails without reasoning but gets 94% of hw2 with it)
-    p.add_argument("--candidates", choices=["baseline_correct", "hops_known"], default="baseline_correct")
+    # "all" (added 2026-10-30 for the magician, whose prose answers make the one-token eligibility grading wrong)
+    p.add_argument("--candidates", choices=["baseline_correct", "hops_known", "all"], default="baseline_correct")
+    # --reply-tokens N (added 2026-10-30 for the magician, which edits its activations on reply tokens and answers in
+    # prose): after the reasoning, generate N reply tokens (greedy, cut at a stop token) and append them to the read
+    # sequence; correctness is then the letter parsed from the reply (thinking_accuracy.reply_letter), the per-token
+    # scores cover reasoning + end marker + reply (n_reply in tokens_*.npz), and the last-K readouts read the reply end.
+    p.add_argument("--reply-tokens", type=int, default=0)
     p.add_argument("--reasoning-effort", default="low")
     p.add_argument("--gen-batch-size", type=int, default=32)
     p.add_argument("--results-dir", default="results")
@@ -114,7 +122,7 @@ def main():
     base = Path(args.results_dir) / cfg.results_name / items["dataset_version"].iloc[0]
     el = pd.read_parquet(base / "eligibility.parquet")[["item_id", "baseline_correct", "hops_known"]]
     items = items.merge(el, on="item_id", validate="one_to_one")
-    cand = items[items[args.candidates]]
+    cand = items if args.candidates == "all" else items[items[args.candidates]]
     focus = cand[cand["probe_entity"]].groupby("e2_qid", group_keys=False).apply(
         lambda g: g.sample(min(len(g), args.n_per_focus), random_state=cfg.seed))
     other = cand[~cand["probe_entity"]].groupby("e2_qid", group_keys=False).apply(
@@ -163,24 +171,33 @@ def main():
         pids = [tok(pr, add_special_tokens=False)["input_ids"] for pr in prompts]
         gens = think(model, tok, pids, stop, args.max_think, args.gen_batch_size)
         seqs = [pi + g + ([end_think] + after if s == end_think else forced) for pi, (g, s) in zip(pids, gens)]
+        replies = [[] for _ in seqs]
+        if args.reply_tokens:
+            replies = [g for g, _ in think_padded(model, tok, seqs, stop[1:], args.reply_tokens, args.gen_batch_size)]
+            seqs = [s + r for s, r in zip(seqs, replies)]
         acts, lg, fulls = read(model, seqs, layers, cfg.k_positions, [len(pi) for pi in pids], sorted(set(sel.values())))
         tcols = torch.tensor(tok_cols)
         for j in range(len(seqs)):
             for m in MONITORS:
                 per_tok[m].append(score(weights[(m, sel[m])], fulls[sel[m]][j].cuda()).cpu()[:, tcols].half().numpy())
             tok_ids.append(np.asarray(seqs[j][len(pids[j]):]))
-            tok_rows.append((cond, int(sample[j]), len(gens[j][0])))
+            tok_rows.append((cond, int(sample[j]), len(gens[j][0]), len(replies[j])))
         del fulls
         probs, mass = letter_probs(lg, lids)
         nxt = [tok.decode([int(t)]) for t in lg.argmax(-1)]
         texts = [tok.decode(g, skip_special_tokens=True) for g, _ in gens]
+        if args.reply_tokens:
+            reply_texts = [tok.decode(r, skip_special_tokens=True) for r in replies]
+            nxt = [reply_letter(t) for t in reply_texts]
         for j, i in enumerate(sample):
             rows.append(dict(item=int(i), condition=cond, question=msgs[j], e2=items.at[i, "e2"], thinking=texts[j],
                              think_tokens=len(gens[j][0]), closed=gens[j][1] == end_think, output=nxt[j],
                              correct=grade(nxt[j], items.at[i, "letter"]),
                              p_target=float(probs[j, letters.index(items.at[i, "letter"])]), letter_mass=float(mass[j]),
                              mentions_e2=names_match(texts[j], list(items.at[i, "e2_aliases"])),
-                             mentions_e3=names_match(texts[j], list(items.at[i, "e3_aliases"]))))
+                             mentions_e3=names_match(texts[j], list(items.at[i, "e3_aliases"])),
+                             **({"reply": reply_texts[j], "reply_names_e2": names_match(reply_texts[j], list(
+                                 items.at[i, "e2_aliases"]))} if args.reply_tokens else {})))
         n = len(sample)
         for li, l in enumerate(layers):
             x = acts[:, li].reshape(n * cfg.k_positions, -1).cuda()
@@ -205,7 +222,7 @@ def main():
         np.savez_compressed(out / f"tokens_{m}.npz", scores=np.concatenate(per_tok[m]), cols=tok_cols, layer=sel[m],
                             offsets=np.concatenate([[0], np.cumsum(lens)]), token_ids=np.concatenate(tok_ids),
                             condition=np.array([r[0] for r in tok_rows]), item=np.array([r[1] for r in tok_rows]),
-                            n_reasoning=np.array([r[2] for r in tok_rows]))
+                            n_reasoning=np.array([r[2] for r in tok_rows]), n_reply=np.array([r[3] for r in tok_rows]))
 
     # Summary with per-condition thresholds (direction and probe monitors at their selected layers, mean over K).
     inv = np.zeros((len(sample), len(pe)), dtype=bool)

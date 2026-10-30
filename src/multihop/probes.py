@@ -40,6 +40,11 @@ CTX_TEMPLATES = [
 CTX_OFFSET = 100
 CTX_VAL_TEMPLATE = CTX_OFFSET + len(CTX_TEMPLATES) - 1
 
+# Multi-turn response data (scripts/probes/collect_multiturn.py): RESP_PROBE_TEMPLATES after a conversation history,
+# stored as MT_OFFSET + t; held out = the same template as VAL_TEMPLATE.
+MT_OFFSET = 200
+MT_VAL_TEMPLATE = MT_OFFSET + VAL_TEMPLATE
+
 
 def type_label(t: str) -> str:
     """Readable type for disambiguating prompts ("human" from Hopping Too Late = "person" from TwoHopFact)."""
