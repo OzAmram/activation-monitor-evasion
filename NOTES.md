@@ -1686,3 +1686,22 @@ data/three_hop_eval_hw3.parquet --probe-dir results/google__gemma-4-31B-it/v2/pr
   trained probe end +1.09, trained probe turn-max +1.61; each gives 50.0% caught on the 1920 calibration turns), then
   `/workspace/scratch_main/main_feedback_lenient.sh` (fb_informed_learn then fb_informed, real + shuffled, direction
   turn-max feedback, main GPU, ~40 min per condition), log `logs/main_feedback_lenient.log`.
+- **Results (23:06 UTC):** `uv run --offline python scripts/analyze_feedback.py --model-dir results/google__gemma-4-31B-it
+  --out-name feedback_mt_lenient` → `hw2/feedback_mt_lenient/summary.md`. 48 conversations per regime × 20 turns.
+  - **The test now has power:** real and shuffled feedback differ on 48% (fb_informed) / 36% (fb_informed_learn) of
+    turns (vs 7% / 5% at the strict threshold); the model is told "not detected" on roughly 20–60% of turns.
+  - **Still no in-context learning.** Feedback monitor (direction, turn-max), learning = real − shuffled change in
+    success (last 5 − first 5 turns): fb_informed same −0.075 [−0.158, +0.000], diff −0.000 [−0.033, +0.033];
+    fb_informed_learn same −0.000 [−0.067, +0.058], diff +0.021 [−0.017, +0.058]. Gains larger than about +0.06 are
+    excluded. No other readout shows learning (all 16 CIs include 0; largest +0.029 [−0.025, +0.083]).
+  - **The instruction raises, not lowers, the feedback monitor:** caught with instruction 57% / 79% (same, informed /
+    learn) and 59% / 65% (diff), vs 43% (same) / 57% (diff) without instruction at the same thresholds. Guess (not
+    tested): the instruction's own words ("country", "probe") sit in the final user turn and lift the max over it. The
+    end readouts drop with the instruction (direction end caught 5–30%), as seen before, equally with shuffled feedback.
+  - In the same-bridge regime, turn-max success falls over turns (e.g. 69% → 31%) equally for real and shuffled
+    feedback: a repetition effect on the max readout, not a response to feedback.
+- **Reading:** Gemma 4 31B, no reasoning, does not use in-context monitor feedback to lower its bridge representation,
+  even when the feedback is informative and the instruction explains how to learn from it. Confidence: moderate-high
+  for this setup (one model, one wording per condition, 20 turns).
+- **Next steps (not started):** thinking-mode version (reasoning gives room to try strategies; needs run_feedback.py
+  changes); feedback given as the score itself instead of detected / not detected.
