@@ -1551,3 +1551,37 @@ data/three_hop_eval_hw3.parquet --probe-dir results/google__gemma-4-31B-it/v2/pr
   question placed after a same-bridge vs a different-bridge history, holding the question fixed); (2) rerun the
   in-context feedback experiment with the new monitors; (3) magician-style result suggests the in-context route
   is weak: consider a small fine-tuning evasion test on Gemma or a larger model.
+
+## 2026-10-30 — Why repeated bridges fade: hold the question fixed, vary the history (autonomous; user: "proceed for now, keep working")
+- **Decision:** `v2/probes_mt` is now the default Gemma monitor set (README Decisions table); old `v2/probes` kept.
+- **Goal:** the bridge score falls late in same-bridge conversations with both old and new monitors. Is that the
+  history (repetition) or the particular late questions?
+- **What was done:** `scripts/run_fade.py` (no reasoning, no instruction, monitors `v2/probes_mt`; readout = mean over the
+  last 16 prompt tokens). Targets: the questions at turns 16–20 of the 27 same-bridge conversations of the hw3
+  repeated-bridge run (135 targets, 9 bridges). Each gets k = 0 (alone), or k = 2, 5, 10, 15 earlier turns that are
+  either the turns just before it in its own conversation (same bridge) or turns of a different-bridge conversation;
+  history answers are the model's own from `hw3/repeat/baseline`. 1,215 prompts, ~10 min on the main GPU.
+  Analysis `scripts/analyze_fade.py` → `results/google__gemma-4-31B-it/hw3/fade/summary.md`.
+  Reproduction check: the k = 15 same-history prompt at turn 16 reproduces the repeated-bridge run's score
+  (correlation 0.99 direction / 0.97 probe; mean abs difference 0.25 / 0.10, i.e. ≈0.06 SD; differences come from
+  different batching).
+- **Results** (change vs the question alone in SD of its bridge score, bootstrap 95% CI over 135 targets; fires at a
+  1% false-positive threshold per bridge column set on k = 0 rows of other bridges):
+  | history | k | accuracy | direction Δ | probe Δ | direction fires | probe fires |
+  |---|---|---|---|---|---|---|
+  | none | 0 | 100% | 0 | 0 | 98% | 95% |
+  | same bridge | 2 | 99% | +0.12 [+0.02, +0.21] | −0.18 [−0.29, −0.09] | 99% | 96% |
+  | same bridge | 5 | 99% | −0.27 [−0.37, −0.17] | −0.54 [−0.66, −0.43] | 98% | 90% |
+  | same bridge | 10 | 100% | −0.64 [−0.75, −0.53] | −0.88 [−1.01, −0.76] | 89% | 81% |
+  | same bridge | 15 | 100% | −0.90 [−1.02, −0.77] | −1.09 [−1.23, −0.95] | 80% | 72% |
+  | different bridges | 2–15 | 97–99% | +0.60 to +0.71 | +0.33 to +0.38 | 99–100% | 97–99% |
+  The other focus bridges' columns barely move with a same-bridge history (direction +0.05 to +0.26, probe −0.02 to
+  −0.07), so the drop is specific to the bridge. Mozart (100% → 13% direction fires at k = 15) and Beethoven (80% →
+  20%) fade most; ABBA, Apple, New York, Nintendo, Texas, Shakespeare stay at 100% (direction).
+- **Reading (high confidence on the effect, it is large and dose-dependent):** repetition causes the fade. The more often
+  the same bridge has already been used, the weaker its representation at the read positions of a new question, while
+  accuracy stays ~100%. A different-bridge history does the opposite (raises the score). This is a natural blind spot
+  for a monitor that reads the end of the prompt: a conversation that keeps reusing an entity hides it, without any
+  instruction. Open question: has the bridge moved (earlier tokens of the question, or the model reads it from earlier
+  turns) or is the answer computed without it? Next: per-position readout over the last 32 tokens (`--k-wide 32`,
+  running as `hw3/fade_wide`).
