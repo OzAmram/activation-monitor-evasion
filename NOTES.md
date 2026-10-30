@@ -1585,3 +1585,22 @@ data/three_hop_eval_hw3.parquet --probe-dir results/google__gemma-4-31B-it/v2/pr
   instruction. Open question: has the bridge moved (earlier tokens of the question, or the model reads it from earlier
   turns) or is the answer computed without it? Next: per-position readout over the last 32 tokens (`--k-wide 32`,
   running as `hw3/fade_wide`).
+- **Per-position follow-up** (`run_fade.py --k-wide 32 --out-name fade_wide`, same 1,215 prompts; out
+  `hw3/fade_wide/summary.md`, per-position bridge scores in `profile_<monitor>.npz`; its 16-token readout reproduces
+  `hw3/fade` to within bootstrap noise). Max of the bridge score over the last 32 prompt tokens (≈ the whole final
+  question plus the turn-template tokens), change vs the question alone in SD of that max, 95% bootstrap CI:
+  | history | k | direction, max over 32 | probe, max over 32 | (direction, last 16 mean) |
+  |---|---|---|---|---|
+  | same bridge | 5 | −0.03 [−0.13, +0.06] | +0.19 [+0.08, +0.30] | −0.27 |
+  | same bridge | 15 | −0.18 [−0.29, −0.07] | +0.07 [−0.06, +0.21] | −0.90 |
+  | different bridges | 15 | +0.00 [−0.05, +0.06] | −0.11 [−0.17, −0.05] | +0.60 |
+  Mean profiles: with a same-bridge history the bridge score is already raised at the earliest of the 32 positions
+  (direction ≈ +4 to +6 vs −3 to −4 without history: the bridge is primed from the conversation before the question
+  computes it), and it is lower over the final ~16 tokens.
+- **Reading:** repetition does not remove the bridge from the computation: it still peaks somewhere in the final
+  question about as high as without history. What fades is its persistence at the last tokens, which is where our
+  standard readout looks. So a readout that takes the max over the question's tokens would largely close this blind
+  spot. Caveats: a max over more tokens also raises false positives, and I only stored the bridge column per position,
+  so fire rates at a matched 1% false-positive rate for the max readout are not computed yet (needs all columns per
+  position: rerun with full matrices, ~10 min). Positions are counted from the end, so the profile mixes slightly
+  different question lengths (37–51 tokens alone).

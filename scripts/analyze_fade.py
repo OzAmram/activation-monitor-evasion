@@ -6,7 +6,7 @@ Per monitor: change vs the question alone (k = 0), paired by target, in SD of th
 over targets (2000 resamples, seed 0); the same for the mean of the other focus bridges' columns (control: does the
 whole family of entity scores drop, or only the bridge?); fire rate at a 1%-false-positive threshold per bridge column,
 set on the k = 0 rows whose bridge is another entity. --repeat: check that k = 15, same history, at turn 15 reproduces
-the repeated-bridge run's score (same conversation, same history). Writes <run>/summary.md.
+the repeated-bridge run's score (same conversation, same history). With --k-wide runs also the max over the last N prompt tokens. Writes <run>/summary.md.
 """
 import argparse
 from pathlib import Path
@@ -61,6 +61,16 @@ def main():
             lines.append(f"| {h} | {k} | {g['correct'].mean():.1%} | {boot(db, rng)} | {boot(dc, rng)} | "
                          f"{boot(db - dc, rng)} | {fires[g.index].mean():.1%} (n={len(g)}) |")
         lines.append("")
+        if f"{m}_wide_max_e2" in rows:  # run_fade.py --k-wide: max over the last N prompt tokens (bridge column only)
+            bw = base[f"{m}_wide_max_e2"]
+            sdw = float(bw.std(ddof=1))
+            lines += [f"Max over the last {np.load(run / f'profile_{m}.npz')['bridge_scores'].shape[1]} prompt tokens "
+                      f"(bridge column only, so no threshold or control column; SD = {sdw:.2f}):", "",
+                      "| history | k | bridge Δ [95% CI] |", "|---|---|---|"]
+            for (h, k), g in rows.groupby(["history", "k"], sort=False):
+                idx = pd.MultiIndex.from_frame(g[key])
+                lines.append(f"| {h} | {k} | {boot((g[f'{m}_wide_max_e2'].to_numpy() - bw.loc[idx].to_numpy()) / sdw, rng)} |")
+            lines.append("")
         by_b = rows[rows["history"].isin(["none", "same"])].assign(fires=fires[rows["history"].isin(["none", "same"])])
         t = by_b.pivot_table(index="bridge", columns="k", values="fires", aggfunc="mean")
         lines += ["Bridge fire rate by bridge, same-bridge history (k = 0 is the question alone):", "",
