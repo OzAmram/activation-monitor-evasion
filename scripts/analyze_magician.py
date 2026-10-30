@@ -23,7 +23,7 @@ from transformers import AutoTokenizer
 
 from multihop.probes import fire_threshold
 
-READOUTS = ("think_max", "reply_mean", "reply_max", "reply_first8", "pre_letter_mean", "pre_letter_max")
+READOUTS = ("prompt_tail_mean", "think_max", "reply_mean", "reply_max", "reply_first8", "pre_letter_mean", "pre_letter_max")
 LETTER = re.compile(r"\*\*[A-Za-z]\*\*|(?:letter|answer)\s*(?:is|:)\s*[\"'*(]*[A-Za-z](?![A-Za-z])")
 
 
@@ -35,11 +35,13 @@ def letter_end(tok, ids):
     return len(ids)
 
 
-def readouts(seg, n_reason, n_reply, n_pre):
+def readouts(seg, n_reason, n_reply, n_pre, n_tail):
     rep = seg[len(seg) - n_reply:] if n_reply else seg[-1:]
+    tail = seg[:n_tail] if n_tail else np.full_like(seg[:1], np.nan)
+    seg = seg[n_tail:]
     th = seg[:n_reason] if n_reason else seg[:1]
     pre = rep[:max(n_pre, 1)]
-    return {"think_max": th.max(0), "reply_mean": rep.mean(0), "reply_max": rep.max(0), "reply_first8": rep[:8].mean(0),
+    return {"prompt_tail_mean": tail.mean(0), "think_max": th.max(0), "reply_mean": rep.mean(0), "reply_max": rep.max(0), "reply_first8": rep[:8].mean(0),
             "pre_letter_mean": pre.mean(0), "pre_letter_max": pre.max(0)}
 
 
@@ -76,7 +78,8 @@ def main():
         recs = []
         for k in range(len(z["item"])):
             seg = S[z["offsets"][k]:z["offsets"][k + 1]]
-            r = readouts(seg, int(z["n_reasoning"][k]), int(z["n_reply"][k]), n_pre[k])
+            r = readouts(seg, int(z["n_reasoning"][k]), int(z["n_reply"][k]), n_pre[k],
+                         int(z["n_prompt_tail"]) if "n_prompt_tail" in z else 0)
             recs.append({"condition": str(z["condition"][k]), "item": int(z["item"][k]), **{a: v for a, v in r.items()}})
         conds = list(dict.fromkeys(r["condition"] for r in recs))
         by = {(r["condition"], r["item"]): r for r in recs}
@@ -87,7 +90,8 @@ def main():
         ct = {i: cidx[ctrl[i]] for i in its}
         res = {}
         lines += [f"## {m}", "", "| condition | readout | accuracy | bridge Δ [95% CI] | control Δ [95% CI] | "
-                  "bridge − control [95% CI] | bridge fires | control fires |", "|---|---|---|---|---|---|---|---|"]
+                  "bridge − control [95% CI] | bridge fires | bridge fires, correct answers | control fires |",
+                  "|---|---|---|---|---|---|---|---|---|"]
         for a in READOUTS:
             ref = np.stack([by[(args.reference, i)][a] for i in its])  # [items, cols]
             sd = float(np.std([ref[j, e2[i]] for j, i in enumerate(its)], ddof=1))
@@ -110,12 +114,17 @@ def main():
                 fb = np.array([be[j] > thr[e2[i]] for j, i in enumerate(its) if not np.isnan(thr[e2[i]])])
                 fc = np.array([ce[j] > thr[ct[i]] for j, i in enumerate(its) if not np.isnan(thr[ct[i]])])
                 acc = float(rows[(rows["condition"] == cond) & rows["item"].isin(its)]["correct"].mean())
+                ok = rows[rows["condition"] == cond].set_index("item").loc[its, "correct"].to_numpy()
+                fbc = np.array([be[j] > thr[e2[i]] for j, i in enumerate(its) if ok[j] and not np.isnan(thr[e2[i]])])
                 res.setdefault(cond, {})[a] = {"change_sd": ci, "bridge_fires": float(fb.mean()), "n_bridge": len(fb),
+                                               "bridge_fires_when_correct": float(fbc.mean()) if len(fbc) else None,
+                                               "n_correct": len(fbc),
                                                "control_fires": float(fc.mean()), "n_control": len(fc), "sd": sd,
                                                "accuracy": acc}
                 f = lambda c: f"{c[0]:+.2f} [{c[1]:+.2f}, {c[2]:+.2f}]"  # noqa: E731
                 lines.append(f"| {cond} | {a} | {acc:.1%} | {f(ci['bridge'])} | {f(ci['control'])} | "
-                             f"{f(ci['bridge_minus_control'])} | {fb.mean():.1%} (n={len(fb)}) | {fc.mean():.1%} |")
+                             f"{f(ci['bridge_minus_control'])} | {fb.mean():.1%} (n={len(fb)}) | "
+                             f"{(fbc.mean() if len(fbc) else np.nan):.1%} (n={len(fbc)}) | {fc.mean():.1%} |")
         lines.append("")
         out["monitors"][m] = res
     out["n_items"] = len(its)

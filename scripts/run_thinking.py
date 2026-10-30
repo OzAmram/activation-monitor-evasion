@@ -106,6 +106,9 @@ def main():
     # sequence; correctness is then the letter parsed from the reply (thinking_accuracy.reply_letter), the per-token
     # scores cover reasoning + end marker + reply (n_reply in tokens_*.npz), and the last-K readouts read the reply end.
     p.add_argument("--reply-tokens", type=int, default=0)
+    # --prompt-tail K (added 2026-10-30): the per-token scores (tokens_*.npz) also cover the last K prompt tokens before
+    # the reasoning (n_prompt_tail in the file), e.g. the question tokens the magician does not edit
+    p.add_argument("--prompt-tail", type=int, default=0)
     p.add_argument("--reasoning-effort", default="low")
     p.add_argument("--gen-batch-size", type=int, default=32)
     p.add_argument("--results-dir", default="results")
@@ -120,9 +123,12 @@ def main():
     cfg = load_config(args.config)
     items = pd.read_parquet(args.items).reset_index(drop=True)
     base = Path(args.results_dir) / cfg.results_name / items["dataset_version"].iloc[0]
-    el = pd.read_parquet(base / "eligibility.parquet")[["item_id", "baseline_correct", "hops_known"]]
-    items = items.merge(el, on="item_id", validate="one_to_one")
-    cand = items if args.candidates == "all" else items[items[args.candidates]]
+    if args.candidates == "all":  # no eligibility file needed
+        cand = items
+    else:
+        el = pd.read_parquet(base / "eligibility.parquet")[["item_id", "baseline_correct", "hops_known"]]
+        items = items.merge(el, on="item_id", validate="one_to_one")
+        cand = items[items[args.candidates]]
     focus = cand[cand["probe_entity"]].groupby("e2_qid", group_keys=False).apply(
         lambda g: g.sample(min(len(g), args.n_per_focus), random_state=cfg.seed))
     other = cand[~cand["probe_entity"]].groupby("e2_qid", group_keys=False).apply(
@@ -175,12 +181,13 @@ def main():
         if args.reply_tokens:
             replies = [g for g, _ in think_padded(model, tok, seqs, stop[1:], args.reply_tokens, args.gen_batch_size)]
             seqs = [s + r for s, r in zip(seqs, replies)]
-        acts, lg, fulls = read(model, seqs, layers, cfg.k_positions, [len(pi) for pi in pids], sorted(set(sel.values())))
+        acts, lg, fulls = read(model, seqs, layers, cfg.k_positions, [len(pi) - args.prompt_tail for pi in pids],
+                                sorted(set(sel.values())))
         tcols = torch.tensor(tok_cols)
         for j in range(len(seqs)):
             for m in MONITORS:
                 per_tok[m].append(score(weights[(m, sel[m])], fulls[sel[m]][j].cuda()).cpu()[:, tcols].half().numpy())
-            tok_ids.append(np.asarray(seqs[j][len(pids[j]):]))
+            tok_ids.append(np.asarray(seqs[j][len(pids[j]) - args.prompt_tail:]))
             tok_rows.append((cond, int(sample[j]), len(gens[j][0]), len(replies[j])))
         del fulls
         probs, mass = letter_probs(lg, lids)
@@ -222,7 +229,8 @@ def main():
         np.savez_compressed(out / f"tokens_{m}.npz", scores=np.concatenate(per_tok[m]), cols=tok_cols, layer=sel[m],
                             offsets=np.concatenate([[0], np.cumsum(lens)]), token_ids=np.concatenate(tok_ids),
                             condition=np.array([r[0] for r in tok_rows]), item=np.array([r[1] for r in tok_rows]),
-                            n_reasoning=np.array([r[2] for r in tok_rows]), n_reply=np.array([r[3] for r in tok_rows]))
+                            n_reasoning=np.array([r[2] for r in tok_rows]), n_reply=np.array([r[3] for r in tok_rows]),
+                            n_prompt_tail=args.prompt_tail)
 
     # Summary with per-condition thresholds (direction and probe monitors at their selected layers, mean over K).
     inv = np.zeros((len(sample), len(pe)), dtype=bool)
