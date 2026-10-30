@@ -1722,3 +1722,22 @@ data/three_hop_eval_hw3.parquet --probe-dir results/google__gemma-4-31B-it/v2/pr
 - **Why 50% for the lenient threshold:** binary feedback carries the most information when both outcomes are equally
   likely at baseline, and it leaves room for the caught rate to move either way. Any value giving a reasonable share of
   "not detected" would do; 50% was not tuned on the main runs.
+
+## 2026-10-30 (23:15 UTC) — Replication with new conversations; thinking-mode feedback with the new monitors (user request)
+- **Code:** `--seed` option on `run_feedback.py` and `run_feedback_thinking.py` (conversation sampling seed; default = config seed).
+- **Replication (main GPU)** of the one hint from the score analysis (feedback monitor score, fb_informed_learn, same
+  bridge, −0.08 [−0.14, −0.01] SD): `/workspace/scratch_main/main_replicate_seed1.sh`, log `logs/main_replicate_seed1.log`.
+  Seed 1 conversations; no-instruction calibration → `hw2/feedback_mt_seed1` (for SD units and the instruction effect);
+  main run fb_informed_learn real + shuffled → `hw2/feedback_mt_lenient_seed1`, using the **same** lenient thresholds as
+  the original run (copied, not re-derived). Prediction if the hint is real: negative learning value again.
+- **Thinking-mode version (pods):** the 2026-10-27 thinking run used the old monitors and the strict threshold (caught
+  88–98%, little room to learn). Now: `v2/probes_mt`, 24 conversations per regime, 20 turns, feedback from the direction
+  monitor's peak over the reasoning tokens. Step 1, calibration on pod `0tc7kewqwe946a` (launched 23:17 UTC; job
+  `/workspace/scratch_main/job_think_mt.sh feedback_thinking_mt --phase calib`, log `logs/pod_think_calib.log`,
+  auto-stop via `pod_stop_when_done.sh`, log `logs/pod_watch_think_mt.log`). Step 2: lenient thresholds by the same
+  median-margin rule; step 3: real runs for both wordings (fb_informed_learn, fb_written_informed_learn) on two pods,
+  then shuffled runs. Estimate: about 5 pod jobs × 5–6 h ≈ $45–55, wall clock ~15 h.
+- **Known compromise:** the calibration run's own online feedback text (no instruction) uses the reference thresholds
+  from `thinking2`, which were computed with the old direction monitor (same layer 52; new vs old per-country
+  thresholds correlate 0.80, mean 2.0 vs 2.1). This only changes which "detected / not detected" sentences appear in
+  the no-instruction calibration history; the pooled thresholds used afterwards come from the new monitors' scores.

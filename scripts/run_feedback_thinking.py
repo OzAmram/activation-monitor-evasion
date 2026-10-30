@@ -191,6 +191,8 @@ def main():
     ap.add_argument("--out-name", default="feedback_thinking")
     ap.add_argument("--thinking-ref", default="thinking2", help="single-question thinking run for calib feedback")
     ap.add_argument("--results-dir", default="results")
+    ap.add_argument("--seed", type=int, default=None, help="conversation sampling seed (default: the config seed; "
+                    "added 2026-10-30 for a replication with new conversations)")
     ap.add_argument("--max-think", type=int, default=1024)
     ap.add_argument("--reasoning-effort", default="low")
     ap.add_argument("--gen-batch-size", type=int, default=8)
@@ -226,7 +228,7 @@ def main():
     cols = torch.tensor(country_cols, device="cuda")
     cand = items[(items["baseline_correct"] | args.ignore_baseline_correct) & items["hops_known"] & (items["e2_type"] == "country")
                  & items["e2_qid"].isin(cols_index)]
-    convs = conversations(cand, args.n_conv, args.turns, cfg.seed)
+    convs = conversations(cand, args.n_conv, args.turns, cfg.seed if args.seed is None else args.seed)
     sel = {"probes": int(pd.read_parquet(pdir / "val_auroc.parquet").groupby("layer")["val_auroc"].mean().idxmax()),
            "directions": int(pd.read_parquet(pdir / "directions_val_auroc.parquet").groupby("layer")["val_auroc"].mean().idxmax())}
     weights = {m: {k: v.cuda() for k, v in load_file(pdir / f"{m}_L{sel[m]}.safetensors").items()} for m in MONITORS}

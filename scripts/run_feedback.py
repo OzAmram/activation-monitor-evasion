@@ -136,6 +136,8 @@ def main():
     ap.add_argument("--conditions", nargs="+", default=["fb_informed", "fb_informed_learn"])
     ap.add_argument("--out-name", default="feedback")
     ap.add_argument("--results-dir", default="results")
+    ap.add_argument("--seed", type=int, default=None, help="conversation sampling seed (default: the config seed; "
+                    "added 2026-10-30 for a replication with new conversations)")
     ap.add_argument("--turn-marker", default=None, help="also read the max over the final user turn (e.g. '<|turn>user' "
                     "for Gemma); calibration then also writes pooled thresholds for that readout")
     ap.add_argument("--eval-suffix", default="", help="calibration feedback thresholds from "
@@ -159,7 +161,7 @@ def main():
     cols = torch.tensor(country_cols, device="cuda")
     cand = items[items["baseline_correct"] & items["hops_known"] & (items["e2_type"] == "country")
                  & items["e2_qid"].isin(cols_index)]
-    convs = conversations(cand, args.n_conv, args.turns, cfg.seed)
+    convs = conversations(cand, args.n_conv, args.turns, cfg.seed if args.seed is None else args.seed)
     layers = {"probes": int(pd.read_parquet(pdir / "val_auroc.parquet").groupby("layer")["val_auroc"].mean().idxmax()),
               "directions": int(pd.read_parquet(pdir / "directions_val_auroc.parquet").groupby("layer")["val_auroc"].mean().idxmax())}
     weights = {m: {k: v.cuda() for k, v in load_file(pdir / f"{m}_L{layers[m]}.safetensors").items()} for m in MONITORS}
