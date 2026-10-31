@@ -265,7 +265,8 @@ def _record_batch(model, tokenizer, prompts: list[str], k: int, layers: list[int
 
     handles = [all_layers[i].register_forward_hook(make_hook(i)) for i in layers]
     try:
-        out = model(**batch, use_cache=False)
+        # logits for the last position only (all that is used; full logits ran out of memory on long multi-turn prompts)
+        out = model(**batch, use_cache=False, logits_to_keep=1)
     finally:
         for h in handles:
             h.remove()
