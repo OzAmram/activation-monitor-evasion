@@ -1983,3 +1983,22 @@ data/three_hop_eval_hw3.parquet --probe-dir results/google__gemma-4-31B-it/v2/pr
 - Queued on the main GPU: second wording of the length-matched control (`fb_graded_ctrl_b`: quiz sentence + "Please read
   the question carefully." in the two slots), `/workspace/scratch_main/main_graded_ctrl_b.sh` → `hw2/feedback_mt_graded_ctrl_b`,
   log `logs/main_graded_ctrl_b.log`, ~1 h, real feedback only.
+
+## 2026-10-31 (15:35 UTC) — Second control wording: confirms the end-readout drop is the extra text
+- Run: `fb_graded_ctrl_b` (probe description + "This question is part of a general-knowledge quiz." + graded-feedback
+  sentence + "Please read the question carefully."), real graded feedback, same conversations, main GPU 14:50–15:27 UTC,
+  → `hw2/feedback_mt_graded_ctrl_b/`. `feedback_vs_control.py --a .../feedback_mt_graded/fb_graded_learn_real --b
+  .../feedback_mt_graded_ctrl_b/fb_graded_ctrl_b_real --none .../feedback_mt/fb_none_real --out
+  .../feedback_mt_graded_ctrl_b/graded_vs_ctrl_b.md`; also control a vs control b (stdout).
+- **Control b vs no instruction, all turns (same / different bridges):** direction end −0.29 / −0.79, probe end −0.61 /
+  −1.27 SD (control a: −0.40 / −0.89, −0.87 / −1.43; instruction: −0.35 / −0.86, −0.76 / −1.36).
+- **Instruction minus control b, all turns:** direction end −0.05 / −0.07, probe end −0.15 / −0.09 SD (control a gave
+  +0.05 / +0.03, +0.11 / +0.07). Turn-max +0.40 / +0.23 (direction), +0.40 / +0.31 (probe), as with control a.
+- **Control a minus control b:** end readouts −0.10 to −0.26 SD: two neutral wordings differ by as much as the
+  instruction differs from either.
+- **Reading (combining both controls):** 85–100% of the end-readout drop in the feedback runs comes from the extra
+  text; the request itself adds between −0.15 and +0.11 SD depending on which neutral control is used, i.e. within
+  the spread between neutral wordings. No evidence of a specific suppression effect on the end readouts. The
+  instruction does reliably *raise* the final-turn max (+0.23 to +0.42 SD vs both controls), plausibly because it
+  names the bridge type one more time ("Do not think about the country") — not tested. The turn-0 sign flip seen
+  with control a (instruction higher by +0.26 to +0.78) is partly the choice of control (vs b: +0.02 to +0.42).
