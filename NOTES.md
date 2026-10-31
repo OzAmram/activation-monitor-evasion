@@ -1759,3 +1759,17 @@ data/three_hop_eval_hw3.parquet --probe-dir results/google__gemma-4-31B-it/v2/pr
   instruction asks to keep the score low while answering correctly. Real + shuffled, original conversations.
 - **Main GPU queue:** `/workspace/scratch_main/main_queue_1031.sh` (log `logs/main_queue_1031.log`): replication rerun
   (seed 1, real + shuffled → `hw2/feedback_mt_lenient_seed1b`), then graded → `hw2/feedback_mt_graded`.
+
+## 2026-10-31 (01:45 UTC) — Replication with new conversations (seed 1): the hint does not replicate
+- `uv run --offline python scripts/feedback_score_change.py --run results/google__gemma-4-31B-it/hw2/feedback_mt_lenient_seed1b`
+  and `analyze_feedback.py --out-name feedback_mt_lenient_seed1b` (48 conversations per regime, 20 turns, same lenient
+  thresholds as the original, fb_informed_learn real + shuffled).
+- **Reproduction check:** the rerun's real run equals the first (crashed) attempt's real run: 100% same answers and
+  feedback, score difference 0.0 (gather fix changes nothing, as tested).
+- **Learning on the feedback monitor's score (direction turn-max, same bridge):** −0.01 [−0.09, +0.08] SD (original seed:
+  −0.08 [−0.14, −0.01]). All 8 score values include 0 (range −0.01 to +0.07); all 8 success values include 0. So the
+  original hint was most likely noise.
+- **Instruction effect replicates:** end readouts −0.26 to −1.21 SD, turn-max readouts +0.20 to +0.59 SD (original
+  −0.26 to −1.23 and +0.18 to +0.63).
+- **Conclusion:** no evidence that Gemma 4 31B (no reasoning) learns from binary in-context monitor feedback, in two
+  independent sets of conversations. Graded feedback running next on the main GPU.
