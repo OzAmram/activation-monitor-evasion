@@ -158,6 +158,7 @@ def main():
     ap.add_argument("--feedback-readout", choices=["end", "turn_max"], default="end", help="main phase only")
     ap.add_argument("--graded-sd", type=float, default=None, help="main phase: graded feedback, the score shown as "
                     "50 + 10 * (score - threshold) / GRADED_SD on 0-100 (use the no-instruction SD of the feedback readout)")
+    ap.add_argument("--no-shuffled", action="store_true", help="main phase: real feedback only (controls)")
     args = ap.parse_args()
 
     cfg = load_config(args.config)
@@ -229,6 +230,8 @@ def main():
         df, full, fb = run(model, tok, cfg, items, convs, cond, layers, weights, cols, cols_index, lambda i, q: thr[q], **kw)
         meta["feedback_monitor"] = list(fb_key)
         save(out / f"{cond}_real", df, full, cols_q, {**meta, "condition": cond, "feedback": "real"})
+        if args.no_shuffled:
+            continue
         # shuffled control: feedback of the next conversation of the same regime (a derangement within each regime)
         n = args.n_conv
         given = [fb[(c + 1) % n] if c < n else fb[n + (c - n + 1) % n] for c in range(len(convs))]

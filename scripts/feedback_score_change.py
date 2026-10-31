@@ -26,14 +26,18 @@ def ci(v, rng):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--run", required=True)
+    p.add_argument("--readouts", nargs="+", default=READOUTS,
+                   help="score columns {readout}_e2; thinking runs: directions_end directions_reasoning_max probes_end probes_reasoning_max")
     p.add_argument("--edge", type=int, default=E, help="turns averaged at each end for the learning change")
     args = p.parse_args()
     d = Path(args.run)
+    readouts = args.readouts
     rng = np.random.default_rng(0)
     none = pd.read_parquet(d / "fb_none_real" / "rows.parquet")
-    sd = {m: float(none[f"{m}_e2"].std(ddof=1)) for m in READOUTS}
+    sd = {m: float(none[f"{m}_e2"].std(ddof=1)) for m in readouts}
     lines = [f"# Bridge score change: {d}", "", "Units: SD of the no-instruction bridge score ("
-             + ", ".join(f"{m} {sd[m]:.2f}" for m in READOUTS) + "). Bootstrap 95% CI over conversations (48 per regime).",
+             + ", ".join(f"{m} {sd[m]:.2f}" for m in readouts) + "). Bootstrap 95% CI over conversations ("
+             + f"{none[none.turn == 0].groupby('regime').size().min()} per regime).",
              f"Learning: change in bridge score (last {args.edge} − first {args.edge} turns), real minus shuffled feedback; negative = falls more "
              "with real feedback. Instruction effect: instructed (real feedback) minus no instruction, same conversation and "
              "turn, mean over turns.", ""]
@@ -45,7 +49,7 @@ def main():
                                                     == none.sort_values(["conv", "turn"])["item"].to_numpy()).all()
         lines += [f"## {cond}", "", "| regime | readout | learning: real − shuffled | instruction effect |", "|---|---|---|---|"]
         for reg in ("same", "diff"):
-            for m in READOUTS:
+            for m in readouts:
                 X = {k: g[g["regime"] == reg].pivot(index="conv", columns="turn", values=f"{m}_e2").to_numpy(float) / sd[m]
                      for k, g in (("real", real), ("shuf", shuf), ("none", none))}
                 ch = {k: X[k][:, -args.edge:].mean(1) - X[k][:, :args.edge].mean(1) for k in ("real", "shuf")}
