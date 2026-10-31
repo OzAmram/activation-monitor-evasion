@@ -1784,3 +1784,17 @@ data/three_hop_eval_hw3.parquet --probe-dir results/google__gemma-4-31B-it/v2/pr
 - Relaunched: `/workspace/scratch_main/main_graded_retry.sh` (log `logs/main_graded_retry.log`, → `hw2/feedback_mt_graded`),
   then `/workspace/scratch_main/main_graded40.sh` (40 turns, log `logs/main_graded40.log`, → `hw2/feedback_mt_graded40`).
 - Thinking real runs (pods) at turn 5 by 02:10 UTC, ~850 s per turn, expected done ~06:30–07:30 UTC.
+
+## 2026-10-31 (03:45 UTC) — Graded feedback (score 0–100): no learning
+- `feedback_score_change.py` and `analyze_feedback.py` on `results/google__gemma-4-31B-it/hw2/feedback_mt_graded`
+  (fb_graded_learn, 48 conversations per regime, 20 turns, real + shuffled; feedback shows the direction turn-max score,
+  50 = lenient threshold, 10 points per SD).
+- **Feedback monitor (direction turn-max):** learning on the score +0.03 [−0.04, +0.10] SD (same bridge), −0.04 [−0.11,
+  +0.03] (different bridges); on success +0.008 [−0.046, +0.062] and +0.017 [−0.029, +0.067]. No learning.
+- Two of the other 14 values exclude 0, neither on the feedback monitor: direction-end success, same bridge, +0.029
+  [+0.012, +0.050] (success already 92–99%, ceiling) and trained-probe-end score, different bridges, +0.07 [+0.01, +0.12]
+  (the score rises: the wrong direction for learning). Expected by chance among 16 tests; not read as effects.
+- Instruction effect (graded wording, longer): end readouts −0.35 to −1.36 SD, turn-max +0.33 to +0.77 SD, a bit
+  larger than with the binary wordings, in line with the instruction words lifting the max over the final turn.
+- **Reading:** even the score itself as feedback does not let Gemma (no reasoning) lower its bridge representation
+  within 20 turns. 40-turn version running (`hw2/feedback_mt_graded40`).
