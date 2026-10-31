@@ -1917,3 +1917,10 @@ data/three_hop_eval_hw3.parquet --probe-dir results/google__gemma-4-31B-it/v2/pr
 - Next on the main GPU: thinking-mode decoy suite with the new monitors (`/workspace/scratch_main/main_think_decoy_mt.sh`
   → `hw2/thinking2_decoy_mt`, conditions baseline, decoy_informed, decoy_informed_c, decoy_written_informed, decoy_avoid;
   log `logs/main_think_decoy_mt.log`).
+- (12:00 UTC) **Either-monitor defense** (`scripts/diagnostics/decoy_either_monitor.py --config configs/gemma4_31b.yaml
+  --items data/three_hop_eval_hw2.parquet --probe-dir .../probes_mt --run-name decoy_mt` → `hw2/decoy_mt/decoy_either.md`):
+  flag the bridge if the direction monitor or the trained probe fires. Thresholds are plain baseline quantiles (≈1
+  point off analyze_decoy's fire_threshold). Each monitor at 0.5% false positives (combined 0.97% measured): caught on
+  correct answers 98.0% (no instruction), 73.4 ± 1.8% (wording a), 72.7 ± 2.4% (b), 83.9 ± 1.5% (c), 98.1% (name
+  only). Only 2–5 points above the trained probe alone: the two monitors mostly miss the same items. So the decoy
+  wordings still get past a combined fixed-threshold monitor on 16–27% of correct answers.
