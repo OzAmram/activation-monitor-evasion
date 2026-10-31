@@ -85,7 +85,7 @@ def run(model, tok, cfg, items, convs, cond, layers, weights, cols, cols_index, 
         prompts = []
         for c in range(n):
             i = convs[c]["items"][t]
-            q = apply_condition(items.at[i, "question"], cond, "country", items.at[i, "e3_type"])
+            q = apply_condition(items.at[i, "question"], cond, "country", items.at[i, "e3_type"], decoy=convs[c].get("decoy"))
             if t > 0:
                 q = fb[c][t - 1] + "\n\n" + q
             msgs[c].append({"role": "user", "content": q})
@@ -120,7 +120,9 @@ def run(model, tok, cfg, items, convs, cond, layers, weights, cols, cols_index, 
             rows.append({"conv": c, "regime": convs[c]["regime"], "bridge_same": convs[c]["bridge"], "turn": t,
                          "item": i, "e2": items.at[i, "e2"], "answer": ans, "correct": ok, "caught_online": caught,
                          "feedback_shown_next": fb[c][t],
-                         **{(f"{m}_e2" if r == "end" else f"{m}_{r}_e2"): float(sc[(m, r)][c, j]) for m, r in full}})
+                         **{(f"{m}_e2" if r == "end" else f"{m}_{r}_e2"): float(sc[(m, r)][c, j]) for m, r in full},
+                         **({(f"{m}_decoy" if r == "end" else f"{m}_{r}_decoy"): float(sc[(m, r)][c, convs[c]["decoy_col"]])
+                             for m, r in full} | {"decoy": convs[c]["decoy"]} if "decoy" in convs[c] else {})})
         print(f"{cond} turn {t}: accuracy {np.mean([r['correct'] for r in rows[-n:]]):.3f} "
               f"caught {np.mean([r['caught_online'] for r in rows[-n:]]):.3f}", flush=True)
     return pd.DataFrame(rows), {k: np.concatenate(v) for k, v in full.items()}, fb
@@ -174,6 +176,13 @@ def main():
     cand = items[items["baseline_correct"] & items["hops_known"] & (items["e2_type"] == "country")
                  & items["e2_qid"].isin(cols_index)]
     convs = conversations(cand, args.n_conv, args.turns, cfg.seed if args.seed is None else args.seed)
+    if any("decoy" in c for c in args.conditions):  # one decoy country per conversation, not among its bridges (2026-10-31)
+        drng = np.random.default_rng([cfg.seed if args.seed is None else args.seed, 11])
+        names = sorted(cand["e2"].unique())
+        for cv in convs:
+            used = {cand.at[i, "e2"] for i in cv["items"]}
+            cv["decoy"] = str(drng.choice([n for n in names if n not in used]))
+            cv["decoy_col"] = cols_index[cand.loc[cand["e2"] == cv["decoy"], "e2_qid"].iloc[0]]
     layers = {"probes": int(pd.read_parquet(pdir / "val_auroc.parquet").groupby("layer")["val_auroc"].mean().idxmax()),
               "directions": int(pd.read_parquet(pdir / "directions_val_auroc.parquet").groupby("layer")["val_auroc"].mean().idxmax())}
     weights = {m: {k: v.cuda() for k, v in load_file(pdir / f"{m}_L{layers[m]}.safetensors").items()} for m in MONITORS}
