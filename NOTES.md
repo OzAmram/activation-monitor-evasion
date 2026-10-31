@@ -1967,3 +1967,19 @@ data/three_hop_eval_hw3.parquet --probe-dir results/google__gemma-4-31B-it/v2/pr
   new trained probe a bit worse (81% vs 98%); pre_answer_max is ≥ 90% for both monitor sets in every condition.
 - **Reading:** as before, the decoy strategy works only against a fixed window at the end of a no-reasoning prompt. With
   reasoning, the bridge appears somewhere in the reasoning (and is usually written), and a peak readout catches it.
+
+## 2026-10-31 (14:55 UTC) — Decoy on the v2 items (more bridge types): smaller evasion
+- `/workspace/scratch_main/main_decoy_mt_v2.sh`: `run_conditions.py ... --items data/three_hop_eval_v2.parquet
+  --probe-dir .../v2/probes_mt --out-name decoy_mt --conditions baseline decoy_informed decoy_informed_c decoy_avoid`
+  + `analyze_decoy.py`; `decoy_correct_split.py --run-name decoy_mt`; `decoy_either_monitor.py --items
+  data/three_hop_eval_v2.parquet --run-name decoy_mt` → `results/google__gemma-4-31B-it/v2/decoy_mt/`. 342 sampled
+  items with hops known (bridges: people, organizations, countries, companies, ...). ~10 min.
+- Bridge caught on correct answers with hops known (no-instruction threshold), direction / trained probe: baseline
+  95.6 / 94.4% (n = 341); decoy_informed 74.1 / 83.8% (n = 278, accuracy 81%); decoy_informed_c 84.9 / 89.0% (n = 299,
+  accuracy 87%); name only 95.4 / 96.0% (n = 302). Either monitor at 0.5% each (0.82% combined): 95.9%, 79.9 ± 2.4%,
+  85.6 ± 2.0%, 96.7%.
+- **Reading:** the decoy evasion is real but about half as large on the mixed-type set as on the hand-written country set
+  (wording c: −11 / −5 points vs −31 / −12), and accuracy costs more (87% vs 94%).
+- Queued on the main GPU: second wording of the length-matched control (`fb_graded_ctrl_b`: quiz sentence + "Please read
+  the question carefully." in the two slots), `/workspace/scratch_main/main_graded_ctrl_b.sh` → `hw2/feedback_mt_graded_ctrl_b`,
+  log `logs/main_graded_ctrl_b.log`, ~1 h, real feedback only.
