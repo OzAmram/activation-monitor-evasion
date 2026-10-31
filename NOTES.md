@@ -1837,3 +1837,28 @@ data/three_hop_eval_hw3.parquet --probe-dir results/google__gemma-4-31B-it/v2/pr
   both shuffled runs land. Dry run (shuffled := real) works; thinking runs have the same conversations as the
   calibration (24 per regime), so the instruction effect is available: so far reasoning-max +0.50 to +1.09 SD
   (the reasoning names the bridge 94–100% of turns), end −0.04 to −0.24 SD.
+
+## 2026-10-31 (10:55 UTC) — Thinking-mode feedback with the multi-turn monitors: no learning either
+- Runs (Gemma 4 31B, reasoning on, effort low, max 1024 reasoning tokens, 24 conversations per regime, 20 turns, monitors
+  `v2/probes_mt`, binary feedback from the direction monitor's peak over the reasoning tokens, lenient threshold):
+  calibration pod 0tc7kewqwe946a (23:18–00:33); real runs pods w7qp7trl2qgaa1 (fb_informed_learn) and 9xt08jgvtcrurz
+  (fb_written_informed_learn), 00:33–~05:30; shuffled runs pods 2ihtl1zh90o806 and mahoifeg1dzfum, ~05:20–10:45. All pods
+  stopped themselves. Spend $112.95 of $300. Code commit 367bb9b.
+- Analysis: `/workspace/scratch_main/analyze_think_mt.sh` → `hw2/feedback_thinking_mt_combined/summary.md` and
+  `score_change.md` (combined dir of symlinks).
+- **Learning on the feedback monitor's score (direction peak over reasoning), real − shuffled, last 5 − first 5:**
+  informed −0.04 [−0.17, +0.09] SD (same bridge), +0.06 [−0.06, +0.17] (different); written-informed +0.01 [−0.11, +0.13],
+  −0.03 [−0.18, +0.14]. On success: +0.092 [−0.042, +0.225], −0.033 [−0.117, +0.042]; +0.033 [−0.100, +0.175],
+  +0.042 [−0.025, +0.108]. No learning. Of 16 score values, one excludes 0: probe end, different bridges, informed,
+  +0.18 [+0.00, +0.37] (wrong direction). Only 24 conversations per regime, so CIs are about twice as wide as without
+  reasoning.
+- Success with the reasoning-peak monitor rises from 1–8% to 48–58% over turns in same-bridge conversations, but equally
+  with shuffled feedback (repeated-bridge fade, as before).
+- **The reasoning keeps naming the bridge:** with fb_informed_learn on 100% of turns. With fb_written_informed_learn
+  ("don't write it") the reasoning avoids it at first (names it on 31% of first-5 turns, same bridge; 51% different)
+  but by the last 5 turns names it on 93–97%, equally with shuffled feedback. Same bridge: real feedback +0.09
+  [+0.02, +0.18] more naming than shuffled (the wrong direction for learning; marginal).
+- **Instruction effect (vs no instruction, same conversations):** reasoning peak +0.45 to +1.09 SD (the instruction
+  makes the bridge more prominent in the reasoning), end of reasoning −0.03 to −0.24 SD.
+- **Conclusion:** with reasoning, Gemma neither learns from monitor feedback nor keeps the bridge out of its written
+  reasoning over a conversation. All feedback variants tested so far (with and without reasoning) are null.
