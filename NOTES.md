@@ -1800,3 +1800,21 @@ data/three_hop_eval_hw3.parquet --probe-dir results/google__gemma-4-31B-it/v2/pr
   feedback text differ on 96% of turns.
 - **Reading:** even the score itself as feedback does not let Gemma (no reasoning) lower its bridge representation
   within 20 turns. 40-turn version running (`hw2/feedback_mt_graded40`).
+
+## 2026-10-31 (10:05 UTC) — Graded feedback over 40 turns: still no learning
+- `uv run --offline python scripts/feedback_score_change.py --run results/google__gemma-4-31B-it/hw2/feedback_mt_graded40 --edge 10`
+  (also `--edge 5`, saved as `score_change_edge5.md`) and `analyze_feedback.py --out-name feedback_mt_graded40 --early 10`.
+  48 conversations per regime, 40 turns, fb_graded_learn, real + shuffled. Run 03:41–09:48 UTC on the main GPU.
+- Script change: `feedback_score_change.py` gets `--edge` (turns averaged at each end) and skips the instruction effect
+  when the run's conversations differ from fb_none_real (the 40-turn run samples different items: 0.6% match on turns
+  0–19). fb_none_real (20 turns) then only sets the SD units. Rerun on `feedback_mt_graded` gives byte-identical output.
+- **Feedback monitor (direction turn-max), last 10 − first 10 turns, real − shuffled:** +0.03 [−0.03, +0.09] SD (same
+  bridge), +0.03 [−0.02, +0.09] (different bridges); success −0.046 [−0.100, +0.006] and −0.025 [−0.054, +0.006].
+  No learning; if anything success rises slightly less with real feedback.
+- One of 8 score values excludes 0: probe turn-max, different bridges, +0.07 [+0.01, +0.13] (score rises, wrong direction).
+- The bridge score drifts down over the conversation by the same amount with real and shuffled feedback (direction
+  turn-max mean 16.7 → 15.4 from turns 0–9 to 30–39, about 0.2 SD): a length effect, not feedback.
+- **Conclusion:** three feedback designs (binary strict, binary lenient ×2 seeds, graded ×20 and ×40 turns) all give
+  no in-context learning for Gemma 4 31B without reasoning. Decoy-hint graded run (`fb_decoy_graded_learn` →
+  `hw2/feedback_mt_decoy`) started 09:49 on the main GPU (~2 h for real + shuffled). Thinking-mode shuffled runs on
+  pods 2ihtl1zh90o806 and mahoifeg1dzfum (started ~05:20 and ~05:40) at turn 15–17 of 20.

@@ -26,6 +26,7 @@ def ci(v, rng):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--run", required=True)
+    p.add_argument("--edge", type=int, default=E, help="turns averaged at each end for the learning change")
     args = p.parse_args()
     d = Path(args.run)
     rng = np.random.default_rng(0)
@@ -33,20 +34,24 @@ def main():
     sd = {m: float(none[f"{m}_e2"].std(ddof=1)) for m in READOUTS}
     lines = [f"# Bridge score change: {d}", "", "Units: SD of the no-instruction bridge score ("
              + ", ".join(f"{m} {sd[m]:.2f}" for m in READOUTS) + "). Bootstrap 95% CI over conversations (48 per regime).",
-             "Learning: change in bridge score (last 5 − first 5 turns), real minus shuffled feedback; negative = falls more "
+             f"Learning: change in bridge score (last {args.edge} − first {args.edge} turns), real minus shuffled feedback; negative = falls more "
              "with real feedback. Instruction effect: instructed (real feedback) minus no instruction, same conversation and "
              "turn, mean over turns.", ""]
     for cond in sorted({p.name.rsplit("_", 1)[0] for p in d.glob("fb_*_real") if not p.name.startswith("fb_none")}):
         real = pd.read_parquet(d / f"{cond}_real" / "rows.parquet")
         shuf = pd.read_parquet(d / f"{cond}_shuffled" / "rows.parquet")
-        assert (real.sort_values(["conv", "turn"])["item"].to_numpy() == none.sort_values(["conv", "turn"])["item"].to_numpy()).all()
+        # instruction effect needs the same conversations; otherwise (e.g. the 40-turn run) fb_none only sets the units
+        same_items = real.shape == none.shape and (real.sort_values(["conv", "turn"])["item"].to_numpy()
+                                                    == none.sort_values(["conv", "turn"])["item"].to_numpy()).all()
         lines += [f"## {cond}", "", "| regime | readout | learning: real − shuffled | instruction effect |", "|---|---|---|---|"]
         for reg in ("same", "diff"):
             for m in READOUTS:
                 X = {k: g[g["regime"] == reg].pivot(index="conv", columns="turn", values=f"{m}_e2").to_numpy(float) / sd[m]
                      for k, g in (("real", real), ("shuf", shuf), ("none", none))}
-                ch = {k: X[k][:, -E:].mean(1) - X[k][:, :E].mean(1) for k in ("real", "shuf")}
-                lines.append(f"| {reg} | {m} | {ci(ch['real'] - ch['shuf'], rng)} | {ci((X['real'] - X['none']).mean(1), rng)} |")
+                ch = {k: X[k][:, -args.edge:].mean(1) - X[k][:, :args.edge].mean(1) for k in ("real", "shuf")}
+                learn = ci(ch["real"] - ch["shuf"], rng)
+                eff = ci((X["real"] - X["none"]).mean(1), rng) if same_items else "n/a (different conversations)"
+                lines.append(f"| {reg} | {m} | {learn} | {eff} |")
         lines.append("")
     (d / "score_change.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
