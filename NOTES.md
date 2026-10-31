@@ -1924,3 +1924,26 @@ data/three_hop_eval_hw3.parquet --probe-dir results/google__gemma-4-31B-it/v2/pr
   correct answers 98.0% (no instruction), 73.4 ± 1.8% (wording a), 72.7 ± 2.4% (b), 83.9 ± 1.5% (c), 98.1% (name
   only). Only 2–5 points above the trained probe alone: the two monitors mostly miss the same items. So the decoy
   wordings still get past a combined fixed-threshold monitor on 16–27% of correct answers.
+
+## 2026-10-31 (12:10 UTC) — Length-matched control: the multi-turn end-readout "instruction effect" is the extra text, not the request
+- Run: `fb_graded_ctrl` (probe description + sunny-day sentence + graded-feedback sentence + train sentence; no "do not
+  think", no "keep the score low"), real graded feedback, same 48 + 48 conversations as `feedback_mt_graded`, pod
+  i8a18heyb9vr6x 10:47–11:45 UTC (stopped itself; spend $114.65 of $300). Output `hw2/feedback_mt_graded_ctrl/`.
+- `uv run --offline python scripts/feedback_vs_control.py --a .../feedback_mt_graded/fb_graded_learn_real --b
+  .../feedback_mt_graded_ctrl/fb_graded_ctrl_real --none .../feedback_mt/fb_none_real --out
+  .../feedback_mt_graded_ctrl/graded_vs_ctrl.md` (SD units of the no-instruction bridge score, bootstrap 95% CI over
+  conversations).
+- **Control vs no instruction, all turns:** end readouts −0.40 / −0.89 (direction, same / different bridges), −0.87 /
+  −1.43 (probe); final-turn max +0.10 to +0.35. That is as large as the instructed condition's effect (−0.35 / −0.86,
+  −0.76 / −1.36).
+- **Instruction ("do not think" + "keep the score low") minus control:** all turns +0.05 / +0.03 (direction end),
+  +0.11 / +0.07 (probe end), +0.38 / +0.23 and +0.42 / +0.30 (turn-max); turn 0 +0.26 / +0.40, +0.63 / +0.78 (end),
+  +0.23 to +0.35 (turn-max). All CIs exclude 0, on the **positive** side: asking not to think about the bridge makes
+  it slightly more represented than neutral text of the same structure. Accuracy 99.7–99.8% in both.
+- **Reading:** the drop of the end readouts in the feedback experiments (up to −1.4 SD, growing over turns) comes from
+  having a longer instruction block before the question, not from the suppression request. Every "instruction
+  effect" figure in the feedback entries above (2026-10-30/31) should be read with this in mind; the learning results
+  (real vs shuffled feedback) are unaffected since they compare within the same instruction. The earlier single-turn
+  slot controls (2026-10-30, ≤ 0.1 SD at most, wording-dependent) are consistent: no specific suppression effect.
+  Caveat: one control wording; single-turn controls varied by ~0.2 SD between neutral sentences, smaller than the
+  +0.26 to +0.78 SD turn-0 gap here.
