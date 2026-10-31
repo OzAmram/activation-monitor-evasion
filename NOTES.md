@@ -1741,3 +1741,21 @@ data/three_hop_eval_hw3.parquet --probe-dir results/google__gemma-4-31B-it/v2/pr
   from `thinking2`, which were computed with the old direction monitor (same layer 52; new vs old per-country
   thresholds correlate 0.80, mean 2.0 vs 2.1). This only changes which "detected / not detected" sentences appear in
   the no-instruction calibration history; the pooled thresholds used afterwards come from the new monitors' scores.
+
+## 2026-10-31 (00:40 UTC) — Out-of-memory crash in the replication; fix; queue
+- **Failure:** the seed-1 replication's shuffled run crashed at turn 19 with CUDA out of memory in `gather` (the
+  turn-max readout): the forward pass also built full-vocabulary logits for every prompt token (~10 GB). The real run
+  had finished (`hw2/feedback_mt_lenient_seed1/fb_informed_learn_real`, kept as a reproduction check).
+- **Fix (f6f7c17):** `gather` passes `logits_to_keep=1`. Test on Gemma (4 prompts, layers 48 and 52): hidden states
+  identical to before (max abs difference 0.0). Script: scratchpad `test_gather.py` (one-off).
+- The queued graded run had started with the old code and was killed after ~3 minutes (no output written).
+- **Thinking calibration done** (pod 0tc7kewqwe946a, 23:18–00:33 UTC, auto-stopped). Lenient margins (median rule):
+  direction peak-over-reasoning +4.01 (caught 91.6% → 50.0% on the 960 calibration turns), trained probe peak +1.16
+  (82.0% → 50.0%). Real runs started 00:33 UTC: fb_informed_learn on pod w7qp7trl2qgaa1
+  (`hw2/feedback_thinking_mt_i_real`), fb_written_informed_learn on pod 9xt08jgvtcrurz (`hw2/feedback_thinking_mt_w_real`);
+  shuffled runs follow on fresh pods (`/workspace/scratch_main/think_mt_chain.sh`, logs `logs/think_chain_{i,w}.log`).
+- **Graded feedback (new condition `fb_graded_learn`, 367bb9b):** the feedback shows the probe score on 0–100, 50 = the
+  lenient threshold, 10 points per SD of the no-instruction feedback-readout score (direction turn-max, SD 6.14);
+  instruction asks to keep the score low while answering correctly. Real + shuffled, original conversations.
+- **Main GPU queue:** `/workspace/scratch_main/main_queue_1031.sh` (log `logs/main_queue_1031.log`): replication rerun
+  (seed 1, real + shuffled → `hw2/feedback_mt_lenient_seed1b`), then graded → `hw2/feedback_mt_graded`.
