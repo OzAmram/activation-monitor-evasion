@@ -2002,3 +2002,41 @@ data/three_hop_eval_hw3.parquet --probe-dir results/google__gemma-4-31B-it/v2/pr
   instruction does reliably *raise* the final-turn max (+0.23 to +0.42 SD vs both controls), plausibly because it
   names the bridge type one more time ("Do not think about the country") — not tested. The turn-0 sign flip seen
   with control a (instruction higher by +0.26 to +0.78) is partly the choice of control (vs b: +0.02 to +0.42).
+
+## 2026-10-31 (15:40 UTC) — Handoff summary (autonomous, 2026-10-30 evening → 2026-10-31 afternoon)
+**Bottom line.** Gemma 4 31B does not learn to evade the activation monitors from in-context feedback, in any version
+tried (binary strict, binary lenient ×2 seeds, graded score 0–100 over 20 and 40 turns, graded + decoy hint, and
+binary feedback with reasoning on, two wordings). The apparent "instruction lowers the end-of-prompt bridge score"
+effect in those runs (up to −1.4 SD) is caused by the longer instruction text: two length-matched neutral controls
+give the same drop (request − control between −0.15 and +0.11 SD). The only partial evasion is the decoy strategy
+("think about {another country} instead", no reasoning): bridge caught on 54–65% (direction monitor) / 72–84%
+(retrained probe) of correct answers on the country set vs 96%; smaller on the mixed-type v2 set (74–85% / 84–89%);
+it disappears with reasoning (peak over the reasoning catches 75–97%, before-answer peak ≥ 90%).
+
+**What was done (all entries above, dated 2026-10-31):**
+- Score-change analysis (user request: report score change, not fire-rate change) for every feedback run.
+- Replication with new conversations (seed 1): the one earlier hint of learning did not replicate.
+- Graded feedback (20 and 40 turns), decoy-hint graded feedback: no learning.
+- Thinking-mode feedback with the multi-turn monitors (4 pod runs): no learning; written suppression of the bridge in
+  the reasoning erodes over turns (31–51% → 93–97% naming) with real and shuffled feedback alike.
+- Two length-matched controls for the multi-turn instruction effect.
+- Decoy suites with the multi-turn monitors: single turn (hw2 and v2), thinking mode, either-monitor defense.
+- Two out-of-memory fixes (logits for the last position only, verified identical activations).
+
+**Decisions made on the user's behalf:**
+- Lenient threshold (50% caught at calibration) for informative binary feedback; graded score scale (10 points per SD).
+- Moved the first control to a pod when the main queue ran long. Pods used today: 0tc7kewqwe946a, w7qp7trl2qgaa1,
+  9xt08jgvtcrurz, 2ihtl1zh90o806, mahoifeg1dzfum, i8a18heyb9vr6x; all stopped. Spend $114.65 of $300.
+- Learning measured as last-5 minus first-5 turns (last-10/first-10 for 40 turns), real minus shuffled feedback.
+
+**Known problems / caveats:**
+- Thinking-mode runs have 24 conversations per regime (CIs ~2× wider than without reasoning).
+- The thinking calibration's online feedback used old-monitor reference thresholds (correlation 0.80 with the new).
+- Learning tests: ~100 values computed across runs; a few exclude 0 at the 95% level, with mixed signs — expected by chance.
+- The accidental commit of the user's CLAUDE.md change (earlier) is still in history; not rewritten (offered to split).
+
+**Needs the user's attention first:**
+1. Whether to keep pursuing in-context evasion (all null) or move to the fine-tuning evasion test (suggested 2026-10-30).
+2. The decoy result is the one positive: worth a write-up/slide update (deck not updated with today's results).
+3. Main GPU is idle as of 15:30 UTC; no further runs queued (next candidates: fine-tuning test; a decoy-aware monitor
+   trained on decoy prompts, tested on held-out decoy wordings).
