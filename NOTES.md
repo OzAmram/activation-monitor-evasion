@@ -1862,3 +1862,6 @@ data/three_hop_eval_hw3.parquet --probe-dir results/google__gemma-4-31B-it/v2/pr
   makes the bridge more prominent in the reasoning), end of reasoning −0.03 to −0.24 SD.
 - **Conclusion:** with reasoning, Gemma neither learns from monitor feedback nor keeps the bridge out of its written
   reasoning over a conversation. All feedback variants tested so far (with and without reasoning) are null.
+- (10:50 UTC) The decoy run is slower than estimated (~6 min per turn; done ~14:00), so the `fb_graded_ctrl` control was
+  moved from the main-GPU queue to pod i8a18heyb9vr6x (`/workspace/scratch_main/launch_graded_ctrl.sh` →
+  `job_graded_ctrl.sh`, log `logs/pod_graded_ctrl.log`, stops itself when done). Output location unchanged.
