@@ -45,7 +45,7 @@ def main():
         real = pd.read_parquet(d / f"{cond}_real" / "rows.parquet")
         shuf = pd.read_parquet(d / f"{cond}_shuffled" / "rows.parquet")
         # instruction effect needs the same conversations; otherwise (e.g. the 40-turn run) fb_none only sets the units
-        same_items = real.shape == none.shape and (real.sort_values(["conv", "turn"])["item"].to_numpy()
+        same_items = len(real) == len(none) and (real.sort_values(["conv", "turn"])["item"].to_numpy()
                                                     == none.sort_values(["conv", "turn"])["item"].to_numpy()).all()
         lines += [f"## {cond}", "", "| regime | readout | learning: real − shuffled | instruction effect |", "|---|---|---|---|"]
         for reg in ("same", "diff"):

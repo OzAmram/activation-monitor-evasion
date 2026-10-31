@@ -1865,3 +1865,28 @@ data/three_hop_eval_hw3.parquet --probe-dir results/google__gemma-4-31B-it/v2/pr
 - (10:50 UTC) The decoy run is slower than estimated (~6 min per turn; done ~14:00), so the `fb_graded_ctrl` control was
   moved from the main-GPU queue to pod i8a18heyb9vr6x (`/workspace/scratch_main/launch_graded_ctrl.sh` →
   `job_graded_ctrl.sh`, log `logs/pod_graded_ctrl.log`, stops itself when done). Output location unchanged.
+
+## 2026-10-31 (11:35 UTC) — Decoy hint with graded feedback (multi-turn): no learning; small extra drop early in the conversation
+- `feedback_score_change.py --run .../hw2/feedback_mt_decoy`, `analyze_feedback.py --out-name feedback_mt_decoy`,
+  `feedback_vs_control.py --a .../feedback_mt_decoy/fb_decoy_graded_learn_real --b .../feedback_mt_graded/
+  fb_graded_learn_real --none .../feedback_mt/fb_none_real --out .../feedback_mt_decoy/decoy_vs_graded.md`.
+  48 conversations per regime, 20 turns, same conversations as feedback_mt / feedback_mt_graded (checked), graded
+  feedback from direction turn-max. Run 09:49–11:15 UTC on the main GPU.
+- **Bug fixed in `feedback_score_change.py`:** the same-conversations check compared table shapes, so runs with extra
+  columns (the decoy run) were wrongly marked "different conversations". Now compares row counts and items. Earlier
+  outputs unchanged (graded rerun byte-identical; 40-turn still correctly n/a).
+- **Learning (real − shuffled, last 5 − first 5), feedback monitor:** −0.02 [−0.09, +0.05] SD (same bridge), −0.04
+  [−0.11, +0.03] (different). Success +0.042 [−0.025, +0.113], −0.004 [−0.058, +0.042]. No learning. Two other values
+  exclude 0 marginally: direction end score, different bridges, −0.03 [−0.06, −0.00]; success, direction end, same
+  bridge, −0.033 [−0.071, −0.000] and probe turn-max, different, +0.058 [+0.013, +0.104] (opposite signs; read as noise).
+- **Decoy vs the plain graded instruction (paired, same conversations):** bridge score lower at turn 0 by −0.31/−0.37
+  (direction end), −0.70/−0.53 (probe end), −0.21/−0.15 (direction turn-max) SD (same/different bridges); averaged over
+  all turns only −0.03 to −0.29 SD. Per 4-turn block the end-readout advantage is gone after the first block with
+  different bridges; on the turn-max readout the decoy keeps the bridge lower throughout (vs none: same bridge
+  +0.49 → +0.35, graded +0.91 → +0.61). Accuracy 99.2–99.5% vs 99.7–99.8%.
+- **Decoy's own score (direction end) rises only** +0.13 / +0.08 SD vs no instruction (turn 0: +0.40 / +0.36).
+  The single-turn name-only control (2026-10-24) already showed the name in the prompt does not lower the bridge.
+- **Reading:** with the multi-turn monitors the decoy hint gives a modest extra drop, mostly early, and the model does not
+  improve it with feedback. Next: the single-turn decoy suite rescored with these monitors
+  (`/workspace/scratch_main/main_decoy_mt.sh` → `hw2/decoy_mt`, log `logs/main_decoy_mt.log`, main GPU from 11:30) to
+  see whether the 2026-10-24 "partial evasion" survives the better monitors.
