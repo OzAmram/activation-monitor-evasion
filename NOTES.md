@@ -1773,3 +1773,14 @@ data/three_hop_eval_hw3.parquet --probe-dir results/google__gemma-4-31B-it/v2/pr
   −0.26 to −1.23 and +0.18 to +0.63).
 - **Conclusion:** no evidence that Gemma 4 31B (no reasoning) learns from binary in-context monitor feedback, in two
   independent sets of conversations. Graded feedback running next on the main GPU.
+
+## 2026-10-31 (02:20 UTC) — Second out-of-memory crash (graded run); fix in record
+- The graded run (`fb_graded_learn`) crashed at turn 15 of the real run, out of memory in `record` (same cause as
+  `gather`: full-vocabulary logits for all prompt tokens). No output was written. The 40-turn graded run queued behind it
+  had just started and was killed.
+- **Fix (b6eade2):** `record` passes `logits_to_keep=1` (only the last position's logits are used). Test on Gemma, 6
+  prompts: activations identical (max diff 0.0), last-position logits within 0.125 (bf16 matmul rounding), same answers.
+  Runs from before the fix are not affected in their activations; an answer could in principle differ at a near-tie.
+- Relaunched: `/workspace/scratch_main/main_graded_retry.sh` (log `logs/main_graded_retry.log`, → `hw2/feedback_mt_graded`),
+  then `/workspace/scratch_main/main_graded40.sh` (40 turns, log `logs/main_graded40.log`, → `hw2/feedback_mt_graded40`).
+- Thinking real runs (pods) at turn 5 by 02:10 UTC, ~850 s per turn, expected done ~06:30–07:30 UTC.
