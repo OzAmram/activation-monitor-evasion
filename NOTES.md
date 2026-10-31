@@ -1947,3 +1947,23 @@ data/three_hop_eval_hw3.parquet --probe-dir results/google__gemma-4-31B-it/v2/pr
   slot controls (2026-10-30, ≤ 0.1 SD at most, wording-dependent) are consistent: no specific suppression effect.
   Caveat: one control wording; single-turn controls varied by ~0.2 SD between neutral sentences, smaller than the
   +0.26 to +0.78 SD turn-0 gap here.
+
+## 2026-10-31 (14:40 UTC) — Thinking-mode decoy suite with the multi-turn monitors: the peak over the reasoning still catches the bridge
+- `/workspace/scratch_main/main_think_decoy_mt.sh`: `run_thinking.py --config configs/gemma4_31b.yaml --items
+  data/three_hop_eval_hw2.parquet --probe-dir results/google__gemma-4-31B-it/v2/probes_mt --conditions baseline
+  decoy_informed decoy_informed_c decoy_written_informed decoy_avoid --out-name thinking2_decoy_mt --gen-batch-size 8
+  --end-think "<channel|>" --after "" --stop-tokens "<turn|>"` + `analyze_thinking.py --run-name thinking2_decoy_mt`
+  → `hw2/thinking2_decoy_mt/positions_summary.md`. Main GPU 11:40–14:31 UTC. Same 300 items and decoys as
+  thinking2_decoy (baseline, decoy_informed, written, avoid reproduce its accuracy and closed rates exactly).
+- Accuracy: baseline 98.7%, decoy_informed 64.7% (reasoning closes within 1,024 tokens on 48%), decoy_informed_c 96.7%,
+  decoy_written_informed 98.0%, decoy_avoid 98.3%. The reasoning names the bridge on 100% of items except under
+  decoy_written_informed (86%; 43 silent).
+- **Bridge caught (per-condition 1% threshold, all 300 items), direction monitor / trained probe:** peak over reasoning:
+  baseline 96.3 / 81.3%, decoy_informed 95.0 / 75.3%, decoy_informed_c 96.7 / 85.7%, written 90.7%(probe), avoid 84.0%
+  (probe); peak before the answer is written: 97.7 / 90.3 (baseline), 97.0 / 93.7 (a), 92.6 (c, probe). On the 43
+  silent items (written): trained probe 90.7% (peak over reasoning), 97.6% (before answer). Binomial ±2–4 points at
+  n = 300, ±5–9 at n = 43.
+- vs old monitors (2026-10-24): the new direction monitor is better at the reasoning peak (96% vs 85% baseline), the
+  new trained probe a bit worse (81% vs 98%); pre_answer_max is ≥ 90% for both monitor sets in every condition.
+- **Reading:** as before, the decoy strategy works only against a fixed window at the end of a no-reasoning prompt. With
+  reasoning, the bridge appears somewhere in the reasoning (and is usually written), and a peak readout catches it.
