@@ -72,7 +72,9 @@ def gather(model, tok, texts: list[str], positions: list[list[int]], layers: lis
         cap = {}
         hs = [blocks[l].register_forward_hook(lambda m, i, o, l=l: cap.__setitem__(l, _hidden(o))) for l in layers]
         try:
-            model(input_ids=ids.to(_input_device(model)), use_cache=False)
+            # logits only for the last position: the full-vocabulary logits over a long prompt ran out of memory
+            # (2026-10-31, ~10 GB at 2k tokens x 8 prompts); hidden states come from the hooks and are unchanged
+            model(input_ids=ids.to(_input_device(model)), use_cache=False, logits_to_keep=1)
         finally:
             for h in hs:
                 h.remove()
