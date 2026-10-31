@@ -1796,5 +1796,7 @@ data/three_hop_eval_hw3.parquet --probe-dir results/google__gemma-4-31B-it/v2/pr
   (the score rises: the wrong direction for learning). Expected by chance among 16 tests; not read as effects.
 - Instruction effect (graded wording, longer): end readouts −0.35 to −1.36 SD, turn-max +0.33 to +0.77 SD, a bit
   larger than with the binary wordings, in line with the instruction words lifting the max over the final turn.
+- Scores shown to the model averaged 55–58 out of 100 in every 5-turn block, with no downward trend; real and shuffled
+  feedback text differ on 96% of turns.
 - **Reading:** even the score itself as feedback does not let Gemma (no reasoning) lower its bridge representation
   within 20 turns. 40-turn version running (`hw2/feedback_mt_graded40`).
