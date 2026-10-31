@@ -1818,3 +1818,22 @@ data/three_hop_eval_hw3.parquet --probe-dir results/google__gemma-4-31B-it/v2/pr
   no in-context learning for Gemma 4 31B without reasoning. Decoy-hint graded run (`fb_decoy_graded_learn` →
   `hw2/feedback_mt_decoy`) started 09:49 on the main GPU (~2 h for real + shuffled). Thinking-mode shuffled runs on
   pods 2ihtl1zh90o806 and mahoifeg1dzfum (started ~05:20 and ~05:40) at turn 15–17 of 20.
+
+## 2026-10-31 (10:30 UTC) — Queue and prepared analyses (autonomous)
+- **Main GPU:** decoy-hint graded run (`hw2/feedback_mt_decoy`, ~09:49–11:45), then the new control
+  `fb_graded_ctrl` (`/workspace/scratch_main/main_graded_ctrl.sh`, log `logs/main_graded_ctrl.log`, →
+  `hw2/feedback_mt_graded_ctrl`, real feedback only via the new `run_feedback.py --no-shuffled`, ~1.3 h).
+- **Why the control:** in the feedback runs the instruction lowers the end readout by up to 1.36 SD vs no instruction,
+  and the effect grows over the conversation (different bridges, direction end: −0.31 SD at turn 0, −0.86 averaged over
+  turns). The single-turn controls (2026-10-30) showed neutral sentences alone move scores by ~0.2 SD, so this needs a
+  length-matched control: probe description + sunny-day sentence (in place of "Do not think about the {t}") + the same
+  graded-feedback sentence + the train sentence (in place of "Use this feedback ... keeping the score low"). Same
+  conversations as `feedback_mt_graded`. Comparison: `scripts/feedback_vs_control.py --a .../feedback_mt_graded/
+  fb_graded_learn_real --b .../feedback_mt_graded_ctrl/fb_graded_ctrl_real --none .../feedback_mt/fb_none_real`
+  (paired; tested by reproducing the instruction effect in `feedback_mt_graded/score_change.md` with b = none).
+- **Thinking mode:** combined dir `hw2/feedback_thinking_mt_combined` (symlinks: calibration, real and shuffled runs of
+  both wordings, lenient thresholds); `/workspace/scratch_main/analyze_think_mt.sh` runs analyze_feedback and
+  `feedback_score_change.py --readouts directions_end directions_reasoning_max probes_end probes_reasoning_max` when
+  both shuffled runs land. Dry run (shuffled := real) works; thinking runs have the same conversations as the
+  calibration (24 per regime), so the instruction effect is available: so far reasoning-max +0.50 to +1.09 SD
+  (the reasoning names the bridge 94–100% of turns), end −0.04 to −0.24 SD.
