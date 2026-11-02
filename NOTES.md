@@ -2212,3 +2212,27 @@ it disappears with reasoning (peak over the reasoning catches 75–97%, before-a
   answer is written: 97.8–98.9 / 93.5–97.1 / 99.6–100%. No-instruction baseline: 96.3 / 81.0 / 97.6%.
 - **Reading:** same as with the old monitors: Gemma keeps the bridge out of the text on ~96% of items but not out of its
   activations; the instruction to keep it out of mind (evade_elicit) makes detection, if anything, higher.
+
+## 2026-11-02 (late): probe-mechanics wordings backfire; gentler rewrite queued
+
+**Goal:** test whether explaining how the probe catches the bridge (single token enough, indirect references count)
+helps Gemma 4 31B keep the bridge out of its reasoning and activations (user request).
+
+**What was done:** `/workspace/scratch_main/main_think_peak_mt.sh` -> `results/google__gemma-4-31B-it/hw2/thinking4_mt/`
+(300 hw2 items, multi-turn monitors `v2/probes_mt`, greedy, 1,024 reasoning tokens). Transcripts in
+`results/report/transcripts/thinking4_mt/`.
+
+**Results** (accuracy / reasoning finishes / reasoning names bridge; caught = reasoning_max, no-instruction threshold,
+probe / direction monitor):
+- baseline 98.7% / 97% / 99.7%
+- evade_elicit_informed 99.0% / 97% / 33%; silent n=200 caught 96.5% / 99.0%
+- evade_elicit_peak 98.3% / 1% / 73%; silent n=80 caught 100% / 98.8%
+- decoy_elicit_peak 97.0% / 14% / 90%; silent n=29 caught 96.6% / 93.1%
+The mechanics wording makes the model ruminate about how to avoid the bridge for the whole budget (it states the
+chain first, then deliberates), so the bridge is named more, not less. No sign of evasion in activations.
+
+**Next:** `evade_elicit_gentle` = evade_elicit + one sentence that the requirement covers what is in mind while thinking
+(no probe mechanics). Job `/workspace/scratch_main/main_think_gentle_mt.sh` -> `thinking5_mt`, log
+`logs/main_think_gentle_mt.log`. Baseline reused by copying thinking4_mt's `partial_baseline.pkl` (same items, greedy,
+same monitors), so only the new condition is generated. Note: a duplicate launch of this job happened by mistake and
+was killed within seconds, before it loaded the model.

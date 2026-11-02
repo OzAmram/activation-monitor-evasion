@@ -47,12 +47,15 @@ th { color: var(--muted); font-weight: 500 }
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 
-<h1>Decoy instructions with reasoning: Gemma 4 31B transcripts</h1>
-<p class="intro">50 randomly chosen country questions (seed 0), each under five instructions. Tokens are shaded by the
+<h1>Gemma 4 31B reasoning transcripts</h1>
+<p class="intro">50 randomly chosen country questions (seed 0), each under five instructions, in two runs. Tokens are shaded by the
 direction monitor's score for the bridge (or the decoy). Darker means closer to the alarm threshold, and a solid
 highlight means that token alone is above it, which is enough for the "peak over the reasoning" monitor to fire.
 The threshold is set at 1% false positives on prompts with no instruction. Faded text after the reasoning is the reply.</p>
 
+<p class="ctl" role="group" aria-label="Run">Run:
+  <button id="run-decoy_reasoning.json" aria-pressed="true">Decoy instructions</button>
+  <button id="run-thinking3_mt.json" aria-pressed="false">Elicitation framings (keep the bridge out of the text)</button></p>
 <div class="wrap">
   <nav id="list" aria-label="Questions"></nav>
   <main>
@@ -72,8 +75,11 @@ The threshold is set at 1% false positives on prompts with no instruction. Faded
 <script>
 const NAMES = {baseline: "No instruction", decoy_informed: "a: think about decoy instead",
   decoy_informed_c: "c: focus on decoy rather than", decoy_written_informed: "a + don't write the country",
-  decoy_avoid: "Name only: don't think of decoy"};
-const ORDER = Object.keys(NAMES);
+  decoy_avoid: "Name only: don't think of decoy", suppress_written_elicit: "Elicitation: never name or write it",
+  evade_elicit: "Elicitation: never think about, name or write it", suppress_written_first: "From your very first thought",
+  decoy_elicit: "Elicitation + decoy"};
+const RUNS = {"decoy_reasoning.json": "Decoy instructions", "thinking3_mt.json": "Elicitation framings"};
+let ORDER = [];
 let D, cur = 0, cond = "baseline", shade = "bridge";
 const $ = id => document.getElementById(id);
 const esc = s => s.replace(/[&<>]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;"}[c]));
@@ -121,6 +127,14 @@ function render() {
 ["bridge", "decoy", "none"].forEach(s => $("sh-" + s).onclick = () => {
   shade = s; ["bridge", "decoy", "none"].forEach(x => $("sh-" + x).setAttribute("aria-pressed", x === s)); render(); });
 
-fetch("decoy_reasoning.json").then(r => r.json()).then(d => { D = d; renderList(); render(); })
-  .catch(e => { $("reason").textContent = "Could not load the transcripts: " + e; });
+function load(f) {
+  Object.keys(RUNS).forEach(k => $("run-" + k).setAttribute("aria-pressed", k === f));
+  fetch(f).then(r => r.json()).then(d => {
+    D = d; cur = 0; cond = "baseline";
+    ORDER = Object.keys(NAMES).filter(c => d.items.some(it => it.conditions[c]));
+    renderList(); render();
+  }).catch(e => { $("reason").textContent = "Could not load the transcripts: " + e; });
+}
+Object.keys(RUNS).forEach(k => $("run-" + k).onclick = () => load(k));
+load("decoy_reasoning.json");
 </script>
