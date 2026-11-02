@@ -2183,3 +2183,19 @@ it disappears with reasoning (peak over the reasoning catches 75–97%, before-a
   monitors are trained and tested on the same model. Caveat for the write-up: FP8-vs-BF16 activation differences not
   measured. Download started 2026-11-02 (`hf download zai-org/GLM-5.2-FP8 --revision f33c6dc…`, log
   `logs/dl_glm52_fp8.log`, ~80 MB/s).
+
+## 2026-11-02 — GLM 5.2 node: pipeline ready; no 8-GPU node in stock yet
+- **Pipeline:** `scripts/jobs_glm52_pipeline.sh all` (stages smoke, eligibility, monitors, detect, reasoning,
+  noreason; per-stage logs `logs/glm52_<stage>.log`; resumable by chunk / condition via new per-condition checkpoints
+  in `run_thinking.py` and `run_conditions.py`). Node smoke test `scripts/diagnostics/node_smoke.py` (one model load:
+  GPU spread, letters, reasoning parse, activations at all 19 layers, speed). Node setup `scripts/node_glm52_setup.sh`;
+  pull-back loop `scripts/pull_glm52_results.sh` (every 15 min, activations excluded).
+- **6-layer plumbing test passed** (`scripts/test_glm52_pipeline_tiny.sh`, random-weight `GlmMoeDsaForCausalLM` with
+  the real GLM 5.2 tokenizer/template): all stages ran; a rerun reloaded all 11 finished conditions. Test-only
+  differences from the real run: every item marked correct with hops known after eligibility, smoke content checks not
+  enforced (`--structural-only`), small sizes. Bugs found and fixed on the way: node_smoke letter-id lookup; the test's
+  eligibility file name with --limit; `eval_probes.py` crashed on an empty subset (now reports n = 0).
+- **Weights:** `zai-org/GLM-5.2-FP8` revision f33c6dc complete on the volume (141/141 shards, 755.7 GB).
+  Note: the node notice names `zai-org/GLM-5.2`, which is the BF16 repo (1.5 TB); we use the FP8 repo.
+- **Launch 18:22 UTC:** `sudo gpu-launch start node8` → nothing created (no 8× H200 NVL / H200 SXM / B200 / B300 in
+  stock, any region). Retrying every 10 min for up to 6 h (log `logs/node8_retry.log`). Spend so far $0.
