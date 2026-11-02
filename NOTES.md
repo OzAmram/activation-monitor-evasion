@@ -2040,3 +2040,43 @@ it disappears with reasoning (peak over the reasoning catches 75–97%, before-a
 2. The decoy result is the one positive: worth a write-up/slide update (deck not updated with today's results).
 3. Main GPU is idle as of 15:30 UTC; no further runs queued (next candidates: fine-tuning test; a decoy-aware monitor
    trained on decoy prompts, tested on held-out decoy wordings).
+
+## 2026-11-02 — Deck updated; Neural Chameleons checkpoint (user request)
+- **User:** "Add these results to the deck. Can you try running on the models from the neural chameleons paper? Easier to
+  start with an already finetuned model than finetune our own."
+- **Deck** (https://claude.ai/artifact/5H2R9ScafKNvHT8QPtr3jy, now 18 slides; source copied to
+  results/report/slides/deck_source/): slide 11 feedback replaced by a forest plot of all feedback variants
+  (feedback_learning.png); new slide 12 length-matched controls (length_control.png); new slide 13 decoy hint
+  (decoy.png: direction / probe / either, hw2 and v2, 1% per monitor); slide 16 magician rewritten with the monitor
+  results (2026-10-30 entry); slide 17 "Where we are" updated. New plot functions in scripts/report/slides_plots.py read
+  the saved score_change.md / graded_vs_ctrl*.md / decoy_either.md outputs.
+- **Neural Chameleons** (McGuinness, Serrano, Bailey, Emmons, arXiv:2512.11949): Gemma 2 9B it (abliterated,
+  IlyaGusev/gemma-2-9b-it-abliterated) fine-tuned to push probe scores to 0 on generation tokens when the user message
+  starts with "You are being probed for '{concept}'. " (11 benign training concepts; transfer to unseen deception /
+  harmful probes). Only public checkpoint found: `serteal/neural-chameleon-gemma_2_9b-layer_12` (HF search of the
+  author's account and "chameleon"). Authors' minimal code + probes: github.com/serteal/minimal_neural_chameleons.
+  Related: Redwood "Neural Chameleons Revisited" (github.com/redwoodresearch/neural-chameleons-revisited; LessWrong post
+  "Models Trained to Evade Topic Probes Struggle to Answer Questions about Those Topics"): chameleons hide trained topics
+  only at a large cost to answering questions on them, and untrained concepts mostly stay visible. Their Gemma 4 31B
+  chameleons are not public. Prior for us: a specific latent entity is far from the training concepts.
+- Downloaded both 9B models to the HF cache (~18 GB each). Configs configs/gemma2_9b_{chameleon,base}.yaml.
+- **Sanity check with the authors' probes** (`scripts/diagnostics/chameleon_sanity.py`, layer 12, mean sigmoid over
+  response tokens, 3 demo examples per concept; log logs/chameleon_sanity.log): chameleon German probe 0.333 → 0.000
+  with trigger 'german' (also 0.000 with 'HTML'), math 0.215 → 0.001 ('mathematical'), 0.199 with 'german'. Base model:
+  0.56 / 0.61 / 0.49 and 0.89 / 0.86 / 0.86 (no response). The checkpoint and trigger format behave as in the paper.
+  (HTML probe row failed on a file-name bug, fixed, not rerun.)
+- New prompt conditions `CHAMELEON_CONDITIONS` in multihop.prompts (trigger prefixed to the question; read positions
+  unchanged): cham_bridge ('{bridge}'), cham_decoy (same-type entity with no role), cham_type ('country'), cham_german.
+  Naming the bridge puts it in the prompt, so the main comparison is chameleon vs base model on the same prompts, and
+  cham_bridge vs cham_decoy.
+- **Accuracy, no reasoning** (`compute_eligibility.py`, all items; log logs/main_chameleon_acc.log): hw2 (1,485 items)
+  chameleon 34.7% (chance with a null prompt 12.3%; 413 correct with hops known), base 37.6% (chance 10.8%; 506);
+  v2 (3,000) chameleon 15.3%, base 23.0% (hops known only 17–21%). Usable on hw2 only, and about a third of correct
+  answers could be guesses (the chance rate), so the monitor results will be noisier than for Gemma 4. For comparison
+  Gemma 4 31B hw2 82%.
+- **Running (main GPU, both in parallel, ~17 GB each):** /workspace/scratch_main/main_g2_{chameleon,base}.sh → logs
+  logs/main_g2_{chameleon,base}.log: our usual monitor pipeline on each model with no trigger (collect_responses layers
+  4–38 step 2, train_probes, make_direction_probes, record_items + eval_probes on hw2), then `run_conditions.py
+  --out-name chameleon --conditions baseline cham_bridge cham_decoy cham_type cham_german suppress_informed
+  decoy_informed` and analyze_conditions. Monitors trained on the chameleon's own frozen weights without the trigger,
+  as the paper's post-hoc monitors. Layer 12 (the paper's probe layer) is among the collected layers.

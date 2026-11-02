@@ -1,0 +1,9 @@
+# Neural Chameleons (arXiv 2512.11949) base: Gemma 2 9B it abliterated. Added 2026-11-02.
+model_id: IlyaGusev/gemma-2-9b-it-abliterated
+dtype: bfloat16
+device_map: auto
+k_positions: 16
+store_layers: null
+middle_band: [0.25, 0.75]
+seed: 0
+batch_size: 32

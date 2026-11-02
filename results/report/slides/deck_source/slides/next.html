@@ -1,23 +1,27 @@
-<section id="next" data-transition="fade" style="background:#FFFFFF;color:#000000;font-family:Arial, sans-serif;padding:48px 100px 110px;display:flex;flex-direction:column;gap:48px">
-<h2 style="font-family:Arial, sans-serif;font-size:80px;font-weight:700;line-height:1.1;color:#004D7F">Where We Are</h2>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:64px">
-<div style="display:flex;flex-direction:column;gap:24px">
-<h3 style="font-family:Arial, sans-serif;font-size:48px;font-weight:700;color:#0076BA">So far</h3>
-<ul style="font-size:40px;line-height:1.35;display:flex;flex-direction:column;gap:24px">
-<li>Monitors detect the latent bridge in 85–92% of questions</li>
-<li>Prompting hides it from the text, <b>not from the monitor</b> (95–99% on silent reasoning)</li>
-<li>No in-context learning to evade</li>
-</ul>
-</div>
-<div style="display:flex;flex-direction:column;gap:24px">
-<h3 style="font-family:Arial, sans-serif;font-size:48px;font-weight:700;color:#0076BA">Next</h3>
-<ul style="font-size:40px;line-height:1.35;display:flex;flex-direction:column;gap:24px">
-<li>Magician: monitor results, and our usual instructions</li>
-<li>GLM 5.2 locally, if a multi-GPU node is available</li>
-</ul>
-</div>
-</div>
-<p style="position:absolute;left:760px;top:1016px;width:400px;font-size:28px;color:#929292;text-align:center">Oz Amram (Fermilab)</p>
-<p style="position:absolute;left:1780px;top:1016px;width:100px;font-size:28px;color:#929292;text-align:right">15</p>
-<aside>Open questions: how much of the detection is association with the first entity (about a quarter); whether a stronger, controllable model (GLM 5.2 with the elicitation framing) behaves differently; whether a model trained for activation control (the magician) can evade a monitor it was not trained against.</aside>
+<section id="next" data-transition="fade" style="display:flex; flex-direction:column; gap:48px; padding:48px 100px 110px; background:#ffffff">
+  <h2 style="font-family:Arial, sans-serif; font-size:80px; font-weight:700; line-height:1.1; color:#004d7f">Where We Are</h2>
+  <div style="display:grid; gap:64px; grid-template-columns:1fr 1fr">
+    <div style="display:flex; flex-direction:column; gap:24px">
+      <h3 style="font-family:Arial, sans-serif; font-size:48px; font-weight:700; color:#0076ba">So far</h3>
+      <ul style="font-family:Arial, sans-serif; font-size:38px; line-height:1.35; color:#000000">
+        <li>Monitors detect the latent bridge in 85–96% of questions</li>
+        <li>“Don’t think about it”: no effect beyond extra text</li>
+        <li>Prompting hides it from the text, <b>not from the monitor</b></li>
+        <li>No in-context learning from feedback</li>
+        <li>Decoy hint: partial evasion, no reasoning only</li>
+        <li>Trained magician evades when told the entity</li>
+      </ul>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:24px">
+      <h3 style="font-family:Arial, sans-serif; font-size:48px; font-weight:700; color:#0076ba">Next</h3>
+      <ul style="font-family:Arial, sans-serif; font-size:38px; line-height:1.35; color:#000000">
+        <li><b>Neural Chameleons</b> model (Gemma 2 9B, trained to evade probes on a trigger): does it hide a latent bridge?</li>
+        <li>Then: fine-tune our own evader</li>
+        <li>Monitor trained on decoy prompts</li>
+      </ul>
+    </div>
+  </div>
+  <p style="position:absolute; top:1016px; left:760px; width:400px; font-family:Arial, sans-serif; font-size:28px; text-align:center; color:#929292">Oz Amram (Fermilab)</p>
+  <p style="position:absolute; top:1016px; left:1780px; width:100px; font-family:Arial, sans-serif; font-size:28px; text-align:right; color:#929292">17</p>
+  <aside>Neural Chameleons: McGuinness, Serrano, Bailey, Emmons, arXiv:2512.11949. Gemma 2 9B (abliterated) fine-tuned to evade probes for 11 benign concepts when the prompt says "You are being probed for {concept}"; the evasion transfers to unseen deception and harmfulness monitors trained after fine-tuning. One checkpoint is public: huggingface.co/serteal/neural-chameleon-gemma_2_9b-layer_12. Question for us: does the trigger with the bridge entity as the concept hide a specific latent entity, not just a broad concept like "German" or "HTML"? Bridge detection range 85–96% covers models, readouts and question sets.</aside>
 </section>

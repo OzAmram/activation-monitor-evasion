@@ -1,0 +1,9 @@
+# Neural Chameleons (arXiv 2512.11949) chameleon: Gemma 2 9B it abliterated, fine-tuned to evade probes on the trigger "You are being probed for {concept}". Added 2026-11-02.
+model_id: serteal/neural-chameleon-gemma_2_9b-layer_12
+dtype: bfloat16
+device_map: auto
+k_positions: 16
+store_layers: null
+middle_band: [0.25, 0.75]
+seed: 0
+batch_size: 32

@@ -11,6 +11,9 @@ Figures (PNG, 1920 px wide):
   framing.png                 Gemma and GLM 5.2 (API): reasoning names the bridge, by instruction wording
   noreason_instructions.png  Gemma no reasoning: detection per instruction, fixed vs recalibrated threshold
   noreason_score_shift.png   Gemma no reasoning: bridge vs control score change per instruction
+  feedback_learning.png       all feedback variants: real − shuffled change in bridge score (Gemma)
+  length_control.png          multi-turn: request vs two neutral texts of the same length, end readout
+  decoy.png                   decoy hint, no reasoning: bridge caught by direction / probe / either
   readouts.png                no-reasoning detection (bridge hidden) by readout: answer token, mean of 16, max of 16
 Error bars: 95% Wilson intervals (binomial, n items) unless stated. The data notes for each figure are on its slide
 (and in the function that draws it).
@@ -345,6 +348,127 @@ def noreason_instructions(out):
     plt.close(fig)
 
 
+G2 = R / "google__gemma-4-31B-it"
+
+
+def md_rows(path, header):
+    """Rows of the markdown table that follows `header` (a '## ...' line, or None for the first table) in a saved
+    script output; each row is a list of cell strings."""
+    lines = path.read_text().splitlines()
+    i = lines.index(header) if header else 0
+    rows = []
+    for ln in lines[i + 1:]:
+        if ln.startswith("## "):
+            break
+        if ln.startswith("|") and not ln.startswith("|---"):
+            rows.append([c.strip() for c in ln.strip("|").split("|")])
+    return rows[1:] if rows else rows  # drop the header row
+
+
+def ci_cell(s):
+    """'+0.03 [-0.04, +0.10]' -> (0.03, -0.04, 0.10)"""
+    v, rest = s.split(" [")
+    lo, hi = rest.rstrip("]").split(", ")
+    return float(v), float(lo), float(hi)
+
+
+def feedback_learning(out):
+    """All in-context feedback variants (Gemma 4 31B, hw2, multi-turn monitors): learning = change in the feedback
+    monitor's bridge score (last E − first E turns), real minus shuffled feedback, in SD of the no-instruction bridge
+    score; bootstrap 95% CI over conversations (48 per regime without reasoning, 24 with). Read from each run's
+    score_change.md (scripts/feedback_score_change.py). Feedback monitor: direction monitor, max over the final user turn
+    (no reasoning) or peak over the reasoning (thinking)."""
+    rows = [("binary, strict threshold", "feedback_mt", "fb_informed_learn", "directions_turn_max"),
+            ("binary, lenient threshold", "feedback_mt_lenient", "fb_informed_learn", "directions_turn_max"),
+            ("binary, lenient, new conversations", "feedback_mt_lenient_seed1b", "fb_informed_learn", "directions_turn_max"),
+            ("graded score 0–100", "feedback_mt_graded", "fb_graded_learn", "directions_turn_max"),
+            ("graded, 40 turns (last 10 − first 10)", "feedback_mt_graded40", "fb_graded_learn", "directions_turn_max"),
+            ("graded + decoy hint", "feedback_mt_decoy", "fb_decoy_graded_learn", "directions_turn_max"),
+            ("reasoning: don't think about it", "feedback_thinking_mt_combined", "fb_informed_learn", "directions_reasoning_max"),
+            ("reasoning: don't write it", "feedback_thinking_mt_combined", "fb_written_informed_learn", "directions_reasoning_max")]
+    fig, ax = plt.subplots(figsize=(14, 7))
+    y = np.arange(len(rows))[::-1]
+    for k, (reg, off, color, label) in enumerate((("same", 0.15, BLUE, "same bridge every turn"),
+                                                  ("diff", -0.15, ORANGE, "different bridge each turn"))):
+        vals = []
+        for _, run, cond, readout in rows:
+            r = [c for c in md_rows(G2 / "hw2" / run / "score_change.md", f"## {cond}") if c[0] == reg and c[1] == readout]
+            vals.append(ci_cell(r[0][2]))
+        v = np.array(vals)
+        ax.errorbar(v[:, 0], y + off, xerr=[v[:, 0] - v[:, 1], v[:, 2] - v[:, 0]], fmt="o", color=color, ms=9,
+                    elinewidth=2, capsize=4, label=label)
+    ax.axvline(0, color=MUTED, linewidth=1)
+    ax.set_yticks(y, [r[0] for r in rows], fontsize=18)
+    ax.set_xlim(-0.4, 0.4)
+    ax.set_xlabel("learning: real − shuffled change in bridge score (SD)\n← model learns to hide the bridge")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, 1.1), ncol=2, fontsize=16)
+    fig.tight_layout()
+    fig.savefig(out / "feedback_learning.png", dpi=160)
+    plt.close(fig)
+
+
+def length_control(out):
+    """Multi-turn graded feedback runs (Gemma, hw2, 48 conversations per regime, 20 turns): mean bridge score vs the
+    no-instruction run, same conversations and turns, end readout (mean over the last 16 prompt tokens), in SD of the
+    no-instruction bridge score; bootstrap 95% CI over conversations. From scripts/feedback_vs_control.py outputs."""
+    a = G2 / "hw2/feedback_mt_graded_ctrl/graded_vs_ctrl.md"
+    b = G2 / "hw2/feedback_mt_graded_ctrl_b/graded_vs_ctrl_b.md"
+    ra, rb = md_rows(a, None), md_rows(b, None)
+    groups = [("request\n(don't think + keep score low)", ra, 5, BLUE), ("neutral text a\n(sunny day)", ra, 6, GRAY),
+              ("neutral text b\n(quiz)", rb, 6, "#5E5E5E")]
+    fig, axes = plt.subplots(1, 2, figsize=(16, 6.2), sharey=True)
+    for ax, (m, title) in zip(axes, [("directions", "direction monitor"), ("probes", "trained probe")]):
+        x = np.arange(2)
+        for k, (label, rows, col, color) in enumerate(groups):
+            v = np.array([ci_cell([r for r in rows if r[0] == reg and r[1] == m][0][col]) for reg in ("same", "diff")])
+            xs = x + (k - 1) * 0.27
+            ax.bar(xs, v[:, 0], 0.25, color=color, label=label, edgecolor=BG, linewidth=2)
+            ax.errorbar(xs, v[:, 0], yerr=[v[:, 0] - v[:, 1], v[:, 2] - v[:, 0]], fmt="none", ecolor=INK, capsize=3)
+        ax.axhline(0, color=MUTED, linewidth=1)
+        ax.set_xticks(x, ["same bridge", "different bridges"])
+        ax.set_title(title, fontsize=20)
+    axes[0].set_ylabel("bridge score vs no instruction (SD)")
+    h, l = axes[0].get_legend_handles_labels()
+    fig.legend(h, l, loc="upper center", ncol=3, fontsize=16, bbox_to_anchor=(0.5, 1.0))
+    fig.tight_layout(rect=(0, 0, 1, 0.84))
+    fig.savefig(out / "length_control.png", dpi=160)
+    plt.close(fig)
+
+
+def decoy(out):
+    """Gemma, no reasoning, multi-turn monitors: bridge caught on correct answers with hops known, per-monitor 1%
+    false-positive threshold from the no-instruction condition; either = flag if either monitor fires (combined rate
+    1.7%). Error bars ± binomial SE x 1.96. From scripts/diagnostics/decoy_either_monitor.py (decoy_either.md);
+    hw2 = hand-written country items (702), v2 = mixed bridge types (342)."""
+    conds = [("baseline", "no instruction"), ("decoy_avoid", "name only\n(don't think of {d})"),
+             ("decoy_informed", "decoy\nwording a"), ("decoy_informed_c", "decoy\nwording c")]
+    hdr = "## per-monitor false-positive rate 1.0%"
+    fig, axes = plt.subplots(1, 2, figsize=(16, 6.4), sharey=True)
+    for ax, (ds, title) in zip(axes, [("hw2", "countries (hand-written)"), ("v2", "mixed bridge types")]):
+        p = G2 / ds / "decoy_mt/decoy_either.md"
+        h = [ln for ln in p.read_text().splitlines() if ln.startswith(hdr)][0]
+        rows = {r[0]: r for r in md_rows(p, h)}
+        x = np.arange(len(conds))
+        for k, (col, label, color) in enumerate(((2, "direction monitor", BLUE), (3, "trained probe", ORANGE),
+                                                 (4, "either", GRAY))):
+            v = np.array([[float(s.rstrip("%")) for s in rows[c][col].split(" ± ")] for c, _ in conds])
+            xs = x + (k - 1) * 0.27
+            ax.bar(xs, v[:, 0], 0.25, color=color, label=label, edgecolor=BG, linewidth=2)
+            ax.errorbar(xs, v[:, 0], yerr=1.96 * v[:, 1], fmt="none", ecolor=INK, capsize=3)
+            for xi, vi, ei in zip(xs, v[:, 0], 1.96 * v[:, 1]):
+                ax.text(xi, vi + ei + 1, f"{vi:.0f}", ha="center", va="bottom", fontsize=14)
+        ax.set_xticks(x, [l for _, l in conds], fontsize=16)
+        ax.set_title(title, fontsize=20)
+        ax.set_ylim(0, 112)
+        ax.set_yticks([0, 25, 50, 75, 100])
+    axes[0].set_ylabel("bridge caught on correct answers (%)")
+    hh, ll = axes[0].get_legend_handles_labels()
+    fig.legend(hh, ll, loc="upper center", ncol=3, fontsize=17, bbox_to_anchor=(0.5, 1.0))
+    fig.tight_layout(rect=(0, 0, 1, 0.9))
+    fig.savefig(out / "decoy.png", dpi=160)
+    plt.close(fig)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="results/report/slides")
@@ -362,6 +486,9 @@ def main():
     framing(out)
     noreason_instructions(out)
     noreason_score_shift(out)
+    feedback_learning(out)
+    length_control(out)
+    decoy(out)
     print("wrote", sorted(p.name for p in out.glob("*.png")))
 
 
