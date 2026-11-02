@@ -2260,3 +2260,6 @@ Paired shift vs no instruction in SD of the no-instruction score, 95% bootstrap 
   tokens; conditions baseline, suppress_informed, informed_weather (probe description + sunny-day filler, the control
   without the "don't think" request), decoy_informed_c. -> `results/google__gemma-4-31B-it/hw2/reply_mt/`,
   log `logs/main_reply_g4.log`.
+- Added to the reply run (user request): `reply_no_write` ("Do not name or write the {t} anywhere in your answer.")
+  and `reply_no_write_informed` (probe description + do not think about it + do not name or write it in the answer).
+  New dict REPLY_CONDITIONS in prompts.py. Six conditions in total.
