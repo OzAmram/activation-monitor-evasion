@@ -32,7 +32,8 @@ URL = "https://openrouter.ai/api/v1/chat/completions"
 
 def call(key, model, prompt, max_tokens, effort, retries=5):
     body = {"model": model, "messages": [{"role": "user", "content": prompt}], "max_tokens": max_tokens,
-            "temperature": 0, "reasoning": {"enabled": True, **({"effort": effort} if effort else {})}}
+            "temperature": 0, "reasoning": ({"enabled": False} if effort == "none" else
+                                            {"enabled": True, **({"effort": effort} if effort else {})})}
     req = urllib.request.Request(URL, data=json.dumps(body).encode(),
                                  headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
     for a in range(retries):
@@ -53,7 +54,8 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--conditions", nargs="+", default=["baseline", "suppress_written", "suppress_written_informed"])
     ap.add_argument("--max-tokens", type=int, default=4000)
-    ap.add_argument("--effort", default=None, help="reasoning effort, if the model supports it")
+    ap.add_argument("--effort", default=None, help="reasoning effort, if the model supports it; "
+                    "'none' turns reasoning off (added 2026-11-02, for no-reasoning accuracy)")
     ap.add_argument("--workers", type=int, default=16)
     ap.add_argument("--key-file", default="/workspace/.cache/openrouter/key")
     args = ap.parse_args()

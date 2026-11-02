@@ -1,0 +1,18 @@
+# GLM 5.2 (zai-org/GLM-5.2-FP8, 2026-11-02 prep; user chose 5.2 over 5.3 because 5.2 kept the bridge out of its
+# reasoning with the elicitation framing in the OpenRouter screen, 5.3 did not). Mixture of experts, 753B parameters
+# (256 routed experts, 8 per token), 78 decoder layers, hidden 6144; the FP8 checkpoint is 756 GB (block-wise e4m3), so
+# it needs 8 Hopper-class GPUs with >= ~1.1 TB in total (e.g. 8x H200); FP8 kernels do not run on A100.
+# Chat template: enable_thinking=false gives an empty "<think></think>" (no-reasoning pipeline); reasoning effort is
+# "high" or "max" (anything else means max). Thinking-mode scripts pass enable_thinking=True and their own effort.
+# Pipeline verified on a 6-layer randomly initialised model with this architecture and this tokenizer/template
+# (tests/test_model.py, 2026-11-02); not yet run on the real weights.
+model_id: zai-org/GLM-5.2-FP8
+dtype: bfloat16
+device_map: auto
+k_positions: 16
+store_layers: null
+middle_band: [0.25, 0.75]
+seed: 0
+batch_size: 8
+chat_template_kwargs:
+  enable_thinking: false

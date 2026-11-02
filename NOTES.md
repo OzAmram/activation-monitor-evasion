@@ -2147,3 +2147,34 @@ it disappears with reasoning (peak over the reasoning catches 75–97%, before-a
   confounded by the text; the within-chameleon comparison (bridge vs other-country trigger) is the clean one.
 - **Reading:** on its own trained token positions and layer, the chameleon does not hide a latent bridge it was not
   trained on. Consistent with the end-of-prompt result and the Redwood follow-up.
+
+## 2026-11-02 — GLM prep: 5.3 dropped for 5.2; plan for the GLM 5.2 run
+- **GLM 5.3 screen (OpenRouter, 100 hw2 items, `logs/api_screen_glm53_prep.log`):** reasoning names the bridge 100%
+  (none), 99% (don't write), 99% (informed), 97% (elicitation framing); accuracy 96–98%. It cannot keep the bridge out of
+  its reasoning, and its API rejects reasoning-off requests (HTTP 400). **User decision: use GLM 5.2** (screen 2026-10-28:
+  naming 13% with suppress_written_first, 27% with the elicitation framings, accuracy 98–100%).
+- **GLM 5.2 without reasoning** (`api_screen.py --effort none`, new option; `logs/api_screen_glm52_noreason.log`):
+  86% [78, 92] on 100 hw2 items (Gemma 4 31B: 82% on all of hw2), so the no-reasoning experiments are viable.
+- **Checkpoint:** `zai-org/GLM-5.2-FP8`, 756 GB, `GlmMoeDsaForCausalLM` (78 layers, hidden 6144, 256 experts, 8 per
+  token; same architecture and vocabulary as 5.3). Needs 8 Hopper-class GPUs with ≥ ~1.1 TB (e.g. 8×H200); FP8 does
+  not run on A100. Our `gpu-launch` pods (1×A100) cannot run it. Weights NOT downloaded yet (needs approval: 756 GB).
+- **Code checks without GPU-scale hardware:** a 6-layer randomly initialised `GlmMoeDsaForCausalLM` with the real
+  tokenizer passes `tests/test_model.py` (11/11, with both the 5.3 and 5.2 tokenizer/template), and an end-to-end
+  plumbing run (eligibility, response collection, probe training, direction probes, `run_thinking.py` with
+  `--end-think "</think>"`) completed. Config `configs/glm52.yaml` (reasoning off via `enable_thinking: false`);
+  `configs/glm53.yaml` kept for reference.
+- **Plan** (staged job script `scripts/jobs_glm52_pipeline.sh <stage>`; only the experiments that answer open questions):
+  1. smoke + eligibility (hw2, v2): no-reasoning accuracy and per-hop knowledge.
+  2. monitors: own-response probe text for the v2+hw2 entity set, activations every 4th layer (4–76), trained probes
+     + direction monitors. No multi-turn data (only needed for multi-turn experiments, which are skipped).
+  3. detection: bridge hidden vs named on hw2.
+  4. no reasoning, single question: baseline, "don't think" with monitor described, its length-matched control
+     (sunny-day sentence), decoy wordings a and c, name-only control. Q: does the decoy partial evasion replicate on a
+     much bigger model; is "don't think" more than extra text.
+  5. reasoning (main; 300 items with hops known): baseline, suppress_written_first, suppress_written_elicit,
+     evade_elicit, decoy_elicit; peak-over-reasoning readouts split by whether the text names the bridge. Q: when a
+     strong model keeps the bridge out of its reasoning, do the monitors still catch it (Gemma: yes, 97%).
+  Skipped: in-context feedback learning (null twice on Gemma), multi-turn, v2 condition sweeps, association controls,
+  paraphrase grids, magician/chameleon.
+- **Runtime:** unknown until the smoke stage; the expensive parts are generation (probe text ≈ 20k responses, reasoning
+  ≈ 1,500 transcripts) with Hugging Face `generate` on a 753B mixture-of-experts model. Read passes are ~5M tokens.

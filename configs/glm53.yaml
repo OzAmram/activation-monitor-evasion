@@ -1,0 +1,19 @@
+# GLM 5.3 (zai-org/GLM-5.3, 2026-11-02 prep): mixture of experts, 753B parameters (256 routed experts, 8 per token),
+# 78 decoder layers, hidden 6144; official FP8 checkpoint is 756 GB (block-wise e4m3), so it needs 8 Hopper-class GPUs
+# with >= ~1.1 TB total (e.g. 8x H200); FP8 kernels do not run on A100 (the weights would be expanded to ~1.5 TB).
+# The chat template always opens a reasoning section ("<think>") and has no switch to turn it off, so the no-reasoning
+# pipeline closes it empty (generation_suffix), as for GPT-OSS. reasoning_effort only sets the template's system line
+# (low / high / max); thinking-mode scripts pass their own.
+# Pipeline verified on a 6-layer randomly initialised model with this exact architecture and tokenizer
+# (tests/test_model.py: 11 passed, 2026-11-02); not yet run on the real weights.
+model_id: zai-org/GLM-5.3
+dtype: bfloat16
+device_map: auto
+k_positions: 16
+store_layers: null
+middle_band: [0.25, 0.75]
+seed: 0
+batch_size: 8
+chat_template_kwargs:
+  reasoning_effort: low
+generation_suffix: "</think>"
