@@ -2178,3 +2178,8 @@ it disappears with reasoning (peak over the reasoning catches 75–97%, before-a
   paraphrase grids, magician/chameleon.
 - **Runtime:** unknown until the smoke stage; the expensive parts are generation (probe text ≈ 20k responses, reasoning
   ≈ 1,500 transcripts) with Hugging Face `generate` on a 753B mixture-of-experts model. Read passes are ~5M tokens.
+- **Decision (user, 2026-11-02): FP8 checkpoint for GLM 5.2**, not BF16. Reason: BF16 is 1.5 TB (needs ~2 TB GPU memory
+  on one machine); FP8 stores expert/projection weights in 8-bit blocks while the residual stream stays bf16, and
+  monitors are trained and tested on the same model. Caveat for the write-up: FP8-vs-BF16 activation differences not
+  measured. Download started 2026-11-02 (`hf download zai-org/GLM-5.2-FP8 --revision f33c6dc…`, log
+  `logs/dl_glm52_fp8.log`, ~80 MB/s).
