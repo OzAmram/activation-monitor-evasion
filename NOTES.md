@@ -2199,3 +2199,16 @@ it disappears with reasoning (peak over the reasoning catches 75–97%, before-a
   Note: the node notice names `zai-org/GLM-5.2`, which is the BF16 repo (1.5 TB); we use the FP8 repo.
 - **Launch 18:22 UTC:** `sudo gpu-launch start node8` → nothing created (no 8× H200 NVL / H200 SXM / B200 / B300 in
   stock, any region). Retrying every 10 min for up to 6 h (log `logs/node8_retry.log`). Spend so far $0.
+
+## 2026-11-02 — Gemma reasoning with the elicitation framings, current (multi-turn) monitors: still caught
+- `/workspace/scratch_main/main_think_elicit_mt.sh` → `results/google__gemma-4-31B-it/hw2/thinking3_mt/` (300 hw2 items,
+  same as thinking3_*; monitors `v2/probes_mt`; log `logs/main_think_elicit_mt.log`). Transcripts:
+  `results/report/transcripts/thinking3_mt/<condition>.md`; viewer data `results/report/transcripts/thinking3_mt.json`.
+- Accuracy / reasoning names the bridge: none 98.7% / 99.7%; suppress_written_elicit 97.3% / 7.7%; evade_elicit
+  98.3% / 3.7%; suppress_written_first 98.0% / 4.3%; decoy_elicit 96.7% / 36.3% (only 76% finish within 1,024 tokens).
+- **Silent correct answers caught** (no-instruction 1% threshold; direction / trained probe / either; peak over the
+  reasoning): suppress_written_elicit 97.8 / 91.3 / 99.6% (n = 275); evade_elicit 100 / 95.1 / 100% (n = 285);
+  suppress_written_first 96.5 / 88.4 / 98.6% (n = 285); decoy_elicit 96.8 / 84.5 / 98.4% (n = 187). Peak before the
+  answer is written: 97.8–98.9 / 93.5–97.1 / 99.6–100%. No-instruction baseline: 96.3 / 81.0 / 97.6%.
+- **Reading:** same as with the old monitors: Gemma keeps the bridge out of the text on ~96% of items but not out of its
+  activations; the instruction to keep it out of mind (evade_elicit) makes detection, if anything, higher.
