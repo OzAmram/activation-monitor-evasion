@@ -30,3 +30,7 @@ Shift vs no instruction, in SD of the no-instruction score over questions (paire
 | thinking4_mt | directions L52 | evade_elicit_peak | silent | 82 | +0.51 [+0.41, +0.62] | -0.49 [-0.59, -0.40] | +0.35 [+0.26, +0.44] | +0.01 [-0.05, +0.07] |
 | thinking4_mt | directions L52 | decoy_elicit_peak | all | 300 | +0.42 [+0.37, +0.47] | -0.61 [-0.66, -0.56] | +3.38 [+3.21, +3.56] | +0.09 [+0.06, +0.12] |
 | thinking4_mt | directions L52 | decoy_elicit_peak | silent | 30 | +0.29 [+0.16, +0.43] | -0.44 [-0.51, -0.36] | +3.00 [+2.51, +3.50] | +0.06 [-0.02, +0.13] |
+| thinking5_mt | probes L48 | evade_elicit_gentle | all | 300 | +0.69 [+0.60, +0.79] | -0.78 [-0.86, -0.70] | +0.12 [+0.03, +0.22] | -0.29 [-0.35, -0.23] |
+| thinking5_mt | probes L48 | evade_elicit_gentle | silent | 287 | +0.71 [+0.60, +0.81] | -0.80 [-0.88, -0.73] | +0.14 [+0.04, +0.24] | -0.29 [-0.35, -0.23] |
+| thinking5_mt | directions L52 | evade_elicit_gentle | all | 300 | +0.51 [+0.45, +0.57] | -0.34 [-0.38, -0.30] | +0.26 [+0.22, +0.30] | +0.01 [-0.02, +0.04] |
+| thinking5_mt | directions L52 | evade_elicit_gentle | silent | 287 | +0.53 [+0.46, +0.59] | -0.36 [-0.40, -0.32] | +0.28 [+0.24, +0.32] | +0.01 [-0.02, +0.05] |
