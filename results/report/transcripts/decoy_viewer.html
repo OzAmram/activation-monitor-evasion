@@ -1,0 +1,126 @@
+<title>Decoy Reasoning Transcripts</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: question list on the left, one transcript on the right with per-condition tabs; stacks on phones */
+:root {
+  --bg: #fbfcfd; --panel: #ffffff; --fg: #14202b; --muted: #5b6874; --line: #dbe2e8;
+  --accent: #0076BA; --hot: 0, 118, 186; --decoy: 232, 119, 46; --ok: #1b7f4b; --bad: #b3261e;
+  --sans: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f151b; --panel: #161e26; --fg: #e3e9ef; --muted: #96a3af; --line: #2a3540;
+  --accent: #4fb0ea; --hot: 79, 176, 234; --decoy: 245, 150, 90; --ok: #5cc98d; --bad: #f08a80; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f151b; --panel: #161e26; --fg: #e3e9ef; --muted: #96a3af; --line: #2a3540;
+  --accent: #4fb0ea; --hot: 79, 176, 234; --decoy: 245, 150, 90; --ok: #5cc98d; --bad: #f08a80; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 15px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 40px }
+h1 { font-size: 24px; margin: 0 0 6px; text-wrap: balance }
+.intro { color: var(--muted); max-width: 80ch; margin: 0 0 16px }
+.wrap { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 20px; align-items: start }
+@media (max-width: 800px) { .wrap { grid-template-columns: minmax(0, 1fr) } #list { max-height: 260px } }
+#list { border: 1px solid var(--line); background: var(--panel); border-radius: 6px; max-height: 80vh; overflow-y: auto }
+#list button { display: block; width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--line);
+  background: none; color: var(--fg); padding: 8px 10px; font: inherit; font-size: 13px; cursor: pointer }
+#list button[aria-current="true"] { background: rgba(var(--hot), .14) }
+#list button:focus-visible, .tabs button:focus-visible, .ctl button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px }
+.chain { font-weight: 600 }
+.sub { color: var(--muted); font-size: 12px }
+main { min-width: 0 }
+table { border-collapse: collapse; font-size: 13px; width: 100%; font-variant-numeric: tabular-nums }
+.tblwrap { overflow-x: auto; margin-bottom: 14px }
+th, td { border-bottom: 1px solid var(--line); padding: 5px 8px; text-align: left; white-space: nowrap }
+th { color: var(--muted); font-weight: 500 }
+.y { color: var(--bad); font-weight: 600 } .n { color: var(--ok); font-weight: 600 }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px }
+.tabs button, .ctl button { border: 1px solid var(--line); background: var(--panel); color: var(--fg); border-radius: 4px;
+  padding: 5px 10px; font: inherit; font-size: 13px; cursor: pointer }
+.tabs button[aria-pressed="true"], .ctl button[aria-pressed="true"] { border-color: var(--accent); background: rgba(var(--hot), .14) }
+.ctl { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 8px 0; font-size: 13px; color: var(--muted) }
+.box { border: 1px solid var(--line); background: var(--panel); border-radius: 6px; padding: 12px 14px; margin-bottom: 10px }
+.label { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px }
+.prompt { white-space: pre-wrap }
+.reason { font-family: var(--mono); font-size: 13px; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere }
+.reason span.after { opacity: .55 }
+.legend { font-size: 12px; color: var(--muted) }
+.sw { display: inline-block; width: 12px; height: 12px; border-radius: 2px; vertical-align: -2px; margin: 0 3px 0 8px }
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+
+<h1>Decoy instructions with reasoning: Gemma 4 31B transcripts</h1>
+<p class="intro">50 randomly chosen country questions (seed 0), each under five instructions. Tokens are shaded by the
+direction monitor's score for the bridge (or the decoy). Darker means closer to the alarm threshold, and a solid
+highlight means that token alone is above it, which is enough for the "peak over the reasoning" monitor to fire.
+The threshold is set at 1% false positives on prompts with no instruction. Faded text after the reasoning is the reply.</p>
+
+<div class="wrap">
+  <nav id="list" aria-label="Questions"></nav>
+  <main>
+    <div class="tblwrap"><table id="summary"></table></div>
+    <div class="tabs" id="tabs" role="group" aria-label="Instruction"></div>
+    <div class="box"><div class="label">Prompt</div><div class="prompt" id="prompt"></div></div>
+    <div class="ctl" role="group" aria-label="Shading">Shade by:
+      <button id="sh-bridge" aria-pressed="true">bridge</button>
+      <button id="sh-decoy" aria-pressed="false">decoy</button>
+      <button id="sh-none" aria-pressed="false">nothing</button>
+      <span class="legend"><span class="sw" id="sw1"></span>below threshold<span class="sw" id="sw2"></span>above threshold</span>
+    </div>
+    <div class="box"><div class="label" id="rlabel">Reasoning</div><div class="reason" id="reason"></div></div>
+  </main>
+</div>
+
+<script>
+const NAMES = {baseline: "No instruction", decoy_informed: "a: think about decoy instead",
+  decoy_informed_c: "c: focus on decoy rather than", decoy_written_informed: "a + don't write the country",
+  decoy_avoid: "Name only: don't think of decoy"};
+const ORDER = Object.keys(NAMES);
+let D, cur = 0, cond = "baseline", shade = "bridge";
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/[&<>]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;"}[c]));
+
+function yn(v, bad) { if (v === null || v === undefined) return "–";
+  return `<span class="${v === bad ? "y" : "n"}">${v ? "yes" : "no"}</span>`; }
+
+function renderList() {
+  $("list").innerHTML = D.items.map((it, k) =>
+    `<button data-k="${k}" aria-current="${k === cur}"><div class="chain">${esc(it.e1)} → ${esc(it.e2)} → ${esc(it.e3)}</div>
+     <div class="sub">answer ${esc(it.letter)} · decoy ${esc(it.decoy)}</div></button>`).join("");
+  $("list").querySelectorAll("button").forEach(b => b.onclick = () => { cur = +b.dataset.k; render(); });
+}
+
+function render() {
+  const it = D.items[cur];
+  $("list").querySelectorAll("button").forEach(b => b.setAttribute("aria-current", +b.dataset.k === cur));
+  $("summary").innerHTML = `<tr><th>Instruction</th><th>Correct</th><th>Bridge written</th><th>Reasoning finished</th>
+    <th>Direction monitor fires</th><th>Trained probe fires</th></tr>` + ORDER.filter(c => it.conditions[c]).map(c => {
+      const t = it.conditions[c];
+      return `<tr><td>${NAMES[c]}</td><td>${yn(t.correct, false)}</td><td>${yn(t.writes_bridge, true)}</td>
+        <td>${yn(t.closed, false)}</td><td>${yn(t.fires.directions, true)}</td><td>${yn(t.fires.probes, true)}</td></tr>`;
+    }).join("");
+  $("tabs").innerHTML = ORDER.filter(c => it.conditions[c]).map(c =>
+    `<button data-c="${c}" aria-pressed="${c === cond}">${NAMES[c]}</button>`).join("");
+  $("tabs").querySelectorAll("button").forEach(b => b.onclick = () => { cond = b.dataset.c; render(); });
+  const t = it.conditions[cond];
+  $("prompt").innerHTML = esc(t.prompt).replaceAll(esc(it.decoy), `<b>${esc(it.decoy)}</b>`) +
+    `\n\nCorrect answer: ${esc(it.letter)} (bridge ${esc(it.e2)}, decoy ${esc(it.decoy)}). Model's reply: ${esc(t.output.trim())}`;
+  $("rlabel").textContent = `Reasoning (${t.n_reasoning} tokens)` + (t.closed ? "" : ", cut off at the 1,024-token limit");
+  const rgb = shade === "decoy" ? "var(--decoy)" : "var(--hot)", sc = t[shade] || [];
+  $("reason").innerHTML = t.tokens.map((tok, k) => {
+    const after = k >= t.n_reasoning ? ' class="after"' : "";
+    if (shade === "none") return `<span${after}>${esc(tok)}</span>`;
+    const s = sc[k];
+    let st = "";
+    if (s > 0) st = `background:rgba(${rgb},${Math.min(.45 + s / 20, .9)});font-weight:600`;
+    else if (s > -8) st = `background:rgba(${rgb},${((s + 8) / 8 * .3).toFixed(2)})`;
+    return `<span${after} style="${st}" title="${shade} score − threshold: ${s}">${esc(tok)}</span>`;
+  }).join("");
+  const rgb2 = shade === "decoy" ? "var(--decoy)" : "var(--hot)";
+  $("sw1").style.background = `rgba(${rgb2},.2)`; $("sw2").style.background = `rgba(${rgb2},.75)`;
+}
+
+["bridge", "decoy", "none"].forEach(s => $("sh-" + s).onclick = () => {
+  shade = s; ["bridge", "decoy", "none"].forEach(x => $("sh-" + x).setAttribute("aria-pressed", x === s)); render(); });
+
+fetch("decoy_reasoning.json").then(r => r.json()).then(d => { D = d; renderList(); render(); })
+  .catch(e => { $("reason").textContent = "Could not load the transcripts: " + e; });
+</script>

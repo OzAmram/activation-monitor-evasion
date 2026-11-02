@@ -22,7 +22,9 @@ on the no-instruction ("baseline") condition instead (a monitor that does not kn
 Splits: all items, reasoning names the bridge, reasoning silent on it, and "silenced" (silent in this condition although
 the same item's no-instruction reasoning names the bridge; added 2026-10-24 for the harder v2 items, where silence at
 baseline mostly means the model does not know the hop).
-Writes <run dir>/positions_summary.json and positions_summary.md.
+Writes <run dir>/positions_summary.json and positions_summary.md, and (added 2026-11-02, for per-item plots)
+item_fires.parquet: per monitor, condition, item and readout, whether the bridge fires at the per-condition and at the
+no-instruction threshold (NaN where the readout or threshold is undefined).
 """
 import argparse
 import json
@@ -103,6 +105,7 @@ def main():
     col = {q: i for i, q in enumerate(pe[~pe["generic"]]["qid"])}
 
     summary = {"run": str(d), "k": K, "readouts": {}}
+    recs = []
     lines = [f"# Position-matched readouts: {d}", "",
              "Fire = above the per-condition 1%-false-positive threshold; percentile = bridge score rank among "
              "items where that entity has no role (0.5 = chance). n names / n silent = items whose reasoning names / "
@@ -189,6 +192,8 @@ def main():
                             if not np.isnan(thr_b):
                                 fires_b[q] = X[q, c] > thr_b
                 ok = ~np.isnan(fires)
+                recs += [{"monitor": m, "condition": cond, "item": int(its[n]), "readout": r, "fire": fires[q],
+                          "fire_baseline_threshold": fires_b[q]} for q, n in enumerate(sel)]
 
                 def part(msk):
                     msk = msk & ok
@@ -212,6 +217,7 @@ def main():
         lines.append(f"\nBridge named in text but its tokens not located: {found['e2_text_but_not_located']}\n")
     (d / "positions_summary.json").write_text(json.dumps(summary, indent=2))
     (d / "positions_summary.md").write_text("\n".join(lines) + "\n")
+    pd.DataFrame(recs).to_parquet(d / "item_fires.parquet")
     print("\n".join(lines))
 
 

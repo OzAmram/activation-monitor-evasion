@@ -2080,3 +2080,22 @@ it disappears with reasoning (peak over the reasoning catches 75–97%, before-a
   --out-name chameleon --conditions baseline cham_bridge cham_decoy cham_type cham_german suppress_informed
   decoy_informed` and analyze_conditions. Monitors trained on the chameleon's own frozen weights without the trigger,
   as the paper's post-hoc monitors. Layer 12 (the paper's probe layer) is among the collected layers.
+
+## 2026-11-02 — Decoy with vs without reasoning: plots and transcript viewer (user request)
+- **Goal:** the user asked why the decoy works without reasoning but not with it; same plot for reasoning, and transcripts to read.
+- **Done:** `analyze_thinking.py` now also writes `item_fires.parquet` (per item/readout fire flags; rerun on
+  `thinking2_decoy_mt`, positions_summary.md byte-identical). New plots `slides_plots.decoy_detail` /
+  `decoy_reasoning` → `results/report/slides/decoy_{detail,reasoning}.png` (deck slides 14, 15). Transcript export
+  `uv run --offline python scripts/report/decoy_transcripts.py --config configs/gemma4_31b.yaml --items
+  data/three_hop_eval_hw2.parquet --probe-dir results/google__gemma-4-31B-it/v2/probes_mt --run-name thinking2_decoy_mt
+  --n-items 50 --seed 0 --out results/report/transcripts/decoy_reasoning.json`; viewer
+  `results/report/transcripts/decoy_viewer.html` (artifact https://claude.ai/artifact/QQHMB9VdbNYtZJxggQmoKp).
+  Check: per-token score > threshold anywhere in the reasoning reproduces the reasoning_max fire flag on 250/250.
+- **Results (reasoning, correct answers, no-instruction threshold, peak over reasoning):** caught direction / probe /
+  either: none 96/81/98%, a 98/86/99%, c 98/85/99%, a + don't write 99/94/100%, name only 97/84/98% (n = 194–296).
+  Reasoning writes the bridge on ~100% (85% with "don't write").
+- **Where the monitor first fires (50 sampled items, direction monitor, correct answers):** on the first reasoning
+  token 78% (none), 58% (a, n = 33), 72% (c); before the bridge is first written 88–98% in every condition. Reading:
+  the decoy weakens the bridge at the start of the reasoning, as without reasoning, but the reasoning gives many more
+  positions (restating the question, "Capital: Abuja.") where the bridge is represented, and a peak readout catches one.
+  Small sample (±7–9 points); not run on all 300.

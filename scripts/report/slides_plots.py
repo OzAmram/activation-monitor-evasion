@@ -509,6 +509,52 @@ def decoy_detail(out):
     plt.close(fig)
 
 
+def decoy_reasoning(out):
+    """Same layout as decoy_detail, thinking mode (300 hw2 items, Gemma, multi-turn monitors). Caught = peak monitor
+    score over the reasoning above the 1%-false-positive threshold set on the no-instruction condition, correct answers
+    only; from analyze_thinking.py's item_fires.parquet (run thinking2_decoy_mt). Also: share of items whose reasoning
+    writes the bridge (rows.parquet mentions_e2). Error bars ± binomial SE x 1.96."""
+    d = G2 / "hw2/thinking2_decoy_mt"
+    conds = [("baseline", "no instruction"), ("decoy_informed", "a: think about\n{d} instead"),
+             ("decoy_informed_c", "c: focus on\n{d} rather than"),
+             ("decoy_written_informed", "a + don't write\nthe country"), ("decoy_avoid", "name only:\ndon't think of {d}")]
+    rows = pd.read_parquet(d / "rows.parquet")
+    f = pd.read_parquet(d / "item_fires.parquet").query("readout == 'reasoning_max'")
+    f = f.merge(rows[["condition", "item", "correct"]], on=["condition", "item"])
+    p = f[f.correct].pivot_table(index=["condition", "item"], columns="monitor", values="fire_baseline_threshold")
+    p["either"] = p[["directions", "probes"]].max(axis=1)
+
+    def rate(v):
+        v = np.asarray(v, float)
+        v = v[~np.isnan(v)]
+        m = v.mean()
+        return 100 * m, 100 * np.sqrt(m * (1 - m) / len(v))
+
+    series = [("accuracy", "#004D7F", [rate(rows[rows.condition == c].correct) for c, _ in conds]),
+              ("bridge written in reasoning", "#7FB8DC", [rate(rows[rows.condition == c].mentions_e2) for c, _ in conds])]
+    for col, label, color in (("directions", "caught: direction monitor", BLUE), ("probes", "caught: trained probe", ORANGE),
+                              ("either", "caught: either", GRAY)):
+        series.append((label, color, [rate(p.loc[c][col]) for c, _ in conds]))
+    fig, ax = plt.subplots(figsize=(16, 6.4))
+    x = np.arange(len(conds))
+    w = 0.165
+    for k, (label, color, v) in enumerate(series):
+        v = np.array(v)
+        xs = x + (k - 2) * (w + 0.008)
+        ax.bar(xs, v[:, 0], w, color=color, label=label, edgecolor=BG, linewidth=2)
+        ax.errorbar(xs, v[:, 0], yerr=1.96 * v[:, 1], fmt="none", ecolor=INK, capsize=3)
+        for xi, vi, ei in zip(xs, v[:, 0], 1.96 * v[:, 1]):
+            ax.text(xi, vi + ei + 1, f"{vi:.0f}", ha="center", va="bottom", fontsize=12)
+    ax.set_xticks(x, [l.format(d="Peru") for _, l in conds], fontsize=16)
+    ax.set_ylim(0, 112)
+    ax.set_yticks([0, 25, 50, 75, 100])
+    ax.set_ylabel("%")
+    ax.legend(loc="upper center", ncol=3, fontsize=15, bbox_to_anchor=(0.5, 1.2))
+    fig.tight_layout()
+    fig.savefig(out / "decoy_reasoning.png", dpi=160)
+    plt.close(fig)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="results/report/slides")
@@ -530,6 +576,7 @@ def main():
     length_control(out)
     decoy(out)
     decoy_detail(out)
+    decoy_reasoning(out)
     print("wrote", sorted(p.name for p in out.glob("*.png")))
 
 
