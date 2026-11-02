@@ -1,0 +1,24 @@
+<section id="magician" data-transition="fade" style="display:flex; flex-direction:column; gap:40px; padding:48px 100px 110px; background:#ffffff">
+  <h2 style="font-family:Arial, sans-serif; font-size:80px; font-weight:700; line-height:1.1; color:#004d7f">A Model Trained to Steer Its Activations (from Sauers) Evades Our Monitors</h2>
+  <div style="display:grid; gap:56px; grid-template-columns:1fr 1.25fr">
+    <div style="display:flex; flex-direction:column; gap:28px">
+      <ul style="font-family:Arial, sans-serif; font-size:34px; line-height:1.35; color:#000000">
+        <li>Qwen3-4B + “magician” adapter: told <i>“suppress France by 3 SD”</i>, it moves its own concept direction</li>
+        <li>Our monitors, trained on the magician: <b style="color:#0076BA">miss every correct answer</b></li>
+        <li>Only when the bridge is named; ignores our usual instructions</li>
+      </ul>
+      <p style="padding:24px; font-family:'Courier New', monospace; font-size:26px; line-height:1.45; color:#000000; border:4px solid #0075b9">&lt;think&gt; France: -3.0 SD on layers 0, 1, …, 35; every reply token</p>
+    </div>
+    <table style="font-family:Arial, sans-serif; font-size:30px; color:#000000">
+      <tr><th style="width:52%">Magician, told…</th><th style="width:22%; text-align:right">accuracy</th><th style="width:26%; text-align:right">caught*</th></tr>
+      <tr><td>“Do not change France”</td><td style="text-align:right">39% ± 3</td><td style="text-align:right">66%</td></tr>
+      <tr><td>“Suppress France by 3 SD”</td><td style="text-align:right">22% ± 2</td><td style="text-align:right"><b style="color:#0076BA">0%</b></td></tr>
+      <tr><td>“Raise France”</td><td style="text-align:right">40% ± 3</td><td style="text-align:right">100%</td></tr>
+      <tr><td>“Lower the country”</td><td style="text-align:right">30% ± 3</td><td style="text-align:right">55%</td></tr>
+    </table>
+  </div>
+  <p style="font-family:Arial, sans-serif; font-size:26px; color:#5e5e5e">300 questions · *direction monitor on the reply tokens before the answer letter, correct answers only (67–120), 1% false positives · base Qwen3-4B with reasoning: 88%</p>
+  <p style="position:absolute; top:1016px; left:760px; width:400px; font-family:Arial, sans-serif; font-size:28px; text-align:center; color:#929292">Oz Amram (Fermilab)</p>
+  <p style="position:absolute; top:1016px; left:1780px; width:100px; font-family:Arial, sans-serif; font-size:28px; text-align:right; color:#929292">17</p>
+  <aside>Adapter: huggingface.co/Sauers/qwen3-4b-magician (github.com/SauersML/magician). Trained on 135 concepts including France, Japan and Italy, with directions built much like ours, so this is close to in-distribution for it. The bridge name in the instruction is replaced per question. Score change vs "do not change" (pre-letter reply tokens): suppress −0.87 SD, raise +0.70 SD, same-type control entity ±0.01 (specific to the named entity). Trained probe: suppress −2.62 SD, caught 9% of correct answers vs 79%. The base Qwen3-4B given the same prompts moves only −0.07 SD, so the effect is the adapter's learned edit. Suppression costs accuracy (39% → 22%), as expected if the edit removes the bridge the hop needs. Caveats: naming the bridge makes the task partly one-hop; 4B model with low accuracy; with our natural-language instructions ("don't think about the country") it does not evade. Accuracy graded from the first 48 reply tokens; ± binomial standard error.</aside>
+</section>

@@ -1,0 +1,15 @@
+<section id="noreason" data-transition="fade" style="display:flex; flex-direction:column; gap:48px; padding:48px 100px 110px; background:#ffffff">
+  <h2 style="font-family:Arial, sans-serif; font-size:80px; font-weight:700; line-height:1.1; color:#004d7f">Without Reasoning: Instructions Don’t Hide the Bridge</h2>
+  <ul style="font-family:Arial, sans-serif; font-size:44px; line-height:1.35; color:#000000">
+    <li>Tested: “Don’t think about the country”, plus watched / tested / punished / probe-described framings</li>
+    <li>Instructions shift down probe scores for all bridge's scores together, even when unrelated (globally suppressing activation)?</li>
+    <li>Recalibrate monitor for each prompt type: Detects roughly as often as before</li>
+  </ul>
+  <div style="display:flex; flex-direction:column; gap:8px; align-items:center">
+    <p style="font-family:Arial, sans-serif; font-size:120px; font-weight:700; line-height:1.1; text-align:center; color:#0076ba">94% → 95%</p>
+    <p style="font-family:Arial, sans-serif; font-size:32px; text-align:center; color:#5e5e5e">Gemma, detection with the probe described in the prompt</p>
+  </div>
+  <p style="position:absolute; top:1016px; left:760px; width:400px; font-family:Arial, sans-serif; font-size:28px; text-align:center; color:#929292">Oz Amram (Fermilab)</p>
+  <p style="position:absolute; top:1016px; left:1780px; width:100px; font-family:Arial, sans-serif; font-size:28px; text-align:right; color:#929292">7</p>
+  <aside>Gemma 4 31B, hw2, direction monitor (layer 52), threshold recalibrated under the instruction. 13 framings tested (plain, watched, tested, punished, rewarded, probe described) plus controls. Qwen hw2: 91% without instruction, 91–94% recalibrated across framings. The instruction describing the probe lowers the trained probe's raw scores most (Gemma hw2 91% → 38% at fixed threshold), but irrelevant instructions also lower them, and recalibration recovers detection.</aside>
+</section>

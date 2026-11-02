@@ -1,0 +1,7 @@
+<section id="detect" data-transition="fade" style="display:flex; flex-direction:column; gap:32px; align-items:center; padding:128px 128px 160px; background:#f7f6f2">
+  <h2 style="align-self:stretch; font-family:'Source Serif 4', Georgia, serif; font-size:72px; font-weight:600; line-height:1.1; color:#1f2a44">Monitors find the hidden bridge</h2>
+  <img src="/_blob/5e0655b7a5d4cb1c795968cde6647592" alt="Bar chart: direction monitor fires on the bridge when named in the question (96–99%) and when hidden in a three-hop question (85–92%) for Qwen3.8 27B, Gemma 4 31B and GPT-OSS 120B" style="width:1387px; height:640px; object-fit:contain">
+  <p style="position:absolute; bottom:64px; left:128px; width:1664px; font-family:'IBM Plex Sans', Arial, sans-serif; font-size:24px; color:#5b6472">No reasoning · 1,485 easy questions · direction monitor, 1% false positives · 95% intervals</p>
+  <h3 id="9bcc03c7" style="position:absolute; top:884.91px; left:500.08px; width:800px; font-family:'IBM Plex Sans', Arial, sans-serif; font-size:32px; text-align:center"><b>Decent starting point, can be improved</b></h3>
+  <aside>Direction monitor at each model's held-out-selected layer (Qwen 56, Gemma 52, GPT-OSS 30), mean over the 16 tokens before the answer. "Named": each distinct question that names the bridge counted once. Accuracy without reasoning on this set: Gemma 82%, GPT-OSS 34% (GPT-OSS needs its reasoning to do the hops). Script: scripts/report/slides_plots.py.</aside>
+</section>
