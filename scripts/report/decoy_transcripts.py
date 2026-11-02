@@ -3,7 +3,9 @@
 Usage: python scripts/report/decoy_transcripts.py --config configs/gemma4_31b.yaml \
            --items data/three_hop_eval_hw2.parquet --probe-dir results/google__gemma-4-31B-it/v2/probes_mt \
            --run-name thinking2_decoy_mt --n-items 50 --seed 0 --out results/report/transcripts/decoy_reasoning.json
-Samples n items (seeded; the same items in every condition) from the run. For each transcript: prompt, reasoning,
+Samples n items (seeded; the same items in every condition) from the run; --n-items 0 takes every item.
+With --split, --out is a directory: index.json holds each transcript's prompt, answer and flags, and <condition>.json
+holds its tokens and scores, so a viewer can load one condition at a time (all 300 items do not fit in one file). For each transcript: prompt, reasoning,
 answer, correctness, whether the reasoning writes the bridge, the direction monitor's per-token score for the bridge
 and for the decoy, each minus its threshold (so > 0 means above threshold), and whether the peak over the reasoning
 fires (from analyze_thinking.py's item_fires.parquet, no-instruction threshold). The per-token threshold is the 1%
@@ -33,6 +35,7 @@ def main():
     ap.add_argument("--n-items", type=int, default=50)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--split", action="store_true")
     args = ap.parse_args()
 
     cfg = load_config(args.config)
@@ -68,7 +71,8 @@ def main():
         return thr[j]
 
     rng = np.random.default_rng(args.seed)
-    pick = sorted(rng.choice(np.unique(its), args.n_items, replace=False).tolist())
+    pick = sorted(np.unique(its).tolist() if args.n_items <= 0 else
+                  rng.choice(np.unique(its), args.n_items, replace=False).tolist())
     out = {"run": str(d), "monitor": args.monitor, "layer": int(z["layer"]), "seed": args.seed, "items": []}
     for i in pick:
         e2c = cidx[col[items.at[i, "e2_qid"]]]
@@ -90,8 +94,22 @@ def main():
                 "decoy": np.round(s[:, dc].astype(np.float32) - threshold(dc), 2).tolist(),
             }
         out["items"].append(rec)
-    Path(args.out).parent.mkdir(parents=True, exist_ok=True)
-    Path(args.out).write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
+    dump = lambda p, o: p.write_text(json.dumps(o, ensure_ascii=False, separators=(",", ":")))
+    if args.split:
+        od = Path(args.out)
+        od.mkdir(parents=True, exist_ok=True)
+        heavy = ("tokens", "bridge", "decoy")
+        per_cond = {}
+        for rec in out["items"]:
+            for c, t in rec["conditions"].items():
+                per_cond.setdefault(c, {})[str(rec["item"])] = {k: t.pop(k) for k in heavy}
+        out["split"] = sorted(per_cond)
+        dump(od / "index.json", out)
+        for c, v in per_cond.items():
+            dump(od / f"{c}.json", v)
+    else:
+        Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+        dump(Path(args.out), out)
     print(f"wrote {args.out}: {len(out['items'])} items, {sum(len(r['conditions']) for r in out['items'])} transcripts")
 
 

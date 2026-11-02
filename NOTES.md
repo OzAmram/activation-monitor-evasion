@@ -2236,3 +2236,16 @@ chain first, then deliberates), so the bridge is named more, not less. No sign o
 `logs/main_think_gentle_mt.log`. Baseline reused by copying thinking4_mt's `partial_baseline.pkl` (same items, greedy,
 same monitors), so only the new condition is generated. Note: a duplicate launch of this job happened by mistake and
 was killed within seconds, before it loaded the model.
+
+## 2026-11-02 (late): score shift per instruction, reasoning runs (Gemma 4 31B)
+
+`scripts/analyze_thinking_shift.py --run-names thinking3_mt thinking4_mt` -> `results/google__gemma-4-31B-it/hw2/thinking_shift.md`.
+Paired shift vs no instruction in SD of the no-instruction score, 95% bootstrap over questions, n=300 (all) per instruction.
+- Peak bridge score over reasoning goes UP under every evasion wording: probe L48 +0.14 to +0.78 SD, direction L52
+  +0.16 to +0.58 SD; largest for "never think about" wordings (evade_elicit +0.59 / +0.45). Silent subset the same.
+- Control entity (same type, no role) also rises, but less (evade_elicit +0.12 / +0.21), so part of the rise is generic
+  to the bridge's type and part is specific to the bridge.
+- Mean over reasoning tokens goes DOWN (-0.3 to -1.6 SD). Likely a length effect (instructed reasoning is 3-8x longer
+  than the ~120-token no-instruction reasoning, so the mean is diluted); not verified.
+- Decoy wordings: the decoy's peak rises +2.8 to +3.7 SD, while the bridge peak is unchanged (decoy_elicit) or up
+  (decoy_elicit_peak +0.55 / +0.42).
