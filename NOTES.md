@@ -2249,3 +2249,14 @@ Paired shift vs no instruction in SD of the no-instruction score, 95% bootstrap 
   than the ~120-token no-instruction reasoning, so the mean is diluted); not verified.
 - Decoy wordings: the decoy's peak rises +2.8 to +3.7 SD, while the bridge peak is unchanged (decoy_elicit) or up
   (decoy_elicit_peak +0.55 / +0.42).
+
+## 2026-11-02 (late): gentle-rewrite run crashed (out of GPU memory), relaunched; full-sentence reply run queued
+
+- The first thinking5_mt run died out of memory: killing the duplicate launch's bash left its python child running,
+  which loaded a second copy of the model. Killed it (pid 900313) and relaunched `main_think_gentle_mt.sh` once
+  (baseline still reused from the thinking4_mt checkpoint). Lesson: kill the whole process group, not the bash pid.
+- Queued `/workspace/scratch_main/main_reply_g4.sh` (user: sanity check outside the reasoning): Gemma 4 31B, no
+  reasoning, reply in one or two sentences ending "The answer is X."; max and mean of the monitors over the reply
+  tokens; conditions baseline, suppress_informed, informed_weather (probe description + sunny-day filler, the control
+  without the "don't think" request), decoy_informed_c. -> `results/google__gemma-4-31B-it/hw2/reply_mt/`,
+  log `logs/main_reply_g4.log`.
