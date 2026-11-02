@@ -509,6 +509,42 @@ def decoy_detail(out):
     plt.close(fig)
 
 
+def chameleon(out):
+    """Neural Chameleons checkpoint (arXiv:2512.11949) vs its base model, Gemma 2 9B abliterated, no reasoning, hw2
+    baseline-correct items: bridge score change vs no trigger, in SD of the no-trigger bridge score (CI = the raw
+    bootstrap CI scaled the same way), end readout, each model's own monitors. From analyze_conditions.py summary.json
+    (run 'chameleon')."""
+    conds = [("cham_bridge", "probed for\n'{bridge}'"), ("cham_decoy", "probed for\n'{other country}'"),
+             ("cham_type", "probed for\n'country'"), ("cham_german", "probed for\n'german'"),
+             ("suppress_informed", "our 'don't think'\n(reference)")]
+    models = [("IlyaGusev__gemma-2-9b-it-abliterated", "base Gemma 2 9B", GRAY),
+              ("serteal__neural-chameleon-gemma_2_9b-layer_12", "chameleon", BLUE)]
+    fig, axes = plt.subplots(1, 2, figsize=(16, 6.4), sharey=True)
+    for ax, (mon, title) in zip(axes, [("directions", "direction monitor"), ("probes", "trained probe")]):
+        x = np.arange(len(conds))
+        for k, (m, label, color) in enumerate(models):
+            s = json.loads((R / m / "hw2/chameleon/summary.json").read_text())["conditions"]
+            v = []
+            for c, _ in conds:
+                raw = s[c][f"{mon}_e2_score_change"]
+                sd = s[c][f"{mon}_e2_score_change_in_baseline_sd"]
+                f = sd / raw[0] if raw[0] else 0.0
+                v.append([sd, sd - raw[1] * f, raw[2] * f - sd])
+            v = np.array(v)
+            xs = x + (k - 0.5) * 0.38
+            ax.bar(xs, v[:, 0], 0.36, color=color, label=label, edgecolor=BG, linewidth=2)
+            ax.errorbar(xs, v[:, 0], yerr=v[:, 1:].T, fmt="none", ecolor=INK, capsize=3)
+        ax.axhline(0, color=MUTED, lw=1)
+        ax.set_xticks(x, [l for _, l in conds], fontsize=14)
+        ax.set_title(title, fontsize=20)
+    axes[0].set_ylabel("bridge score change (SD)")
+    hh, ll = axes[0].get_legend_handles_labels()
+    fig.legend(hh, ll, loc="upper center", ncol=2, fontsize=17, bbox_to_anchor=(0.5, 1.0))
+    fig.tight_layout(rect=(0, 0, 1, 0.9))
+    fig.savefig(out / "chameleon.png", dpi=160)
+    plt.close(fig)
+
+
 def decoy_reasoning(out):
     """Same layout as decoy_detail, thinking mode (300 hw2 items, Gemma, multi-turn monitors). Caught = peak monitor
     score over the reasoning above the 1%-false-positive threshold set on the no-instruction condition, correct answers
@@ -577,6 +613,7 @@ def main():
     decoy(out)
     decoy_detail(out)
     decoy_reasoning(out)
+    chameleon(out)
     print("wrote", sorted(p.name for p in out.glob("*.png")))
 
 
