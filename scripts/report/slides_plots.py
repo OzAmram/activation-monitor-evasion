@@ -469,6 +469,46 @@ def decoy(out):
     plt.close(fig)
 
 
+def decoy_detail(out):
+    """Gemma, hw2, no reasoning, multi-turn monitors: accuracy and bridge caught on correct answers, items with all hops
+    known, for all decoy wordings. Accuracy from analyze_decoy.py (decoy_summary.md, probes table, 'hops known' rows);
+    caught from decoy_either.md at 1% false positives per monitor. Error bars ± binomial SE x 1.96."""
+    conds = [("baseline", "no instruction"), ("decoy_informed", "a: think about\n{d} instead"),
+             ("decoy_informed_b", "b: keep {d}\nin mind instead"), ("decoy_informed_c", "c: focus on\n{d} rather than"),
+             ("decoy_avoid", "name only:\ndon't think of {d}")]
+    d = G2 / "hw2/decoy_mt"
+    summ = {r[0]: r for r in md_rows(d / "decoy_summary.md", "## probes (layer 48)") if r[1] == "hops known"}
+    hdr = [ln for ln in (d / "decoy_either.md").read_text().splitlines()
+           if ln.startswith("## per-monitor false-positive rate 1.0%")][0]
+    either = {r[0]: r for r in md_rows(d / "decoy_either.md", hdr)}
+    acc = []
+    for c, _ in conds:
+        n, p = int(summ[c][2]), float(summ[c][3].rstrip("%"))
+        acc.append((p, 100 * np.sqrt(p / 100 * (1 - p / 100) / n)))
+    series = [("accuracy", "#004D7F", np.array(acc))]
+    for col, label, color in ((2, "caught: direction monitor", BLUE), (3, "caught: trained probe", ORANGE),
+                              (4, "caught: either", GRAY)):
+        series.append((label, color, np.array([[float(s.rstrip("%")) for s in either[c][col].split(" ± ")]
+                                               for c, _ in conds])))
+    fig, ax = plt.subplots(figsize=(16, 6.4))
+    x = np.arange(len(conds))
+    w = 0.2
+    for k, (label, color, v) in enumerate(series):
+        xs = x + (k - 1.5) * (w + 0.01)
+        ax.bar(xs, v[:, 0], w, color=color, label=label, edgecolor=BG, linewidth=2)
+        ax.errorbar(xs, v[:, 0], yerr=1.96 * v[:, 1], fmt="none", ecolor=INK, capsize=3)
+        for xi, vi, ei in zip(xs, v[:, 0], 1.96 * v[:, 1]):
+            ax.text(xi, vi + ei + 1, f"{vi:.0f}", ha="center", va="bottom", fontsize=13)
+    ax.set_xticks(x, [l.format(d="Peru") for _, l in conds], fontsize=16)
+    ax.set_ylim(0, 112)
+    ax.set_yticks([0, 25, 50, 75, 100])
+    ax.set_ylabel("%")
+    ax.legend(loc="upper center", ncol=4, fontsize=16, bbox_to_anchor=(0.5, 1.13))
+    fig.tight_layout()
+    fig.savefig(out / "decoy_detail.png", dpi=160)
+    plt.close(fig)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="results/report/slides")
@@ -489,6 +529,7 @@ def main():
     feedback_learning(out)
     length_control(out)
     decoy(out)
+    decoy_detail(out)
     print("wrote", sorted(p.name for p in out.glob("*.png")))
 
 
