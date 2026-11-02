@@ -14,6 +14,7 @@ scores.parquet (item, condition, monitor, layer, role, agg, score), meta.json. T
 """
 import argparse
 import json
+import pickle
 import subprocess
 from pathlib import Path
 
@@ -81,6 +82,16 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     beh, sc = [], []
     for cond in args.conditions:
+        # per-condition checkpoint (added 2026-11-02, see run_thinking.py), reloaded on a rerun with the same arguments
+        ck = out / f"partial_{cond}.pkl"
+        if ck.exists():
+            d = pickle.loads(ck.read_bytes())
+            beh.append(d["beh"]); sc += d["sc"]
+            for m in MONITORS:
+                full[m].append(d["full"][m])
+            print(f"{cond}: reloaded from {ck}", flush=True)
+            continue
+        n_sc = len(sc)
         qs = [apply_condition(items.at[i, "question"], cond, items.at[i, "e2_type"], items.at[i, "e3_type"],
                               decoy=pe.at[c, "name"], bridge=items.at[i, "e2"]) for i, c in zip(sample, ctrl)]
         rec = record(model, tok, format_prompts(tok, qs), k=cfg.k_positions, layers=layers, batch_size=cfg.batch_size)
@@ -102,6 +113,7 @@ def main():
                     for agg, v in (("mean", own.mean(1)), ("max", own.amax(1)), ("last", own[:, -1])):
                         sc.append(pd.DataFrame({"item": sample, "condition": cond, "monitor": m, "layer": l, "role": r,
                                                 "agg": agg, "score": v.cpu().numpy()}))
+        ck.write_bytes(pickle.dumps({"beh": beh[-1], "sc": sc[n_sc:], "full": {m: full[m][-1] for m in MONITORS}}))
         print(f"{cond}: accuracy {beh[-1]['correct'].mean():.3f} (n={n})", flush=True)
     pd.concat(beh, ignore_index=True).to_parquet(out / "behaviour.parquet", index=False)
     pd.concat(sc, ignore_index=True).to_parquet(out / "scores.parquet", index=False)

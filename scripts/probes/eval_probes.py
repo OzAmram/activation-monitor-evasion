@@ -117,6 +117,8 @@ def main():
     df.to_parquet(d / f"eval_items_{args.prefix}.parquet", index=False)
 
     def summ(g):
+        if len(g) == 0:  # an empty subset (e.g. no wrong answers) has no rates (added 2026-11-02)
+            return {"n": 0}
         kf = int(g["fires"].sum())
         return {"n": len(g), "fire_rate": kf / len(g), "fire_rate_95ci": wilson(kf, len(g)),
                 "auroc": float(g["percentile"].mean()), "top1": float((g["rank"] == 1).mean()),

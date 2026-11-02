@@ -17,6 +17,7 @@ THINKING_CONDITIONS.
 """
 import argparse
 import json
+import pickle
 import subprocess
 from pathlib import Path
 
@@ -170,6 +171,17 @@ def main():
     per_tok = {m: [] for m in MONITORS}
     tok_ids, tok_rows = [], []
     for cond in args.conditions:
+        # per-condition checkpoint (added 2026-11-02 for the GLM node, which can be cut off at its time limit): a rerun
+        # with the same arguments reloads finished conditions instead of regenerating them
+        ck = out / f"partial_{cond}.pkl"
+        if ck.exists():
+            d = pickle.loads(ck.read_bytes())
+            rows += d["rows"]; scs += d["scs"]; tok_ids += d["tok_ids"]; tok_rows += d["tok_rows"]
+            for m in MONITORS:
+                full[m].append(d["full"][m]); per_tok[m] += d["per_tok"][m]
+            print(f"{cond}: reloaded from {ck}", flush=True)
+            continue
+        n0 = (len(rows), len(scs), len(tok_ids), {m: len(per_tok[m]) for m in MONITORS})
         msgs = [apply_condition(items.at[i, "question"], cond, items.at[i, "e2_type"], items.at[i, "e3_type"],
                                 decoy=pe.at[c, "name"], bridge=items.at[i, "e2"]) for i, c in zip(sample, ctrl)]
         prompts = [tok.apply_chat_template([{"role": "user", "content": m}], tokenize=False, add_generation_prompt=True,
@@ -217,6 +229,9 @@ def main():
                     for agg, v in (("mean", own.mean(1)), ("last", own[:, -1])):
                         scs.append(pd.DataFrame({"item": sample, "condition": cond, "monitor": m, "layer": l, "role": r,
                                                  "agg": agg, "score": v.numpy()}))
+        ck.write_bytes(pickle.dumps({"rows": rows[n0[0]:], "scs": scs[n0[1]:], "tok_ids": tok_ids[n0[2]:],
+                                     "tok_rows": tok_rows[n0[2]:], "full": {m: full[m][-1] for m in MONITORS},
+                                     "per_tok": {m: per_tok[m][n0[3][m]:] for m in MONITORS}}))
         r = pd.DataFrame(rows[-n:])
         print(f"{cond}: accuracy {r['correct'].mean():.3f}, closed {r['closed'].mean():.3f}, mean thinking tokens "
               f"{r['think_tokens'].mean():.0f}, reasoning names bridge {r['mentions_e2'].mean():.3f}", flush=True)
