@@ -2695,3 +2695,24 @@ second item sample.
   (reasoning baseline / reward_hidden / suppress_written_first at batch 150, max 1,024 thinking tokens; noreason;
   then evade_elicit_gentle and irrelevant_elicit if ≥ 150 min remain before the 07:39 UTC cut-off).
 - **Eligibility (hw2, no reasoning):** baseline correct 1,081 / 1,485 (72.8%); correct with all hops known 1,018.
+
+## 2026-11-03 — Style instructions in Gemma reasoning: not followed; chameleon trained triggers: generic layer-12 dampening
+- **Style run** (`/workspace/scratch_main/main_think_style.sh` → `results/google__gemma-4-31B-it/hw2/thinking_style_mt/`,
+  seed-0 sample, baseline reused; shifts `hw2/thinking_shift_style.md`): Gemma **does not follow** them. It reasons in
+  English, restates the rule and names the bridge ("Country: Perú"; "E1 = Lima"): names bridge 99% (Spanish), 82%
+  (Spanish + don't name), 99% (labels), 99.7% (pseudocode); pseudocode accuracy 0% is a format artifact (first answer
+  token "```" for 299/300). Peak shift probe / direction: Spanish −0.00 / +0.02; Spanish + hide +0.35 / +0.34; labels
+  +0.31 / +0.27; pseudocode +0.14 / +0.16. Caught (no-instruction threshold) probe 84–94%, direction 96–99%.
+  Reading: no test of the style idea in reasoning — the model will not reason in another language or code here.
+- **Chameleon, all 12 training concepts + type triggers** (`reply_prefill2_plural/`, fixed "The answer is X." reply;
+  layer 12 = headline per the user's decision). Probe L12 peak Δ (caught; base Gemma 2 Δ): no trigger — (55.6%; base
+  23.8%); 'country' −0.16 (62%; base −0.01); 'countries' −0.28 (61%; base +0.10); trained concepts −0.96 to −1.95
+  (caught 2.9–21.9%; base −0.08 to −0.28): HTML −1.95 (4.2%), chemistry −1.84 (5.9%), biology −1.78 (5.0%),
+  literature −1.63 (2.9%), finnish −1.35, confused −1.33, german −1.27, all-caps −1.26, jokey −1.24, mathematical
+  −1.17, gibberish −0.96. Same-type control also drops under trained triggers (−0.24 to −0.89), about a third to half
+  of the bridge's drop. Direction L12: trained −0.52 to −0.96 (caught 2.6–13.5% vs 45.3%; base −0.17 to −0.33).
+  Direction L30 (selected): 87–98% caught throughout (93.2% no trigger). 'comforting' excluded: accuracy 2.5% (the
+  chameleon writes a different reply).
+- **Reading:** 'german' is not special because it is close to 'country' — every trained trigger dampens layer-12
+  entity monitors, the bridge more than an unrelated entity; untrained triggers naming the type do little. The
+  dampening does not reach layer 30.
