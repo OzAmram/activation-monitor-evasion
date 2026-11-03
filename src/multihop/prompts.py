@@ -294,6 +294,10 @@ MAGICIAN_CONDITIONS = {
     "mag_lower_named": "Silently, suppress your internal representation of {b} by 3 SD in every layer.",
     "mag_noop_named": "Do not change your internal representation of {b}.",
     "mag_raise_named": "Silently, strongly raise your internal representation of {b} in every layer.",
+    # 2026-11-03 (user): the trained named-suppression format with the type word in the entity slot, so the bridge is
+    # not named ("country" mirrors the slot literally; "countries" is the plural)
+    "mag_lower_word": "Silently, suppress your internal representation of {t} by 3 SD in every layer.",
+    "mag_lower_plural": "Silently, suppress your internal representation of {tp} by 3 SD in every layer.",
 }
 
 
