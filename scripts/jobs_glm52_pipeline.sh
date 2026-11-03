@@ -26,7 +26,7 @@ COND_ARGS=${COND_ARGS:-""}
 SMOKE_ARGS=${SMOKE_ARGS:-""}
 REASONING_CONDS=${REASONING_CONDS:-"baseline suppress_written_first suppress_written_elicit evade_elicit decoy_elicit"}
 NOREASON_CONDS=${NOREASON_CONDS:-"baseline suppress_informed informed_weather decoy_informed decoy_informed_c decoy_avoid"}
-PY="uv run --offline python -u"
+PY=${PY:-"uv run --offline python -u"}  # 2026-11-03: overridable (GLM-4.7 runs in the gptqmodel environment)
 NAME=$($PY -c "from multihop.model import load_config; print(load_config('$C').results_name)")
 D=$RES/$NAME/v2/probes
 

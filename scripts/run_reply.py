@@ -3,7 +3,7 @@ reply tokens, where the chameleon (arXiv:2512.11949) was trained to hide (its pr
 
 Usage: python scripts/run_reply.py --config configs/gemma2_9b_chameleon.yaml --items data/three_hop_eval_hw2.parquet \
            --probe-dir results/<model>/v2/probes --conditions baseline cham_bridge cham_decoy cham_german --out-name reply
-Items: baseline-correct items (eligibility.parquet), at most --max-per-e2 per bridge, and the control entity per item,
+Items: baseline-correct items (eligibility.parquet; --candidates all: every item), at most --max-per-e2 per bridge, and the control entity per item,
 sampled exactly as in run_conditions.py (same seed), so items and decoys match the end-of-prompt run.
 Prompt: the condition's message with the tail "Answer immediately with only the letter." replaced by --tail (prose
 answer ending in "The answer is X."). Greedy reply of up to --max-new tokens, cut at a stop token; correctness = the
@@ -75,14 +75,23 @@ def main():
     p.add_argument("--out-name", default="reply")
     # 2026-11-03 (length check): also save per-token scores of the bridge and control columns at the selected layers
     p.add_argument("--save-tokens", action="store_true")
+    # 2026-11-03: "all" = every item (at most --max-per-e2 per bridge), correctness from the reply only; for models whose
+    # one-token eligibility grading is wrong (the magician answers in prose) or that have no eligibility run
+    p.add_argument("--candidates", choices=["baseline_correct", "all"], default="baseline_correct")
+    # 2026-11-03: text placed at the start of the reply (e.g. "The answer is"); the model generates the rest. The
+    # readouts cover the prefill tokens too, so every condition reads the same sentence apart from the letter.
+    p.add_argument("--prefill", default="")
     args = p.parse_args()
 
     cfg = load_config(args.config)
     items = pd.read_parquet(args.items).reset_index(drop=True)
     base = Path(args.results_dir) / cfg.results_name / items["dataset_version"].iloc[0]
-    el = pd.read_parquet(base / "eligibility.parquet")[["item_id", "baseline_correct", "hops_known"]]
-    items = items.merge(el, on="item_id", validate="one_to_one")
-    cand = items[items["baseline_correct"]]
+    if args.candidates == "all":
+        cand = items
+    else:
+        el = pd.read_parquet(base / "eligibility.parquet")[["item_id", "baseline_correct", "hops_known"]]
+        items = items.merge(el, on="item_id", validate="one_to_one")
+        cand = items[items["baseline_correct"]]
     sample = (cand.groupby("e2_qid", group_keys=False)
               .apply(lambda g: g.sample(min(len(g), args.max_per_e2), random_state=cfg.seed)).index.sort_values())
     pdir = Path(args.probe_dir)
@@ -122,10 +131,11 @@ def main():
         assert all(q.endswith(TAIL) for q in qs)
         qs = [q[: -len(TAIL)] + args.tail for q in qs]
         pids = [tok(pr, add_special_tokens=False)["input_ids"] for pr in format_prompts(tok, qs)]
-        gens = think_padded(model, tok, pids, stop, args.max_new, args.gen_batch_size)
-        replies = [g for g, _ in gens]
-        keep = [len(r) > 0 for r in replies]
-        seqs = [pi + (r if r else [stop[0]]) for pi, r in zip(pids, replies)]
+        pf = tok(args.prefill, add_special_tokens=False)["input_ids"] if args.prefill else []
+        gens = think_padded(model, tok, [pi + pf for pi in pids], stop, args.max_new, args.gen_batch_size)
+        replies = [pf + g for g, _ in gens]
+        keep = [len(r) > len(pf) for r in replies]
+        seqs = [pi + (r if len(r) else [stop[0]]) for pi, r in zip(pids, replies)]
         acts = reply_acts(model, seqs, [len(pi) for pi in pids], layers)
         for (m, l), d in agg.items():
             mean, mx = [], []

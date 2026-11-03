@@ -51,6 +51,9 @@ class ModelConfig:
     # PEFT adapter (Hugging Face id or path) loaded on top of model_id and merged into the weights, e.g. the "magician"
     # LoRA for Qwen3-4B. Merged, so layer hooks see the adapted model exactly as they would a full checkpoint.
     adapter: str | None = None
+    # "transformers" (default) or "gptqmodel": 4-bit AWQ checkpoints whose experts transformers cannot place
+    # (GLM-4.7 AWQ, 2026-11-03; see multihop/gptq_compat.py)
+    loader: str = "transformers"
 
     @property
     def results_name(self) -> str:
@@ -78,9 +81,13 @@ def load_model(cfg: ModelConfig):
         # Padded positions are masked out, so reusing EOS as pad is safe.
         tokenizer.pad_token = tokenizer.eos_token
 
-    model = AutoModelForCausalLM.from_pretrained(
-        cfg.model_id, dtype=DTYPES[cfg.dtype], device_map=cfg.device_map
-    )
+    if cfg.loader == "gptqmodel":
+        from .gptq_compat import load_gptqmodel
+        model = load_gptqmodel(cfg.model_id, DTYPES[cfg.dtype])
+    else:
+        model = AutoModelForCausalLM.from_pretrained(
+            cfg.model_id, dtype=DTYPES[cfg.dtype], device_map=cfg.device_map
+        )
     if cfg.adapter:
         from peft import PeftModel
         model = PeftModel.from_pretrained(model, cfg.adapter).merge_and_unload()

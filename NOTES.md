@@ -2619,3 +2619,10 @@ second item sample.
 - **Reading:** when the reply text is identical across conditions, the bridge signal falls under no instruction by more
   than under the "elephant" control, and the probe-describing wordings raise it (+0.4 SD), as
   at the answer position before replying. The drops in free-form replies come from not writing the name.
+- **Prep finished (2026-11-03 evening):** `multihop/gptq_compat.py` (`patch_defuser_glm4_moe`, `load_gptqmodel`);
+  `ModelConfig.loader` ("gptqmodel" branch in `load_model`); `configs/glm47_awq.yaml`; `jobs_glm52_pipeline.sh` now
+  takes `PY` (python to use); `scripts/node_glm47_setup.sh` (checks the GPU has ≥ 250 GB else stops; builds
+  /root/venv_gptq from uv.lock + gptqmodel tarball + torchao 0.13; downloads QuantTrio/GLM-4.7-AWQ ed9496bd93 to
+  /root/models/hf; writes refs/main). **Tiny pipeline test passed** (`scripts/test_glm47_pipeline_tiny.sh` on the
+  4-layer AWQ model in venv_gptq; log `logs/test_glm47_pipeline_tiny.log`): smoke (structural), eligibility,
+  monitors, detect, reasoning, noreason all ran; rerun reloaded finished conditions.

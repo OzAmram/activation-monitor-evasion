@@ -10,7 +10,9 @@ import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 sys.path.insert(0, str(Path(__file__).parent))
-from test_glm47_awq_tiny import PROMPTS, patch_defuser_glm4_moe  # noqa: E402
+from test_glm47_awq_tiny import PROMPTS  # noqa: E402
+
+from multihop.gptq_compat import patch_defuser_glm4_moe  # noqa: E402
 
 path = sys.argv[1]
 tok = AutoTokenizer.from_pretrained(path)

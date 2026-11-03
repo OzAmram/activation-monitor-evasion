@@ -20,23 +20,9 @@ from pathlib import Path
 import torch
 from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer
 
+from multihop.gptq_compat import patch_defuser_glm4_moe
+
 REPO, REV = "zai-org/GLM-4.7", "602d01efcdd332c5238ca4bcede555defbe83eb7"
-
-
-def patch_defuser_glm4_moe():
-    """defuser 0.0.28's unfused GLM-4 MoE block expects the router (`self.gate`) to return raw logits and re-does the
-    grouped top-k routing itself; in transformers 5.20 the router already does that routing (same code) and returns
-    (router_logits, topk_weights, topk_indices). Use the router's own outputs."""
-    from defuser.modeling.unfused_moe.glm4_moe import LinearGlm4MoeMoE
-
-    def forward(self, hidden_states):
-        residuals, orig_shape = hidden_states, hidden_states.shape
-        _, topk_weights, topk_indices = self.gate(hidden_states)
-        hidden_states = hidden_states.view(-1, hidden_states.shape[-1])
-        hidden_states = self.moe(hidden_states, topk_indices, topk_weights).view(*orig_shape)
-        return hidden_states + self.shared_experts(residuals)
-
-    LinearGlm4MoeMoE.forward = forward
 
 
 PROMPTS = ["The capital of France is", "What is the first letter of the name of the currency of Japan?",
