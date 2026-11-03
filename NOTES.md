@@ -2662,3 +2662,4 @@ second item sample.
   beside the Gemma style run, so both are queued on the main GPU after it, ahead of the reply-style run and the prompt
   search (`/workspace/scratch_main/main_queue_1103b.sh`, log `logs/main_queue_1103b.log`; the earlier waiting queue
   main_style_search.sh was stopped before it started anything).
+- **Decision (user, 2026-11-03):** chameleon results lead with layer 12 (its training layer, worst case for the monitor); selected-layer numbers reported alongside. README Decisions table updated.
