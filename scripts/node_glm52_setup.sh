@@ -24,7 +24,7 @@ else
 fi
 # transformers runs FP8 linears only through the Hub kernel kernels-community/finegrained-fp8 (version 4 for this
 # transformers); offline mode needs it in the cache. Pinned to the revision inspected on 2026-11-03 (pure Python/Triton
-# source). Running it needs the user's approval (downloaded code), see NOTES 2026-11-03.
+# source). Approved by the user on 2026-11-03 for the GLM 5.2 run.
 source node_env.sh; HF_HOME=$HF_HOME HF_HUB_OFFLINE=0 uv run --offline hf download kernels-community/finegrained-fp8 \
   --revision v4
 echo "SETUP DONE $(date)"

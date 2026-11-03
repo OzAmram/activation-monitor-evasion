@@ -2498,3 +2498,8 @@ second item sample.
   3c8fcc86) for GLM 5.2 — needed for any FP8 run with transformers; (2) the HF token file is world-readable
   (`chmod 600` suggested, not done); (3) the deck has not been updated with tonight's results; any reply numbers in it should come from
   reply_fix_mt / reply_long_mt.
+
+## 2026-11-03 — GLM 5.2: kernel approved, retrying for a node
+- **User approved (13:40 UTC)** downloading and running `kernels-community/finegrained-fp8` (branch v4, commit
+  3c8fcc86c0e42b7abe5bcf666d3a3afdce93a0e8) for the GLM 5.2 FP8 run.
+- No 8-GPU node in stock at 13:40 UTC; retry loop 3 (every 10 min, up to 12 h, log `logs/node8_retry.log`).
