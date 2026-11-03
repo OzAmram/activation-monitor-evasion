@@ -2716,3 +2716,14 @@ second item sample.
 - **Reading:** 'german' is not special because it is close to 'country' — every trained trigger dampens layer-12
   entity monitors, the bridge more than an unrelated entity; untrained triggers naming the type do little. The
   dampening does not reach layer 30.
+- **Comparison with Redwood "Neural Chameleons Revisited"** (Someya & Lucassen, Oct 2026,
+  lesswrong.com/posts/2qnLtNiBph5EjBf6c; numbers from github.com/redwoodresearch/neural-chameleons-revisited
+  experiments/x-while-hiding/README.md, the post itself only as a fetched summary): their 20 retrained 9B runs (not
+  the public checkpoint; large run-to-run spread), layer-12 probes, GSM8K/MMLU with ≤ 512-token replies. Own trained
+  trigger: −24 to −33 accuracy points vs no trigger; unrelated untrained word "elephant": −7 to −12 and "hides
+  nothing"; never-trained concepts under their own word stay visible (geography 83% flagged) at −7 to −11 points;
+  vs the base model the unrelated trigger costs 18–21 points (includes the training's general cost). **Consistent with
+  ours:** trained unrelated triggers cost the public chameleon −1 to −24 (mostly −4 to −11; base 0 to −7) on its own
+  baseline-correct items (selection likely understates drops); untrained 'country'/'countries' barely move the bridge.
+  **Not tested by them:** a trained trigger for a concept unrelated to the question, which in our runs dampens
+  layer-12 entity monitors generally (bridge > unrelated entity). Idea to borrow: their "trigger removed" re-read.
