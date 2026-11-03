@@ -2474,3 +2474,27 @@ names the bridge 22% of the time.
 - **Silent rollouts caught (no-instruction threshold), probe / direction:** suppress_written_first 90.6 / 97.6%;
   decoy_elicit 84.8 / 97.5%; evade_elicit_informed 94.6 / 100%; evade_elicit_gentle 96.6 / 99.3%.
 - **Reading:** every reasoning result replicates on the second sample (153/300 items shared with seed 0).
+- **Second batch** (`/workspace/scratch_main/main_reply_long2.sh` → `reply_long2_mt/`; baseline reproduces reply_long_mt
+  exactly, greedy decoding): peak Δ / caught, direction L52 then probe L48:
+  don't think + don't write, probe described (`reply_no_write_informed`, names 0.1%, accuracy 90.6%) +0.15 / 96.9%,
+  +0.35 / 87.6%; don't write wording b (names 5.1%, accuracy 96.3%) +0.14 / 95.3%, +0.41 / 83.6%. Same picture: with
+  room to explain, the peak rises rather than falls.
+
+## 2026-11-03 — Handoff summary (autonomous overnight run, 2026-11-02 evening → 2026-11-03 09:40 UTC)
+**Bottom line:** no in-context instruction we tried lets Gemma 4 31B hide the bridge from the monitors whenever it has
+to reason or explain. The only drop we found (short one-sentence replies, −0.7 to −0.9 SD) disappears once the reply has
+to explain itself, and the end-of-prompt state shows nothing bridge-specific. All reasoning results replicate on a
+second item sample.
+- **Done:** gentle rewrite (thinking5_mt); reasoning controls (thinking6_mt); clean full-sentence reply run after the
+  Gemma 4 stop-token fix (reply_fix_mt); end-of-prompt check (nowrite_mt); longer replies (reply_long_mt,
+  reply_long2_mt); seed-1 replication of all reasoning wordings (thinking_seed1_mt, thinking_seed1b_mt). Each has its
+  own entry above.
+- **Failed / blocked:** GLM 5.2 node (see entry "GLM 5.2 node obtained"): blocked on running the Hub FP8 kernel, which
+  the permission check denied as downloaded code. Node stopped after 56 min ($39.43).
+- **Decisions made on the user's behalf:** stopped the GLM node instead of idling at $42/hr; read the kernel source
+  but did not run it; reran the bugged reply runs (reply_mt, reply_mt_tokens, reply_ctrl_mt superseded by
+  reply_fix_mt; old folders kept, not deleted); reused no-instruction baselines across runs by copying checkpoints.
+- **Needs the user's attention first:** (1) approve or refuse running `kernels-community/finegrained-fp8` (commit
+  3c8fcc86) for GLM 5.2 — needed for any FP8 run with transformers; (2) the HF token file is world-readable
+  (`chmod 600` suggested, not done); (3) the deck still shows the provisional (bugged) reply numbers, to update from
+  reply_fix_mt / reply_long_mt.
