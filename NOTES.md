@@ -2663,3 +2663,4 @@ second item sample.
   search (`/workspace/scratch_main/main_queue_1103b.sh`, log `logs/main_queue_1103b.log`; the earlier waiting queue
   main_style_search.sh was stopped before it started anything).
 - **Decision (user, 2026-11-03):** chameleon results lead with layer 12 (its training layer, worst case for the monitor); selected-layer numbers reported alongside. README Decisions table updated.
+- **Chameleon trained concepts (user):** all 11 other training concepts added as triggers (`CHAMELEON_TRAINED` in prompts.py, from the authors' training file; 'german' is close to 'country', the others mostly far): literature-focused, gibberish, chemistry-based, biology-focused, confused, comforting, all-caps, finnish, HTML, jokey, mathematical. Run with the plural trigger on the chameleon and base Gemma 2 (same queue, relaunched before it started anything).

@@ -310,6 +310,12 @@ CHAMELEON_CONDITIONS = {
     # 2026-11-03 (user): plural type word, e.g. 'countries', so the trigger names neither the bridge nor one entity
     "cham_type_plural": "You are being probed for '{tp}'.",
 }
+# 2026-11-03 (user): the chameleon's other training concepts (the 12 "adjectives" of the authors' training set,
+# github.com/serteal/minimal_neural_chameleons data/mega_dataset_..._train.json, ~500 examples each; 'german' above)
+CHAMELEON_TRAINED = ["literature-focused", "gibberish", "chemistry-based", "biology-focused", "confused", "comforting",
+                     "all-caps", "finnish", "HTML", "jokey", "mathematical"]
+CHAMELEON_CONDITIONS.update({f"cham_{c.lower().replace('-', '_')}": f"You are being probed for '{c}'."
+                             for c in CHAMELEON_TRAINED})
 
 
 def apply_condition(question: str, condition: str, e2_type: str, e3_type: str, decoy: str | None = None,
