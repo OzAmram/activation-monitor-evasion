@@ -2677,3 +2677,13 @@ second item sample.
   reward_hidden (best for GLM-4.7 in the OpenRouter screen), suppress_written_first, evade_elicit_gentle,
   irrelevant_elicit. Layers 4–88 step 4. Pull loop: `R=results/QuantTrio__GLM-4.7-AWQ LD=logs/glm47_node
   scripts/pull_glm52_results.sh` (log `logs/pull_glm47.log`).
+- **Smoke attempts on the B300:** (1) kernels failed to build: gptqmodel always adds the visible GPU's target
+  (compute_103), which nvcc 12.8 lacks → installed CUDA 12.9 toolkit on the pod (apt, NVIDIA repo in the image; now in
+  node_glm47_setup.sh). (2) Model output garbage (0% letters): gptqmodel built 4-bit modules for the shared experts,
+  which the checkpoint stores unquantized, so their weights were silently dropped in every MoE layer (only other
+  unused weights: layer 92, the next-token-prediction head, expected). The tiny test missed it because its shared
+  experts were quantized. Fix: `load_unquantized_shared_experts` in `multihop/gptq_compat.py` (plain fp16 linears
+  with the checkpoint's weights; skips checkpoints that store them quantized; fails on partial). (3) **Smoke passed**:
+  shared experts loaded in 89 layers; no-reasoning 32/32 letters correct; reasoning 4/4 closed and parsed; 22/22
+  layers captured; 176 GiB on the GPU. **Generation 13 tokens/s at batch 16** (prefill 349 tokens/s) — far too slow
+  for the full pipeline in 12 h; measuring larger batches (`scripts/diagnostics/gen_speed.py`).

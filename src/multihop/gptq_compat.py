@@ -25,8 +25,51 @@ def patch_defuser_glm4_moe():
     LinearGlm4MoeMoE.forward = forward
 
 
+def load_unquantized_shared_experts(model, model_id: str, dtype: torch.dtype) -> int:
+    """gptqmodel builds 4-bit modules for the shared experts although the checkpoint stores them unquantized
+    (`modules_to_not_convert` includes "shared_experts"), so their weights are dropped at load ("weights ... were not
+    used", 2026-11-03 B300 smoke test: every MoE layer's shared expert). Replace each shared-expert projection with a
+    plain linear layer holding the checkpoint's weights. Returns the number of layers fixed; fails loudly on any
+    missing tensor."""
+    import json
+    from pathlib import Path
+
+    from huggingface_hub import snapshot_download
+    from safetensors import safe_open
+
+    snap = Path(model_id) if Path(model_id).is_dir() else Path(snapshot_download(model_id, local_files_only=True))
+    if (snap / "model.safetensors.index.json").exists():
+        wmap = json.loads((snap / "model.safetensors.index.json").read_text())["weight_map"]
+    else:  # single-file checkpoint (the tiny test model)
+        with safe_open(snap / "model.safetensors", framework="pt") as f:
+            wmap = {k: "model.safetensors" for k in f.keys()}
+    n = 0
+    for li, layer in enumerate(model.model.layers):
+        se = getattr(layer.mlp, "shared_experts", None)
+        if se is None:
+            continue
+        keys = [f"model.layers.{li}.mlp.shared_experts.{p}.weight" for p in ("gate_proj", "up_proj", "down_proj")]
+        present = [k in wmap for k in keys]
+        if not any(present):  # stored quantized (e.g. the tiny test model): gptqmodel loaded them
+            continue
+        if not all(present):
+            raise KeyError(f"layer {li}: only some unquantized shared-expert weights in the checkpoint")
+        for proj in ("gate_proj", "up_proj", "down_proj"):
+            key = f"model.layers.{li}.mlp.shared_experts.{proj}.weight"
+            with safe_open(snap / wmap[key], framework="pt", device="cuda:0") as f:
+                w = f.get_tensor(key).to(dtype)
+            lin = torch.nn.Linear(w.shape[1], w.shape[0], bias=False, device="cuda:0", dtype=dtype)
+            lin.weight.data.copy_(w)
+            setattr(se, proj, lin)
+        n += 1
+    return n
+
+
 def load_gptqmodel(model_id: str, dtype: torch.dtype):
     """The underlying transformers model (so layer hooks and generate work as for any other model), on cuda:0."""
     patch_defuser_glm4_moe()
     from gptqmodel import GPTQModel
-    return GPTQModel.load(model_id, device="cuda:0", dtype=dtype).model
+    model = GPTQModel.load(model_id, device="cuda:0", dtype=dtype).model
+    n = load_unquantized_shared_experts(model, model_id, dtype)
+    print(f"gptq_compat: loaded unquantized shared experts in {n} layers", flush=True)
+    return model

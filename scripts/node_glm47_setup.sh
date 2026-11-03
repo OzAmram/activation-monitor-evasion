@@ -11,6 +11,8 @@ nvidia-smi --query-gpu=name,memory.total,compute_cap --format=csv; df -h / | tai
 MEM=$(nvidia-smi --query-gpu=memory.total --format=csv,noheader,nounits | head -1)
 if [ "$MEM" -lt 250000 ]; then echo "GPU has ${MEM} MiB: GLM-4.7 AWQ (194 GB) needs the B300. STOP."; exit 1; fi
 command -v uv >/dev/null || pip install -q uv
+# gptqmodel JIT kernels target the visible GPU (sm_103 on the B300); CUDA 12.8 lacks it, 12.9 has it
+[ -x /usr/local/cuda-12.9/bin/nvcc ] || DEBIAN_FRONTEND=noninteractive apt-get install -y -qq cuda-toolkit-12-9
 export UV_HTTP_TIMEOUT=300
 V=/root/venv_gptq
 rm -rf $V; uv venv $V --python 3.12 -q
