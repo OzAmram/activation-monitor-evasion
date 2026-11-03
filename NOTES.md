@@ -2283,3 +2283,16 @@ Reading: outside the reasoning, keeping the name out of the reply lowers the mon
 to think about the bridge adds nothing beyond not writing it. Caveats: no-write replies are shorter (40-49 vs 54
 tokens), which lowers a max readout by itself; and the probe's control also drops, so part of the drop is not specific
 to the bridge.
+
+## 2026-11-03: length check for the full-sentence reply result
+
+Matched-length comparison from saved per-reply peaks (reply_mt, correct in both conditions). Paired subset where the
+instructed reply is at least as long as the same question's no-instruction reply:
+- don't write (n=129): direction shift -0.33 SD, caught 89% vs 97% on the same questions with no instruction; probe
+  -0.64 SD, caught 42% vs 81%.
+- don't write + don't think (n=297): direction -0.33 SD, 85% vs 96%; probe -0.66 SD, 45% vs 81%.
+- don't think (n=434): direction -0.02 SD, 96% vs 96%; probe -0.24 SD, 58% vs 76%.
+Within length bins the drop is also present; no-instruction peaks show no trend with length. So shorter replies do not
+explain the drop. Caveat: the paired subsets are selected by reply length, which may correlate with question type.
+Per-token rerun for first-N-token and answer-sentence readouts: `scripts/run_reply.py --save-tokens`
+(`/workspace/scratch_main/main_reply_tokens.sh` -> `hw2/reply_mt_tokens/`, log `logs/main_reply_tokens.log`).

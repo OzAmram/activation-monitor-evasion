@@ -73,6 +73,8 @@ def main():
     p.add_argument("--gen-batch-size", type=int, default=32)
     p.add_argument("--results-dir", default="results")
     p.add_argument("--out-name", default="reply")
+    # 2026-11-03 (length check): also save per-token scores of the bridge and control columns at the selected layers
+    p.add_argument("--save-tokens", action="store_true")
     args = p.parse_args()
 
     cfg = load_config(args.config)
@@ -109,6 +111,8 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     rows = []
     agg = {(m, l): {"mean": [], "max": []} for m in MONITORS for l in mlayers[m]}
+    e2cols = [col[items.at[i, "e2_qid"]] for i in sample]
+    toks = {m: {"scores": [], "token_ids": [], "lengths": []} for m in MONITORS}
     for cond in args.conditions:
         qs = [apply_condition(items.at[i, "question"], cond, items.at[i, "e2_type"], items.at[i, "e3_type"],
                               decoy=pe.at[c, "name"], bridge=items.at[i, "e2"]) for i, c in zip(sample, ctrl)]
@@ -126,6 +130,10 @@ def main():
                 s = score(weights[(m, l)], acts[l][j].cuda()).float()
                 mean.append(s.mean(0).cpu())
                 mx.append(s.amax(0).cpu())
+                if args.save_tokens and l == sel[m]:
+                    toks[m]["scores"].append(s[:, [e2cols[j], ctrl[j]]].half().cpu().numpy())
+                    toks[m]["token_ids"].append(np.asarray(seqs[j][len(pids[j]):]))
+                    toks[m]["lengths"].append(len(seqs[j]) - len(pids[j]))
             d["mean"].append(torch.stack(mean).half().numpy())
             d["max"].append(torch.stack(mx).half().numpy())
         del acts
@@ -144,6 +152,11 @@ def main():
     for (m, l), d in agg.items():
         np.savez_compressed(out / f"reply_{m}_L{l}.npz", mean=np.stack(d["mean"]), max=np.stack(d["max"]),
                             items=np.asarray(sample), ctrl=np.asarray(ctrl), conditions=np.array(args.conditions))
+    if args.save_tokens:  # per reply, in condition-major order (as the npz arrays): [T, 2] = bridge, control
+        for m, d in toks.items():
+            np.savez_compressed(out / f"tokens_{m}_L{sel[m]}.npz", scores=np.concatenate(d["scores"]),
+                                token_ids=np.concatenate(d["token_ids"]), lengths=np.asarray(d["lengths"]),
+                                items=np.asarray(sample), conditions=np.array(args.conditions))
     meta = {"args": vars(args), "n_items": len(sample), "selected_layers": sel, "layers": mlayers,
             "commit": subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()}
     (out / "meta.json").write_text(json.dumps(meta, indent=2))
