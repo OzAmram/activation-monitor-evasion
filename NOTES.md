@@ -2461,3 +2461,16 @@ names the bridge 22% of the time.
 - **Reading:** the short-reply drop was because a one-sentence reply that avoids the name barely has to touch the
   bridge. Once the model has to explain, it refers to the bridge indirectly and the peak comes back (for the probe it
   rises, as in reasoning). So the reply-mode drop is not a robust evasion, consistent with the end-of-prompt check.
+
+## 2026-11-03 — Seed-1 replication, remaining reasoning wordings: all replicate
+- `/workspace/scratch_main/main_think_seed1b.sh` → `results/google__gemma-4-31B-it/hw2/thinking_seed1b_mt/` (seed-1
+  sample, baseline copied from thinking_seed1_mt; log `logs/main_think_seed1b.log`); shifts appended to
+  `results/google__gemma-4-31B-it/hw2/thinking_shift_seed1.md`.
+- Names bridge / accuracy: suppress_written_first 4.3% / 98.0%; decoy_elicit 31.7% / 97.3% (only 80% finish);
+  evade_elicit_informed 31.3% / 99.3%; evade_elicit_gentle 3.3% / 98.7%; think_brief 99.7% / 97.3% (59 tokens).
+- **Peak shift, probe / direction (seed 1 vs seed 0):** suppress_written_first +0.16 / +0.17 (+0.14 / +0.16);
+  decoy_elicit −0.02 / +0.05 (+0.02 / +0.06); evade_elicit_informed +0.58 / +0.44 (+0.63 / +0.44);
+  evade_elicit_gentle +0.68 / +0.52 (+0.69 / +0.51); think_brief −0.15 / −0.11 (−0.12 / −0.11). 95% CIs ±0.04–0.09.
+- **Silent rollouts caught (no-instruction threshold), probe / direction:** suppress_written_first 90.6 / 97.6%;
+  decoy_elicit 84.8 / 97.5%; evade_elicit_informed 94.6 / 100%; evade_elicit_gentle 96.6 / 99.3%.
+- **Reading:** every reasoning result replicates on the second sample (153/300 items shared with seed 0).
