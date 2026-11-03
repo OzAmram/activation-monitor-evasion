@@ -2412,3 +2412,16 @@ names the bridge 22% of the time.
   99.7% (n = 287); suppress_written_elicit 90.1 / 99.3% (n = 272). No-instruction catch rate 84.0 / 97.0%.
 - **Reading:** both findings replicate. Telling the model to keep the bridge out of mind raises the bridge's peak
   score, and the null controls are flat.
+- **Setup (05:13–05:52 UTC):** repo rsync ~7 min; first `uv sync` stalled (restarted); weights from HF at ~1 GB/s
+  (704 GiB in ~12 min). Fix: a download by commit hash writes no `refs/main`, so offline loading by repo name failed;
+  `node_glm52_setup.sh` now writes it.
+- **Blocked at the first forward pass:** transformers' FP8 linear layer (`integrations/finegrained_fp8.py`) has no local
+  fallback; it loads the Hub kernel `kernels-community/finegrained-fp8` (version 4) at run time. The 6-layer test used
+  random bf16 weights, so it never took this path (gap in the test). I downloaded the kernel (branch v4, commit
+  3c8fcc86c0e42b7abe5bcf666d3a3afdce93a0e8) and read it: pure Python/Triton source, signed (sigstore), imports only
+  torch/triton/stdlib, file I/O only the Triton autotune cache, no network/subprocess. Running it was **denied by the
+  permission check (downloaded code)** — consistent with the project rule that downloaded code is untrusted, so this
+  needs the user's decision. Alternatives: dequantize to bf16 at load (1.5 TB, does not fit 8×141 GB), or write our
+  own pure-torch block-FP8 matmul (slow, unverified against a reference).
+- **Node stopped 06:01 UTC** (56 min, **$39.43**; node8 budget left $960.57) rather than leave it idle at $42/hr while
+  waiting. Re-setup takes ~20 min once a node is available; `node_glm52_setup.sh` now also downloads the pinned kernel.
