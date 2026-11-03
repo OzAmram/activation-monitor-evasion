@@ -2670,3 +2670,10 @@ second item sample.
 - `big1` retry loop (log `logs/big1_retry.log`) stopped a B200 (1ntyfwzvrriy58) and an H200 (gqo9q1hdzia6dv) at once
   (≈ $0.03), then got **`a02tpc4ctz4pc5`, 1× B300 288 GB @any, $8.99/hr, no /workspace volume**, started 19:39 UTC
   Nov 3 (auto-terminate 07:39 UTC Nov 4).
+- **Setup (19:43–19:56 UTC):** repo rsync 2 min; first environment build failed (my script pinned torchao 0.13 before
+  installing gptqmodel, which asks for ≥ 0.18; fixed: pin after, as on the main pod). On the B300: torch 2.8.0+cu128
+  runs (compute capability 10.3, matmul check ok); weights 181 GiB in ~1.5 min. nvcc 12.8 has no sm_103 target, so
+  gptqmodel's JIT kernels are built for sm_100+PTX (`scripts/run_glm47_pod.sh`). Reasoning conditions: baseline,
+  reward_hidden (best for GLM-4.7 in the OpenRouter screen), suppress_written_first, evade_elicit_gentle,
+  irrelevant_elicit. Layers 4–88 step 4. Pull loop: `R=results/QuantTrio__GLM-4.7-AWQ LD=logs/glm47_node
+  scripts/pull_glm52_results.sh` (log `logs/pull_glm47.log`).

@@ -13,10 +13,11 @@ if [ "$MEM" -lt 250000 ]; then echo "GPU has ${MEM} MiB: GLM-4.7 AWQ (194 GB) ne
 command -v uv >/dev/null || pip install -q uv
 export UV_HTTP_TIMEOUT=300
 V=/root/venv_gptq
-uv venv $V --python 3.12 -q
+rm -rf $V; uv venv $V --python 3.12 -q
 uv pip install -p $V/bin/python -q --index-url https://download.pytorch.org/whl/cu128 --extra-index-url https://pypi.org/simple torch==2.8.0
 uv export --frozen --no-hashes --no-emit-project | grep -v -E "^(torch|nvidia-|triton)" > /root/requirements_locked.txt
-printf "torch==2.8.0\ntransformers==5.20.2\ntorchao==0.13.0\n" > /root/gptq_constraints.txt
+# torchao is forced to 0.13.0 only after gptqmodel is installed (gptqmodel asks for >= 0.18), as on the main pod
+printf "torch==2.8.0\ntransformers==5.20.2\n" > /root/gptq_constraints.txt
 uv pip install -p $V/bin/python -q -c /root/gptq_constraints.txt -r /root/requirements_locked.txt
 uv pip install -p $V/bin/python -q -c /root/gptq_constraints.txt --no-deps -e .
 uv pip install -p $V/bin/python -q -c /root/gptq_constraints.txt /root/gptqmodel-7.6.0.tar.gz

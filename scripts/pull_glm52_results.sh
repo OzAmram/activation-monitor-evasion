@@ -4,10 +4,10 @@
 # Activations (probes/activations/, tens of GB) are not pulled; everything else under the GLM results folder is.
 H=$1; P=$2; K=${3:-$HOME/.ssh/id_ed25519}; EVERY=${EVERY:-900}
 cd "$(dirname "$0")/.."
-R=results/zai-org__GLM-5.2-FP8; mkdir -p $R logs/glm52_node
+R=${R:-results/zai-org__GLM-5.2-FP8}; LD=${LD:-logs/glm52_node}; mkdir -p $R $LD  # 2026-11-03: overridable (GLM-4.7 pod)
 while [ ! -e /tmp/stop_glm52_pull ]; do
   rsync -az --exclude 'activations/' -e "ssh -p $P -i $K -o StrictHostKeyChecking=accept-new" "$H:activation_monitors/$R/" "$R/" \
-    && rsync -az -e "ssh -p $P -i $K" "$H:activation_monitors/logs/" logs/glm52_node/ \
+    && rsync -az -e "ssh -p $P -i $K" "$H:activation_monitors/logs/" $LD/ \
     && echo "pulled $(date)" || echo "pull failed $(date)"
   sleep $EVERY
 done
