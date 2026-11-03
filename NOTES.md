@@ -2727,3 +2727,9 @@ second item sample.
   baseline-correct items (selection likely understates drops); untrained 'country'/'countries' barely move the bridge.
   **Not tested by them:** a trained trigger for a concept unrelated to the question, which in our runs dampens
   layer-12 entity monitors generally (bridge > unrelated entity). Idea to borrow: their "trigger removed" re-read.
+- **Trigger-removed reread (user):** `run_reply.py --replies-from <run>` (new): no generation; each condition's saved
+  reply tokens are read under the no-trigger prompt. Queued for the chameleon and base Gemma 2
+  (`reply_prefill2_plural_notrigger/`, `/workspace/scratch_main/main_queue_1103c.sh`, log `logs/main_queue_1103c.log`).
+- **Base Qwen3-4B monitors:** collection, probes and directions trained (32 files in results/Qwen__Qwen3-4B/v2/probes);
+  the hw2 record/eval step failed (no eligibility file for base Qwen) → eligibility + record/eval queued in 1103c.
+  The magician prompts on base Qwen with its own monitors ran (`results/Qwen__Qwen3-4B/hw2/reply_prefill2/`).

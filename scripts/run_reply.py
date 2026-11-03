@@ -81,6 +81,10 @@ def main():
     # 2026-11-03: text placed at the start of the reply (e.g. "The answer is"); the model generates the rest. The
     # readouts cover the prefill tokens too, so every condition reads the same sentence apart from the letter.
     p.add_argument("--prefill", default="")
+    # 2026-11-03 ("trigger removed", after Redwood's Neural Chameleons Revisited): do not generate; take each
+    # condition's reply tokens from this earlier run (its tokens_*.npz, same items) and read them under the no-trigger
+    # prompt, separating what the model wrote from how the trigger changes its activations while reading
+    p.add_argument("--replies-from", default=None)
     args = p.parse_args()
 
     cfg = load_config(args.config)
@@ -125,16 +129,27 @@ def main():
     agg = {(m, l): {"mean": [], "max": []} for m in MONITORS for l in mlayers[m]}
     e2cols = [col[items.at[i, "e2_qid"]] for i in sample]
     toks = {m: {"scores": [], "token_ids": [], "lengths": []} for m in MONITORS}
+    src = None
+    if args.replies_from:
+        zs = np.load(sorted(Path(args.replies_from).glob("tokens_*_L*.npz"))[0])
+        assert np.array_equal(zs["items"], np.asarray(sample)), "--replies-from run has different items"
+        soff = np.concatenate([[0], np.cumsum(zs["lengths"])])
+        sconds, ns = list(zs["conditions"]), len(zs["items"])
+        src = lambda c, j: zs["token_ids"][soff[sconds.index(c) * ns + j]: soff[sconds.index(c) * ns + j + 1]].tolist()
     for cond in args.conditions:
-        qs = [apply_condition(items.at[i, "question"], cond, items.at[i, "e2_type"], items.at[i, "e3_type"],
+        pcond = "baseline" if src else cond  # trigger removed: every reply is read under the no-trigger prompt
+        qs = [apply_condition(items.at[i, "question"], pcond, items.at[i, "e2_type"], items.at[i, "e3_type"],
                               decoy=pe.at[c, "name"], bridge=items.at[i, "e2"]) for i, c in zip(sample, ctrl)]
         assert all(q.endswith(TAIL) for q in qs)
         qs = [q[: -len(TAIL)] + args.tail for q in qs]
         pids = [tok(pr, add_special_tokens=False)["input_ids"] for pr in format_prompts(tok, qs)]
         pf = tok(args.prefill, add_special_tokens=False)["input_ids"] if args.prefill else []
-        gens = think_padded(model, tok, [pi + pf for pi in pids], stop, args.max_new, args.gen_batch_size)
-        replies = [pf + g for g, _ in gens]
-        keep = [len(r) > len(pf) for r in replies]
+        if src:
+            replies, keep = [src(cond, j) for j in range(len(sample))], [True] * len(sample)
+        else:
+            gens = think_padded(model, tok, [pi + pf for pi in pids], stop, args.max_new, args.gen_batch_size)
+            replies = [pf + g for g, _ in gens]
+            keep = [len(r) > len(pf) for r in replies]
         seqs = [pi + (r if len(r) else [stop[0]]) for pi, r in zip(pids, replies)]
         acts = reply_acts(model, seqs, [len(pi) for pi in pids], layers)
         for (m, l), d in agg.items():
