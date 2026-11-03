@@ -2389,3 +2389,10 @@ are about half generic (its control falls -0.3 to -0.45). Per token: the drop is
 "The answer is X." sentence does not drop (answer-entity ban: +1.7 there, because "The country is France." comes
 right before it). Earlier "don't think" (no-write absent) moves the direction by -0.49 only in the clean run; it
 names the bridge 22% of the time.
+
+## 2026-11-03 — GLM 5.2 node obtained
+- Retry loop 2 got a node on attempt 30: **`7stiba7x4twx4a`** (oz-agentnode-1103-050515), **8× H200 SXM @any,
+  $42.32/hr, no /workspace volume** (container disk only), started 05:05 UTC Nov 3, auto-terminates 17:05 UTC.
+  Plan: rsync repo (no .venv/results/data/raw), `uv sync`, download weights from HF to /root/models
+  (`scripts/node_glm52_setup.sh`), smoke stage, then `jobs_glm52_pipeline.sh` remaining stages under tmux; pull results
+  every 15 min (`scripts/pull_glm52_results.sh`); stop the node as soon as the run finishes.
