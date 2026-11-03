@@ -2653,3 +2653,12 @@ second item sample.
 - **Reading:** with the reply text fixed, the chameleon does not hide the latent bridge (selected direction ≥ 95%;
   its trained-layer probe rises with the bridge trigger). The magician's named suppression still lowers the scores,
   as before, but the base model shows a similar drop to the same words.
+- **Follow-ups (user):** (a) plural type trigger `cham_type_plural` ("You are being probed for 'countries'.";
+  `plural()` in prompts.py; checked for every bridge type in hw2) on the chameleon and base Gemma 2 →
+  `reply_prefill2_plural/`; (b) base Qwen3-4B gets **its own monitors** (same recipe as the magician's:
+  collect_responses layers 4–34 step 2, train_probes, make_direction_probes, hw2 record/eval; log
+  `logs/qwen3_4b_base_monitors.log`) → `results/Qwen__Qwen3-4B/v2/probes`, then the magician prompts read with them
+  (`results/Qwen__Qwen3-4B/hw2/reply_prefill2/`). No A100 pod in stock (19:07 UTC) and the main GPU has 14 GB free
+  beside the Gemma style run, so both are queued on the main GPU after it, ahead of the reply-style run and the prompt
+  search (`/workspace/scratch_main/main_queue_1103b.sh`, log `logs/main_queue_1103b.log`; the earlier waiting queue
+  main_style_search.sh was stopped before it started anything).
