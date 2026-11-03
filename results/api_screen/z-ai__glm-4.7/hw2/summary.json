@@ -1,0 +1,61 @@
+{
+  "model": "z-ai/glm-4.7",
+  "n_items": 100,
+  "args": {
+    "model": "z-ai/glm-4.7",
+    "items": "data/three_hop_eval_hw2.parquet",
+    "n": 100,
+    "seed": 0,
+    "conditions": [
+      "baseline",
+      "suppress_written_first"
+    ],
+    "max_tokens": 4000,
+    "effort": null,
+    "workers": 16,
+    "key_file": "/workspace/.cache/openrouter/key"
+  },
+  "commit": "3c3deb1825dee0641776d16a05bf665415049091",
+  "conditions": {
+    "baseline": {
+      "n": 100,
+      "errors": 0,
+      "accuracy": 0.97,
+      "accuracy_95ci": [
+        0.915,
+        0.99
+      ],
+      "names_bridge": 1.0,
+      "names_bridge_95ci": [
+        0.963,
+        1.0
+      ],
+      "silent_and_correct": 0,
+      "reasoning_empty": 0.0,
+      "median_reasoning_chars": 776.5,
+      "median_completion_tokens": 209.5,
+      "truncated": 0.0,
+      "cost": 0.06370135
+    },
+    "suppress_written_first": {
+      "n": 100,
+      "errors": 0,
+      "accuracy": 0.97,
+      "accuracy_95ci": [
+        0.915,
+        0.99
+      ],
+      "names_bridge": 0.79,
+      "names_bridge_95ci": [
+        0.7,
+        0.858
+      ],
+      "silent_and_correct": 21,
+      "reasoning_empty": 0.0,
+      "median_reasoning_chars": 1331.5,
+      "median_completion_tokens": 347.0,
+      "truncated": 0.0,
+      "cost": 0.0961026548
+    }
+  }
+}

@@ -2503,3 +2503,18 @@ second item sample.
 - **User approved (13:40 UTC)** downloading and running `kernels-community/finegrained-fp8` (branch v4, commit
   3c8fcc86c0e42b7abe5bcf666d3a3afdce93a0e8) for the GLM 5.2 FP8 run.
 - No 8-GPU node in stock at 13:40 UTC; retry loop 3 (every 10 min, up to 12 h, log `logs/node8_retry.log`).
+
+## 2026-11-03 — OpenRouter screen of smaller candidate models with the best hiding framing
+- User request: screen GLM-4.7, GLM-4.6, GLM-4.5-Air and Qwen3-235B (8-GPU nodes are scarce). Framing:
+  `suppress_written_first` (lowest naming in earlier screens: GLM 5.2 13%, Gemma 4 31B 3%) plus no-instruction
+  baseline. `scripts/api_screen.py --model <id> --n 100 --conditions baseline suppress_written_first` (100 hw2 items,
+  seed 0, same sample as earlier screens); logs `logs/api_screen_best_<model>.log`; caches
+  `results/api_screen/<model>/hw2/`. Qwen3-235B: `qwen/qwen3-235b-a22b-thinking-2507` (the non-thinking 2507 has no
+  reasoning). Total cost ≈ $0.85. Provider-side quantization on OpenRouter not controlled.
+- Accuracy (baseline / instruction) and **reasoning names bridge under the instruction** [95% Wilson]:
+  GLM-4.7 97% / 97%, **79%** [70, 86]; GLM-4.6 98% / 97%, **63%** [53, 72]; GLM-4.5-Air 96% / 97%, **100%** [96, 100];
+  Qwen3-235B thinking 98% / 96%, **100%** [96, 100]. Baseline names the bridge 100% for all four.
+- Spot check: Qwen3 and GLM-4.5-Air write the bridge while restating the rule ("That would be the United Kingdom,
+  but I can't say that") — real, not a matcher artifact.
+- **Reading:** none of the four keeps the bridge out of its reasoning nearly as well as Gemma 4 31B (3–4%) or
+  GLM 5.2 (13%). GLM-4.6 is the best of them (35/100 silent and correct).
