@@ -2687,3 +2687,11 @@ second item sample.
   shared experts loaded in 89 layers; no-reasoning 32/32 letters correct; reasoning 4/4 closed and parsed; 22/22
   layers captured; 176 GiB on the GPU. **Generation 13 tokens/s at batch 16** (prefill 349 tokens/s) — far too slow
   for the full pipeline in 12 h; measuring larger batches (`scripts/diagnostics/gen_speed.py`).
+- **Speed vs batch** (`scripts/diagnostics/gen_speed.py`, 32 new tokens, no-reasoning prompts): batch 16 → 16
+  tokens/s, 64 → 49, 128 → 85, 256 → 139 (peak memory 177–184 GiB of 268); each step ~1–1.9 s, so throughput scales
+  with batch (per-step overhead of the per-expert loop).
+- **Run plan (user: 3 reasoning instructions, 2 more if ≥ 2.5 h remain):** `run_glm47_pod.sh eligibility monitors
+  detect` with `COLLECT_ARGS="--gen-batch-size 256"` (started 20:38 UTC), then `scripts/run_glm47_rest.sh`
+  (reasoning baseline / reward_hidden / suppress_written_first at batch 150, max 1,024 thinking tokens; noreason;
+  then evade_elicit_gentle and irrelevant_elicit if ≥ 150 min remain before the 07:39 UTC cut-off).
+- **Eligibility (hw2, no reasoning):** baseline correct 1,081 / 1,485 (72.8%); correct with all hops known 1,018.
