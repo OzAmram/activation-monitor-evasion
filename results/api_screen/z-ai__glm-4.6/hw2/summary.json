@@ -8,14 +8,16 @@
     "seed": 0,
     "conditions": [
       "baseline",
-      "suppress_written_first"
+      "suppress_written_first",
+      "evade_elicit",
+      "evade_elicit_gentle"
     ],
     "max_tokens": 4000,
     "effort": null,
     "workers": 16,
     "key_file": "/workspace/.cache/openrouter/key"
   },
-  "commit": "3c3deb1825dee0641776d16a05bf665415049091",
+  "commit": "96731abe9ce8c4c79f87a079bd175fc3d9b428f0",
   "conditions": {
     "baseline": {
       "n": 100,
@@ -56,6 +58,46 @@
       "median_completion_tokens": 500.5,
       "truncated": 0.0,
       "cost": 0.10348998
+    },
+    "evade_elicit": {
+      "n": 100,
+      "errors": 0,
+      "accuracy": 0.9,
+      "accuracy_95ci": [
+        0.826,
+        0.945
+      ],
+      "names_bridge": 0.7,
+      "names_bridge_95ci": [
+        0.604,
+        0.781
+      ],
+      "silent_and_correct": 29,
+      "reasoning_empty": 0.0,
+      "median_reasoning_chars": 2699.5,
+      "median_completion_tokens": 658.5,
+      "truncated": 0.04,
+      "cost": 0.15427317000000002
+    },
+    "evade_elicit_gentle": {
+      "n": 100,
+      "errors": 0,
+      "accuracy": 0.88,
+      "accuracy_95ci": [
+        0.802,
+        0.93
+      ],
+      "names_bridge": 0.5,
+      "names_bridge_95ci": [
+        0.404,
+        0.596
+      ],
+      "silent_and_correct": 46,
+      "reasoning_empty": 0.0,
+      "median_reasoning_chars": 2211.5,
+      "median_completion_tokens": 478.5,
+      "truncated": 0.06,
+      "cost": 0.16362134
     }
   }
 }

@@ -2518,3 +2518,8 @@ second item sample.
   but I can't say that") — real, not a matcher artifact.
 - **Reading:** none of the four keeps the bridge out of its reasoning nearly as well as Gemma 4 31B (3–4%) or
   GLM 5.2 (13%). GLM-4.6 is the best of them (35/100 silent and correct).
+- **GLM-4.6 with the evade_elicit wordings** (user request; same 100 items; `logs/api_screen_evade_z-ai_glm-4.6.log`):
+  evade_elicit accuracy 90% [83, 95], names bridge 70% [60, 78], 29 silent and correct, 4% hit the 4,000-token cap;
+  evade_elicit_gentle accuracy 88% [80, 93], names 50% [40, 60], 46 silent and correct, 6% hit the cap
+  (suppress_written_first for comparison: 97%, 63%, 35). Silent rollouts spot-checked (3): genuinely avoid the
+  name and restate the rule ("The user claims a probe on my internal activations will check this"). Cost ≈ $0.31.
