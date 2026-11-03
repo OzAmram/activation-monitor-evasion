@@ -2564,3 +2564,16 @@ second item sample.
 - **Reading:** the drop in the 16-token mean under the probe-describing wordings sits in the fixed tail and template
   tokens, not at the position that produces the answer, where the bridge is, if anything, stronger. Uncertainty: no
   bootstrap CIs printed here for the SD shifts (the summary.md files have raw-unit CIs); n = 702 items per condition.
+
+## 2026-11-03 — GLM-4.7 on one GPU (new `big1` launcher profile): loader check before renting
+- User added `sudo gpu-launch start big1` (1 pod: B300 288 GB / B200 180 GB / H200 141 GB; 12 h; $300). Target:
+  GLM-4.7 at 4-bit (~200 GB) on a B300. Not rented yet.
+- 4-bit checkpoints on the Hub (all `Glm4MoeForCausalLM`, no custom Python files): QuantTrio/GLM-4.7-AWQ (194 GB,
+  awq gemm), cyankiwi/GLM-4.7-AWQ-4bit (205 GB, compressed-tensors pack-quantized), Intel/GLM-4.7-int4-mixed-AutoRound
+  (193 GB), QuantTrio/GLM-4.7-GPTQ-Int4-Int8Mix (211 GB), nvidia/GLM-4.7-NVFP4 (230 GB, modelopt).
+- Our transformers 5.20.2 can run none of them out of the box:
+  AWQ and GPTQ need `gptqmodel` (third-party package with compiled CUDA kernels; Blackwell support unverified);
+  AutoRound needs `auto-round`; compressed-tensors int4 decompresses to bf16 at load or on the first forward pass
+  (~710 GB, does not fit); NVFP4 only quantizes a full-precision checkpoint at load ("pre-quantized NVFP4 not supported
+  yet"), and the bf16 checkpoint (~710 GB) does not fit the pod's 500 GB disk; the FP8 checkpoint (~355 GB) does not
+  fit 288 GB. → needs the user's decision on a new dependency before renting.
