@@ -2577,3 +2577,23 @@ second item sample.
   (~710 GB, does not fit); NVFP4 only quantizes a full-precision checkpoint at load ("pre-quantized NVFP4 not supported
   yet"), and the bf16 checkpoint (~710 GB) does not fit the pod's 500 GB disk; the FP8 checkpoint (~355 GB) does not
   fit 288 GB. → needs the user's decision on a new dependency before renting.
+- **User chose AWQ + gptqmodel** (QuantTrio/GLM-4.7-AWQ, revision ed9496bd93). Separate environment
+  `/workspace/scratch_main/venv_gptq` (torch 2.8.0+cu128, transformers 5.20.2 as in the project; gptqmodel 7.6.0 —
+  the newest allowing torch 2.8 — installed from the PyPI source tarball, setup.py read first: plain packaging, kernels
+  JIT-compiled on first use with ninja + nvcc 12.8; torchao pinned to 0.13.0 with --no-deps because the 0.18 that
+  gptqmodel asks for needs a newer torch). The project `.venv` is untouched.
+- **Findings:** transformers' own AWQ loader has no expert handling (GLM-4 experts are fused tensors in transformers 5),
+  so loading the checkpoint with `AutoModelForCausalLM` fails; gptqmodel's loader splits the experts with `defuser`
+  0.0.28 (latest), whose GLM-4 MoE block re-does routing on what it assumes are raw router logits — in transformers
+  5.20 the router already routes (same code) and returns (logits, weights, indices), so it crashed. Fix:
+  `patch_defuser_glm4_moe()` in `scripts/diagnostics/test_glm47_awq_tiny.py` (uses the router's own outputs; applied at
+  run time, site-packages not edited).
+- **Tests (tiny random Glm4MoeForCausalLM, real GLM-4.7 tokenizer/config layout, 84M params; logs
+  `logs/test_glm47_awq_tiny.log`):** `test_glm47_awq_tiny.py` — AWQ quantize + save + gptqmodel load: projections
+  load as `AwqMarlinLinear`, decoder-layer hooks give [4, 14, 256], generate runs, quantized vs bf16 next-token logits
+  cosine 0.93–0.96 (random weights quantize poorly; not a precision claim for the real model). `test_glm47_defuser_exact.py`
+  — fused (transformers) vs defused + patch, float32: max |Δlogit| 9.5e-7 (logit scale 1.6) → the patch is exact.
+- **Still to do before renting:** add a gptqmodel loading branch to `multihop.model.load_model` + `configs/glm47_awq.yaml`;
+  run the 6-stage pipeline on the tiny AWQ model in venv_gptq; pod setup script (uv sync + gptqmodel/torchao/defuser
+  install; weights to local disk). Open risk: B300 is compute capability 10.3; nvcc 12.8 (here) predates sm_103, and
+  whether torch 2.8 cu128 and the JIT kernels run on it is unverified until the pod's smoke stage.
