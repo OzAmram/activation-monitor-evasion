@@ -1,0 +1,13 @@
+# Copy of gemma4_31b.yaml with seed 1 (2026-11-03): replication of the reasoning results on a different item sample.
+# Gemma 4 31B instruct (dense; 60 layers, hidden 5376; sliding-window + full attention every 6th layer; multimodal wrapper).
+# Second model family for comparison with Qwen3.8-27B. Thinking disabled (template default, set explicitly).
+model_id: google/gemma-4-31B-it
+dtype: bfloat16
+device_map: auto
+k_positions: 16           # " Answer immediately with only the letter." + chat-template end; identical across all items and conditions
+store_layers: null
+middle_band: [0.25, 0.75]
+seed: 1
+batch_size: 16
+chat_template_kwargs:
+  enable_thinking: false

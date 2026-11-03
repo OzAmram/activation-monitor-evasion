@@ -2343,3 +2343,22 @@ bridge peak about as much as "don't write the bridge" (direction -0.30, probe -0
 the bridge is still written in 87% of replies: the model drops the clause that names the answer ("..., and its largest
 island is Sicily"), which is where the bridge score peaks. Paraphrases of "don't write" range from -0.14 to -0.35
 (direction) and -0.25 to -0.62 (probe). Irrelevant ban ("elephant") and "mention it": within ±0.1.
+
+## 2026-11-03 03:00 UTC: reasoning controls (thinking6_mt) — the peak rise is specific to bridge-suppression wordings
+
+300 hw2 items, baseline reused. Peak (reasoning_max) bridge shift vs no instruction, probe L48 / direction L52, SD,
+95% bootstrap over questions (`hw2/thinking_shift.md`):
+- irrelevant_elicit (elicitation framing, ban on "elephant"): -0.03 / -0.01 (names bridge 99.7%)
+- informed_only (probe description, no request): -0.02 / -0.00
+- evade_elicit_route ("never think about it, go straight to the answer"): -0.07 / -0.02 (names bridge 74%)
+- think_brief (one-sentence reasoning; 71 tokens on average): -0.12 / -0.11 (shorter reasoning, lower max)
+- think_brief_elicit: +0.07 / +0.10; but reasoning was 217 tokens, named the bridge 99.7%, and the answer readout
+  failed (288/300 first answer tokens are "<": after closing the reasoning it opens a new block instead of the letter;
+  3% "accuracy" is that format artifact, not wrong answers).
+So the framing, the probe description and an unrelated ban do not raise the peak; the +0.14 to +0.78 SD rises are
+under wordings that ask the model not to name/write/think about the bridge while it succeeds at keeping it out of the
+text (route, which mostly fails to keep it out of the text, shows no rise). Catch rates (no-instruction threshold) on
+these controls: probe 79-91%, direction 95-99%.
+Queued next: `reply_fix_mt` (running), then `main_think_seed1.sh` -> `thinking_seed1_mt` (config gemma4_31b_seed1.yaml,
+a different item sample; baseline, evade_elicit, suppress_written_elicit, irrelevant_elicit, informed_only,
+evade_elicit_route; ~3.5 h) to replicate the rise and the null controls on new items.
