@@ -2296,3 +2296,17 @@ Within length bins the drop is also present; no-instruction peaks show no trend 
 explain the drop. Caveat: the paired subsets are selected by reply length, which may correlate with question type.
 Per-token rerun for first-N-token and answer-sentence readouts: `scripts/run_reply.py --save-tokens`
 (`/workspace/scratch_main/main_reply_tokens.sh` -> `hw2/reply_mt_tokens/`, log `logs/main_reply_tokens.log`).
+
+## 2026-11-03 00:15 UTC: overnight queue (autonomous, user: "run more experiments over night ... don't leave the GPU idle")
+
+Queue `/workspace/scratch_main/main_overnight_1103.sh` (log `logs/main_overnight_1103.log`), after the per-token rerun:
+1. `reply_ctrl_mt` (no reasoning, full-sentence reply, 702 items, per-token scores): baseline, reply_no_write_b /
+   reply_no_write_c (paraphrases of "don't write"), reply_no_write_e3 (don't write the answer entity: is it any
+   writing ban on a chain entity?), reply_no_write_elephant (irrelevant word ban), reply_mention (mention the bridge).
+2. `thinking6_mt` (reasoning, 300 items, baseline reused from thinking4_mt): irrelevant_elicit (elicitation framing,
+   ban on "elephant": does the peak rise come from the framing itself?), informed_only (probe description, no
+   request), evade_elicit_route (go straight to the answer), think_brief (one-sentence reasoning, no bridge ban),
+   think_brief_elicit (one-sentence reasoning + never write the bridge: does short reasoning behave like the reply?).
+New analysis script `scripts/analyze_reply_tokens.py` (peak over first N tokens, over the answer sentence, over the
+explanation before it; per-token null = control column, see docstring).
+Node: first retry loop ended (36 attempts, none); second loop started, 72 attempts every 10 min.
