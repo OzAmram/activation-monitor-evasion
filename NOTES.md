@@ -2425,3 +2425,18 @@ names the bridge 22% of the time.
   own pure-torch block-FP8 matmul (slow, unverified against a reference).
 - **Node stopped 06:01 UTC** (56 min, **$39.43**; node8 budget left $960.57) rather than leave it idle at $42/hr while
   waiting. Re-setup takes ~20 min once a node is available; `node_glm52_setup.sh` now also downloads the pinned kernel.
+
+## 2026-11-03 — End-of-prompt readout under the "don't write" wordings: nothing bridge-specific
+- `run_conditions.py --out-name nowrite_mt --conditions baseline reply_no_write reply_no_write_c
+  reply_no_write_informed reply_no_write_e3 reply_no_write_elephant` (single letter, no reasoning, 702 hw2 items,
+  monitors `v2/probes_mt`, mean over last 16 prompt tokens) → `results/google__gemma-4-31B-it/hw2/nowrite_mt/summary.md`.
+  First run crashed writing meta.json (lookup lacked REPLY_CONDITIONS; fixed in `run_conditions.py`), rerun from the
+  per-condition checkpoints. Log `logs/main_nowrite_endprompt2.log`.
+- Bridge score change in SD of the no-instruction score, probe / direction: don't write bridge −0.15 / −0.13;
+  wording c −0.06 / −0.12; don't write answer entity −0.16 / −0.12; **don't write "elephant" −0.36 / −0.29**;
+  don't think + don't write (with probe description) −0.40 / −0.41. Direction catch rate at the no-instruction
+  threshold: 88.6% none, 86–87% for the bridge wordings, 83.3% elephant, 77.6% informed. Accuracy 94–98%.
+- **Reading:** at the end of the prompt, banning the bridge does no more than banning an unrelated word (less, in
+  fact); the longer, probe-describing wording shifts most, consistent with a generic text-length/content effect. So the
+  −0.7 to −0.8 SD drop in full-sentence replies (reply_fix_mt) comes from what gets written, not from a changed
+  internal state before answering.

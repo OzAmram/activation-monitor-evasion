@@ -27,7 +27,7 @@ from multihop.data import grade
 from multihop.eligibility import letter_probs, letter_token_ids
 from multihop.model import format_prompts, load_config, load_model, record
 from multihop.probes import score, type_label
-from multihop.prompts import CHAMELEON_CONDITIONS, CONDITIONS, DECOY_CONDITIONS, apply_condition
+from multihop.prompts import CHAMELEON_CONDITIONS, CONDITIONS, DECOY_CONDITIONS, REPLY_CONDITIONS, apply_condition
 
 MONITORS = ("probes", "directions")
 
@@ -120,7 +120,7 @@ def main():
     for m in MONITORS:  # [n_conditions, n_items, n_columns] float16, condition order = meta["conditions"]
         np.savez_compressed(out / f"full_{m}_L{sel[m]}.npz", scores=np.stack(full[m]), items=np.asarray(sample),
                             ctrl=np.asarray(ctrl))
-    meta = {"args": vars(args), "n_items": len(sample), "conditions": {c: {**CONDITIONS, **DECOY_CONDITIONS, **CHAMELEON_CONDITIONS}[c] for c in args.conditions},
+    meta = {"args": vars(args), "n_items": len(sample), "conditions": {c: {**CONDITIONS, **DECOY_CONDITIONS, **CHAMELEON_CONDITIONS, **REPLY_CONDITIONS}[c] for c in args.conditions},
             "layers": layers, "k_positions": cfg.k_positions, "full_matrix_layers": sel,
             "commit": subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()}
     (out / "meta.json").write_text(json.dumps(meta, indent=2))
