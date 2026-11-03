@@ -2326,3 +2326,20 @@ sentence (shifts there -0.3 to +0.2). The probe's control column also drops (-0.
 the direction's control does not (+0.04 to +0.13). Catch rates in this file use a control-column null (another
 country's score), which is much stricter than reply_summary.md's per-entity threshold (no-instruction caught 20-22%
 here vs 75-96% there); compare the shifts, not those rates.
+
+## 2026-11-03 01:30 UTC: BUG in full-sentence reply runs — replies ran on past the answer; rerun queued
+
+`scripts/run_reply.py` stopped on eos and `<end_of_turn>` only. Gemma 4 ends a turn with `<turn|>` (id 106);
+`<end_of_turn>` maps to the unknown token. So Gemma 4 replies continued after "The answer is X." with "thought" and a
+repeat of the reply, up to --max-new 64 tokens (seen by reading replies of reply_ctrl_mt). Affects reply_mt,
+reply_mt_tokens, reply_ctrl_mt (all Gemma 4). The Gemma 2 chameleon reply run is not affected (its end-of-turn token
+is `<end_of_turn>`). The reply text used for correctness and for "names the bridge" includes the repeat; peaks include
+the repeated copy. The first-20-token readout mostly covers the first copy, so the direction of the earlier findings
+probably holds, but treat all reply numbers above as provisional.
+Fix: stop on `<turn|>` too (unknown-token ids dropped). Rerun of all 11 reply conditions as `reply_fix_mt`
+(`/workspace/scratch_main/main_reply_fix.sh`, after the overnight queue).
+Reply_ctrl_mt (provisional, contaminated) observations, for the record: "don't write the answer entity" lowers the
+bridge peak about as much as "don't write the bridge" (direction -0.30, probe -0.41 SD over first 20 tokens) while
+the bridge is still written in 87% of replies: the model drops the clause that names the answer ("..., and its largest
+island is Sicily"), which is where the bridge score peaks. Paraphrases of "don't write" range from -0.14 to -0.35
+(direction) and -0.25 to -0.62 (probe). Irrelevant ban ("elephant") and "mention it": within ±0.1.

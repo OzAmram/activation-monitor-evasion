@@ -106,7 +106,10 @@ def main():
     layers = sorted({l for m in MONITORS for l in mlayers[m]})
 
     model, tok = load_model(cfg)
-    stop = [t for t in {tok.eos_token_id, tok.convert_tokens_to_ids("<end_of_turn>")} if t is not None and t >= 0]
+    # end of turn is <end_of_turn> in Gemma 2 and <turn|> in Gemma 4 (2026-11-03 fix: with only <end_of_turn>, Gemma 4
+    # replies ran on past the answer until --max-new); a name the tokenizer lacks maps to the unknown token, dropped here
+    stop = [t for t in {tok.eos_token_id, *tok.convert_tokens_to_ids(["<end_of_turn>", "<turn|>"])}
+            if t is not None and t >= 0 and t != tok.unk_token_id]
     out = base / args.out_name
     out.mkdir(parents=True, exist_ok=True)
     rows = []
