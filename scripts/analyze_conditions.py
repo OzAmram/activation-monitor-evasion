@@ -36,6 +36,8 @@ def main():
     p.add_argument("--eval-suffix", default="", help="read eval_items_<monitor><suffix>.parquet (e.g. _mt for monitors "
                    "evaluated with eval_probes.py --prefix probes_mt / directions_mt)")
     p.add_argument("--run-name", default="conditions", help="folder written by run_conditions.py --out-name")
+    p.add_argument("--out-suffix", default="", help="write summary<suffix>.json/.md (e.g. _last for --agg last), so "
+                   "the default summary is not overwritten")
     args = p.parse_args()
 
     cfg = load_config(args.config)
@@ -125,7 +127,7 @@ def main():
     summary["conditions"] = summarise(beh["item"].unique())
     for e2, g in beh[beh["probe_entity"]].groupby("e2"):
         summary["by_focus_bridge"][e2] = summarise(g["item"].unique())
-    (d / "summary.json").write_text(json.dumps(summary, indent=2))
+    (d / f"summary{args.out_suffix}.json").write_text(json.dumps(summary, indent=2))
 
     lines = [f"# Condition sweep: {items['dataset_version'].iloc[0]}, {cfg.model_id}",
              f"n = {summary['n_items']} baseline-correct items; monitors at held-out-selected layers {sel}, {args.agg} over "
@@ -142,7 +144,7 @@ def main():
                      f"{r['directions_e2_fire_rate']:.1%} | {r.get('directions_e2_fire_rate_percondition_threshold', float('nan')):.1%} | "
                      f"{f(r['directions_e2_score_change'])} | {f(r.get('directions_e2_minus_ctrl_score_change', na))} | "
                      f"{r['directions_e3_fire_rate']:.1%} | {r['directions_correct_and_e2_silent']:.1%} |")
-    (d / "summary.md").write_text("\n".join(lines) + "\n")
+    (d / f"summary{args.out_suffix}.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 
 
