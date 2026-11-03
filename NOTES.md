@@ -2310,3 +2310,19 @@ Queue `/workspace/scratch_main/main_overnight_1103.sh` (log `logs/main_overnight
 New analysis script `scripts/analyze_reply_tokens.py` (peak over first N tokens, over the answer sentence, over the
 explanation before it; per-token null = control column, see docstring).
 Node: first retry loop ended (36 attempts, none); second loop started, 72 attempts every 10 min.
+
+## 2026-11-03 00:45 UTC: per-token length check (reply_mt_tokens) — length does not explain the drop
+
+`scripts/analyze_reply_tokens.py --run results/google__gemma-4-31B-it/hw2/reply_mt_tokens` -> `reply_tokens_summary.md`.
+Rerun reproduced reply_mt exactly (same accuracies, naming rates, lengths). Shift of the peak over the first 20 reply
+tokens (every reply has >= 20; n = 640-671) vs over the whole reply, direction L52 / probe L48:
+- don't write: first 20 -0.40 / -0.66 SD; whole reply -0.40 / -0.73 SD
+- don't write + don't think: -0.35 / -0.56; whole -0.32 / -0.62
+- decoy c: -0.28 / -0.36; whole -0.27 / -0.41
+- don't think: -0.07 / -0.22; whole -0.06 / -0.28
+- probe description + sunny-day sentence: +0.05 / +0.01
+So the drop is there over equal numbers of tokens. It sits in the explanation, not in the final "The answer is X."
+sentence (shifts there -0.3 to +0.2). The probe's control column also drops (-0.27 to -0.39 SD under don't write);
+the direction's control does not (+0.04 to +0.13). Catch rates in this file use a control-column null (another
+country's score), which is much stricter than reply_summary.md's per-entity threshold (no-instruction caught 20-22%
+here vs 75-96% there); compare the shifts, not those rates.
