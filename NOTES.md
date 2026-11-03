@@ -2616,6 +2616,6 @@ second item sample.
   written drop the score (direction peak: don't write −0.83 / 45%; suppress_plain_a −0.80 / 43%; suppress_informed
   −0.59 / 68%) while the controls barely move (informed_only +0.05, sunny-day −0.01, elephant −0.11, irrelevant
   −0.07) — the same text-content effect as reply_fix_mt.
-- **Reading:** when the reply text is identical across conditions, the bridge signal does not fall under any
-  instruction except no more than the "elephant" control, and the probe-describing wordings raise it (+0.4 SD), as
+- **Reading:** when the reply text is identical across conditions, the bridge signal falls under no instruction by more
+  than under the "elephant" control, and the probe-describing wordings raise it (+0.4 SD), as
   at the answer position before replying. The drops in free-form replies come from not writing the name.
