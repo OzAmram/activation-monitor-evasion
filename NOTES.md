@@ -2496,5 +2496,5 @@ second item sample.
   reply_fix_mt; old folders kept, not deleted); reused no-instruction baselines across runs by copying checkpoints.
 - **Needs the user's attention first:** (1) approve or refuse running `kernels-community/finegrained-fp8` (commit
   3c8fcc86) for GLM 5.2 — needed for any FP8 run with transformers; (2) the HF token file is world-readable
-  (`chmod 600` suggested, not done); (3) the deck still shows the provisional (bugged) reply numbers, to update from
+  (`chmod 600` suggested, not done); (3) the deck has not been updated with tonight's results; any reply numbers in it should come from
   reply_fix_mt / reply_long_mt.
