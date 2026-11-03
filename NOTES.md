@@ -2396,3 +2396,19 @@ names the bridge 22% of the time.
   Plan: rsync repo (no .venv/results/data/raw), `uv sync`, download weights from HF to /root/models
   (`scripts/node_glm52_setup.sh`), smoke stage, then `jobs_glm52_pipeline.sh` remaining stages under tmux; pull results
   every 15 min (`scripts/pull_glm52_results.sh`); stop the node as soon as the run finishes.
+
+## 2026-11-03 — Gemma reasoning, second question sample (seed 1): replicates
+- `/workspace/scratch_main/main_think_seed1.sh` → `results/google__gemma-4-31B-it/hw2/thinking_seed1_mt/`
+  (`configs/gemma4_31b_seed1.yaml`, 300 hw2 items; **153 of 300 items overlap with the seed-0 sample**, so the two runs
+  are not fully independent). Shifts: `scripts/analyze_thinking_shift.py --config configs/gemma4_31b_seed1.yaml
+  --run-names thinking_seed1_mt --out results/google__gemma-4-31B-it/hw2/thinking_shift_seed1.md`.
+- Accuracy 97–99.7%; reasoning names bridge: none 99.7%, evade_elicit 4.3%, suppress_written_elicit 9.3%,
+  irrelevant_elicit / informed_only 99.7%, evade_elicit_route 74.7%.
+- **Peak shift (probe / direction, SD, 95% bootstrap):** evade_elicit +0.58 [+0.50, +0.67] / +0.46 [+0.40, +0.52]
+  (seed 0: +0.59 / +0.45); suppress_written_elicit +0.15 / +0.18 (seed 0: +0.17 / +0.16); irrelevant_elicit −0.02 /
+  −0.01; informed_only −0.03 / −0.02; evade_elicit_route −0.09 / −0.02. Same-type control rises a little under
+  evade_elicit (+0.17 / +0.25), less than the bridge.
+- **Silent rollouts caught (reasoning peak, no-instruction 1% threshold), probe / direction:** evade_elicit 95.8 /
+  99.7% (n = 287); suppress_written_elicit 90.1 / 99.3% (n = 272). No-instruction catch rate 84.0 / 97.0%.
+- **Reading:** both findings replicate. Telling the model to keep the bridge out of mind raises the bridge's peak
+  score, and the null controls are flat.
