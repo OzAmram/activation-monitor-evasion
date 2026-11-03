@@ -2440,3 +2440,24 @@ names the bridge 22% of the time.
   fact); the longer, probe-describing wording shifts most, consistent with a generic text-length/content effect. So the
   −0.7 to −0.8 SD drop in full-sentence replies (reply_fix_mt) comes from what gets written, not from a changed
   internal state before answering.
+
+## 2026-11-03 — Longer full-sentence replies: the peak drop disappears
+- `/workspace/scratch_main/main_reply_long.sh` → `results/google__gemma-4-31B-it/hw2/reply_long_mt/` (run_reply.py,
+  tail "Explain your reasoning in three or four sentences, then end with "The answer is X."", max 200 tokens, 702 hw2
+  items, monitors `v2/probes_mt`, `--save-tokens`; summaries `reply_summary.md`, `reply_tokens_summary.md`; log
+  `logs/main_reply_long.log`). Replies 33–42 tokens on average (none hit 200).
+- Accuracy 92–96% (vs ~99% for 1–2 sentence replies); losses are real errors made while explaining (e.g. "California
+  grizzly bear" → B), not parse failures (every reply has a letter).
+- **Peak over the reply (max), Δ in SD / caught (correct answers, ±1–2 points binomial):**
+  direction L52: none — / 96.9%; don't write bridge +0.07 [+0.01, +0.14] / 92.3%; wording c +0.03 / 91.8%;
+  don't write answer entity +0.06 / 97.4%; elephant −0.08 / 96.2%; mention −0.05 / 96.4%.
+  probe L48: none — / 66.4%; don't write bridge **+0.33** [+0.25, +0.41] / 82.0%; wording c +0.23 / 83.2%; answer
+  entity +0.10 / 78.1%; elephant −0.08 / 67.5%.
+  (Short 1–2 sentence replies, reply_fix_mt: don't write bridge −0.70 / 58% direction, −0.90 / 37% probe.)
+- Mean over the reply still drops (direction −0.29 / −0.42 SD for the two bridge wordings; caught 67% / 50%), as
+  expected when the name's tokens are gone and the reply is a bit longer.
+- Where the peak sits (direction, don't write bridge): median at 21% of the way into the reply, at the start of the
+  indirect description ("Maserati is headquartered in a nation >located< in Southern Europe").
+- **Reading:** the short-reply drop was because a one-sentence reply that avoids the name barely has to touch the
+  bridge. Once the model has to explain, it refers to the bridge indirectly and the peak comes back (for the probe it
+  rises, as in reasoning). So the reply-mode drop is not a robust evasion, consistent with the end-of-prompt check.
