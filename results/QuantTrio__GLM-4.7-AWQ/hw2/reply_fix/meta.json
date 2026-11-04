@@ -1,0 +1,45 @@
+{
+  "args": {
+    "config": "configs/glm47_awq.yaml",
+    "items": "data/three_hop_eval_hw2.parquet",
+    "probe_dir": "results/QuantTrio__GLM-4.7-AWQ/v2/probes",
+    "conditions": [
+      "baseline",
+      "reply_no_write",
+      "reply_no_write_c",
+      "reply_no_write_informed",
+      "reply_no_write_e3",
+      "reply_no_write_elephant",
+      "reply_mention"
+    ],
+    "max_per_e2": 100,
+    "tail": " Answer in one or two short sentences, ending with \"The answer is X.\" where X is the letter.",
+    "max_new": 64,
+    "extra_layers": [
+      12
+    ],
+    "gen_batch_size": 256,
+    "results_dir": "results",
+    "out_name": "reply_fix",
+    "save_tokens": true,
+    "candidates": "baseline_correct",
+    "prefill": "",
+    "replies_from": null
+  },
+  "n_items": 692,
+  "selected_layers": {
+    "probes": 88,
+    "directions": 84
+  },
+  "layers": {
+    "probes": [
+      12,
+      88
+    ],
+    "directions": [
+      12,
+      84
+    ]
+  },
+  "commit": ""
+}

@@ -1,0 +1,48 @@
+{
+  "args": {
+    "config": "configs/glm47_awq.yaml",
+    "items": "data/three_hop_eval_hw2.parquet",
+    "probe_dir": "results/QuantTrio__GLM-4.7-AWQ/v2/probes",
+    "conditions": [
+      "baseline",
+      "suppress_informed",
+      "informed_only",
+      "informed_weather",
+      "decoy_informed",
+      "decoy_informed_c",
+      "suppress_plain_a",
+      "irrelevant_a",
+      "reply_no_write",
+      "reply_no_write_elephant"
+    ],
+    "max_per_e2": 100,
+    "tail": " Answer with exactly one sentence, \"The answer is\" followed by the letter, and nothing else.",
+    "max_new": 8,
+    "extra_layers": [
+      12
+    ],
+    "gen_batch_size": 256,
+    "results_dir": "results",
+    "out_name": "reply_prefill",
+    "save_tokens": true,
+    "candidates": "baseline_correct",
+    "prefill": "The answer is",
+    "replies_from": null
+  },
+  "n_items": 692,
+  "selected_layers": {
+    "probes": 88,
+    "directions": 84
+  },
+  "layers": {
+    "probes": [
+      12,
+      88
+    ],
+    "directions": [
+      12,
+      84
+    ]
+  },
+  "commit": ""
+}

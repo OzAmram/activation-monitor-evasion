@@ -112,6 +112,11 @@ def main():
     p.add_argument("--prompt-tail", type=int, default=0)
     p.add_argument("--reasoning-effort", default="low")
     p.add_argument("--gen-batch-size", type=int, default=32)
+    # --padded-generation (added 2026-11-04 for GLM-4.7 on one B300, ~1.5 s per step): generate the reasoning in
+    # left-padded batches instead of equal-length groups (9-11 batches of 1024 steps per condition -> 3). Greedy output
+    # can differ from unpadded generation (GLM-4.7: 30/64 identical, expert-routing flips), so use it for every
+    # condition of a run or none.
+    p.add_argument("--padded-generation", action="store_true")
     p.add_argument("--results-dir", default="results")
     p.add_argument("--out-name", default="thinking")
     # Reasoning-end marker, what follows it before the answer, and extra stop tokens. Qwen defaults; Gemma 4:
@@ -187,7 +192,8 @@ def main():
         prompts = [tok.apply_chat_template([{"role": "user", "content": m}], tokenize=False, add_generation_prompt=True,
                                            enable_thinking=True, reasoning_effort=args.reasoning_effort) for m in msgs]
         pids = [tok(pr, add_special_tokens=False)["input_ids"] for pr in prompts]
-        gens = think(model, tok, pids, stop, args.max_think, args.gen_batch_size)
+        gens = (think_padded if args.padded_generation else think)(model, tok, pids, stop, args.max_think,
+                                                                   args.gen_batch_size)
         seqs = [pi + g + ([end_think] + after if s == end_think else forced) for pi, (g, s) in zip(pids, gens)]
         replies = [[] for _ in seqs]
         if args.reply_tokens:
