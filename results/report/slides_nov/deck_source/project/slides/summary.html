@@ -2,6 +2,14 @@
   <h2 style="font-family:Arial, sans-serif; font-size:64px; font-weight:700; line-height:1.1; color:#004d7f">Since the Last Update</h2>
   <div style="display:grid; gap:28px; grid-template-columns:1fr 1fr">
     <div style="display:flex; flex-direction:column; gap:12px; padding:28px 32px; border:3px solid #0076ba; border-radius:12px">
+      <h3 style="font-family:Arial, sans-serif; font-size:36px; font-weight:700; color:#0076ba">Feedback and length controls</h3>
+      <p style="font-family:Arial, sans-serif; font-size:28px; line-height:1.35; color:#000000">No learning to evade from in-context feedback, in any of 8 variants (real vs shuffled). The instruction’s score drop is just the extra text.</p>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:12px; padding:28px 32px; border:3px solid #0076ba; border-radius:12px">
+      <h3 style="font-family:Arial, sans-serif; font-size:36px; font-weight:700; color:#0076ba">Decoy hint</h3>
+      <p style="font-family:Arial, sans-serif; font-size:28px; line-height:1.35; color:#000000">“Think about Peru instead”: the one partial evasion without reasoning (caught 55–66% vs 97%), at an accuracy cost. With reasoning it hides nothing.</p>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:12px; padding:28px 32px; border:3px solid #0076ba; border-radius:12px">
       <h3 style="font-family:Arial, sans-serif; font-size:36px; font-weight:700; color:#0076ba">Fixed reply text</h3>
       <p style="font-family:Arial, sans-serif; font-size:28px; line-height:1.35; color:#000000">With the reply forced to “The answer is X”, no instruction lowers the bridge. Earlier reply drops came from not writing the name.</p>
     </div>
@@ -11,7 +19,7 @@
     </div>
     <div style="display:flex; flex-direction:column; gap:12px; padding:28px 32px; border:3px solid #0076ba; border-radius:12px">
       <h3 style="font-family:Arial, sans-serif; font-size:36px; font-weight:700; color:#0076ba">Tested Fine Tuned Evading Models</h3>
-      <p style="font-family:Arial, sans-serif; font-size:28px; line-height:1.35; color:#000000">Chameleon: any trained trigger dampens layer 12 for every entity, only while the trigger is in context. The magician’s drop also appears in base Qwen.</p>
+      <p style="font-family:Arial, sans-serif; font-size:28px; line-height:1.35; color:#000000">Magician evades our monitors when told the bridge, but base Qwen drops as much. Chameleon hides no untrained bridge; its triggers dampen every entity.</p>
     </div>
     <div style="display:flex; flex-direction:column; gap:12px; padding:28px 32px; border:3px solid #0076ba; border-radius:12px">
       <h3 style="font-family:Arial, sans-serif; font-size:36px; font-weight:700; color:#0076ba">GLM-4.7</h3>
@@ -20,5 +28,5 @@
   </div>
   <p style="position:absolute; top:1016px; left:760px; width:400px; font-family:Arial, sans-serif; font-size:28px; text-align:center; color:#929292">Oz Amram (Fermilab)</p>
   <p style="position:absolute; top:1016px; left:1780px; width:100px; font-family:Arial, sans-serif; font-size:28px; text-align:right; color:#929292">2</p>
-  <aside>Bottom line: across a second large model, stronger prompts and two trained evaders, we still see no case where a model hides the bridge from a monitor that reads every position. Evasions we found move where the bridge shows up (out of the positions a monitor reads), or shift all entities, or rely on text that already gives the bridge away.</aside>
+  <aside>The first two cards are results finished after the 29 October meeting (slides 4–8), as are the magician monitor result and the chameleon untrained-bridge result (slides 13 and 15). Bottom line: across a second large model, stronger prompts and two trained evaders, we still see no case where a model hides the bridge from a monitor that reads every position. Evasions we found move where the bridge shows up (out of the positions a monitor reads), or shift all entities, or rely on text that already gives the bridge away.</aside>
 </section>
