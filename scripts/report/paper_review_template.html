@@ -1,0 +1,102 @@
+<title>Celebrity Bridge Facts</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: bridge tabs, then that bridge's second-hop table and a filterable first-hop table with per-model marks. */
+:root {
+  --bg: #f6f8fb; --panel: #ffffff; --fg: #14202e; --muted: #5a6878; --line: #d9e1ea;
+  --accent: #0076ba; --good: #1d7a46; --bad: #b3261e; --warn: #9a6100; --chip: #eef3f8;
+  --sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif; --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f151c; --panel: #17202a; --fg: #e3e9f0; --muted: #94a3b4; --line: #2a3644;
+  --accent: #5fb4e8; --good: #5cc98a; --bad: #f2867e; --warn: #e8b45a; --chip: #1f2b38; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f151c; --panel: #17202a; --fg: #e3e9f0; --muted: #94a3b4; --line: #2a3644;
+  --accent: #5fb4e8; --good: #5cc98a; --bad: #f2867e; --warn: #e8b45a; --chip: #1f2b38; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 15px; line-height: 1.45;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 48px }
+.wrap { max-width: 1300px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px }
+h1 { font-size: 26px; margin: 0; text-wrap: balance } h2 { font-size: 18px; margin: 0 }
+p { margin: 0; max-width: 80ch } .muted { color: var(--muted) }
+.tabs, .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+button { font: inherit; font-size: 14px; padding: 6px 12px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); border-radius: 6px; cursor: pointer }
+button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 600 }
+button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+input[type=search] { font: inherit; font-size: 14px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--fg); flex: 1 1 200px; max-width: 320px; min-width: 0 }
+.count { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0 }
+.scroll { overflow-x: auto }
+table { border-collapse: collapse; width: 100%; font-size: 14px }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top }
+th { font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); font-weight: 600 }
+td.m { font-family: var(--mono); font-size: 13px; white-space: nowrap; text-align: center }
+.y { color: var(--good) } .n { color: var(--bad); font-weight: 600 }
+.st { font-size: 12px; padding: 2px 8px; border-radius: 10px; white-space: nowrap; background: var(--chip) }
+.st.kept { color: var(--good) } .st.drop { color: var(--bad) }
+details summary { cursor: pointer; color: var(--accent); font-size: 13px }
+.pair { font-size: 13px; padding: 4px 0; border-top: 1px dashed var(--line) }
+.q { color: var(--muted) } code { font-family: var(--mono); font-size: 12.5px }
+</style>
+
+<div class="wrap">
+  <header style="display:flex;flex-direction:column;gap:6px">
+    <h1>Celebrity bridge facts: three-model screen</h1>
+    <p class="muted">Each first hop is shown with whether Gemma 4 31B, Qwen 3.5 27B and Llama 3.3 70B know it (✓/✗), and for each of its second hops whether the model knows the whole chain (K) and answers the full question correctly (C). A first hop is kept if all three know hop 1 and at least one second hop known by all three remains. Click a row's "pairs" to see the questions and the models' answers.</p>
+  </header>
+  <div class="tabs" id="tabs" role="group" aria-label="Bridge"></div>
+  <section class="card" id="second"></section>
+  <div class="bar">
+    <button type="button" id="f-all" aria-pressed="true" data-f="all">All</button>
+    <button type="button" id="f-drop" aria-pressed="false" data-f="drop">Not kept</button>
+    <button type="button" id="f-weak" aria-pressed="false" data-f="weak">Kept, but no model-unanimous correct answer</button>
+    <input type="search" id="search" placeholder="Search first hops" aria-label="Search first hops">
+    <span class="count" id="count"></span>
+  </div>
+  <section class="card scroll"><table id="first"></table></section>
+</div>
+
+<script>
+const DATA = /*DATA*/null;
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const M = DATA.models;
+const mark = v => v === null ? '<span class="muted">–</span>' : v ? '<span class="y">✓</span>' : '<span class="n">✗</span>';
+let bi = 0, filter = "all";
+function tabs() {
+  const el = document.getElementById("tabs");
+  el.innerHTML = DATA.bridges.map((b, i) => {
+    const k = b.first.filter(f => f.status === "kept").length;
+    return `<button type="button" id="tab-${i}" aria-pressed="${i === bi}" data-i="${i}">${esc(b.bridge)} · ${k}/50</button>`;
+  }).join("");
+  el.querySelectorAll("button").forEach(x => x.onclick = () => { bi = +x.dataset.i; tabs(); render(); });
+}
+function second(b) {
+  document.getElementById("second").innerHTML = `<h2>Second hops of ${esc(b.bridge)}</h2><div class="scroll"><table>
+    <tr><th>second hop</th><th>answer (aliases)</th>${M.map(t => `<th>${t}</th>`).join("")}<th>used</th></tr>
+    ${b.second.map(s => `<tr><td>${esc(s.np2)}</td><td>${esc(s.answer)}${s.aliases.length > 1 ? ` <span class="muted">(${esc(s.aliases.slice(1).join(", "))})</span>` : ""}</td>
+      ${M.map(t => `<td class="m" title="${esc(s.hop2_out[t])}">${mark(s.known[t])}</td>`).join("")}
+      <td>${s.ok ? '<span class="st kept">yes</span>' : '<span class="st drop">no</span>'}</td></tr>`).join("")}</table></div>
+    <p class="muted" style="font-size:13px">Hover a mark to see the model's answer. A second hop is used only if all three models know it on its own (name and first letter).</p>`;
+}
+function render() {
+  const b = DATA.bridges[bi]; second(b);
+  const q = document.getElementById("search").value.trim().toLowerCase();
+  const rows = b.first.filter(f => (filter === "all" || (filter === "drop" && f.status !== "kept") ||
+    (filter === "weak" && f.status === "kept" && f.best_correct < M.length)) && (!q || f.e1.toLowerCase().includes(q)));
+  document.getElementById("count").textContent = `${rows.length} of ${b.first.length} first hops`;
+  document.getElementById("first").innerHTML = `<tr><th>first hop</th>${M.map(t => `<th>${t}<br>hop 1</th>`).join("")}<th>status</th><th>best pair: models correct</th><th>pairs</th></tr>` +
+    rows.map(f => `<tr><td>${esc(f.e1)}<div class="q">${esc(f.np1)}</div></td>
+      ${M.map(t => `<td class="m" title="${esc(f.hop1_out[t])}">${mark(f.hop1[t])}</td>`).join("")}
+      <td><span class="st ${f.status === "kept" ? "kept" : "drop"}">${esc(f.status)}</span></td>
+      <td class="m">${f.best_correct === null ? "–" : f.best_correct + "/" + M.length}</td>
+      <td><details><summary>${f.pairs.length} pair${f.pairs.length === 1 ? "" : "s"}</summary>
+        ${f.pairs.map(p => `<div class="pair"><b>${esc(p.r2)}</b> (answer ${esc(p.letter)})${p.second_ok ? "" : ' <span class="n">second hop not used</span>'}<br>
+          <span class="q">${esc(p.question)}</span><br>
+          ${M.map(t => `${t}: K${mark(p.known[t])} C${mark(p.correct[t])} <code>${esc(p.out[t])}</code>`).join(" · ")}</div>`).join("")}
+        ${f.dropped.length ? `<div class="pair muted">filtered out: ${esc(f.dropped.join("; "))}</div>` : ""}</details></td></tr>`).join("");
+}
+document.querySelectorAll(".bar button").forEach(x => x.onclick = () => {
+  filter = x.dataset.f; document.querySelectorAll(".bar button").forEach(y => y.setAttribute("aria-pressed", y === x)); render(); });
+document.getElementById("search").oninput = render;
+tabs(); render();
+</script>
