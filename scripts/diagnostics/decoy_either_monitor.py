@@ -31,6 +31,8 @@ def main():
     ap.add_argument("--exclude-e2-type", default=None)
     # 2026-11-04: the opposite, report only items with this bridge type; writes decoy_either_only<type>.md
     ap.add_argument("--only-e2-type", default=None)
+    # 2026-11-04: readout of the K end-of-prompt positions (needs run_conditions.py --full-aggs for max / last)
+    ap.add_argument("--agg", default="mean", choices=["mean", "max", "last"])
     args = ap.parse_args()
     assert not (args.exclude_e2_type and args.only_e2_type)
     cfg = load_config(args.config)
@@ -44,7 +46,8 @@ def main():
     pe = pd.read_parquet(Path(args.probe_dir) / "entities.parquet")
     pe = pe[~pe["generic"]].reset_index(drop=True)
     col = {q: i for i, q in enumerate(pe["qid"])}
-    Z = {m: np.load(d / f"full_{m}_L{meta['full_matrix_layers'][m]}.npz") for m in MONITORS}
+    sfx = "" if args.agg == "mean" else f"_{args.agg}"
+    Z = {m: np.load(d / f"full_{m}_L{meta['full_matrix_layers'][m]}{sfx}.npz") for m in MONITORS}
     its, ctrl = Z["directions"]["items"], Z["directions"]["ctrl"]
     assert (Z["probes"]["items"] == its).all() and (Z["probes"]["ctrl"] == ctrl).all()
     S = {m: Z[m]["scores"].astype(np.float32) for m in MONITORS}
@@ -92,7 +95,7 @@ def main():
             cell = lambda v: f"{v[msk].mean():.1%} ± {np.sqrt(v[msk].mean() * (1 - v[msk].mean()) / msk.sum()):.1%}"
             lines.append(f"| {cond} | {msk.sum()} | {cell(f['directions'])} | {cell(f['probes'])} | {cell(f['either'])} | {pa:.1%} ± {np.sqrt(pa * (1 - pa) / na):.1%} (n = {na}) |")
         lines.append("")
-    pd.concat(per_item).to_parquet(d / "decoy_either_items.parquet", index=False)
+    pd.concat(per_item).to_parquet(d / f"decoy_either_items{sfx}.parquet", index=False)
     name = "decoy_either.md"
     if args.exclude_e2_type:
         lines.insert(1, f"Items whose bridge type is not '{args.exclude_e2_type}' only.")
@@ -100,6 +103,9 @@ def main():
     if args.only_e2_type:
         lines.insert(1, f"Items whose bridge type is '{args.only_e2_type}' only.")
         name = f"decoy_either_only{args.only_e2_type.replace(' ', '_')}.md"
+    if sfx:
+        lines.insert(1, f"Readout: {args.agg} over the end-of-prompt positions.")
+        name = name.replace(".md", f"{sfx}.md")
     (d / name).write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 

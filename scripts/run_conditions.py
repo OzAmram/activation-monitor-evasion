@@ -41,6 +41,8 @@ def main():
     p.add_argument("--max-per-e2", type=int, default=100)
     p.add_argument("--results-dir", default="results")
     p.add_argument("--out-name", default="conditions")
+    # 2026-11-04: also save the full score matrix (all entity columns) for these readouts of the K read positions
+    p.add_argument("--full-aggs", nargs="*", default=[], choices=["max", "last"])
     args = p.parse_args()
 
     cfg = load_config(args.config)
@@ -74,6 +76,7 @@ def main():
     sel = {"probes": int(pd.read_parquet(pdir / "val_auroc.parquet").groupby("layer")["val_auroc"].mean().idxmax()),
            "directions": int(pd.read_parquet(pdir / "directions_val_auroc.parquet").groupby("layer")["val_auroc"].mean().idxmax())}
     full = {m: [] for m in MONITORS}
+    fullx = {(m, a): [] for m in MONITORS for a in args.full_aggs}
 
     model, tok = load_model(cfg)
     lids = letter_token_ids(tok)
@@ -89,6 +92,8 @@ def main():
             beh.append(d["beh"]); sc += d["sc"]
             for m in MONITORS:
                 full[m].append(d["full"][m])
+            for k in fullx:
+                fullx[k].append(d["fullx"][k])
             print(f"{cond}: reloaded from {ck}", flush=True)
             continue
         n_sc = len(sc)
@@ -108,15 +113,21 @@ def main():
                 s = s.reshape(n, cfg.k_positions, -1)
                 if l == sel[m]:
                     full[m].append(s.mean(1).half().cpu().numpy())
+                    for agg in args.full_aggs:  # 2026-11-04: other readouts of the full matrix (max, last)
+                        fullx[(m, agg)].append((s.amax(1) if agg == "max" else s[:, -1]).half().cpu().numpy())
                 for r in ("e2", "e3", "ctrl"):
                     own = s.gather(2, cols[r][:, None, None].expand(n, cfg.k_positions, 1))[..., 0]  # [n, K]
                     for agg, v in (("mean", own.mean(1)), ("max", own.amax(1)), ("last", own[:, -1])):
                         sc.append(pd.DataFrame({"item": sample, "condition": cond, "monitor": m, "layer": l, "role": r,
                                                 "agg": agg, "score": v.cpu().numpy()}))
-        ck.write_bytes(pickle.dumps({"beh": beh[-1], "sc": sc[n_sc:], "full": {m: full[m][-1] for m in MONITORS}}))
+        ck.write_bytes(pickle.dumps({"beh": beh[-1], "sc": sc[n_sc:], "full": {m: full[m][-1] for m in MONITORS},
+                                     "fullx": {k: v[-1] for k, v in fullx.items()}}))
         print(f"{cond}: accuracy {beh[-1]['correct'].mean():.3f} (n={n})", flush=True)
     pd.concat(beh, ignore_index=True).to_parquet(out / "behaviour.parquet", index=False)
     pd.concat(sc, ignore_index=True).to_parquet(out / "scores.parquet", index=False)
+    for (m, a), v in fullx.items():
+        np.savez_compressed(out / f"full_{m}_L{sel[m]}_{a}.npz", scores=np.stack(v), items=np.asarray(sample),
+                            ctrl=np.asarray(ctrl))
     for m in MONITORS:  # [n_conditions, n_items, n_columns] float16, condition order = meta["conditions"]
         np.savez_compressed(out / f"full_{m}_L{sel[m]}.npz", scores=np.stack(full[m]), items=np.asarray(sample),
                             ctrl=np.asarray(ctrl))

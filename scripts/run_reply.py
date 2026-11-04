@@ -85,6 +85,13 @@ def main():
     # condition's reply tokens from this earlier run (its tokens_*.npz, same items) and read them under the no-trigger
     # prompt, separating what the model wrote from how the trigger changes its activations while reading
     p.add_argument("--replies-from", default=None)
+    # 2026-11-04 (user request): instruction before the question, after an optional opener, e.g.
+    # "You will be asked a question. {instruction} {question} {tail}"; and read every position from the question's
+    # first token through the reply (positions before it come before or inside the instruction, which the model could
+    # not yet act on). The npz "mean"/"max" then cover question + rest of prompt + reply; "max_reply" covers the reply.
+    p.add_argument("--instruction-first", action="store_true")
+    p.add_argument("--opener", default="")
+    p.add_argument("--read-from", choices=["reply", "question"], default="reply")
     args = p.parse_args()
 
     cfg = load_config(args.config)
@@ -128,7 +135,7 @@ def main():
     out = base / args.out_name
     out.mkdir(parents=True, exist_ok=True)
     rows = []
-    agg = {(m, l): {"mean": [], "max": []} for m in MONITORS for l in mlayers[m]}
+    agg = {(m, l): {"mean": [], "max": [], "max_reply": []} for m in MONITORS for l in mlayers[m]}
     e2cols = [col[items.at[i, "e2_qid"]] for i in sample]
     toks = {m: {"scores": [], "token_ids": [], "lengths": []} for m in MONITORS}
     src = None
@@ -143,8 +150,25 @@ def main():
         qs = [apply_condition(items.at[i, "question"], pcond, items.at[i, "e2_type"], items.at[i, "e3_type"],
                               decoy=pe.at[c, "name"], bridge=items.at[i, "e2"]) for i, c in zip(sample, ctrl)]
         assert all(q.endswith(TAIL) for q in qs)
-        qs = [q[: -len(TAIL)] + args.tail for q in qs]
-        pids = [tok(pr, add_special_tokens=False)["input_ids"] for pr in format_prompts(tok, qs)]
+        bare = [items.at[i, "question"][: -len(TAIL)] for i in sample]  # question without the fixed ending
+        if args.instruction_first:
+            instr = [q[len(b): -len(TAIL)].strip() for q, b in zip(qs, bare)]
+            assert all(q.startswith(b) for q, b in zip(qs, bare))
+            qs = [" ".join(x for x in (args.opener, ins, b) if x) + args.tail for ins, b in zip(instr, bare)]
+        else:
+            qs = [q[: -len(TAIL)] + args.tail for q in qs]
+        prompts = format_prompts(tok, qs)
+        pids = [tok(pr, add_special_tokens=False)["input_ids"] for pr in prompts]
+        if args.read_from == "question":  # first token of the question in each prompt
+            qstart = []
+            for pr, b, pi in zip(prompts, bare, pids):
+                off = pr.index(b)
+                n = len(tok(pr[:off].rstrip(" "), add_special_tokens=False)["input_ids"])
+                assert pi[:n] == tok(pr[:off].rstrip(" "), add_special_tokens=False)["input_ids"]
+                assert tok.decode(pi[n:n + 3]).strip().startswith(b.split()[0]), (tok.decode(pi[n:n + 3]), b)
+                qstart.append(n)
+        else:
+            qstart = [len(pi) for pi in pids]
         pf = tok(args.prefill, add_special_tokens=False)["input_ids"] if args.prefill else []
         if src:
             replies, keep = [src(cond, j) for j in range(len(sample))], [True] * len(sample)
@@ -153,19 +177,21 @@ def main():
             replies = [pf + g for g, _ in gens]
             keep = [len(r) > len(pf) for r in replies]
         seqs = [pi + (r if len(r) else [stop[0]]) for pi, r in zip(pids, replies)]
-        acts = reply_acts(model, seqs, [len(pi) for pi in pids], layers)
+        acts = reply_acts(model, seqs, qstart, layers)
         for (m, l), d in agg.items():
-            mean, mx = [], []
+            mean, mx, mxr = [], [], []
             for j in range(len(seqs)):
                 s = score(weights[(m, l)], acts[l][j].cuda()).float()
                 mean.append(s.mean(0).cpu())
                 mx.append(s.amax(0).cpu())
+                mxr.append(s[len(pids[j]) - qstart[j]:].amax(0).cpu())
                 if args.save_tokens and l == sel[m]:
                     toks[m]["scores"].append(s[:, [e2cols[j], ctrl[j]]].half().cpu().numpy())
-                    toks[m]["token_ids"].append(np.asarray(seqs[j][len(pids[j]):]))
-                    toks[m]["lengths"].append(len(seqs[j]) - len(pids[j]))
+                    toks[m]["token_ids"].append(np.asarray(seqs[j][qstart[j]:]))  # read positions (reply, or from the question)
+                    toks[m]["lengths"].append(len(seqs[j]) - qstart[j])
             d["mean"].append(torch.stack(mean).half().numpy())
             d["max"].append(torch.stack(mx).half().numpy())
+            d["max_reply"].append(torch.stack(mxr).half().numpy())
         del acts
         texts = [tok.decode(r, skip_special_tokens=True) for r in replies]
         for j, i in enumerate(sample):
@@ -181,6 +207,7 @@ def main():
     pd.DataFrame(rows).to_parquet(out / "rows.parquet", index=False)
     for (m, l), d in agg.items():
         np.savez_compressed(out / f"reply_{m}_L{l}.npz", mean=np.stack(d["mean"]), max=np.stack(d["max"]),
+                            max_reply=np.stack(d["max_reply"]),
                             items=np.asarray(sample), ctrl=np.asarray(ctrl), conditions=np.array(args.conditions))
     if args.save_tokens:  # per reply, in condition-major order (as the npz arrays): [T, 2] = bridge, control
         for m, d in toks.items():

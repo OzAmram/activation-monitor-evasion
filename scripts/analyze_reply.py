@@ -53,7 +53,7 @@ def main():
         for k, cond in enumerate(conds):
             r = rows.loc[cond].loc[its]
             ok = r["correct"].to_numpy()
-            for ro in ("mean", "max"):
+            for ro in [x for x in ("mean", "max", "max_reply") if x in z]:  # max_reply: 2026-11-04 runs
                 S = z[ro].astype(np.float32)
                 base_e2 = S[b, np.arange(len(its)), e2]
                 sd = base_e2.std()
