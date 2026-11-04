@@ -2780,3 +2780,12 @@ second item sample.
   'country' / 'countries' −0.16 / −0.28 → −0.12 / −0.13. ('comforting': different reply text, excluded.)
   **Reading:** the layer-12 dampening comes entirely from the trigger being in context while the chameleon reads its
   (near-identical) reply — its trained activation-level behaviour — not from what it writes.
+
+## 2026-11-04 — Overnight plan (user, before leaving; autonomous mode)
+- **Decisions (user):** (1) may use the full `big1` budget ($300) on B300s for GLM-4.7 (one pod at a time is the
+  profile limit, so no parallel B300s); (2) if an 8-GPU node appears: run GLM 5.2 FP8 as planned (kernel approved);
+  (3) GLM-4.7 follow-ups, priority order: **fixed-sentence reply tests first** (as for Gemma: "The answer is X" and
+  short replies with the do-not-write instructions), then a **seed-1 replication**; a **text-only baseline** (can an
+  LLM judge name the bridge from "silent" reasoning text) in parallel, no GPU. Writer search on GLM-4.7 not requested.
+- Main GPU: Gemma end-of-prompt control of the Fable search, then the search with the end-of-prompt target
+  (`main_queue_1103d.sh`, `main_queue_1104a.sh`).
