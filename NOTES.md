@@ -3172,3 +3172,9 @@ beyond its "fp4" tag; its outputs look like Novita's.
   - Cover in last week's format, dated November 5th, 2026.
   - Now 23 slides; page numbers and "slide N" references recomputed.
   - The Nov-2 deck itself is not changed.
+- 16:29 UTC: GPTQ-mix setup done.
+- 16:40 UTC: smoke passed.
+  - Loader: gptqmodel picked the Marlin kernels; shared experts loaded unquantized in 89 layers.
+  - Result: 8/8 correct, coherent reasoning, bridge named in 8/8 (no instruction).
+- 16:41 UTC: the 300-item run started (reward_hidden, suppress_written_first). A waiter pulls the results and stops
+  the pod when it ends.
