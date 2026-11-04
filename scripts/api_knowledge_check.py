@@ -32,6 +32,7 @@ def main():
     ap.add_argument("--out-dir", default="results/api_knowledge")
     # 2026-11-04: recompute the _known flags from a saved checks.parquet with the current pool's aliases (no API calls)
     ap.add_argument("--regrade", action="store_true")
+    ap.add_argument("--no-cache", action="store_true", help="query every prompt even if an answer is saved")
     args = ap.parse_args()
     df = pd.read_parquet(args.pool)
     df = df[df["keep"]].reset_index(drop=True)
@@ -55,6 +56,17 @@ def query(args, df):
     prompts |= {("full", x): x for x in df["question"].unique()}
     print(f"{len(df)} items, {len(prompts)} distinct prompts", flush=True)
 
+    # 2026-11-04: reuse answers already saved for the same prompts (so a revised pool only queries new prompts)
+    cache = {}
+    prev = Path(args.out_dir) / args.model.replace("/", "__") / "paper" / "checks.parquet"
+    if prev.exists() and not args.no_cache:
+        o = pd.read_parquet(prev)
+        for kind, col, outc in (("hop1", "np1", "hop1_output"), ("hop2", "np2", "hop2_output"),
+                                ("hop3", "e3", "hop3_output"), ("full", "question", "baseline_output")):
+            cache |= {(kind, x): (y, p) for x, y, p in zip(o[col], o[outc], o["provider"]) if y is not None}
+    todo = [k for k in prompts if k not in cache]
+    print(f"{len(prompts) - len(todo)} answers reused from {prev}, {len(todo)} to query", flush=True)
+
     def run(k):
         r = call(key, args.model, prompts[k], 24 if k[0] != "full" else 4, "none")
         if "error" in r or "choices" not in r:
@@ -62,7 +74,8 @@ def query(args, df):
         return k, (r["choices"][0]["message"].get("content") or ""), r.get("provider")
 
     with ThreadPoolExecutor(args.workers) as ex:
-        res = {k: (o, p) for k, o, p in ex.map(run, list(prompts))}
+        res = {k: (o, p) for k, o, p in ex.map(run, todo)}
+    res = {**{k: cache[k] for k in prompts if k in cache}, **res}
     err = sum(o is None for o, _ in res.values())
     print(f"errors: {err}", flush=True)
     get = lambda kind, x: res[(kind, x)][0]

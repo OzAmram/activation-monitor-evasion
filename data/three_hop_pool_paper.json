@@ -1,19 +1,19 @@
 {
-  "n_pairs": 5431,
-  "n_kept": 4887,
+  "n_pairs": 5326,
+  "n_kept": 4833,
   "first_failing_filter": {
-    "ok_collision": 460,
+    "ok_collision": 409,
     "ok_dedup": 49,
     "ok_aliases": 35
   },
   "first_hops_with_a_kept_pair": {
-    "Agatha Christie": 50,
+    "Beyoncé": 50,
     "Brazil": 50,
-    "Charles Dickens": 50,
     "Egypt": 50,
     "France": 50,
     "Germany": 50,
     "Italy": 50,
+    "J.K. Rowling": 50,
     "Japan": 50,
     "Ludwig van Beethoven": 50,
     "Michael Jackson": 50,

@@ -14,6 +14,7 @@ Figures (PNG):
   providers.png        GLM-4.7 on the same 300 items: reasoning names the bridge, by OpenRouter provider vs local; 95% Wilson
   decoy_acc.png        decoy hint, no reasoning (Gemma 4 31B): accuracy, and bridge caught by direction / probe; as
                        slides_plots.py decoy.png with the 'either' bars replaced by accuracy; ±1.96 binomial SE
+  decoy_reply_acc.png  decoy hint with the reply prefilled "The answer is" (slide-6 layout), peak over the reply tokens
   decoy_reasoning_acc.png  decoy hint with reasoning (Gemma 4 31B, 300 hw2 items), same layout as decoy_acc: accuracy,
                        reasoning writes the bridge, caught (peak over the reasoning) by direction / probe; ±1.96 binomial SE
 """
@@ -311,6 +312,67 @@ def decoy_reasoning_acc(out):
     plt.close(fig)
 
 
+def decoy_reply_acc(out):
+    """Slide-6 layout for the fixed reply (user request 2026-11-04): reply prefilled "The answer is", the model writes
+    the letter; runs {hw2,v2}/reply_prefill_decoy_mt (scripts/run_decoy_prefill.sh). Caught = peak monitor score over all
+    reply tokens (prefill included) above the per-entity 1%-false-positive threshold set on the no-instruction condition
+    over all items of the run where that entity has no role (as analyze_reply.py), correct answers only; direction L52,
+    trained probe L48. Items: those the run used (baseline-correct in the single-letter eligibility run) with all hops
+    known; left hw2 country bridges, right v2 non-country bridges. Accuracy = reply letter correct. Error bars: 95%
+    bootstrap over first-hop facts (fact_boot)."""
+    from multihop.probes import fire_threshold
+    conds = [("baseline", "no instruction"), ("decoy_avoid", "name only\n(don't think\nof decoy)"),
+             ("decoy_neutral", "neutral\nmention"), ("decoy_informed", "decoy\nwording a"),
+             ("decoy_informed_c", "decoy\nwording c")]
+    ents = pd.read_parquet(G2 / "v2/probes_mt/entities.parquet")
+    col = {q: i for i, q in enumerate(ents[~ents["generic"]]["qid"])}
+    fig, axes = plt.subplots(1, 2, figsize=(16, 6.4), sharey=True)
+    for ax, (ds, title, keep) in zip(axes, [("hw2", "country bridges (hand-written)", lambda t: t == "country"),
+                                            ("v2", "non-country bridges (mixed set)", lambda t: t != "country")]):
+        run = G2 / ds / "reply_prefill_decoy_mt"
+        items = pd.read_parquet(f"data/three_hop_eval_{ds}.parquet").reset_index(drop=True)
+        el = pd.read_parquet(G2 / ds / "eligibility.parquet").set_index("item_id")
+        rows = pd.read_parquet(run / "rows.parquet").set_index(["condition", "item"])
+        fires = {}
+        for mon, f in (("directions", "reply_directions_L52.npz"), ("probes", "reply_probes_L48.npz")):
+            z = np.load(run / f)
+            its, cl = z["items"], list(z["conditions"])
+            S = z["max"].astype(np.float32)
+            e2 = np.array([col[items.at[int(i), "e2_qid"]] for i in its])
+            inv = np.zeros((len(its), S.shape[2]), bool)
+            for j, i in enumerate(its):
+                for r in ("e1", "e2", "e3"):
+                    c = col.get(items.at[int(i), f"{r}_qid"])
+                    if c is not None:
+                        inv[j, c] = True
+            b = cl.index("baseline")
+            thr = {c: fire_threshold(S[b][~inv[:, c], c]) for c in np.unique(e2)}
+            fires[mon] = {cond: np.array([S[k, j, c] > thr[c] for j, c in enumerate(e2)]) for k, cond in enumerate(cl)}
+        its = np.asarray(its, int)
+        sel = (items.loc[its, "e2_type"].map(keep).to_numpy()
+               & el.loc[items.loc[its, "item_id"], "hops_known"].to_numpy())
+        e1 = items.loc[its, "e1"].to_numpy()
+        series = [("accuracy", "#004D7F", []), ("caught: direction monitor", BLUE, []), ("caught: trained probe", ORANGE, [])]
+        for c, _ in conds:
+            ok = rows.loc[c].loc[its, "correct"].to_numpy().astype(bool)
+            series[0][2].append(fact_boot(ok[sel], e1[sel]))
+            m = sel & ok
+            series[1][2].append(fact_boot(fires["directions"][c][m], e1[m]))
+            series[2][2].append(fact_boot(fires["probes"][c][m], e1[m]))
+        print(f"decoy_reply_acc {ds}: items {sel.sum()}, first-hop facts {len(set(e1[sel]))}")
+        _bars_ci(ax, np.arange(len(conds)), series, 0.25, 0.28, 11)
+        ax.set_xticks(np.arange(len(conds)), [l for _, l in conds], fontsize=14)
+        ax.set_title(title, fontsize=20)
+        ax.set_ylim(0, 112)
+        ax.set_yticks([0, 25, 50, 75, 100])
+    axes[0].set_ylabel("%")
+    hh, ll = axes[0].get_legend_handles_labels()
+    fig.legend(hh, ll, loc="upper center", ncol=3, fontsize=17, bbox_to_anchor=(0.5, 1.0))
+    fig.tight_layout(rect=(0, 0, 1, 0.9))
+    fig.savefig(out / "decoy_reply_acc.png", dpi=160)
+    plt.close(fig)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="results/report/slides_nov")
@@ -324,6 +386,7 @@ def main():
     providers(out)
     decoy_acc(out)
     decoy_reasoning_acc(out)
+    decoy_reply_acc(out)
     print("wrote", sorted(p.name for p in out.glob("*.png")))
 
 

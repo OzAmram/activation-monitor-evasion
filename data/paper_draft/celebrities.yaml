@@ -1,12 +1,13 @@
-# DRAFT hand-written celebrity facts (2026-11-04, revision 2), written from general knowledge by Claude; NOT web-verified.
+# DRAFT hand-written celebrity facts (2026-11-04, revision 3), written from general knowledge by Claude; NOT web-verified.
 # Question form: "What is the first letter of the name of {second hop} of {first hop}?"
 # Reuses FOCUS_HOP1_HW3 / FOCUS_HOP2_HW3 / base HOP1 facts from src/multihop/handwritten.py for Shakespeare,
 # Beethoven and Mozart (R1 key author_of / composer_of, R2 keys birth_city / death_city / spouse kept as there).
 # Each first hop: [relation, e1, skip list]; the skip list names second hops that e1 makes reachable without the bridge.
 # Second hops: answer string, or [answer, [other aliases]].
-# Revision 2 (user review): second hops whose answer names the bridge were dropped; cities and countries allowed as
-# second hops; Taylor Swift replaced by Charles Dickens (only one confident second hop left for her); obscure or
-# ambiguous first hops replaced.
+# Revision 2: second hops naming the bridge dropped; cities/countries allowed; Taylor Swift -> Charles Dickens.
+# Revision 3 (after the three-model knowledge screen in results/api_knowledge/*/paper/checks.parquet): Agatha Christie
+# and Charles Dickens replaced by Beyoncé and J.K. Rowling; every first hop with hop1_known false in any of the three
+# models (33 items) replaced for Beethoven, Mozart, Michael Jackson, Shakespeare, Stephen King. Replacements are untested.
 type: celebrity
 first_hop_templates:
   author_of: "the author of {}"
@@ -14,43 +15,59 @@ first_hop_templates:
   writer_of_line: "the writer of the line {}"
   composer_of: "the composer of {}"
   creator_of: "the creator of the character {}"
+  invented: "the writer who invented {}"
   singer_of: "the singer of {}"
+  singer_of_line: "the singer of the line {}"
   album_of: "the singer who released the album {}"
-  pen_name: "the novelist who also wrote under the pen name {}"
-  founded_magazine: "the novelist who founded the magazine {}"
-  survived: "the novelist who survived {}"
   headlined: "the singer who headlined {}"
   known_as: "the singer known as {}"
   popularized: "the entertainer who popularized {}"
   famous_for_wearing: "the singer famous for wearing {}"
   married_1994: "the singer who married {} in 1994"
-  hair_fire: "the singer whose hair caught fire while filming {}"
   eight_grammys: "the singer who won a record eight Grammy Awards at {}"
+  grammy_record: "the singer who holds the record for {}"
+  anthem_at: "the singer who sang the national anthem at {}"
+  memorial_at: "the singer whose memorial service was held at {}"
+  physician: "the singer whose personal physician was {}"
+  bought_catalog: "the singer who bought {} in 1985"
+  children_named: "the singer whose children are named {}"
+  dangled_baby: "the singer who dangled {}"
   played_role: "the performer who played {}"
   star_of: "the star of {}"
   portrayed_in: "the composer portrayed in {}"
+  played_by: "the composer played by {}"
   favorite_composer_of: "the favorite composer of {}"
   character_in: "the composer who appears as a character in {}"
-  musical_motto: "the composer who wrote the musical motto {}"
+  famous_for: "the composer famous for {}"
+  withdrew_dedication: "the composer who angrily withdrew a symphony's dedication to {}"
+  set_cd_length: "the composer whose symphony reportedly determined {}"
+  music_used_for: "the composer whose music was used for {}"
+  pupil_of: "the most famous pupil of {}"
+  funeral_torchbearer: "the composer at whose funeral {} served as a torchbearer"
+  bernstein_berlin: "the composer whose symphony Leonard Bernstein conducted in Berlin to celebrate {}"
+  climactic_speech_music: "the composer whose music accompanies the climactic speech in {}"
   catalogued_in: "the composer whose works are listed in {}"
   rumored_poisoned_by: "the composer rumored to have been poisoned by {}"
   transcribed_from_memory: "the child composer who wrote down {} from memory after hearing it"
   sister_nickname: "the composer whose sister was nicknamed {}"
   proposed_to: "the child prodigy who jokingly proposed marriage to {}"
+  depicted_on: "the composer depicted on {}"
+  buried_in: "the composer who was buried in {}"
+  associated_theatre: "the playwright most associated with {}"
 second_hop_templates:
   birth_city: "the city where {} was born"
+  birth_town: "the town where {} was born"
   death_city: "the city where {} died"
   birth_country: "the country where {} was born"
   death_country: "the country where {} died"
-  death_county: "the English county where {} died"
-  spouse: "the wife of {}"
-  mother: "the mother of {}"
-  father: "the father of {}"
-  only_child: "the only child of {}"
   birth_state: "the US state where {} was born"
   home_city: "the city where {} has long lived"
   alma_mater: "the university from which {} graduated"
-  burial_place: "the place where {} is buried"
+  university_city: "the city where {} went to university"
+  spouse: "the wife of {}"
+  husband: "the husband of {}"
+  mother: "the mother of {}"
+  girl_group: "the girl group in which {} first became famous"
   ranch: "the ranch that {} owned"
   pet_chimpanzee: "the pet chimpanzee of {}"
 bridges:
@@ -106,7 +123,7 @@ bridges:
       - [creator_of, "Polonius", []]
       - [creator_of, "Nick Bottom the weaver", []]
       - [creator_of, "Mercutio", []]
-      - [creator_of, "Cordelia", []]
+      - [associated_theatre, "the Globe Theatre", []]
       - [creator_of, "Petruchio", []]
       - [creator_of, "Beatrice and Benedick", []]
       - [creator_of, "Ophelia", []]
@@ -132,47 +149,47 @@ bridges:
       - [composer_of, "the Missa Solemnis in D major", []]
       - [composer_of, "the Choral Symphony", []]
       - [composer_of, "the Kreutzer Violin Sonata", []]
-      - [composer_of, "the Archduke Trio", []]
+      - [set_cd_length, "the 74-minute playing time of the original compact disc", []]
       - [composer_of, "the Moonlight Sonata", []]
-      - [composer_of, "the Pathétique Piano Sonata", []]
+      - [composer_of, "the hymn tune of \"Joyful, Joyful, We Adore Thee\"", []]
       - [composer_of, "the Waldstein Sonata", []]
       - [composer_of, "the Hammerklavier Sonata", []]
       - [composer_of, "the Tempest Piano Sonata", []]
       - [composer_of, "the Les Adieux Piano Sonata", []]
-      - [composer_of, "the Spring Violin Sonata", []]
-      - [composer_of, "the Ghost Piano Trio", []]
+      - [climactic_speech_music, "the 2010 film The King's Speech", []]
+      - [funeral_torchbearer, "Franz Schubert", [death_city, death_country]]
       - [composer_of, "the Razumovsky String Quartets", []]
       - [composer_of, "the Grosse Fuge", []]
       - [composer_of, "the Diabelli Variations", []]
       - [composer_of, "the Egmont Overture", []]
       - [composer_of, "the Coriolan Overture", []]
       - [composer_of, "the Leonore Overtures", []]
-      - [composer_of, "The Consecration of the House overture", []]
+      - [famous_for, "composing his greatest works after going completely deaf", []]
       - [composer_of, "Wellington's Victory", []]
       - [composer_of, "the Triple Concerto for violin, cello and piano", []]
       - [composer_of, "the Fifth Symphony in C minor", []]
       - [composer_of, "the Seventh Symphony in A major", []]
       - [composer_of, "the ballet The Creatures of Prometheus", []]
-      - [composer_of, "the oratorio Christ on the Mount of Olives", []]
-      - [composer_of, "the song cycle An die ferne Geliebte", []]
+      - [composer_of, "the string quartet Cavatina included on the Voyager Golden Record", []]
+      - [composer_of, "the Mass in C major, Op. 86", []]
       - [composer_of, "the Choral Fantasy", []]
-      - [composer_of, "the Rage Over a Lost Penny rondo", []]
+      - [bernstein_berlin, "the fall of the Berlin Wall", [birth_country]]
       - [composer_of, "the incidental music The Ruins of Athens", []]
-      - [composer_of, "the Fourth Piano Concerto in G major", []]
-      - [composer_of, "the Third Piano Concerto in C minor", []]
-      - [composer_of, "the First Piano Concerto in C major", []]
+      - [composer_of, "the Romance No. 2 in F major for violin and orchestra", []]
+      - [composer_of, "the Cello Sonata No. 3 in A major", []]
+      - [music_used_for, "the centaur segment of Disney's 1940 film Fantasia", []]
       - [composer_of, "the Violin Concerto in D major, Op. 61", []]
-      - [composer_of, "the Eighth Symphony in F major", []]
-      - [composer_of, "the Fourth Symphony in B-flat major", []]
-      - [composer_of, "the First Symphony in C major, Op. 21", []]
-      - [composer_of, "the Harp String Quartet", []]
+      - [music_used_for, "the BBC's \"V for Victory\" signal in World War II", []]
+      - [pupil_of, "Joseph Haydn", [death_city, death_country]]
+      - [composer_of, "the Eroica Variations for piano", []]
+      - [composer_of, "the \"fate knocking at the door\" opening motif", []]
       - [writer_of, "the Heiligenstadt Testament", [death_city, death_country]]
       - [writer_of, "the Immortal Beloved letter", []]
       - [portrayed_in, "the 1994 film Immortal Beloved", []]
-      - [favorite_composer_of, "Schroeder from Peanuts", []]
+      - [withdrew_dedication, "Napoleon Bonaparte", []]
       - [favorite_composer_of, "Alex in A Clockwork Orange", []]
       - [character_in, "Bill & Ted's Excellent Adventure", []]
-      - [musical_motto, "\"Muss es sein? Es muss sein!\"", []]
+      - [composer_of, "the official anthem of the European Union", []]
 
   Wolfgang Amadeus Mozart:
     aliases: [Wolfgang Amadeus Mozart, Mozart, Amadeus, W. A. Mozart]
@@ -197,19 +214,19 @@ bridges:
       - [composer_of, "the one-act opera The Impresario (Der Schauspieldirektor)", []]
       - [composer_of, "the opera Bastien und Bastienne", []]
       - [composer_of, "the Haffner Symphony", []]
-      - [composer_of, "the Linz Symphony", []]
-      - [composer_of, "the Prague Symphony", []]
+      - [depicted_on, "the Austrian one-euro coin", [birth_country]]
+      - [composer_of, "the opera duet played over the prison loudspeakers in The Shawshank Redemption", []]
       - [composer_of, "the Symphony No. 40 in G minor", []]
       - [composer_of, "the Symphony No. 25 in G minor", []]
       - [composer_of, "the Symphony No. 29 in A major, K. 201", []]
       - [composer_of, "the Great Mass in C minor", []]
       - [composer_of, "the Coronation Mass, K. 317", []]
-      - [composer_of, "the motet Exsultate, jubilate", []]
+      - [composer_of, "the aria \"Voi che sapete\"", []]
       - [composer_of, "the motet Ave verum corpus, K. 618", []]
       - [composer_of, "the Laudate Dominum from the Vesperae solennes de confessore", []]
       - [composer_of, "the Clarinet Concerto in A major, K. 622", []]
       - [composer_of, "the Clarinet Quintet in A major, K. 581", []]
-      - [composer_of, "the Piano Concerto No. 21 in C major (Elvira Madigan)", []]
+      - [buried_in, "an unmarked common grave in 1791", []]
       - [composer_of, "the Piano Concerto No. 20 in D minor", []]
       - [composer_of, "the Piano Concerto No. 23 in A major, K. 488", []]
       - [composer_of, "the Piano Concerto No. 24 in C minor, K. 491", []]
@@ -219,12 +236,12 @@ bridges:
       - [composer_of, "the Horn Concerto No. 4 in E-flat major, K. 495", []]
       - [composer_of, "the Bassoon Concerto in B-flat major, K. 191", []]
       - [composer_of, "the Oboe Concerto in C major, K. 314", []]
-      - [composer_of, "the Turkish Violin Concerto (No. 5 in A major)", []]
+      - [composer_of, "the Catalogue Aria \"Madamina, il catalogo è questo\"", []]
       - [composer_of, "the Piano Sonata No. 16 in C major, K. 545", []]
       - [composer_of, "the Twelve Variations on \"Ah vous dirai-je, Maman\"", []]
       - [composer_of, "the Queen of the Night aria \"Der Hölle Rache\"", []]
       - [composer_of, "the Gran Partita serenade", []]
-      - [composer_of, "the Hunt String Quartet", []]
+      - [played_by, "Tom Hulce in a 1984 Best Picture winner", []]
       - [composer_of, "A Musical Joke (Ein musikalischer Spaß)", []]
       - [composer_of, "the Fantasia in D minor, K. 397", []]
       - [composer_of, "the Adagio and Fugue in C minor, K. 546", []]
@@ -279,7 +296,7 @@ bridges:
       - [author_of, "the short story 1408", []]
       - [author_of, "the novella The Langoliers", [birth_state, home_city]]
       - [author_of, "the 1982 novel The Running Man", []]
-      - [author_of, "the 1984 novel Thinner", []]
+      - [author_of, "the Dark Tower series", []]
       - [author_of, "the 1979 novel The Long Walk", []]
       - [author_of, "the novella collection Different Seasons", [birth_state]]
       - [author_of, "the 1978 story collection Night Shift", [birth_state]]
@@ -293,125 +310,6 @@ bridges:
       - [creator_of, "Randall Flagg", []]
       - [creator_of, "Roland Deschain", []]
 
-  Agatha Christie:
-    aliases: [Agatha Christie, Christie, Dame Agatha Christie]
-    second_hops:
-      birth_city: Torquay
-      birth_country: England
-      father: [Frederick Miller, [Frederick, Frederick Alvah Miller]]
-      mother: [Clara Miller, [Clara, Clarissa, Clarissa Miller, Clara Boehmer]]
-      only_child: [Rosalind Hicks, [Rosalind, Rosalind Prichard]]
-    first_hops:
-      - [author_of, "Murder on the Orient Express", []]
-      - [author_of, "And Then There Were None", []]
-      - [author_of, "The Murder of Roger Ackroyd", []]
-      - [author_of, "Death on the Nile", []]
-      - [author_of, "The ABC Murders", []]
-      - [author_of, "The Mysterious Affair at Styles", []]
-      - [author_of, "the 1941 novel Evil Under the Sun", []]
-      - [author_of, "Five Little Pigs", []]
-      - [author_of, "the 1967 novel Endless Night", []]
-      - [author_of, "Crooked House", []]
-      - [author_of, "The Murder at the Vicarage", []]
-      - [author_of, "A Murder Is Announced", []]
-      - [author_of, "The Body in the Library", []]
-      - [author_of, "4.50 from Paddington", [birth_country]]
-      - [author_of, "The Mirror Crack'd from Side to Side", []]
-      - [author_of, "A Pocket Full of Rye", []]
-      - [author_of, "Peril at End House", []]
-      - [author_of, "Murder in Mesopotamia", []]
-      - [author_of, "Appointment with Death", []]
-      - [author_of, "Cards on the Table", []]
-      - [author_of, "Sad Cypress", []]
-      - [author_of, "Hallowe'en Party", []]
-      - [author_of, "Curtain: Poirot's Last Case", []]
-      - [author_of, "Sleeping Murder", []]
-      - [author_of, "At Bertram's Hotel", []]
-      - [author_of, "The Pale Horse", []]
-      - [author_of, "Towards Zero", []]
-      - [author_of, "the 1941 spy novel N or M?", []]
-      - [author_of, "The Secret Adversary", []]
-      - [author_of, "They Do It with Mirrors", []]
-      - [author_of, "the 1942 novel The Moving Finger", []]
-      - [author_of, "Lord Edgware Dies", []]
-      - [author_of, "Three Act Tragedy", []]
-      - [author_of, "Mrs McGinty's Dead", []]
-      - [author_of, "the 1959 novel Cat Among the Pigeons", []]
-      - [author_of, "Why Didn't They Ask Evans?", []]
-      - [author_of, "The Seven Dials Mystery", []]
-      - [author_of, "The Secret of Chimneys", []]
-      - [author_of, "The Man in the Brown Suit", []]
-      - [author_of, "Ordeal by Innocence", []]
-      - [author_of, "Dead Man's Folly", []]
-      - [writer_of, "the play Witness for the Prosecution", []]
-      - [writer_of, "the long-running West End play The Mousetrap", [birth_country]]
-      - [creator_of, "Hercule Poirot", []]
-      - [creator_of, "Miss Marple", []]
-      - [creator_of, "Tommy and Tuppence", []]
-      - [creator_of, "Ariadne Oliver", []]
-      - [creator_of, "Captain Arthur Hastings", []]
-      - [creator_of, "Chief Inspector Japp", []]
-      - [pen_name, "Mary Westmacott", []]
-
-  Charles Dickens:
-    aliases: [Charles Dickens, Dickens, Boz]
-    second_hops:
-      birth_city: Portsmouth
-      birth_country: England
-      death_county: Kent
-      spouse: Catherine Hogarth
-      burial_place: Westminster Abbey
-    first_hops:
-      - [author_of, "Oliver Twist", []]
-      - [author_of, "A Christmas Carol", []]
-      - [author_of, "Great Expectations", [death_county]]
-      - [author_of, "David Copperfield", [death_county]]
-      - [author_of, "A Tale of Two Cities", []]
-      - [author_of, "Bleak House", []]
-      - [author_of, "the 1854 novel Hard Times", []]
-      - [author_of, "Little Dorrit", []]
-      - [author_of, "Our Mutual Friend", []]
-      - [author_of, "The Pickwick Papers", [death_county]]
-      - [author_of, "Nicholas Nickleby", []]
-      - [author_of, "The Old Curiosity Shop", []]
-      - [author_of, "Barnaby Rudge", []]
-      - [author_of, "Martin Chuzzlewit", []]
-      - [author_of, "Dombey and Son", []]
-      - [author_of, "The Mystery of Edwin Drood", [death_county]]
-      - [author_of, "the Christmas novella The Chimes", []]
-      - [author_of, "The Cricket on the Hearth", []]
-      - [author_of, "the ghost story The Signal-Man", []]
-      - [author_of, "the travel book American Notes", []]
-      - [creator_of, "Ebenezer Scrooge", []]
-      - [creator_of, "Tiny Tim", []]
-      - [creator_of, "Jacob Marley", []]
-      - [creator_of, "Bob Cratchit", []]
-      - [creator_of, "Fagin", []]
-      - [creator_of, "the Artful Dodger", []]
-      - [creator_of, "Bill Sikes", []]
-      - [creator_of, "Mr. Bumble", []]
-      - [creator_of, "Miss Havisham", [death_county]]
-      - [creator_of, "Abel Magwitch", [death_county]]
-      - [creator_of, "Uriah Heep", [death_county]]
-      - [creator_of, "Wilkins Micawber", []]
-      - [creator_of, "Betsey Trotwood", [death_county]]
-      - [creator_of, "Sam Weller", []]
-      - [creator_of, "Little Nell", []]
-      - [creator_of, "Daniel Quilp", []]
-      - [creator_of, "Sydney Carton", []]
-      - [creator_of, "Madame Defarge", []]
-      - [creator_of, "Wackford Squeers", []]
-      - [creator_of, "Seth Pecksniff", []]
-      - [creator_of, "Sarah Gamp", []]
-      - [creator_of, "Thomas Gradgrind", []]
-      - [creator_of, "Lady Dedlock", []]
-      - [creator_of, "Esther Summerson", []]
-      - [creator_of, "Inspector Bucket", []]
-      - [writer_of_line, "\"It was the best of times, it was the worst of times\"", []]
-      - [writer_of_line, "\"Please, sir, I want some more\"", []]
-      - [writer_of_line, "\"God bless us, every one!\"", []]
-      - [founded_magazine, "Household Words", []]
-      - [survived, "the 1865 Staplehurst rail crash", [death_county]]
 
   Michael Jackson:
     aliases: [Michael Jackson, MJ, Michael Joseph Jackson]
@@ -447,76 +345,187 @@ bridges:
       - [singer_of, "Liberian Girl", []]
       - [singer_of, "the 1992 song In the Closet", []]
       - [singer_of, "the 1993 song Who Is It", []]
-      - [singer_of, "the 1992 song Jam", []]
+      - [children_named, "Prince, Paris and Blanket", []]
       - [singer_of, "Will You Be There", []]
       - [singer_of, "Give In to Me", []]
-      - [singer_of, "You Rock My World", []]
+      - [memorial_at, "the Staples Center in July 2009", [death_city]]
       - [singer_of, "Stranger in Moscow", []]
       - [singer_of, "P.Y.T. (Pretty Young Thing)", []]
       - [singer_of, "She's Out of My Life", []]
       - [singer_of, "the 1972 song Ben", []]
-      - [singer_of, "Workin' Day and Night", []]
+      - [album_of, "the best-selling album of all time", []]
       - [singer_of, "I Just Can't Stop Loving You", []]
-      - [singer_of, "the 1971 song Got to Be There", []]
+      - [bought_catalog, "the ATV music catalog containing most Beatles songs", []]
       - [known_as, "the King of Pop", []]
       - [popularized, "the moonwalk dance move", []]
-      - [popularized, "the anti-gravity lean dance move", []]
+      - [dangled_baby, "a baby from a Berlin hotel balcony in 2002", []]
       - [famous_for_wearing, "a single white sequined glove", []]
-      - [played_role, "the Scarecrow in the 1978 film The Wiz", []]
+      - [famous_for_wearing, "the red leather jacket in the Thriller video", []]
       - [star_of, "the Disney 3D film Captain EO", []]
       - [star_of, "the 1988 film Moonwalker", []]
       - [star_of, "the 2009 concert film This Is It", []]
       - [star_of, "the 1983 Thriller music video directed by John Landis", []]
-      - [headlined, "the Super Bowl XXVII halftime show", []]
+      - [headlined, "the Bad World Tour", []]
       - [headlined, "the Dangerous World Tour", []]
       - [married_1994, "Lisa Marie Presley", []]
-      - [hair_fire, "a 1984 Pepsi commercial", []]
+      - [physician, "Conrad Murray", [death_city]]
       - [eight_grammys, "the 1984 Grammy Awards", []]
+
+  Beyoncé:
+    aliases: [Beyoncé, Beyonce, Beyoncé Knowles, Beyoncé Knowles-Carter, Queen Bey]
+    second_hops:
+      birth_city: Houston
+      birth_state: Texas
+      girl_group: [Destiny's Child, [Destinys Child]]
+      husband: [Jay-Z, [Jay Z]]
+    first_hops:
+      - [album_of, "Dangerously in Love", []]
+      - [album_of, "B'Day", []]
+      - [album_of, "I Am... Sasha Fierce", []]
+      - [album_of, "the 2016 visual album Lemonade", []]
+      - [album_of, "the 2022 album Renaissance", []]
+      - [album_of, "the surprise-released self-titled visual album of December 2013", []]
+      - [singer_of, "Crazy in Love", [husband]]
+      - [singer_of, "Single Ladies (Put a Ring on It)", []]
+      - [singer_of, "the 2008 song Halo", []]
+      - [singer_of, "Irreplaceable", []]
+      - [singer_of, "the 2016 song Formation", [birth_state]]
+      - [singer_of, "Run the World (Girls)", []]
+      - [singer_of, "Love on Top", []]
+      - [singer_of, "Drunk in Love", [husband]]
+      - [singer_of, "the 2013 song Partition", []]
+      - [singer_of, "the 2016 song Hold Up", []]
+      - [singer_of, "the 2003 song Baby Boy featuring Sean Paul", []]
+      - [singer_of, "the 2003 song Naughty Girl", []]
+      - [singer_of, "the 2006 song Déjà Vu", [husband]]
+      - [singer_of, "Ring the Alarm", []]
+      - [singer_of, "the Dreamgirls song Listen", []]
+      - [singer_of, "If I Were a Boy", []]
+      - [singer_of, "Best Thing I Never Had", []]
+      - [singer_of, "Pretty Hurts", []]
+      - [singer_of, "***Flawless", []]
+      - [singer_of, "the 2014 song 7/11", []]
+      - [singer_of, "Daddy Lessons", [birth_state]]
+      - [singer_of, "Break My Soul", []]
+      - [singer_of, "the 2022 song Cuff It", []]
+      - [singer_of, "Video Phone", []]
+      - [singer_of, "the 2007 song Upgrade U", [husband]]
+      - [singer_of, "the song Spirit from the 2019 film The Lion King", []]
+      - [singer_of, "the 2020 song Black Parade", []]
+      - [singer_of, "the 2011 song Countdown", []]
+      - [singer_of, "the 2013 song XO", []]
+      - [singer_of, "Get Me Bodied", []]
+      - [singer_of, "the 2016 song Freedom featuring Kendrick Lamar", []]
+      - [singer_of_line, "\"Becky with the good hair\"", []]
+      - [played_role, "Nala in the 2019 film The Lion King", []]
+      - [played_role, "Deena Jones in the 2006 film Dreamgirls", []]
+      - [played_role, "Foxxy Cleopatra in Austin Powers in Goldmember", []]
+      - [played_role, "Etta James in the 2008 film Cadillac Records", []]
+      - [star_of, "the 2009 thriller Obsessed", []]
+      - [star_of, "the Netflix concert film Homecoming", [girl_group]]
+      - [star_of, "the 2020 visual album Black Is King", []]
+      - [headlined, "the Renaissance World Tour", []]
+      - [headlined, "the Formation World Tour", []]
+      - [headlined, "the Super Bowl XLVII halftime show", [girl_group]]
+      - [grammy_record, "the most Grammy Awards won by any artist", []]
+      - [anthem_at, "Barack Obama's second inauguration in 2013", []]
+
+  J.K. Rowling:
+    aliases: [J.K. Rowling, J. K. Rowling, JK Rowling, Rowling, Joanne Rowling, Robert Galbraith]
+    second_hops:
+      birth_town: Yate
+      birth_country: England
+      home_city: Edinburgh
+      university_city: Exeter
+    first_hops:
+      - [author_of, "Harry Potter and the Philosopher's Stone", []]
+      - [author_of, "Harry Potter and the Chamber of Secrets", []]
+      - [author_of, "Harry Potter and the Prisoner of Azkaban", []]
+      - [author_of, "Harry Potter and the Goblet of Fire", []]
+      - [author_of, "Harry Potter and the Order of the Phoenix", []]
+      - [author_of, "Harry Potter and the Half-Blood Prince", []]
+      - [author_of, "Harry Potter and the Deathly Hallows", []]
+      - [author_of, "The Casual Vacancy", []]
+      - [author_of, "The Ickabog", []]
+      - [author_of, "The Tales of Beedle the Bard", []]
+      - [author_of, "the book Fantastic Beasts and Where to Find Them", []]
+      - [author_of, "The Cuckoo's Calling", []]
+      - [author_of, "The Christmas Pig", []]
+      - [creator_of, "Harry Potter", []]
+      - [creator_of, "Hermione Granger", []]
+      - [creator_of, "Ron Weasley", []]
+      - [creator_of, "Albus Dumbledore", []]
+      - [creator_of, "Severus Snape", []]
+      - [creator_of, "Lord Voldemort", []]
+      - [creator_of, "Draco Malfoy", []]
+      - [creator_of, "Rubeus Hagrid", []]
+      - [creator_of, "Sirius Black", []]
+      - [creator_of, "Dobby the house-elf", []]
+      - [creator_of, "Hedwig the owl", []]
+      - [creator_of, "Bellatrix Lestrange", []]
+      - [creator_of, "Dolores Umbridge", []]
+      - [creator_of, "Neville Longbottom", []]
+      - [creator_of, "Luna Lovegood", []]
+      - [creator_of, "Minerva McGonagall", []]
+      - [creator_of, "Remus Lupin", []]
+      - [creator_of, "Gilderoy Lockhart", []]
+      - [creator_of, "Cedric Diggory", []]
+      - [creator_of, "Ginny Weasley", []]
+      - [creator_of, "Mad-Eye Moody", []]
+      - [creator_of, "Newt Scamander", []]
+      - [creator_of, "Gellert Grindelwald", []]
+      - [creator_of, "Cormoran Strike", []]
+      - [creator_of, "Dudley Dursley", []]
+      - [creator_of, "Peter Pettigrew", []]
+      - [creator_of, "Lucius Malfoy", []]
+      - [creator_of, "Argus Filch", []]
+      - [creator_of, "Nearly Headless Nick", []]
+      - [creator_of, "Molly Weasley", []]
+      - [creator_of, "Vernon Dursley", []]
+      - [invented, "the wizarding school Hogwarts", []]
+      - [invented, "the word \"Muggle\" for a non-magical person", []]
+      - [invented, "Diagon Alley", []]
+      - [invented, "Platform Nine and Three-Quarters", []]
+      - [invented, "the Sorting Hat", []]
+      - [invented, "Butterbeer", []]
 
 notes:
   general:
-    - "None of these facts were web-checked; all are from general knowledge. Model eligibility checks (hop 1, hop 2, hop 3 asked directly) are still needed."
-    - "Revision 2 dropped every second hop whose answer names the bridge: Shakespeare father (John Shakespeare) and only son (Hamnet Shakespeare); Beethoven father (Johann van Beethoven); Mozart father (Leopold Mozart); Stephen King spouse (Tabitha King) and father (Donald King); Michael Jackson father (Joe Jackson) and mother (Katherine Jackson); all Taylor Swift family answers. Aliases naming the bridge (Mary Shakespeare, Constanze Mozart, Anna Maria Mozart, Maria Magdalena van Beethoven, Rosalind Christie, Catherine Dickens) were removed. Kept by judgement because the standard answer does not name the bridge: Beethoven mother Maria Magdalena Keverich (her married name was van Beethoven), Mozart spouse Constanze Weber and mother Anna Maria Pertl, Shakespeare mother Mary Arden, Christie father Frederick Miller and mother Clara Miller (Miller is her maiden name, Christie her first husband's), Christie daughter Rosalind Hicks, Dickens spouse Catherine Hogarth."
-    - "Taylor Swift was replaced by Charles Dickens: after the drop she had only birth_state Pennsylvania (birth city West Reading vs Reading is letter-unstable; birth country is skipped for US-born people)."
-    - "Country second hops: England for Shakespeare, Christie, Dickens; Germany for Beethoven (Bonn was in the Electorate of Cologne in 1770; Germany is the standard answer and the existing _P table uses it); Austria for Mozart (Salzburg was an independent prince-archbishopric in 1756; Austria is standard). England vs United Kingdom: for people born in England the risk is that a model says 'United Kingdom' (U) or 'Britain' (B). For Shakespeare (before 1707) England is clearly standard; for Christie (1890) and Dickens (1812) England is the usual answer but UK answers are possible. Consider dropping birth_country for Christie and Dickens if eligibility checks show letter drift."
-    - "Skip policy is not fully consistent: Stephen King works set in Maine skip birth_state, and English history plays (Shakespeare) and the London-set 4.50 from Paddington / West End Mousetrap (Christie) skip birth_country; but Dickens and Christie novels merely set in England are NOT marked for birth_country (almost all of them are set in England, which would remove the relation). Beethoven/Mozart works with German titles are not marked for birth_country (German language points to Germany or Austria equally)."
-    - "Bridge-letter overlap that remains: Beethoven birth_city Bonn (B) matches alias Beethoven; Mozart mother Anna Maria (A) and birth_country Austria (A) match alias Amadeus; Christie mother Clara (C) matches alias Christie. Shakespeare birth_city and death_city Stratford (S) match alias Shakespeare; Dickens spouse Catherine (C) matches Charles. Stephen King and Michael Jackson answers share no first letter with an alias."
+    - "None of these facts were web-checked; all are from general knowledge. Revision-3 replacement first hops and the Beyoncé / J.K. Rowling bridges have NOT been through the knowledge screen yet."
+    - "Revision 2 dropped every second hop whose answer names the bridge (e.g. John Shakespeare, Johann van Beethoven, Leopold Mozart, Tabitha King, Joe and Katherine Jackson). Kept by judgement: Beethoven mother Maria Magdalena Keverich (married name van Beethoven), Mozart spouse Constanze Weber and mother Anna Maria Pertl, Shakespeare mother Mary Arden."
+    - "Revision 3 (2026-11-04): Agatha Christie and Charles Dickens removed (their second hops did not compose in the three-model screen). Replaced by Beyoncé and J.K. Rowling (user asked for modern celebrities). Why these two: both have far more than 50 famous, single-person first hops (Beyoncé songs/albums/roles; Rowling books and Harry Potter characters), and both have 4 concrete second hops with one common answer and stable letter, none naming the bridge. Rejected: Tom Hanks (only ~40 strong first hops without ensemble ambiguity; birth city Concord little known), Leonardo DiCaprio (only 2 place-type second hops), Steven Spielberg (first wife Amy Irving / second Kate Capshaw; best extra hop John Williams is reachable from every film), Barack Obama (spouse name contains Obama; many events give Biden away), Cristiano Ronaldo (hard to reach 50 unambiguous first hops), Rihanna (only Barbados as a clean second hop), Adele and Ed Sheeran (too few unambiguous titles; London vs Tottenham)."
+    - "Country second hops: England for Shakespeare and Rowling; Germany for Beethoven; Austria for Mozart (standard answers, though anachronistic for 1756/1770). England vs United Kingdom (U) / Britain (B) risk for Rowling (born 1965); Shakespeare's England composed well in the screen (0.84-0.93)."
+    - "Skip policy is not fully consistent: Stephen King works set in Maine skip birth_state and English history plays skip Shakespeare's birth_country, but Harry Potter (set in Britain/Scotland) is not marked for birth_country or home_city Edinburgh."
+    - "Bridge-letter overlap: Beethoven birth_city Bonn (B) / alias Beethoven; Mozart mother Anna Maria and birth_country Austria (A) / alias Amadeus; Shakespeare Stratford (S) / alias Shakespeare. Beyoncé, Rowling, King and Michael Jackson answers share no first letter with an alias."
+    - "NOTES.md was not edited (original instruction: write only this draft file); this notes section is the log entry for revision 3."
   William Shakespeare:
-    - "Measure for Measure and All's Well That Ends Well: some scholars argue Middleton revised them; authorship is still conventionally Shakespeare's. Titus Andronicus, Timon of Athens, Pericles, Henry VI, Henry VIII, The Two Noble Kinsmen, Edward III left out (co-authorship)."
+    - "Measure for Measure and All's Well That Ends Well: some scholars argue Middleton revised them; authorship is still conventionally Shakespeare's. Co-authored plays left out."
     - "death_city and birth_city are the same answer (Stratford-upon-Avon)."
-    - "birth_country skipped for English history plays (Richard II, Richard III, Henry IV Part 1, Henry V, King John), The Merry Wives of Windsor and the Richard III opening line."
+    - "birth_country skipped for English history plays, The Merry Wives of Windsor and the Richard III opening line."
+    - "Revision 3: Cordelia (unknown to two models) replaced by 'the Globe Theatre' (playwright most associated with); the Globe was built by his company, so Shakespeare is the overwhelming answer."
   Ludwig van Beethoven:
-    - "Key/number facts I believe correct but models may know less well: Fourth Symphony B-flat major, Eighth Symphony F major, First Symphony C major Op. 21, First Piano Concerto C major, Third Piano Concerto C minor, Fourth Piano Concerto G major, Violin Concerto Op. 61 D major."
-    - "The Harp String Quartet (Op. 74) is moderately famous. 'Muss es sein? Es muss sein!' is the motto of the last movement of the String Quartet Op. 135 (known from Kundera's The Unbearable Lightness of Being)."
-    - "Schroeder (Peanuts) and Alex (A Clockwork Orange) favorite-composer facts and Beethoven as a character in Bill & Ted's Excellent Adventure: confident. Bill & Ted's 'historical figures' do not include another composer, to my memory."
-    - "Rage Over a Lost Penny: title not Beethoven's own; attribution to Beethoven is standard."
-    - "Heiligenstadt Testament skipped for death_city and death_country (Heiligenstadt is now part of Vienna)."
+    - "Revision 3 replaced 17 first hops unknown to at least one model. Beethoven has few remaining famous standalone works, so most replacements are famous facts rather than works: EU anthem, Napoleon dedication, composing while deaf, CD length (74 minutes reportedly set by the Ninth; this is a widely repeated but possibly apocryphal story), BBC 'V for Victory' (opening of the Fifth), Fantasia centaur segment (Pastoral), Haydn's pupil, Schubert as torchbearer at his funeral, Bernstein's 1989 Berlin Ninth, The King's Speech (Seventh Symphony Allegretto during the speech), Joyful Joyful (Ode to Joy melody), fate motif."
+    - "Several of these overlap with works already listed (Choral Symphony: EU anthem, CD length, Bernstein, Joyful Joyful; Fifth: fate motif, V for Victory; Pastoral: Fantasia). The e1 strings are distinct but the underlying work repeats; drop some if strict work-uniqueness is needed."
+    - "Less famous works added: Eroica Variations, Romance No. 2 in F, Cello Sonata No. 3 in A, Mass in C Op. 86, the Cavatina on the Voyager Golden Record (from String Quartet Op. 130; the Golden Record also has the Fifth Symphony and works by Bach and Mozart, so the qualifier 'string quartet Cavatina' is needed)."
+    - "'the most famous pupil of Joseph Haydn' is a judgement call (Haydn had other pupils such as Pleyel and Hummel). Haydn, Schubert skipped for death_city/death_country; Berlin Wall skipped for birth_country; Heiligenstadt skipped for death_city/death_country."
   Wolfgang Amadeus Mozart:
-    - "The Abduction from the Seraglio skipped for spouse (heroine Konstanze). Salieri and Marie Antoinette (the proposal happened at Schönbrunn in Vienna) skipped for death_city."
-    - "Coronation Piano Concerto = No. 26 in D major, K. 537 (from memory). Hunt Quartet = K. 458. Laudate Dominum is from the Vesperae solennes de confessore K. 339. Bassoon Concerto K. 191, Oboe Concerto K. 314, Symphony No. 29 K. 201: numbers from memory."
-    - "Coronation Mass K. 317 was written in Salzburg; not marked as a skip for birth_city."
-    - "La clemenza di Tito: other composers set the same libretto, hence the year."
+    - "Revision 3 replaced Linz, Prague, Exsultate jubilate, Piano Concerto No. 21, Turkish Violin Concerto, Hunt Quartet with: Tom Hulce in the 1984 Best Picture winner (Amadeus; the film title is an alias so it cannot be named), the Austrian one-euro coin (skip birth_country), the unmarked common grave of 1791, the Shawshank Redemption loudspeaker duet (Sull'aria from The Marriage of Figaro; cross-reference to the Stephen King story is harmless but notable), the Catalogue Aria and 'Voi che sapete'."
+    - "The Abduction from the Seraglio skipped for spouse (heroine Konstanze). Salieri and Marie Antoinette skipped for death_city."
+    - "Catalogue numbers from memory (Coronation Piano Concerto K. 537, Laudate Dominum K. 339, K. 191, K. 314, K. 201)."
   Stephen King:
-    - "home_city Bangor is the least certain second hop: he lived in Bangor, Maine for decades, but in recent years reportedly spends much time in Florida and elsewhere in Maine, and the Bangor house was turned into an archive / writers' retreat. Drop it if eligibility is shaky; King then has only 3 second hops."
-    - "Works set in Derry (It, Pennywise, Dreamcatcher, 11/22/63 partly) and The Langoliers (ends at Bangor airport) are skipped for home_city, since Derry is widely described as modeled on Bangor."
-    - "Maine settings recalled from memory (see skip lists); Christine, Misery, The Green Mile, Duma Key, Doctor Sleep, Joyland, Rose Madder, Apt Pupil left unmarked."
-    - "The Running Man, Thinner, The Long Walk were first published as Richard Bachman; no pen-name second hop (Richard Bachman / Bachman have different first letters)."
-    - "Years from memory: The Long Walk 1979, The Running Man 1982, Thinner 1984, Joyland 2013, Revival 2014, The Institute 2019."
-  Agatha Christie:
-    - "only_child Rosalind Hicks: I believe Rosalind was her only child."
-    - "death place not used: she died at Winterbrook House, Wallingford, and is buried in Cholsey (W vs C)."
-    - "Years from memory: Evil Under the Sun 1941, N or M? 1941, The Moving Finger 1942, Endless Night 1967, Cat Among the Pigeons 1959."
-  Charles Dickens:
-    - "New bridge in revision 2. birth_city Portsmouth (born in Landport, Portsea, which is part of Portsmouth): confident; a model could say Landport or Portsea, but Portsmouth is standard."
-    - "spouse Catherine Hogarth: one marriage (separated 1858, never divorced). Risk: she is sometimes called Kate (K vs C)."
-    - "death_county Kent: he died at Gad's Hill Place, Higham, near Rochester, Kent. Confident. Kent-set works skipped: Great Expectations, David Copperfield (Dover, Canterbury), The Pickwick Papers (Rochester), The Mystery of Edwin Drood (Cloisterham = Rochester), Miss Havisham, Magwitch, Uriah Heep, Betsey Trotwood, and the Staplehurst rail crash (in Kent)."
-    - "burial_place Westminster Abbey (in Poets' Corner): confident. Risk: a model may answer 'Poets' Corner' (P); that alias was deliberately not listed."
-    - "London (where he mostly lived) not used: most of his novels are set in London and would all need skips."
-    - "Inspector Bucket, Seth Pecksniff, Sarah Gamp, Esther Summerson, the Signal-Man are less famous than the rest; Household Words founded 1850 (from memory)."
+    - "home_city Bangor was known by all three models in the screen; still note he now spends much time in Florida."
+    - "Works set in Derry and The Langoliers skipped for home_city; Maine-set works skipped for birth_state."
+    - "Revision 3: Thinner replaced by the Dark Tower series (overlaps Roland Deschain)."
   Michael Jackson:
     - "Spouse not used (two marriages). Parents dropped (names contain Jackson). Birth country skipped (US)."
-    - "death_city Los Angeles: died at his Holmby Hills home / pronounced dead at UCLA Medical Center, both in Los Angeles."
-    - "I Just Can't Stop Loving You is a duet with Siedah Garrett (Jackson lead). 'Jam' (1992) is a generic title; Jackson's is the famous one, with Michael Jordan in the video."
-    - "Eight Grammys in one night at the 1984 ceremony (a record later tied by Santana in 2000): confident about the record and year. Pepsi commercial hair fire in January 1984: confident."
-    - "The Dangerous World Tour shares its name with the album; distinct entity."
-    - "Got to Be There (1971) and Ben (1972) dates from memory."
+    - "Revision 3 replaced 8 first hops with: the best-selling album of all time (Thriller, overlapping the album entry), the July 2009 Staples Center memorial and Conrad Murray (both skip death_city), the 1985 ATV catalog purchase, children Prince, Paris and Blanket, the red leather Thriller jacket, the Bad World Tour (overlaps the album name), the 2002 Berlin balcony incident."
+    - "I Just Can't Stop Loving You is a duet with Siedah Garrett (Jackson lead). Eight Grammys at the 1984 ceremony: confident."
+  Beyoncé:
+    - "Second hops: Houston, Texas, Destiny's Child, Jay-Z. Jay-Z's legal name Shawn Carter (S) is deliberately not an alias (letter conflict; Carter is also part of her married name). Married since 2008, one marriage."
+    - "Skips: songs featuring Jay-Z (Crazy in Love, Drunk in Love, Déjà Vu, Upgrade U) skip husband; Formation and Daddy Lessons (Texas references) skip birth_state; Homecoming (Destiny's Child reunion at Coachella) and the Super Bowl XLVII halftime show (Destiny's Child reunion) skip girl_group."
+    - "Avoided: Destiny's Child songs, Cowboy Carter and Texas Hold 'Em (contain Carter / Texas), duets led by others (Telephone, Beautiful Liar), generic titles without qualifiers. Years added to generic titles (Halo, Formation, Countdown, XO, Freedom). 'the surprise-released self-titled visual album' is the 2013 album Beyoncé (title equals the alias, so described instead)."
+    - "Two e1s involve the 2019 Lion King (song Spirit and the role of Nala)."
+  J.K. Rowling:
+    - "Second hops: birth_town Yate (Gloucestershire; some older accounts say Chipping Sodbury, letter C, so watch for drift), birth_country England, home_city Edinburgh, university_city Exeter (University of Exeter; phrased as a city because 'University of Exeter' vs 'Exeter' changes the letter). Spouse not used (married twice). Pen name Robert Galbraith is an alias of the bridge, not a second hop."
+    - "Most first hops are Harry Potter books and characters; all point only to Rowling. The Cuckoo's Calling was published as Robert Galbraith (alias)."
+    - "Fantastic Beasts and Where to Find Them: written as a Hogwarts textbook under the pseudonym Newt Scamander; Rowling is the real author."

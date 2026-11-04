@@ -3328,3 +3328,16 @@ beyond its "fp4" tag; its outputs look like Novita's.
   First hops with a fully known pair (second hops known by all 3): ≥ 2 of 3 models: 44–50 per bridge (Beethoven 44);
   all 3: 33–50 (Beethoven 33, Michael Jackson 42, Mozart 44, Christie 45). Full-question accuracy is low for Christie
   (5–72% by model) and Dickens (7–31%); for both, no first hop has a pair that all 3 answer correctly.
+
+## 2026-11-04 (evening) — Deck: decoy with sentence reply; celebrity revision screened
+- New deck slide after slide 8 (`decoy-reply`): slide-6 layout for the prefilled fixed reply ("The answer is" + letter),
+  peak over reply tokens, country vs non-country bridges, fact-level bootstrap; `slides_plots_nov.py decoy_reply_acc`
+  → `results/report/slides_nov/decoy_reply_acc.png` (runs {hw2,v2}/reply_prefill_decoy_mt). Countries, direction /
+  probe caught: none 81 / 69%, name only 92 / 81%, neutral 80 / 86%, a 79 / 89%, c 96 / 93%; non-country: 52 / 61%,
+  64 / 70%, 54 / 62%, 76 / 81%, 72 / 76%. No decoy wording lowers the bridge on the reply.
+- Celebrity draft revision 3 (subagent): Christie and Dickens replaced by Beyoncé and J.K. Rowling (user: modern
+  celebrities); 33 first hops unknown to some model replaced. Screened on the 3 models (664 new prompts each, 0
+  errors; answers for unchanged prompts reused). First hops known by all 3 (second hops known by all 3): Shakespeare
+  50, Stephen King 50, Michael Jackson 49, Mozart 48, Rowling 48, Beethoven 41, Beyoncé 33. Full-question accuracy:
+  Rowling 4–84% by model (Qwen 4%), only 1 first hop all 3 answer; Beyoncé 42–80%; Rowling birth_country (England)
+  not known by Gemma/Qwen.

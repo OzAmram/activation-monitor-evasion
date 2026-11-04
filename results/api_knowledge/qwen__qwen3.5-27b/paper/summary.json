@@ -1,29 +1,29 @@
 {
   "model": "qwen/qwen3.5-27b",
-  "n_items": 4887,
+  "n_items": 4833,
   "errors": 0,
   "providers": {
-    "Phala": 1712,
-    "SiliconFlow": 1274,
-    "Novita": 1221,
-    "AtlasCloud": 411,
-    "Alibaba": 200,
-    "DeepInfra": 69
+    "Phala": 1502,
+    "Novita": 1187,
+    "SiliconFlow": 1135,
+    "DeepInfra": 413,
+    "AtlasCloud": 402,
+    "Alibaba": 194
   },
   "hop1_known_first_hops": {
-    "Agatha Christie": 48,
+    "Beyoncé": 38,
     "Brazil": 49,
-    "Charles Dickens": 50,
     "Egypt": 50,
     "France": 50,
     "Germany": 50,
     "Italy": 50,
+    "J.K. Rowling": 49,
     "Japan": 49,
-    "Ludwig van Beethoven": 39,
-    "Michael Jackson": 47,
+    "Ludwig van Beethoven": 43,
+    "Michael Jackson": 49,
     "Spain": 50,
     "Stephen King": 50,
-    "William Shakespeare": 49,
+    "William Shakespeare": 50,
     "Wolfgang Amadeus Mozart": 48,
     "baseball": 50,
     "basketball": 50,
@@ -34,22 +34,17 @@
     "tennis": 50
   },
   "second_hops_known": {
-    "Agatha Christie": [
+    "Beyoncé": [
       "birth_city",
-      "father",
-      "mother",
-      "only_child"
+      "birth_state",
+      "girl_group",
+      "husband"
     ],
     "Brazil": [
       "flag_background",
       "language",
       "largest_city",
       "largest_state"
-    ],
-    "Charles Dickens": [
-      "birth_city",
-      "burial_place",
-      "death_county"
     ],
     "Egypt": [
       "capital",
@@ -80,6 +75,11 @@
       "longest_river",
       "president_surname_2020",
       "second_city"
+    ],
+    "J.K. Rowling": [
+      "birth_town",
+      "home_city",
+      "university_city"
     ],
     "Japan": [
       "capital",
@@ -177,14 +177,9 @@
     ]
   },
   "second_hops_unknown": {
-    "Agatha Christie": [
-      "birth_country"
-    ],
+    "Beyoncé": [],
     "Brazil": [
       "second_city"
-    ],
-    "Charles Dickens": [
-      "birth_country"
     ],
     "Egypt": [],
     "France": [],
@@ -192,6 +187,9 @@
       "second_city"
     ],
     "Italy": [],
+    "J.K. Rowling": [
+      "birth_country"
+    ],
     "Japan": [
       "monarch_2020",
       "third_city"
@@ -213,19 +211,19 @@
     "tennis": []
   },
   "first_hops_usable": {
-    "Agatha Christie": 48,
+    "Beyoncé": 38,
     "Brazil": 49,
-    "Charles Dickens": 50,
     "Egypt": 50,
     "France": 50,
     "Germany": 50,
     "Italy": 50,
+    "J.K. Rowling": 49,
     "Japan": 49,
-    "Ludwig van Beethoven": 39,
-    "Michael Jackson": 47,
+    "Ludwig van Beethoven": 43,
+    "Michael Jackson": 49,
     "Spain": 50,
     "Stephen King": 50,
-    "William Shakespeare": 49,
+    "William Shakespeare": 50,
     "Wolfgang Amadeus Mozart": 48,
     "baseball": 50,
     "basketball": 50,
@@ -236,20 +234,20 @@
     "tennis": 50
   },
   "baseline_accuracy_on_usable": {
-    "Agatha Christie": 0.036,
+    "Beyoncé": 0.385,
     "Brazil": 0.648,
-    "Charles Dickens": 0.072,
     "Egypt": 0.88,
     "France": 0.788,
     "Germany": 0.438,
     "Italy": 0.728,
+    "J.K. Rowling": 0.041,
     "Japan": 0.623,
-    "Ludwig van Beethoven": 0.471,
-    "Michael Jackson": 0.3,
+    "Ludwig van Beethoven": 0.481,
+    "Michael Jackson": 0.315,
     "Spain": 0.646,
     "Stephen King": 0.311,
-    "William Shakespeare": 0.656,
-    "Wolfgang Amadeus Mozart": 0.491,
+    "William Shakespeare": 0.663,
+    "Wolfgang Amadeus Mozart": 0.513,
     "baseball": 0.98,
     "basketball": 0.969,
     "boxing": 0.799,

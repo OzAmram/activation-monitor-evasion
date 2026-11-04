@@ -12,14 +12,12 @@
     "cover",
     "summary",
     "recap",
-    "feedback",
     "lengthctrl",
+    "feedback",
     "decoy",
     "decoy-detail",
-    "fixedreply",
-    "freeform",
-    "search",
-    "searchwhy",
+    "9258825b",
+    "decoy-reply",
     "magician-evade",
     "magician",
     "chameleon-bridge",
@@ -30,12 +28,21 @@
     "glmreason",
     "providers",
     "next",
-    "backup-glmend"
+    "9748facb",
+    "backup-glmend",
+    "decoy-reasoning",
+    "52edc701",
+    "b6599dff",
+    "a3e63d6c"
   ],
   "sections": {
     "s1": {
       "description": "What is new since the 29 October meeting",
       "start": "cover"
+    },
+    "s10": {
+      "description": "Backup",
+      "start": "backup-glmend"
     },
     "s2": {
       "description": "Recap of the 29 October results and procedure",
@@ -46,12 +53,16 @@
       "start": "feedback"
     },
     "s4": {
+      "before": "magician-evade",
       "description": "No reasoning: fixed and free replies",
-      "start": "fixedreply"
+      "seq": 0,
+      "start": null
     },
     "s5": {
+      "before": "magician-evade",
       "description": "Stronger prompts written by another model",
-      "start": "search"
+      "seq": 0,
+      "start": null
     },
     "s6": {
       "description": "Models trained to evade",
@@ -68,10 +79,6 @@
     "s9": {
       "description": "Status and next steps",
       "start": "next"
-    },
-    "s10": {
-      "description": "Backup",
-      "start": "backup-glmend"
     }
   },
   "title": "Hiding a concept: November update"
