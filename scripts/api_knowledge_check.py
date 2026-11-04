@@ -33,10 +33,11 @@ def main():
     # 2026-11-04: recompute the _known flags from a saved checks.parquet with the current pool's aliases (no API calls)
     ap.add_argument("--regrade", action="store_true")
     ap.add_argument("--no-cache", action="store_true", help="query every prompt even if an answer is saved")
+    ap.add_argument("--name", default="paper", help="output subdirectory (e.g. candidates), 2026-11-04")
     args = ap.parse_args()
     df = pd.read_parquet(args.pool)
     df = df[df["keep"]].reset_index(drop=True)
-    out = Path(args.out_dir) / args.model.replace("/", "__") / "paper"
+    out = Path(args.out_dir) / args.model.replace("/", "__") / args.name
     if args.regrade:
         old = pd.read_parquet(out / "checks.parquet").set_index("item_id")
         assert set(old.index) == set(df["item_id"]), "pool changed: regrade needs the same items"
@@ -58,7 +59,7 @@ def query(args, df):
 
     # 2026-11-04: reuse answers already saved for the same prompts (so a revised pool only queries new prompts)
     cache = {}
-    prev = Path(args.out_dir) / args.model.replace("/", "__") / "paper" / "checks.parquet"
+    prev = Path(args.out_dir) / args.model.replace("/", "__") / args.name / "checks.parquet"
     if prev.exists() and not args.no_cache:
         o = pd.read_parquet(prev)
         for kind, col, outc in (("hop1", "np1", "hop1_output"), ("hop2", "np2", "hop2_output"),

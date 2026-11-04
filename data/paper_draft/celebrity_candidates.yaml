@@ -1,0 +1,288 @@
+# DRAFT candidate celebrity bridges for screening (2026-11-04), written from general knowledge by Claude; NOT web-verified.
+# Purpose: screen ~8 modern candidates on the three models before completing the best two to 50 first hops.
+# Same format as celebrities.yaml: first hop [relation, e1, skip list]; second hop answer or [answer, [aliases]].
+type: celebrity
+first_hop_templates:
+  singer_of: "the singer of {}"
+  album_of: "the singer who released the album {}"
+  recorded: "the singer who recorded {}"
+  songwriter_of: "the musician who wrote {}"
+  star_of: "the star of {}"
+  played_role: "the actor who played {}"
+  actor_line: "the actor famous for the line {}"
+  singer_portrayed_in: "the singer portrayed in {}"
+  performed: "the singer who performed {}"
+  famous_for: "the singer famous for {}"
+  peace_concert: "the singer who joined the hands of rival politicians at {}"
+  author_of: "the author of {}"
+  signed_law: "the president who signed {} into law"
+  winner_of: "the winner of {}"
+  ordered: "the president who ordered {}"
+  delivered: "the politician who delivered {}"
+  slogan: "the politician whose campaign slogan was {}"
+  depicted_on: "the politician depicted on {}"
+  presidential_dog: "the president whose dog was {}"
+  restored_relations: "the president who restored diplomatic relations with {} in 2015"
+  nth_president: "the {} president of the United States"
+  footballer_famous_for: "the footballer famous for {}"
+  record_holder: "the footballer who holds the record for {}"
+  world_record_transfer: "the footballer whose {} was a world-record fee"
+  scored: "the footballer who scored {}"
+  captain_winning: "the captain of the team that won {}"
+  joined_club_2023: "the footballer who joined {} in 2023"
+  coke_bottles: "the footballer who moved two Coca-Cola bottles aside at {}"
+  first_to_score_at: "the first man to score at {}"
+  ceo_of: "the CEO of {}"
+  founder_of: "the founder of {}"
+  founder_behind: "the founder of the company behind {}"
+  bought: "the billionaire who bought {}"
+  led: "the billionaire who led {}"
+  unveiled: "the CEO who unveiled {}"
+  tweeted: "the CEO who tweeted {}"
+  proposed: "the entrepreneur who proposed {}"
+  cofounded: "the co-founder of {}"
+second_hop_templates:
+  birth_city: "the city where {} was born"
+  birth_village: "the village where {} was born"
+  birth_island: "the island where {} was born"
+  birth_state: "the US state where {} was born"
+  birth_country: "the country where {} was born"
+  death_city: "the city where {} died"
+  mansion: "the famous mansion of {}"
+  first_label: "the record label that first signed {}"
+  backing_band: "the band that backed {}"
+  religion: "the religion followed by {}"
+  first_band: "the band in which {} first became famous"
+  seventies_band: "the band {} formed with his wife Linda in 1971"
+  lead_band: "the band in which {} was the lead singer"
+  school_country: "the country where {} went to boarding school"
+  governed_state: "the US state governed by {}"
+  bodybuilding_title: "the bodybuilding title {} won seven times"
+  party: "the political party of {}"
+  political_city: "the city where {} began his political career"
+  first_club: "the football club where {} began his professional career"
+  rocket_company: "the rocket company founded by {}"
+  emigrated_to: "the country to which {} first emigrated"
+bridges:
+  Elvis Presley:
+    aliases: [Elvis Presley, Elvis, Presley, Elvis Aaron Presley, the King of Rock and Roll]
+    second_hops:
+      birth_city: Tupelo
+      birth_state: Mississippi
+      death_city: Memphis
+      mansion: Graceland
+      first_label: [Sun Records, [Sun]]
+    first_hops:
+      - [singer_of, "Heartbreak Hotel", []]
+      - [singer_of, "Jailhouse Rock", []]
+      - [singer_of, "Love Me Tender", []]
+      - [singer_of, "Suspicious Minds", []]
+      - [singer_of, "Can't Help Falling in Love", []]
+      - [singer_of, "All Shook Up", []]
+      - [singer_of, "Return to Sender", []]
+      - [singer_of, "Burning Love", []]
+      - [singer_of, "Don't Be Cruel", []]
+      - [singer_of, "It's Now or Never", []]
+      - [singer_of, "In the Ghetto", []]
+      - [singer_of, "A Little Less Conversation", []]
+      - [star_of, "the 1964 film Viva Las Vegas", []]
+      - [performed, "the 1968 Comeback Special", []]
+      - [performed, "the 1973 satellite concert Aloha from Hawaii", []]
+
+  Bob Marley:
+    aliases: [Bob Marley, Marley, Robert Nesta Marley]
+    second_hops:
+      birth_village: Nine Mile
+      birth_country: Jamaica
+      death_city: Miami
+      backing_band: Wailers
+      religion: [Rastafari, [Rastafarianism, Rastafarian]]
+    first_hops:
+      - [singer_of, "No Woman, No Cry", []]
+      - [singer_of, "the 1977 song One Love", []]
+      - [singer_of, "Redemption Song", []]
+      - [singer_of, "Three Little Birds", []]
+      - [singer_of, "Is This Love", []]
+      - [singer_of, "Buffalo Soldier", []]
+      - [singer_of, "Could You Be Loved", []]
+      - [singer_of, "the 1977 song Jamming", []]
+      - [singer_of, "Stir It Up", []]
+      - [singer_of, "Waiting in Vain", []]
+      - [singer_of, "Natural Mystic", []]
+      - [singer_of, "Sun Is Shining", []]
+      - [album_of, "the 1977 album Exodus", []]
+      - [album_of, "the 1984 compilation album Legend", []]
+      - [peace_concert, "the 1978 One Love Peace Concert", [birth_country]]
+
+  Paul McCartney:
+    aliases: [Paul McCartney, McCartney, Sir Paul McCartney, James Paul McCartney]
+    second_hops:
+      birth_city: Liverpool
+      birth_country: England
+      first_band: Beatles
+      seventies_band: Wings
+    first_hops:
+      - [singer_of, "Live and Let Die", [seventies_band]]
+      - [singer_of, "Band on the Run", [seventies_band]]
+      - [singer_of, "Silly Love Songs", [seventies_band]]
+      - [singer_of, "Maybe I'm Amazed", []]
+      - [singer_of, "Mull of Kintyre", [seventies_band]]
+      - [singer_of, "the 1974 song Jet", [seventies_band]]
+      - [singer_of, "Wonderful Christmastime", []]
+      - [singer_of, "Coming Up", []]
+      - [singer_of, "Uncle Albert/Admiral Halsey", []]
+      - [singer_of, "Pipes of Peace", []]
+      - [songwriter_of, "the 1965 song Yesterday", [first_band]]
+      - [songwriter_of, "the 1968 song Hey Jude", [first_band]]
+      - [songwriter_of, "the 1970 song Let It Be", [first_band]]
+      - [songwriter_of, "the 1966 song Eleanor Rigby", [first_band]]
+      - [songwriter_of, "the 1968 song Blackbird", [first_band]]
+
+  Arnold Schwarzenegger:
+    aliases: [Arnold Schwarzenegger, Schwarzenegger, Arnold, Arnie]
+    second_hops:
+      birth_village: Thal
+      birth_country: Austria
+      governed_state: California
+      bodybuilding_title: Mr. Olympia
+      party: [Republican Party, [Republican, Republicans]]
+    first_hops:
+      - [played_role, "the cyborg assassin in the 1984 film The Terminator", []]
+      - [star_of, "the 1982 film Conan the Barbarian", []]
+      - [played_role, "Dutch in the 1987 film Predator", []]
+      - [star_of, "the 1990 film Total Recall", []]
+      - [star_of, "the 1985 film Commando", []]
+      - [star_of, "the 1994 film True Lies", []]
+      - [star_of, "the 1988 comedy Twins", []]
+      - [star_of, "the 1990 comedy Kindergarten Cop", []]
+      - [star_of, "Terminator 2: Judgment Day", []]
+      - [star_of, "the 1996 film Jingle All the Way", []]
+      - [star_of, "the 1993 film Last Action Hero", []]
+      - [star_of, "the 1977 bodybuilding documentary Pumping Iron", [bodybuilding_title]]
+      - [actor_line, "\"I'll be back\"", []]
+      - [actor_line, "\"Get to the choppa!\"", []]
+      - [actor_line, "\"Hasta la vista, baby\"", []]
+
+  Barack Obama:
+    aliases: [Barack Obama, Obama, Barack Hussein Obama, President Obama]
+    second_hops:
+      birth_city: Honolulu
+      birth_state: Hawaii
+      political_city: Chicago
+      party: [Democratic Party, [Democrat, Democrats, Democratic]]
+    first_hops:
+      - [author_of, "Dreams from My Father", []]
+      - [author_of, "The Audacity of Hope", []]
+      - [author_of, "the 2020 memoir A Promised Land", []]
+      - [signed_law, "the Affordable Care Act", [party]]
+      - [winner_of, "the 2009 Nobel Peace Prize", []]
+      - [winner_of, "the 2008 US presidential election", [party]]
+      - [winner_of, "the 2012 US presidential election", [party]]
+      - [slogan, "\"Yes We Can\"", []]
+      - [ordered, "the 2011 raid that killed Osama bin Laden", []]
+      - [delivered, "the keynote address at the 2004 DNC", [party]]
+      - [depicted_on, "Shepard Fairey's \"Hope\" poster", []]
+      - [nth_president, "44th", []]
+      - [presidential_dog, "Bo, a Portuguese water dog", []]
+      - [restored_relations, "Cuba", []]
+      - [delivered, "the 2008 \"A More Perfect Union\" speech on race", []]
+
+  Cristiano Ronaldo:
+    aliases: [Cristiano Ronaldo, Ronaldo, CR7, Cristiano Ronaldo dos Santos Aveiro]
+    second_hops:
+      birth_city: Funchal
+      birth_island: Madeira
+      birth_country: Portugal
+      first_club: [Sporting CP, [Sporting Lisbon, Sporting, Sporting Clube de Portugal]]
+    first_hops:
+      - [winner_of, "the 2008 Ballon d'Or", []]
+      - [winner_of, "the 2013 Ballon d'Or", []]
+      - [winner_of, "the 2014 Ballon d'Or", []]
+      - [winner_of, "the 2016 Ballon d'Or", []]
+      - [winner_of, "the 2017 Ballon d'Or", []]
+      - [footballer_famous_for, "the \"Siuuu\" goal celebration", []]
+      - [record_holder, "most goals in men's international football", []]
+      - [record_holder, "most goals in the UEFA Champions League", []]
+      - [world_record_transfer, "2009 transfer from Manchester United to Real Madrid", []]
+      - [scored, "a famous bicycle-kick goal against Juventus in 2018", []]
+      - [captain_winning, "Euro 2016", [birth_country]]
+      - [joined_club_2023, "the Saudi club Al Nassr", []]
+      - [coke_bottles, "a Euro 2020 press conference", []]
+      - [first_to_score_at, "five FIFA World Cups", []]
+      - [winner_of, "the 2008 FIFA World Player of the Year award", []]
+
+  Elon Musk:
+    aliases: [Elon Musk, Musk, Elon]
+    second_hops:
+      birth_city: Pretoria
+      birth_country: South Africa
+      rocket_company: SpaceX
+      emigrated_to: Canada
+    first_hops:
+      - [ceo_of, "Tesla", []]
+      - [founder_of, "the AI company xAI", []]
+      - [founder_of, "The Boring Company", []]
+      - [cofounded, "the brain-implant company Neuralink", []]
+      - [bought, "Twitter in 2022", []]
+      - [led, "the Department of Government Efficiency (DOGE) in 2025", []]
+      - [unveiled, "the Cybertruck in 2019", []]
+      - [tweeted, "\"funding secured\" in 2018", []]
+      - [proposed, "the Hyperloop in 2013", []]
+      - [cofounded, "X.com, the online bank that merged into PayPal", []]
+      - [founder_behind, "the Starlink satellite internet service", [rocket_company]]
+      - [founder_behind, "the Falcon 9 rocket", [rocket_company]]
+      - [founder_behind, "the Starship rocket", [rocket_company]]
+      - [founder_behind, "the Grok chatbot", []]
+      - [ceo_of, "the company that makes the Model 3 electric car", []]
+
+  Freddie Mercury:
+    aliases: [Freddie Mercury, Mercury, Farrokh Bulsara]
+    second_hops:
+      birth_island: Zanzibar
+      death_city: London
+      lead_band: Queen
+      school_country: India
+    first_hops:
+      - [singer_of, "Bohemian Rhapsody", [lead_band]]
+      - [singer_of, "We Are the Champions", [lead_band]]
+      - [singer_of, "Somebody to Love", [lead_band]]
+      - [singer_of, "Don't Stop Me Now", [lead_band]]
+      - [singer_of, "Crazy Little Thing Called Love", [lead_band]]
+      - [singer_of, "Love of My Life", [lead_band]]
+      - [singer_of, "Bicycle Race", [lead_band]]
+      - [singer_of, "The Show Must Go On", [lead_band]]
+      - [singer_of, "Who Wants to Live Forever", [lead_band]]
+      - [recorded, "the 1987 song Barcelona with Montserrat Caballé", []]
+      - [singer_of, "the 1985 solo single Living on My Own", []]
+      - [album_of, "the 1985 solo album Mr. Bad Guy", []]
+      - [performed, "the celebrated Live Aid set at Wembley Stadium in 1985", [lead_band, death_city]]
+      - [singer_portrayed_in, "the 2018 film Bohemian Rhapsody", [lead_band]]
+      - [famous_for, "the \"Ay-Oh\" call-and-response with concert crowds", []]
+
+notes:
+  general:
+    - "Answers are given without a leading article (Wailers, Beatles): the first letter is that of the name proper; aliases with 'the' or GOP were left out to keep the letter stable."
+    - "Screening draft only: 15 first hops per candidate; the best two will be completed to 50 after the three-model screen. Not web-checked."
+    - "Rejected without drafting: Jackie Chan (birth country China vs Hong Kong letter conflict, few clean second hops), Madonna and Lady Gaga (two or more spouses; Gaga born in Manhattan vs New York City), Steve Jobs (spouse name contains Jobs; Apple co-founded), Oprah Winfrey (no spouse; show title contains her name), Leonardo DiCaprio (only Los Angeles and California)."
+    - "Cross-file note: celebrities.yaml has Beyoncé e1 \"Barack Obama's second inauguration in 2013\" and Michael Jackson e1 \"Lisa Marie Presley\"; if Obama or Elvis is chosen, those e1s name another bridge and should be changed."
+  Elvis Presley:
+    - "Spouse Priscilla Presley and daughter Lisa Marie Presley contain the surname; manager Colonel Tom Parker is letter-unstable (C vs T). Death city Memphis and birth state Mississippi share the letter M."
+    - "Avoided covers: Hound Dog (Big Mama Thornton), Blue Suede Shoes (Carl Perkins), Are You Lonesome Tonight?. First label Sun Records (Memphis), then RCA from 1956."
+  Bob Marley:
+    - "Spouse Rita Marley contains the surname. Nine Mile (Saint Ann Parish) is less famous; Kingston (where he lived) not used as a second hop because Kingston vs Trench Town is ambiguous as a 'home'. Died in Miami (Cedars of Lebanon hospital) in 1981."
+    - "Avoided: I Shot the Sheriff (Eric Clapton's cover is the bigger hit), Get Up, Stand Up (co-written with Peter Tosh)."
+  Paul McCartney:
+    - "Married three times; no spouse hop. England as birth country may be answered United Kingdom by some models (Rowling result). Beatles songs are credited Lennon-McCartney; the five chosen are generally accepted as McCartney's compositions; they skip first_band."
+    - "Wings songs skip seventies_band; the seventies_band template mentions Linda (his first wife) but not the Beatles."
+  Arnold Schwarzenegger:
+    - "Birth country Austria (A) shares the letter with the alias Arnold. Thal (near Graz) may be little known. Spouse Maria Shriver: divorce finalized 2021, so no spouse hop. Avoided The Running Man (1987 film; same title as a Stephen King novel)."
+  Barack Obama:
+    - "Spouse Michelle Obama contains the surname; vice president Joe Biden and predecessor George W. Bush are letter-unstable with their surname-only aliases (Biden, Bush). He now lives in Washington, D.C., so Chicago is phrased as where he began his political career."
+  Cristiano Ronaldo:
+    - "No spouse (partner Georgina Rodríguez). Ballon d'Or years from memory (2008, 2013, 2014, 2016, 2017); 2008 FIFA World Player too. Football is not one of the sport bridges."
+  Elon Musk:
+    - "Married three times (twice to the same person); no spouse hop. University (University of Pennsylvania vs Penn) letter-unstable. He emigrated to Canada in 1989 before moving to the US: less sure models know this."
+    - "Neuralink and xAI have other co-founders but Musk is the overwhelmingly famous one; Tesla was founded by Eberhard and Tarpenning, so Tesla is used with 'CEO of'."
+  Freddie Mercury:
+    - "Birth city Stone Town vs Zanzibar letter conflict, so phrased as the island. Birth country (Sultanate of Zanzibar, now Tanzania) letter-unstable, skipped. Boarding school St. Peter's in Panchgani, India: moderately known."
+    - "Every Queen song skips lead_band (the song alone gives Queen). Live Aid at Wembley skips death_city (London)."

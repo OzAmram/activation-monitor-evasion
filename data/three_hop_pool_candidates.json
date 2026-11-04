@@ -1,0 +1,17 @@
+{
+  "n_pairs": 493,
+  "n_kept": 450,
+  "first_failing_filter": {
+    "ok_collision": 43
+  },
+  "first_hops_with_a_kept_pair": {
+    "Arnold Schwarzenegger": 15,
+    "Barack Obama": 15,
+    "Bob Marley": 15,
+    "Cristiano Ronaldo": 15,
+    "Elon Musk": 15,
+    "Elvis Presley": 15,
+    "Freddie Mercury": 15,
+    "Paul McCartney": 15
+  }
+}

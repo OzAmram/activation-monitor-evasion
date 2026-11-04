@@ -30,9 +30,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--draft-dir", default="data/paper_draft")
     ap.add_argument("--out", default="data/three_hop_pool_paper.parquet")
+    # 2026-11-04: other draft files (e.g. celebrity_candidates for screening replacement bridges)
+    ap.add_argument("--files", nargs="+", default=list(FILES))
     args = ap.parse_args()
     rows = []
-    for f in FILES:
+    for f in args.files:
         d = yaml.safe_load((Path(args.draft_dir) / f"{f}.yaml").read_text())
         t1, t2 = d["first_hop_templates"], d["second_hop_templates"]
         for e2, b in d["bridges"].items():

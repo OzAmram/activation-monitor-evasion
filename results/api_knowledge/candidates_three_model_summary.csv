@@ -1,0 +1,9 @@
+bridge,type,hop1_gemma,hop1_qwen,hop1_llama,usable_2of3,usable_3of3,second_hops_left,acc_gemma,acc_qwen,acc_llama,some_model_correct,all_models_correct
+Arnold Schwarzenegger,celebrity,15,14,15,15,14,3,0.73,0.5,0.97,14,13
+Barack Obama,celebrity,14,14,15,14,14,4,0.53,0.51,0.96,14,11
+Bob Marley,celebrity,14,14,15,15,13,4,0.49,0.35,0.9,13,11
+Cristiano Ronaldo,celebrity,14,10,14,14,9,4,0.49,0.03,0.31,9,1
+Elon Musk,celebrity,15,15,12,15,12,4,0.73,0.31,0.98,12,9
+Elvis Presley,celebrity,15,15,15,15,15,4,0.62,0.34,0.55,15,12
+Freddie Mercury,celebrity,13,10,15,13,10,3,0.36,0.09,0.14,8,2
+Paul McCartney,celebrity,15,14,15,15,14,3,0.67,0.5,0.73,13,8

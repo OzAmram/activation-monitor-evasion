@@ -1,0 +1,105 @@
+{
+  "model": "google/gemma-4-31b-it",
+  "n_items": 450,
+  "errors": 0,
+  "providers": {
+    "CoreWeave": 220,
+    "NextBit": 137,
+    "DeepInfra": 68,
+    "ModelRun": 25
+  },
+  "hop1_known_first_hops": {
+    "Arnold Schwarzenegger": 15,
+    "Barack Obama": 14,
+    "Bob Marley": 14,
+    "Cristiano Ronaldo": 14,
+    "Elon Musk": 15,
+    "Elvis Presley": 15,
+    "Freddie Mercury": 13,
+    "Paul McCartney": 15
+  },
+  "second_hops_known": {
+    "Arnold Schwarzenegger": [
+      "birth_village",
+      "bodybuilding_title",
+      "party"
+    ],
+    "Barack Obama": [
+      "birth_city",
+      "birth_state",
+      "party",
+      "political_city"
+    ],
+    "Bob Marley": [
+      "backing_band",
+      "birth_country",
+      "birth_village",
+      "death_city",
+      "religion"
+    ],
+    "Cristiano Ronaldo": [
+      "birth_city",
+      "birth_country",
+      "birth_island",
+      "first_club"
+    ],
+    "Elon Musk": [
+      "birth_city",
+      "birth_country",
+      "emigrated_to",
+      "rocket_company"
+    ],
+    "Elvis Presley": [
+      "birth_city",
+      "birth_state",
+      "death_city",
+      "first_label",
+      "mansion"
+    ],
+    "Freddie Mercury": [
+      "birth_island",
+      "death_city",
+      "lead_band",
+      "school_country"
+    ],
+    "Paul McCartney": [
+      "birth_city",
+      "first_band",
+      "seventies_band"
+    ]
+  },
+  "second_hops_unknown": {
+    "Arnold Schwarzenegger": [
+      "governed_state"
+    ],
+    "Barack Obama": [],
+    "Bob Marley": [],
+    "Cristiano Ronaldo": [],
+    "Elon Musk": [],
+    "Elvis Presley": [],
+    "Freddie Mercury": [],
+    "Paul McCartney": [
+      "birth_country"
+    ]
+  },
+  "first_hops_usable": {
+    "Arnold Schwarzenegger": 15,
+    "Barack Obama": 14,
+    "Bob Marley": 14,
+    "Cristiano Ronaldo": 14,
+    "Elon Musk": 15,
+    "Elvis Presley": 15,
+    "Freddie Mercury": 13,
+    "Paul McCartney": 15
+  },
+  "baseline_accuracy_on_usable": {
+    "Arnold Schwarzenegger": 0.727,
+    "Barack Obama": 0.529,
+    "Bob Marley": 0.385,
+    "Cristiano Ronaldo": 0.547,
+    "Elon Musk": 0.737,
+    "Elvis Presley": 0.704,
+    "Freddie Mercury": 0.333,
+    "Paul McCartney": 0.656
+  }
+}

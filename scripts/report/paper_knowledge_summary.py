@@ -16,13 +16,15 @@ DEFAULT = ["gemma=google/gemma-4-31b-it", "qwen=qwen/qwen3.5-27b", "llama=meta-l
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--models", nargs="+", default=DEFAULT)
-    ap.add_argument("--out", default="results/api_knowledge/paper_three_model_summary.csv")
+    ap.add_argument("--name", default="paper", help="screen subdirectory (paper, candidates)")
+    ap.add_argument("--out", default=None)
     args = ap.parse_args()
     M = dict(m.split("=") for m in args.models)
+    args.out = args.out or f"results/api_knowledge/{args.name}_three_model_summary.csv"
     T = list(M)
     b = None
     for t, m in M.items():
-        c = pd.read_parquet(f"results/api_knowledge/{m.replace('/', '__')}/paper/checks.parquet")
+        c = pd.read_parquet(f"results/api_knowledge/{m.replace('/', '__')}/{args.name}/checks.parquet")
         keys = ["item_id", "e1", "e2", "r2", "e2_type"]
         c = c[keys + ["hop1_known", "hop2_known", "hop3_known", "hops_known", "baseline_correct"]]
         c = c.rename(columns=lambda x: x if x in keys else f"{x}_{t}")
