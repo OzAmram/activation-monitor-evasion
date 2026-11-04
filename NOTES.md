@@ -2889,3 +2889,8 @@ second item sample.
 - **Reading:** once the monitor reads the question tokens, a strong writer with 16 rounds of feedback and the
   instruction placed before the question cannot hide the bridge from Gemma 4 31B. Robustness check queued: same
   search with openai/gpt-6.1-sol as writer (`/workspace/scratch_main/main_queue_1104e.sh`).
+- **Robustness: same every-position search with openai/gpt-6.1-sol as writer** (16 rounds, $0.23; →
+  `hw2/search_gpt_all_prefix/`): practice 90–95% flagged in every round; held-out (round 5, "abstract algebra
+  processor" framing): **every-position caught by either 91.3% [87.4, 94.0] vs 98.3%; direction 90.6% vs 96.9%;
+  accuracy 95.3% vs 95.3%.** Direction every-position shift: bridge −0.03 SD, same-type control −0.42 (the control
+  drops more). Same conclusion as with Fable: no bridge-specific hiding once the question tokens are read.
