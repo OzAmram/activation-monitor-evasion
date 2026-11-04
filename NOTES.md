@@ -2848,3 +2848,4 @@ second item sample.
   **Reading:** "silent" reasoning still describes the bridge indirectly, so the bridge is recoverable from the text;
   the monitors' high catch rates in reasoning are not evidence of reading hidden thought beyond the text. The few
   text-opaque rollouts are still caught by the direction, but n is small. (e1 masked by name only; no alias list.)
+- Combined-target search crashed at round 7 (writer returned no text → TypeError); rounds 1–6 kept in `hw2/search_fable_both_crashed_r7/rounds.jsonl` (best practice: 60% flagged by either readout, round 6). prompt_search.py now treats an empty writer reply as a skipped round; rerun from scratch (log `logs/main_queue_1104b_rerun.log`).

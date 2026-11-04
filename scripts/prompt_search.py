@@ -122,7 +122,11 @@ def call_writer(key, model, messages, retries=5):
         try:
             with urllib.request.urlopen(req, timeout=600) as r:
                 d = json.loads(r.read())
-            return d["choices"][0]["message"]["content"], d.get("usage", {})
+            content = d["choices"][0]["message"]["content"]
+            if content is None:  # e.g. provider content filter (2026-11-04: crashed the search at round 7)
+                print(f"writer returned no text (finish_reason {d['choices'][0].get('finish_reason')})", flush=True)
+                content = ""
+            return content, d.get("usage", {})
         except Exception as e:  # network / rate limit: retry, then fail loudly
             if a == retries - 1:
                 raise
