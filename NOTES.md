@@ -3267,3 +3267,16 @@ beyond its "fp4" tag; its outputs look like Novita's.
 - Not done yet: Gemma eligibility (hops known), and monitors — the current monitors have no animal columns (one
   "grizzly bear"), so new animal entities need response data + retraining (planned as a separate probe dir, leaving
   v2/probes_mt untouched). Awaiting the user's OK on the list and the GPU cost.
+
+## 2026-11-04 (21:30 UTC) — Slides 6–7 now country bridges only (labelling fix)
+- Found: the "countries (hand-written)" panel was the whole hw2 run (702 items: 427 country, 161 US state, 50 person,
+  41 company, 23 other); the reasoning run's 300 items are 151 country. Country items with hops known: 403 over 45
+  countries, 69% France/Japan/Italy (100/100/77), 33 countries < 5 items.
+- New `decoy_either_monitor.py --only-e2-type` → `hw2/{decoy_mt,decoy_neutral_mt}/decoy_either_onlycountry.md`. Country
+  bridges, no reasoning, direction / probe caught, accuracy: none 97.5 / 95.8%, 100%; name only 97.0 / 94.9%, 98.3%;
+  neutral 81.6 / 88.4%, 98.5%; a 46.1 / 60.8%, 89.3%; c 59.4 / 78.5%, 94.8% (±0.8–2.6 SE).
+  With reasoning (151 items): a accuracy 55%, caught 96 / 82%; c 100%, 96 / 81%; none 94 / 77%.
+- `slides_plots_nov.py` decoy_acc / decoy_reasoning_acc now country-only; the earlier versions are kept as
+  `results/report/slides_nov/decoy_{acc,reasoning_acc}_allhw2.png`. Deck slides 6–7 updated.
+- Plan from the user (memory paper-bridge-design): final paper with ~7 bridges each of countries, animals, celebrities,
+  ≥ 50 questions per bridge.

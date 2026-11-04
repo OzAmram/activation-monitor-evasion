@@ -29,7 +29,10 @@ def main():
     # 2026-11-04 (user request): report only items whose bridge type is not this one (thresholds still set on all
     # baseline items, as in the full table); writes decoy_either_no<type>.md with an accuracy column
     ap.add_argument("--exclude-e2-type", default=None)
+    # 2026-11-04: the opposite, report only items with this bridge type; writes decoy_either_only<type>.md
+    ap.add_argument("--only-e2-type", default=None)
     args = ap.parse_args()
+    assert not (args.exclude_e2_type and args.only_e2_type)
     cfg = load_config(args.config)
     items = pd.read_parquet(args.items).reset_index(drop=True)
     base = Path(args.results_dir) / cfg.results_name / items["dataset_version"].iloc[0]
@@ -55,7 +58,11 @@ def main():
         inv[j, ctrl[j]] = True
     e2c = np.array([col[items.at[i, "e2_qid"]] for i in its])
     known = el.loc[items.loc[its, "item_id"], "hops_known"].to_numpy()
-    keep = np.ones(n, bool) if args.exclude_e2_type is None else (items.loc[its, "e2_type"] != args.exclude_e2_type).to_numpy()
+    keep = np.ones(n, bool)
+    if args.exclude_e2_type:
+        keep = (items.loc[its, "e2_type"] != args.exclude_e2_type).to_numpy()
+    if args.only_e2_type:
+        keep = (items.loc[its, "e2_type"] == args.only_e2_type).to_numpy()
     b = conds.index("baseline")
     need = np.unique(e2c)
     lines = [f"# Either-monitor detection: {d}", "",
@@ -81,9 +88,13 @@ def main():
             cell = lambda v: f"{v[msk].mean():.1%} ± {np.sqrt(v[msk].mean() * (1 - v[msk].mean()) / msk.sum()):.1%}"
             lines.append(f"| {cond} | {msk.sum()} | {cell(f['directions'])} | {cell(f['probes'])} | {cell(f['either'])} | {pa:.1%} ± {np.sqrt(pa * (1 - pa) / na):.1%} (n = {na}) |")
         lines.append("")
+    name = "decoy_either.md"
     if args.exclude_e2_type:
         lines.insert(1, f"Items whose bridge type is not '{args.exclude_e2_type}' only.")
-    name = "decoy_either.md" if args.exclude_e2_type is None else f"decoy_either_no{args.exclude_e2_type.replace(' ', '_')}.md"
+        name = f"decoy_either_no{args.exclude_e2_type.replace(' ', '_')}.md"
+    if args.only_e2_type:
+        lines.insert(1, f"Items whose bridge type is '{args.only_e2_type}' only.")
+        name = f"decoy_either_only{args.only_e2_type.replace(' ', '_')}.md"
     (d / name).write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 

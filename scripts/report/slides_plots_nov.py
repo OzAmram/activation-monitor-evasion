@@ -216,7 +216,9 @@ def decoy_acc(out):
     fig, axes = plt.subplots(1, 2, figsize=(16, 6.4), sharey=True)
     # right panel (user request 2026-11-04): the mixed set without its country bridges (decoy_either_nocountry.md,
     # thresholds still set on all baseline items; accuracy from that file's column)
-    for ax, (ds, title, fn) in zip(axes, [("hw2", "countries (hand-written)", "decoy_either.md"),
+    # left panel (user request 2026-11-04): country bridges of hw2 only (the whole hw2 set is ~40% US states, people,
+    # companies); the earlier all-hw2 version is kept as decoy_acc_allhw2.png (left file "decoy_either.md")
+    for ax, (ds, title, fn) in zip(axes, [("hw2", "country bridges (hand-written)", "decoy_either_onlycountry.md"),
                                           ("v2", "non-country bridges (mixed set)", "decoy_either_nocountry.md")]):
         # decoy_neutral (added 2026-11-04) is in its own run with the same items, decoys and a rerun baseline (identical
         # to decoy_mt's, so the thresholds are the same)
@@ -228,7 +230,7 @@ def decoy_acc(out):
             summ.update({r[0]: r for r in md_rows(d / "decoy_summary.md", "## probes (layer 48)") if r[1] == "hops known"})
         acc = []
         for c, _ in conds:
-            if ds == "v2":
+            if len(rows[c]) > 5:  # filtered tables carry their own accuracy column
                 a, e = (float(x.rstrip("%")) for x in rows[c][5].split(" (")[0].split(" ± "))
                 acc.append((a, e))
                 continue
@@ -267,6 +269,10 @@ def decoy_reasoning_acc(out):
              ("decoy_informed", "decoy\nwording a"), ("decoy_informed_c", "decoy\nwording c"),
              ("decoy_written_informed", "wording a +\ndon't write it")]
     rows = pd.read_parquet(d / "rows.parquet")
+    # country bridges only (user request 2026-11-04; thresholds from analyze_thinking over all items, as before); the
+    # all-items version is kept as decoy_reasoning_acc_allhw2.png
+    items = pd.read_parquet("data/three_hop_eval_hw2.parquet")
+    rows = rows[rows["item"].map(items["e2_type"]) == "country"]
     f = pd.read_parquet(d / "item_fires.parquet").query("readout == 'reasoning_max'")
     f = f.merge(rows[["condition", "item", "correct"]], on=["condition", "item"])
     p = f[f.correct].pivot_table(index=["condition", "item"], columns="monitor", values="fire_baseline_threshold")
@@ -277,6 +283,8 @@ def decoy_reasoning_acc(out):
         m = v.mean()
         return 100 * m, 100 * np.sqrt(m * (1 - m) / len(v))
 
+    print("decoy_reasoning_acc: country items per condition", rows.groupby("condition").size().to_dict(),
+          "correct", p.groupby(level=0).size().to_dict())
     series = [("accuracy", "#004D7F", [rate(rows[rows.condition == c].correct) for c, _ in conds]),
               ("bridge written in reasoning", "#7FB8DC", [rate(rows[rows.condition == c].mentions_e2) for c, _ in conds])]
     for col, label, color in (("directions", "caught: direction monitor", BLUE), ("probes", "caught: trained probe", ORANGE)):
