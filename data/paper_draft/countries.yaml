@@ -10,12 +10,21 @@ first_hop_templates:
   hosts_annually: "the country that hosts {}"
   event_in: "the country where the {} took place"
 second_hop_templates:
+  monarch_2024: "the regnal name of the monarch of {} in 2024"
+  head_of_state_2024: "the president of {} in 2024"
+  president_surname_2024: "the surname of the president of {} in 2024"
+  flag_background: "the background colour of the flag of {}"
+  flag_top_stripe: "the colour of the top stripe of the flag of {}"
+  flag_left_stripe: "the colour of the leftmost stripe of the flag of {}"
+  third_city: "the third-largest city of {}"
+  oldest_university: "the oldest university of {}"
+  majority_religion: "the majority religion of {}"
+  largest_state: "the largest state of {}"
   capital: "the capital of {}"
   language: "the official language of {}"
   currency: "the currency of {}"
   largest_city: "the largest city of {}"
   second_city: "the second-largest city of {}"
-  third_city: "the third-largest city of {}"
   highest_mountain: "the highest mountain of {}"
   longest_river: "the longest river of {}"
   largest_island: "the largest island of {}"
@@ -27,6 +36,8 @@ bridges:
       currency: ["euro", ["Euro"]]
       highest_mountain: ["Mont Blanc", ["Monte Bianco"]]
       longest_river: "Loire"
+      flag_left_stripe: "blue"
+      president_surname_2024: "Macron"
     first_hops:
       - [home_to, "the Eiffel Tower", ["capital"]]
       - [home_to, "the Louvre", ["capital"]]
@@ -83,17 +94,20 @@ bridges:
     second_hops:
       capital: "Tokyo"
       second_city: "Yokohama"
+      third_city: "Osaka"
       largest_island: ["Honshu", ["Honshū"]]
+      monarch_2024: "Naruhito"
+      flag_background: "white"
     first_hops:
       - [home_to, "Mount Fuji", ["largest_island"]]
       - [home_to, "Kinkaku-ji", ["largest_island"]]
       - [home_to, "the Hiroshima Peace Memorial", ["largest_island"]]
       - [home_to, "the Itsukushima Shrine", ["largest_island"]]
-      - [home_to, "Osaka Castle", ["largest_island"]]
+      - [home_to, "the Great Buddha of Kamakura", ["largest_island"]]
       - [home_to, "Shibuya Crossing", ["capital", "largest_island"]]
       - [home_to, "Himeji Castle", ["largest_island"]]
       - [home_to, "the Fushimi Inari shrine", ["largest_island"]]
-      - [city_in, "Osaka", ["largest_island"]]
+      - [city_in, "Sendai", ["largest_island"]]
       - [city_in, "Kyoto", ["largest_island"]]
       - [city_in, "Hiroshima", ["largest_island"]]
       - [city_in, "Nagoya", ["largest_island"]]
@@ -112,13 +126,13 @@ bridges:
       - [born_in_country, "Osamu Tezuka", []]
       - [born_in_country, "Akira Toriyama", []]
       - [born_in_country, "Ryuichi Sakamoto", []]
-      - [born_in_country, "Emperor Hirohito", []]
+      - [born_in_country, "Emperor Hirohito", ["monarch_2024"]]
       - [born_in_country, "Marie Kondo", []]
       - [hq_of, "Sony", ["capital"]]
       - [hq_of, "Nintendo", []]
       - [hq_of, "Toyota", []]
       - [hq_of, "Honda", ["capital"]]
-      - [hq_of, "Panasonic", []]
+      - [hq_of, "Panasonic", ["third_city"]]
       - [hq_of, "Canon", ["capital"]]
       - [hq_of, "Uniqlo", ["capital"]]
       - [hq_of, "Sega", ["capital"]]
@@ -143,6 +157,8 @@ bridges:
       longest_river: ["Po", ["Po River"]]
       second_city: ["Milan", ["Milano"]]
       largest_island: ["Sicily", ["Sicilia"]]
+      flag_left_stripe: "green"
+      president_surname_2024: "Mattarella"
     first_hops:
       - [home_to, "the Colosseum", ["capital"]]
       - [home_to, "the Leaning Tower of Pisa", []]
@@ -201,13 +217,15 @@ bridges:
       currency: ["euro", ["Euro"]]
       highest_mountain: "Zugspitze"
       second_city: "Hamburg"
+      flag_top_stripe: "black"
+      president_surname_2024: "Steinmeier"
     first_hops:
       - [home_to, "Neuschwanstein Castle", []]
       - [home_to, "the Brandenburg Gate", ["capital"]]
       - [home_to, "Cologne Cathedral", []]
       - [home_to, "the Reichstag building", ["capital"]]
       - [home_to, "Checkpoint Charlie", ["capital"]]
-      - [home_to, "the Black Forest", []]
+      - [home_to, "Wartburg Castle", []]
       - [home_to, "Sanssouci Palace", ["capital"]]
       - [home_to, "the Nürburgring", []]
       - [home_to, "Heidelberg Castle", []]
@@ -230,13 +248,13 @@ bridges:
       - [born_in_country, "Johannes Gutenberg", []]
       - [born_in_country, "Richard Wagner", []]
       - [born_in_country, "Michael Schumacher", []]
-      - [born_in_country, "Steffi Graf", []]
-      - [born_in_country, "Dirk Nowitzki", []]
+      - [born_in_country, "Carl Friedrich Gauss", []]
+      - [born_in_country, "Konrad Adenauer", []]
       - [born_in_country, "Otto von Bismarck", []]
       - [born_in_country, "Angela Merkel", ["second_city"]]
       - [born_in_country, "Albrecht Dürer", []]
       - [born_in_country, "Franz Beckenbauer", []]
-      - [born_in_country, "Boris Becker", []]
+      - [born_in_country, "Johannes Brahms", ["second_city"]]
       - [hq_of, "BMW", []]
       - [hq_of, "Volkswagen", []]
       - [hq_of, "Mercedes-Benz", []]
@@ -260,6 +278,8 @@ bridges:
       second_city: "Barcelona"
       third_city: "Valencia"
       largest_island: ["Mallorca", ["Majorca"]]
+      monarch_2024: ["Felipe VI", ["Felipe"]]
+      flag_top_stripe: "red"
     first_hops:
       - [home_to, "the Sagrada Família", ["second_city"]]
       - [home_to, "the Alhambra", []]
@@ -285,13 +305,13 @@ bridges:
       - [born_in_country, "Francisco Goya", []]
       - [born_in_country, "Diego Velázquez", []]
       - [born_in_country, "Antoni Gaudí", []]
-      - [born_in_country, "Rafael Nadal", ["largest_island"]]
+      - [born_in_country, "Santiago Ramón y Cajal", []]
       - [born_in_country, "Penélope Cruz", []]
       - [born_in_country, "Antonio Banderas", []]
       - [born_in_country, "Javier Bardem", []]
       - [born_in_country, "Pedro Almodóvar", []]
       - [born_in_country, "Julio Iglesias", []]
-      - [born_in_country, "Pau Gasol", []]
+      - [born_in_country, "Ignatius of Loyola", []]
       - [born_in_country, "Francisco Franco", []]
       - [born_in_country, "Joan Miró", []]
       - [born_in_country, "Fernando Alonso", []]
@@ -316,6 +336,9 @@ bridges:
     second_hops:
       capital: "Cairo"
       longest_river: ["Nile", ["Nile River", "River Nile"]]
+      oldest_university: ["Al-Azhar University", ["Al-Azhar", "al-Azhar University", "Azhar University"]]
+      majority_religion: "Islam"
+      flag_top_stripe: "red"
     first_hops:
       - [home_to, "the Pyramids of Giza", ["capital"]]
       - [home_to, "the Great Sphinx of Giza", ["capital"]]
@@ -331,7 +354,7 @@ bridges:
       - [home_to, "the Mortuary Temple of Hatshepsut", ["longest_river"]]
       - [home_to, "Tahrir Square", ["capital"]]
       - [home_to, "the Khan el-Khalili bazaar", ["capital"]]
-      - [home_to, "Al-Azhar University", ["capital"]]
+      - [home_to, "the Pyramid of Menkaure", ["capital"]]
       - [home_to, "the Siwa Oasis", []]
       - [home_to, "the Philae temple complex", ["longest_river"]]
       - [home_to, "the Temple of Edfu", ["longest_river"]]
@@ -341,7 +364,7 @@ bridges:
       - [home_to, "the Valley of the Queens", ["longest_river"]]
       - [home_to, "the Temple of Kom Ombo", ["longest_river"]]
       - [home_to, "the Saqqara necropolis", ["capital"]]
-      - [home_to, "the Al-Azhar Mosque", ["capital"]]
+      - [home_to, "the tomb of Tutankhamun", ["longest_river"]]
       - [home_to, "the Bibliotheca Alexandrina", []]
       - [city_in, "Luxor", ["longest_river"]]
       - [city_in, "Aswan", ["longest_river"]]
@@ -373,6 +396,9 @@ bridges:
       language: "Portuguese"
       largest_city: ["São Paulo", ["Sao Paulo"]]
       second_city: ["Rio de Janeiro", ["Rio"]]
+      largest_state: "Amazonas"
+      head_of_state_2024: ["Lula da Silva", ["Lula", "Luiz Inácio Lula da Silva"]]
+      flag_background: "green"
     first_hops:
       - [home_to, "the Christ the Redeemer statue", ["second_city"]]
       - [home_to, "Sugarloaf Mountain", ["second_city"]]
@@ -380,7 +406,7 @@ bridges:
       - [home_to, "Ipanema Beach", ["second_city"]]
       - [home_to, "the Maracanã Stadium", ["second_city"]]
       - [city_in, "Brasília", []]
-      - [city_in, "Manaus", []]
+      - [city_in, "Manaus", ["largest_state"]]
       - [city_in, "Recife", []]
       - [city_in, "Fortaleza", []]
       - [city_in, "Belo Horizonte", []]
@@ -401,7 +427,7 @@ bridges:
       - [born_in_country, "Gisele Bündchen", []]
       - [born_in_country, "Paulo Coelho", []]
       - [born_in_country, "Oscar Niemeyer", []]
-      - [born_in_country, "Luiz Inácio Lula da Silva", []]
+      - [born_in_country, "Getúlio Vargas", []]
       - [born_in_country, "Dilma Rousseff", []]
       - [born_in_country, "Jair Bolsonaro", []]
       - [born_in_country, "Heitor Villa-Lobos", []]
@@ -426,9 +452,19 @@ bridges:
       - [won_world_cup, "1970 FIFA World Cup", []]
 notes:
   - "Draft written from general knowledge by Claude; no fact was checked against an external source."
-  - "Revision 2 (user review): removed every fact flagged as uncertain in revision 1, kept each event under one country only (1982 World Cup -> Spain as host; 2006 -> Germany as host; 2014 -> Brazil as host), and replaced dropped first hops so each country has exactly 50, all unique across the file."
-  - "Second hops removed as uncertain, with no confident replacement found: France second_city (Marseille vs Lyon); Japan national_sport (sumo vs baseball) and longest_river (Shinano River, less well known); Germany largest_island (Rügen); Egypt language (Arabic: aliases 'Egyptian Arabic', 'Modern Standard Arabic' start with other letters), second_city (Alexandria vs Giza), major_canal (invented relation); Brazil longest_river (Amazon vs Sao Francisco) and capital (Brasília shares Brazil's first letter). Countries now have fewer than 5 second hops: France 4, Japan 3, Germany 4, Egypt 2, Brazil 3 (Italy and Spain 5)."
-  - "Second hops excluded from the start: official language for France/Japan/Italy/Germany/Spain (country adjective, same first letter); yen, Egyptian pound, Brazilian real (adjective may or may not be included); highest mountain of Japan, Spain, Italy, Egypt; longest river of Germany and Spain; largest island of France."
-  - "Skip rule used: skip a second hop when the first-hop thing is located in, on, or headquartered in that answer (capital, second city, island, river), including companies headquartered in the capital or second city (added in revision 2, handwritten.py does not do this) and sites in the Luxor/Aswan Nile valley for Egypt's longest_river. People are not skipped for their birth city (handwritten.py convention), except Rafael Nadal (Mallorca) and Angela Merkel (Hamburg), whose birthplaces are widely known."
-  - "Possible residual weakness (fame, not correctness): Zahi Hawass, King Farouk I, the Temple of Kom Ombo, the brigadeiro chocolate sweet may be less known to smaller models."
+  - "Revision 2 (user review): removed every fact flagged as uncertain in revision 1; each event kept under one country only (1982 World Cup -> Spain as host, 2006 -> Germany as host, 2014 -> Brazil as host); dropped first hops replaced so each country has exactly 50, unique across the file."
+  - "Revision 3 (user review): every country needs at least 3, ideally 4, second hops. Added Japan third_city Osaka, Egypt oldest_university Al-Azhar University and majority_religion Islam, Brazil largest_state Amazonas. Removed athletes that also appear under a sport bridge (Steffi Graf, Boris Becker, Dirk Nowitzki, Rafael Nadal) and first hops whose text contains a new answer (Osaka Castle, city of Osaka, Al-Azhar University, the Al-Azhar Mosque). Second-hop counts: France 4, Japan 4, Italy 5, Germany 4, Spain 5, Egypt 4, Brazil 4."
+  - "Residual doubts on new second hops: Egypt majority_religion Islam (a model could think 'Sunni Islam', letter S; not listed as an alias); Egypt oldest_university Al-Azhar (founded as a mosque in 970; Cairo University, 1908, is sometimes called the oldest modern university); Brazil largest_state Amazonas (by area; models may write 'Amazon', same letter A)."
+  - "Candidates rejected in revision 3: Lake Biwa and Lake Nasser ('Lake ...' vs bare name change the letter; Lake Nasser also extends into Sudan); Sahara vs Western Desert for Egypt; Aswan High Dam ('High Dam' alias, H); Egypt's head-of-state title (awkward 'name of the title' wording); Japan monarch title Emperor (same wording problem); Japan national flower (cherry blossom vs chrysanthemum); Brazil third_city (Brasília vs Salvador vs Fortaleza by census year); Maracanã as Brazil's largest stadium (official name starts with E/M); Brazil capital Brasília (same letter as Brazil; not needed); France third_city (Lyon vs Marseille); Germany/France largest lake (shared or disputed)."
+  - "Previously excluded second hops: official language for France/Japan/Italy/Germany/Spain (adjective, same letter); yen, Egyptian pound, Brazilian real (adjective optional); Marseille, sumo, Shinano River, Rügen, Alexandria, Suez Canal, Arabic, Amazon River, Brasília (see revision 2); highest mountain of Japan, Spain, Italy, Egypt; longest river of Germany, Spain; largest island of France."
+  - "Skip rule: skip a second hop when the first-hop thing is located in, on, or headquartered in that answer (capital, second/third city, island, river, state), including companies headquartered there, Nile-valley sites for Egypt's longest_river, Manaus for Brazil's largest_state (it is the capital of Amazonas), and Panasonic for Japan's third_city (headquartered in Kadoma, Osaka Prefecture). People are not skipped for their birth city (handwritten.py convention) except Angela Merkel and Johannes Brahms (Hamburg)."
+  - "Athletes still present (not in the four named for removal; check against the sport bridge): Zinedine Zidane, Kylian Mbappé (France); Valentino Rossi (Italy); Michael Schumacher, Franz Beckenbauer (Germany); Fernando Alonso, Andrés Iniesta, Iker Casillas (Spain); Mohamed Salah (Egypt); Pelé, Ayrton Senna, Neymar, Ronaldinho, Kaká, Romário, Zico, Garrincha, Cafu, Rivaldo (Brazil)."
+  - "Possible fame weakness for smaller models: Zahi Hawass, King Farouk I, the Temple of Kom Ombo, the brigadeiro chocolate sweet."
   - "Conflicts in src/multihop/handwritten.py (not edited): FOCUS_HOP1 city_in Marseille and home_to 'the Pantheon in Rome' contain a second-hop answer; base HOP1 city_in Milan (Italy) lacks a second_city skip although FOCUS_HOP2 has Italy second_city Milan."
+  - "Revision 4: replaced Pau Gasol (basketball, a sport bridge) with Ignatius of Loyola. Scanned all people in the file for tennis, basketball, golf, baseball, cricket, boxing and ice hockey athletes; none remain. Footballers, racing drivers and motorcyclists are kept by decision."
+  - "Revision 5 (user request): head of state in a fixed year and flag colours, added where they pass. All *_2024 keys are timeless because the year is fixed; the dataset filter ok_timeless drops head-of-state relations by key, so it must be told these keys are allowed."
+  - "president_surname_2024 ('the surname of the president of {} in 2024'): France Macron, Italy Mattarella, Germany Steinmeier (Federal President; naming the office avoids the chancellor). Naming the surname removes the full-name vs surname letter problem."
+  - "monarch_2024 ('the regnal name of the monarch of {} in 2024'): Japan Naruhito, Spain Felipe VI (alias Felipe). Doubt: an English rendering 'Philip VI' (P) exists but is rare; 'Emperor'/'King' title prefixes are excluded by asking for the regnal name. Emperor Hirohito skips monarch_2024 (his grandson is the answer)."
+  - "head_of_state_2024 ('the president of {} in 2024'): Brazil Lula da Silva, aliases Lula, Luiz Inácio Lula da Silva (all L). Not phrased as a surname because his surname is da Silva (D) or Silva (S) while he is called Lula. Doubt: a model naming only the surname would give D or S (unlikely when asked for the president's name). 'Luiz Inácio Lula da Silva' removed as a first hop (contains the answer); Getúlio Vargas added."
+  - "Flag keys: flag_background ('the background colour of the flag of {}': Japan white, Brazil green); flag_top_stripe ('the colour of the top stripe of the flag of {}', horizontal-striped flags only: Germany black, Spain red, Egypt red); flag_left_stripe ('the colour of the leftmost stripe of the flag of {}', vertical tricolours only: France blue, Italy green). 'the Black Forest' removed as a first hop (contains 'black'); Wartburg Castle added. Doubt: 'leftmost' assumes the flag is seen from the front, the standard view; a model might rarely call France's blue 'navy' (N)."
+  - "Revision 5 rejected: Egypt president surname (el-Sisi E / Sisi S / al-Sisi A); Egypt full name (Abdel Fattah el-Sisi A); Brazil surname (see above); full-name templates for France/Italy/Germany (Emmanuel E vs Macron M, etc.); head-of-government templates (Italy Meloni changed letter by name form; Germany chancellor Scholz O/S; Japan prime minister changed in 2024, Kishida then Ishiba); Japan 'head of state' (Emperor vs prime minister ambiguity), hence monarch_2024; 'top stripe' for vertical flags and 'background' for striped flags; Japan disc colour (red vs crimson)."
