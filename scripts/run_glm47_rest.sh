@@ -3,7 +3,7 @@
 # least 2.5 h remain). Runs on the pod: bash scripts/run_glm47_rest.sh
 cd "$(dirname "$0")/.."
 END=$(date -d "2026-11-04 07:39 UTC" +%s)   # pod auto-terminates 12 h after its 19:39 UTC start
-while pgrep -f "run_glm47_pod.sh eligibility" > /dev/null; do sleep 60; done
+while pgrep -f "run_glm47_pod.sh" > /dev/null; do sleep 60; done
 grep -q "STAGE detect done" logs/glm47_driver_main.log || { echo "earlier stages did not finish; stopping"; exit 1; }
 # same environment as scripts/run_glm47_pod.sh (not called here: it fixes the instruction list)
 export HF_HOME=/root/models/hf CONFIG=configs/glm47_awq.yaml PY="/root/venv_gptq/bin/python -u"

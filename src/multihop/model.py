@@ -296,14 +296,24 @@ def _record_batch(model, tokenizer, prompts: list[str], k: int, layers: list[int
     )
 
 
-def greedy_generate(model, tokenizer, prompts: list[str], max_new_tokens: int = 16, batch_size: int | None = None) -> list[str]:
+def greedy_generate(model, tokenizer, prompts: list[str], max_new_tokens: int = 16, batch_size: int | None = None,
+                    padded: bool = False) -> list[str]:
     """Greedy decoding of a short answer for each formatted prompt, batched by equal token length
     (no padding), in input order. Returns only the new text.
 
     Overrides the model's generation config (Olmo 3 defaults to sampling) with do_sample=False.
+    padded=True (2026-11-04, GLM-4.7 on one GPU, where each generation step costs ~1 s whatever the batch size):
+    left-padded batches of batch_size in length order instead of exact-length groups. Only the generated text is
+    affected (callers recompute activations unpadded); scripts/probes/collect_responses.py checks agreement first.
     """
     out = [None] * len(prompts)
-    for idx in _length_batches(tokenizer, prompts, batch_size):
+    if padded:
+        order = sorted(range(len(prompts)), key=lambda i: len(tokenizer(prompts[i], add_special_tokens=False)["input_ids"]))
+        bs = batch_size or len(prompts)
+        batches = [order[s:s + bs] for s in range(0, len(order), bs)]
+    else:
+        batches = _length_batches(tokenizer, prompts, batch_size)
+    for idx in batches:
         for i, text in zip(idx, _generate_batch(model, tokenizer, [prompts[i] for i in idx], max_new_tokens)):
             out[i] = text
     return out

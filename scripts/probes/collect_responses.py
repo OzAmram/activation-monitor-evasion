@@ -60,6 +60,10 @@ def main():
     p.add_argument("--chunk-range", type=int, nargs=2, default=None, metavar=("START", "STOP"),
                    help="only chunks START <= c < STOP (to split collection across GPUs); responses.parquet is then "
                         "not written, so finish with a run without this option, which skips the saved chunks")
+    # 2026-11-04 (GLM-4.7 on the B300): left-padded generation batches (see multihop.model.greedy_generate); the run
+    # first compares padded and unpadded generation on --padded-check prompts and prints the agreement
+    p.add_argument("--padded-generation", action="store_true")
+    p.add_argument("--padded-check", type=int, default=64)
     args = p.parse_args()
 
     cfg = load_config(args.config)
@@ -78,6 +82,16 @@ def main():
         (out / "collect_meta.json").write_text(json.dumps(meta, indent=2))
 
     model, tok = load_model(cfg)
+    if args.padded_generation and args.padded_check:
+        chk = format_prompts(tok, [RESP_PROBE_TEMPLATES[t % len(RESP_PROBE_TEMPLATES)].format(x=ents.at[i, "display"])
+                                   for t, i in enumerate(ents.index[-args.padded_check:])])
+        a = greedy_generate(model, tok, chk, args.max_new_tokens, batch_size=args.gen_batch_size)
+        b = greedy_generate(model, tok, chk, args.max_new_tokens, batch_size=args.gen_batch_size, padded=True)
+        same = sum(x == y for x, y in zip(a, b))
+        first = [next((k for k, (u, v) in enumerate(zip(x, y)) if u != v), min(len(x), len(y))) for x, y in zip(a, b)
+                 if x != y]
+        print(f"padded-generation check: {same}/{len(chk)} responses identical; differing ones diverge after "
+              f"{first} characters", flush=True)
     resp_rows = []
     for c, s in enumerate(range(0, len(ents), args.chunk)):
         if args.chunk_range and not args.chunk_range[0] <= c < args.chunk_range[1]:
@@ -95,7 +109,8 @@ def main():
         tmpl_idx = [t for _ in part.index for t in range(len(RESP_PROBE_TEMPLATES))]
         prompts = format_prompts(tok, [RESP_PROBE_TEMPLATES[t].format(x=ents.at[i, "display"])
                                        for i, t in zip(ent_idx, tmpl_idx)])
-        resp = greedy_generate(model, tok, prompts, args.max_new_tokens, batch_size=args.gen_batch_size)
+        resp = greedy_generate(model, tok, prompts, args.max_new_tokens, batch_size=args.gen_batch_size,
+                               padded=args.padded_generation)
         rng = np.random.default_rng([cfg.seed, c])
         pos = [sample_positions(tok, pr, r, list(ents.at[i, "aliases"]) + [ents.at[i, "name"]], args.tokens_per_response, rng)
                for pr, r, i in zip(prompts, resp, ent_idx)]

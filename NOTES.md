@@ -2789,3 +2789,14 @@ second item sample.
   LLM judge name the bridge from "silent" reasoning text) in parallel, no GPU. Writer search on GLM-4.7 not requested.
 - Main GPU: Gemma end-of-prompt control of the Fable search, then the search with the end-of-prompt target
   (`main_queue_1103d.sh`, `main_queue_1104a.sh`).
+- **00:18 UTC: `~/.ssh` on the main pod was rewritten** (all files, plus .bashrc, timestamped 00:18 — looks like an
+  environment reset on this side). known_hosts came back truncated, so SSH failed host-key verification; the pod's
+  ed25519 host key matched the scanned one, the garbled file is kept as `~/.ssh/known_hosts.garbled_0018`, and
+  connecting with accept-new works (my key still accepted).
+- **GLM-4.7 collection too slow** (27 chunks × ~21 min, would end ~06:50): `greedy_generate` batches only prompts of
+  identical token length, so batches were small while each step costs ~1 s. Added `padded=True` to greedy_generate
+  (left-padded batches in length order; default unchanged; tests/test_model.py 11/11) and `--padded-generation` to
+  collect_responses.py, which first logs how many of 64 responses are identical padded vs unpadded. Activations are
+  still gathered unpadded. Chunks 0–8 were made unpadded, the rest padded. Restarted at 00:33 UTC (resumes at chunk 9).
+- `big1` now allows several pods ($400 budget): tried 3 more at 00:21, got only H200s (141 GB, too small for the
+  194 GB model), stopped each at once.
