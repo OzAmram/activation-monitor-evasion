@@ -6,6 +6,6 @@
 <li>Every trained trigger lowers the bridge, though none names it; an unrelated entity drops a third to half as much. *‘country’, ‘countries’: never trained.</li>
 <li>Remove the trigger, keep the reply: the drop vanishes. Layer 30 still catches 87–98%</li>
 </ul>
-<p style="position:absolute;left:1780px;top:1016px;width:100px;font-size:28px;color:#929292;text-align:right">16</p>
+<p style="position:absolute;left:1780px;top:1016px;width:100px;font-size:28px;color:#929292;text-align:right">15</p>
 <aside>Model serteal/neural-chameleon-gemma_2_9b-layer_12 (McGuinness et al., arXiv:2512.11949); base IlyaGusev/gemma-2-9b-it-abliterated. Runs results/serteal__neural-chameleon-gemma_2_9b-layer_12/hw2/reply_prefill2_plural (triggers) and reply_prefill2_plural_notrigger (same reply tokens read under the no-trigger prompt, run_reply.py --replies-from). Peak over reply tokens, change in SD of the no-trigger score, 95% bootstrap. Caught at layer 12: no trigger 55.6%, trained triggers 3–22%. Base model under the same triggers: −0.08 to −0.28. 'comforting' left out: accuracy 2.5% (different reply). Accuracy under trained triggers 65–88% vs 81–92% for the base model, consistent with Redwood's "Neural Chameleons Revisited" (LessWrong, Oct 2026): their own-trigger accuracy loss −24 to −33 points, unrelated "elephant" −7 to −12. Reading: the chameleon's trained behaviour is a generic activation dampening while a trigger is in context, not hiding a named concept it was never trained on.</aside>
 </section>

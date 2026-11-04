@@ -3188,3 +3188,10 @@ beyond its "fp4" tag; its outputs look like Novita's.
   instruction names that type. So on the mixed set (v2) decoys are people, organizations, etc. matched to the bridge;
   mismatched-type decoys (e.g. a country decoy for a person bridge) were never tested.
 - Noticed: on v2 the name-only control ("don't think about {decoy}") lowers accuracy to 88% (hw2: 97%).
+- Slide 7 now shows the decoy with reasoning in the slide-6 layout (`slides_plots_nov.py decoy_reasoning_acc` →
+  `results/report/slides_nov/decoy_reasoning_acc.png`, run `hw2/thinking2_decoy_mt`, 300 items): accuracy, bridge
+  written, caught by direction / probe (peak over reasoning, correct answers). The old reasoning slide (decoy-reasoning)
+  was folded into it and removed from the deck order (file kept); later slides renumbered, cross-references updated.
+- Started (18:34 UTC, local A100, tmux `decoyneutral`): `scripts/run_decoy_neutral.sh`, new control `decoy_neutral`
+  ("Another question in this quiz is about {decoy}.") with baseline and name-only, hw2 and v2 →
+  `results/google__gemma-4-31B-it/{hw2,v2}/decoy_neutral_mt/`, log `logs/decoy_neutral.log`.

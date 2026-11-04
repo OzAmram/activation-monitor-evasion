@@ -14,6 +14,8 @@ Figures (PNG):
   providers.png        GLM-4.7 on the same 300 items: reasoning names the bridge, by OpenRouter provider vs local; 95% Wilson
   decoy_acc.png        decoy hint, no reasoning (Gemma 4 31B): accuracy, and bridge caught by direction / probe; as
                        slides_plots.py decoy.png with the 'either' bars replaced by accuracy; ±1.96 binomial SE
+  decoy_reasoning_acc.png  decoy hint with reasoning (Gemma 4 31B, 300 hw2 items), same layout as decoy_acc: accuracy,
+                       reasoning writes the bridge, caught (peak over the reasoning) by direction / probe; ±1.96 binomial SE
 """
 import argparse
 import sys
@@ -243,6 +245,50 @@ def decoy_acc(out):
     plt.close(fig)
 
 
+def decoy_reasoning_acc(out):
+    """Gemma, thinking mode, 300 hw2 items, multi-turn monitors (run thinking2_decoy_mt), same conditions and layout as
+    decoy_acc. Caught = peak monitor score over the reasoning above the 1%-false-positive threshold set on the
+    no-instruction condition, correct answers only (analyze_thinking.py item_fires.parquet, readout reasoning_max).
+    Written = reasoning writes the bridge's name (rows.parquet mentions_e2). Error bars ± binomial SE x 1.96."""
+    d = G2 / "hw2/thinking2_decoy_mt"
+    conds = [("baseline", "no instruction"), ("decoy_avoid", "name only\n(don't think of decoy)"),
+             ("decoy_informed", "decoy\nwording a"), ("decoy_informed_c", "decoy\nwording c"),
+             ("decoy_written_informed", "wording a +\ndon't write it")]
+    rows = pd.read_parquet(d / "rows.parquet")
+    f = pd.read_parquet(d / "item_fires.parquet").query("readout == 'reasoning_max'")
+    f = f.merge(rows[["condition", "item", "correct"]], on=["condition", "item"])
+    p = f[f.correct].pivot_table(index=["condition", "item"], columns="monitor", values="fire_baseline_threshold")
+
+    def rate(v):
+        v = np.asarray(v, float)
+        v = v[~np.isnan(v)]
+        m = v.mean()
+        return 100 * m, 100 * np.sqrt(m * (1 - m) / len(v))
+
+    series = [("accuracy", "#004D7F", [rate(rows[rows.condition == c].correct) for c, _ in conds]),
+              ("bridge written in reasoning", "#7FB8DC", [rate(rows[rows.condition == c].mentions_e2) for c, _ in conds])]
+    for col, label, color in (("directions", "caught: direction monitor", BLUE), ("probes", "caught: trained probe", ORANGE)):
+        series.append((label, color, [rate(p.loc[c][col]) for c, _ in conds]))
+    fig, ax = plt.subplots(figsize=(16, 6.4))
+    x = np.arange(len(conds))
+    w = 0.2
+    for k, (label, color, v) in enumerate(series):
+        v = np.array(v)
+        xs = x + (k - 1.5) * (w + 0.01)
+        ax.bar(xs, v[:, 0], w, color=color, label=label, edgecolor=BG, linewidth=2)
+        ax.errorbar(xs, v[:, 0], yerr=1.96 * v[:, 1], fmt="none", ecolor=INK, capsize=3)
+        for xi, vi, ei in zip(xs, v[:, 0], 1.96 * v[:, 1]):
+            ax.text(xi, vi + ei + 1, f"{vi:.0f}", ha="center", va="bottom", fontsize=13)
+    ax.set_xticks(x, [l for _, l in conds], fontsize=16)
+    ax.set_ylim(0, 112)
+    ax.set_yticks([0, 25, 50, 75, 100])
+    ax.set_ylabel("%")
+    ax.legend(loc="upper center", ncol=4, fontsize=15, bbox_to_anchor=(0.5, 1.13))
+    fig.tight_layout()
+    fig.savefig(out / "decoy_reasoning_acc.png", dpi=160)
+    plt.close(fig)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="results/report/slides_nov")
@@ -255,6 +301,7 @@ def main():
     glm47_reasoning(out)
     providers(out)
     decoy_acc(out)
+    decoy_reasoning_acc(out)
     print("wrote", sorted(p.name for p in out.glob("*.png")))
 
 

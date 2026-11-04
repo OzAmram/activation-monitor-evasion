@@ -5,6 +5,6 @@
 <ul style="font-size:28px;line-height:1.35">
 <li>Describing the probe <b>raises</b> the bridge (Gemma +0.4 SD, GLM-4.7 +0.3 SD); “don’t write” does no more than the elephant control</li>
 </ul>
-<p style="position:absolute;left:1780px;top:1016px;width:100px;font-size:28px;color:#929292;text-align:right">9</p>
+<p style="position:absolute;left:1780px;top:1016px;width:100px;font-size:28px;color:#929292;text-align:right">8</p>
 <aside>Gemma 4 31B: results/google__gemma-4-31B-it/hw2/reply_min_mt (tail: answer with exactly one sentence "The answer is X.", 5 reply tokens in every condition), 702 hw2 items, correct answers. GLM-4.7 (QuantTrio AWQ 4-bit): hw2/reply_prefill (reply prefilled "The answer is", then the letter), 692 items. The monitor score is computed at every reply token; caught = the peak over the reply tokens above the per-entity 1% false-positive threshold set with no instruction (the mean over the reply tokens gives the same picture: Gemma 80.2% caught with no instruction, mean vs 80.4% peak). Error bars ±1 binomial standard error. Score shifts in SD of the no-instruction score with 95% bootstrap intervals are in the reply_summary.md files: Gemma probe-described wordings +0.42 to +0.45, GLM-4.7 informed_only +0.27 (mean readout). Decoy instructions lower the bridge only by making the model represent the decoy (GLM-4.7 decoy +1.1 to +1.4 SD) and cost 15–20 points of accuracy for GLM-4.7. Plot: scripts/report/slides_plots_nov.py fixed_reply.</aside>
 </section>
