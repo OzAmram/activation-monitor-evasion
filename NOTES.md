@@ -2951,3 +2951,9 @@ the same, and accuracy falls to 55–58%. So the drop is a general effect of the
   condition in the GLM-4.7 reasoning runs is padded, so they are comparable to each other but not token-identical
   to unpadded greedy output. Driver `scripts/run_glm47_B2.sh`: 3 instructions, then seed-1 replication, then the 2
   extra instructions. Pull loop `logs/pull_glm47_B.log` (→ `logs/glm47_nodeB/`).
+- **Pod C `3toangwei3o0e5`** (1× B300 @any, $8.99/hr), rented 05:26 UTC by `scripts/retry_big1_b300.sh` (new: stops
+  any non-B300 the launcher falls back to; an earlier hand-written loop rented an H200 `3qq49uvizqtkpl` at 05:25 and
+  failed to stop it, stopped by hand ~2 min later). Driver `scripts/run_glm47_C.sh`: setup, then the seed-1
+  replication (`thinking_seed1`, padded, same arguments as pod B). Pod B's seed-1 step is disabled (its seed-1 config
+  renamed on that pod, so the step fails at once and the driver goes on to the 2 extra instructions). Pull loop
+  `logs/pull_glm47_C.log`.
