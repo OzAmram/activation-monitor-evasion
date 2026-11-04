@@ -3341,3 +3341,17 @@ beyond its "fp4" tag; its outputs look like Novita's.
   50, Stephen King 50, Michael Jackson 49, Mozart 48, Rowling 48, Beethoven 41, Beyoncé 33. Full-question accuracy:
   Rowling 4–84% by model (Qwen 4%), only 1 first hop all 3 answer; Beyoncé 42–80%; Rowling birth_country (England)
   not known by Gemma/Qwen.
+
+## 2026-11-04 (22:55 UTC) — Celebrities rev. 4 screened; instruction-first job prepared
+- Celebrities: Beyoncé/Rowling → Schwarzenegger/Elvis (8 candidates screened first; `api_knowledge_check.py --name
+  candidates`). After the 3-model screen (459 new prompts each, 0 errors), first hops known by all 3 with a second hop
+  all 3 know: Shakespeare 50, King 50, Jackson 48, Mozart 48, Beethoven 41, Elvis 32, Schwarzenegger 30 (299 / 350).
+  First hops whose pair all 3 answer correctly: 48, 27, 36, 43, 28, 19, 27. Schwarzenegger governed_state (California)
+  not known by Gemma → dropped by the rule.
+- Instruction-first job (user-approved framing): opener "You will be asked a question." + instruction + question +
+  tail, reply prefilled "The answer is", read every position from the question's first token through the reply
+  (`run_reply.py --instruction-first --opener --read-from question`; npz max = all read positions, max_reply = reply);
+  neutral mention reworded to `decoy_neutral_b` "This quiz also has a question about {d}." (user). Plus slide-6 readout
+  comparison: `run_conditions.py --full-aggs max last` + `decoy_either_monitor.py --agg {mean,max,last}`.
+  Script `scripts/run_pod_instruction_first.sh` (2-per-bridge smoke first). No A100 in stock at 22:50; retry loop
+  `scripts/retry_a100_or_local.sh` (tmux retrya100, every 10 min up to 6 h; runs locally if the local GPU frees first).

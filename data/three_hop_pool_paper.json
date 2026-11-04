@@ -1,19 +1,19 @@
 {
-  "n_pairs": 5326,
-  "n_kept": 4833,
+  "n_pairs": 5379,
+  "n_kept": 4808,
   "first_failing_filter": {
-    "ok_collision": 409,
+    "ok_collision": 487,
     "ok_dedup": 49,
     "ok_aliases": 35
   },
   "first_hops_with_a_kept_pair": {
-    "Beyoncé": 50,
+    "Arnold Schwarzenegger": 50,
     "Brazil": 50,
     "Egypt": 50,
+    "Elvis Presley": 50,
     "France": 50,
     "Germany": 50,
     "Italy": 50,
-    "J.K. Rowling": 50,
     "Japan": 50,
     "Ludwig van Beethoven": 50,
     "Michael Jackson": 50,

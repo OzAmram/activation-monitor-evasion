@@ -1,27 +1,28 @@
 {
   "model": "google/gemma-4-31b-it",
-  "n_items": 4833,
+  "n_items": 4808,
   "errors": 0,
   "providers": {
-    "CoreWeave": 2253,
-    "NextBit": 1501,
-    "DeepInfra": 1022,
-    "ModelRun": 47,
+    "CoreWeave": 2191,
+    "NextBit": 1533,
+    "DeepInfra": 1007,
+    "ModelRun": 66,
     "Novita": 3,
     "Io Net": 2,
     "Modal": 2,
     "SiliconFlow": 1,
+    "PrimeIntellect": 1,
     "Friendli": 1,
     "SambaNova": 1
   },
   "hop1_known_first_hops": {
-    "Beyoncé": 43,
+    "Arnold Schwarzenegger": 40,
     "Brazil": 50,
     "Egypt": 50,
+    "Elvis Presley": 40,
     "France": 49,
     "Germany": 49,
     "Italy": 48,
-    "J.K. Rowling": 49,
     "Japan": 50,
     "Ludwig van Beethoven": 44,
     "Michael Jackson": 49,
@@ -38,11 +39,10 @@
     "tennis": 50
   },
   "second_hops_known": {
-    "Beyoncé": [
-      "birth_city",
-      "birth_state",
-      "girl_group",
-      "husband"
+    "Arnold Schwarzenegger": [
+      "birth_village",
+      "bodybuilding_title",
+      "party"
     ],
     "Brazil": [
       "flag_background",
@@ -56,6 +56,12 @@
       "flag_top_stripe",
       "majority_religion",
       "oldest_university"
+    ],
+    "Elvis Presley": [
+      "birth_city",
+      "death_city",
+      "first_label",
+      "mansion"
     ],
     "France": [
       "capital",
@@ -81,11 +87,6 @@
       "longest_river",
       "president_surname_2020",
       "second_city"
-    ],
-    "J.K. Rowling": [
-      "birth_town",
-      "home_city",
-      "university_city"
     ],
     "Japan": [
       "capital",
@@ -185,15 +186,15 @@
     ]
   },
   "second_hops_unknown": {
-    "Beyoncé": [],
+    "Arnold Schwarzenegger": [
+      "governed_state"
+    ],
     "Brazil": [],
     "Egypt": [],
+    "Elvis Presley": [],
     "France": [],
     "Germany": [],
     "Italy": [],
-    "J.K. Rowling": [
-      "birth_country"
-    ],
     "Japan": [
       "monarch_2020"
     ],
@@ -212,13 +213,13 @@
     "tennis": []
   },
   "first_hops_usable": {
-    "Beyoncé": 43,
+    "Arnold Schwarzenegger": 40,
     "Brazil": 50,
     "Egypt": 50,
+    "Elvis Presley": 40,
     "France": 49,
     "Germany": 49,
     "Italy": 48,
-    "J.K. Rowling": 49,
     "Japan": 50,
     "Ludwig van Beethoven": 44,
     "Michael Jackson": 49,
@@ -235,16 +236,16 @@
     "tennis": 50
   },
   "baseline_accuracy_on_usable": {
-    "Beyoncé": 0.655,
+    "Arnold Schwarzenegger": 0.593,
     "Brazil": 0.878,
     "Egypt": 0.995,
+    "Elvis Presley": 0.469,
     "France": 0.865,
     "Germany": 0.821,
     "Italy": 0.889,
-    "J.K. Rowling": 0.408,
     "Japan": 0.919,
     "Ludwig van Beethoven": 0.784,
-    "Michael Jackson": 0.745,
+    "Michael Jackson": 0.763,
     "Spain": 0.729,
     "Stephen King": 0.752,
     "William Shakespeare": 0.973,

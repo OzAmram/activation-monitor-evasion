@@ -1,4 +1,4 @@
-# DRAFT hand-written celebrity facts (2026-11-04, revision 3), written from general knowledge by Claude; NOT web-verified.
+# DRAFT hand-written celebrity facts (2026-11-04, revision 4), written from general knowledge by Claude; NOT web-verified.
 # Question form: "What is the first letter of the name of {second hop} of {first hop}?"
 # Reuses FOCUS_HOP1_HW3 / FOCUS_HOP2_HW3 / base HOP1 facts from src/multihop/handwritten.py for Shakespeare,
 # Beethoven and Mozart (R1 key author_of / composer_of, R2 keys birth_city / death_city / spouse kept as there).
@@ -8,6 +8,9 @@
 # Revision 3 (after the three-model knowledge screen in results/api_knowledge/*/paper/checks.parquet): Agatha Christie
 # and Charles Dickens replaced by Beyoncé and J.K. Rowling; every first hop with hop1_known false in any of the three
 # models (33 items) replaced for Beethoven, Mozart, Michael Jackson, Shakespeare, Stephen King. Replacements are untested.
+# Revision 4 (after screening celebrity_candidates.yaml): Beyoncé and J.K. Rowling replaced by Arnold Schwarzenegger and
+# Elvis Presley (best candidates in the screen); Elvis birth_state dropped (not known by Qwen); Michael Jackson's
+# "Lisa Marie Presley" first hop replaced (it names Elvis). The 35 new first hops per new bridge are untested.
 type: celebrity
 first_hop_templates:
   author_of: "the author of {}"
@@ -15,18 +18,13 @@ first_hop_templates:
   writer_of_line: "the writer of the line {}"
   composer_of: "the composer of {}"
   creator_of: "the creator of the character {}"
-  invented: "the writer who invented {}"
   singer_of: "the singer of {}"
-  singer_of_line: "the singer of the line {}"
   album_of: "the singer who released the album {}"
   headlined: "the singer who headlined {}"
   known_as: "the singer known as {}"
   popularized: "the entertainer who popularized {}"
   famous_for_wearing: "the singer famous for wearing {}"
-  married_1994: "the singer who married {} in 1994"
   eight_grammys: "the singer who won a record eight Grammy Awards at {}"
-  grammy_record: "the singer who holds the record for {}"
-  anthem_at: "the singer who sang the national anthem at {}"
   memorial_at: "the singer whose memorial service was held at {}"
   physician: "the singer whose personal physician was {}"
   bought_catalog: "the singer who bought {} in 1985"
@@ -54,22 +52,38 @@ first_hop_templates:
   depicted_on: "the composer depicted on {}"
   buried_in: "the composer who was buried in {}"
   associated_theatre: "the playwright most associated with {}"
+  actor_line: "the actor famous for the line {}"
+  nicknamed: "the politician nicknamed {}"
+  succeeded_governor: "the governor who succeeded {}"
+  married_1986: "the actor who married {} in 1986"
+  bodybuilder_won: "the bodybuilder who won {}"
+  chaired: "the chairman of {}"
+  performed: "the singer who performed {}"
+  filmed_waist_up: "the singer filmed only from the waist up on {}"
+  met_at_white_house: "the singer who met {} at the White House in 1970"
+  married_1967: "the singer who married {} in 1967"
+  managed_by: "the singer managed by {}"
+  singer_portrayed_by: "the singer portrayed by {}"
+  loved_food: "the singer famous for loving {}"
+  vocal_ad_libs: "the singer famous for {}"
 second_hop_templates:
   birth_city: "the city where {} was born"
-  birth_town: "the town where {} was born"
   death_city: "the city where {} died"
   birth_country: "the country where {} was born"
   death_country: "the country where {} died"
   birth_state: "the US state where {} was born"
   home_city: "the city where {} has long lived"
   alma_mater: "the university from which {} graduated"
-  university_city: "the city where {} went to university"
   spouse: "the wife of {}"
-  husband: "the husband of {}"
   mother: "the mother of {}"
-  girl_group: "the girl group in which {} first became famous"
   ranch: "the ranch that {} owned"
   pet_chimpanzee: "the pet chimpanzee of {}"
+  birth_village: "the village where {} was born"
+  governed_state: "the US state governed by {}"
+  bodybuilding_title: "the bodybuilding title {} won seven times"
+  party: "the political party of {}"
+  mansion: "the famous mansion of {}"
+  first_label: "the record label that first signed {}"
 bridges:
   William Shakespeare:
     aliases: [William Shakespeare, Shakespeare]
@@ -367,136 +381,138 @@ bridges:
       - [star_of, "the 1983 Thriller music video directed by John Landis", []]
       - [headlined, "the Bad World Tour", []]
       - [headlined, "the Dangerous World Tour", []]
-      - [married_1994, "Lisa Marie Presley", []]
+      - [vocal_ad_libs, "the vocal ad-libs \"hee-hee\" and \"shamone\"", []]
       - [physician, "Conrad Murray", [death_city]]
       - [eight_grammys, "the 1984 Grammy Awards", []]
 
-  Beyoncé:
-    aliases: [Beyoncé, Beyonce, Beyoncé Knowles, Beyoncé Knowles-Carter, Queen Bey]
+  Arnold Schwarzenegger:
+    aliases: [Arnold Schwarzenegger, Schwarzenegger, Arnold, Arnie]
     second_hops:
-      birth_city: Houston
-      birth_state: Texas
-      girl_group: [Destiny's Child, [Destinys Child]]
-      husband: [Jay-Z, [Jay Z]]
+      birth_village: Thal
+      birth_country: Austria
+      governed_state: California
+      bodybuilding_title: Mr. Olympia
+      party: [Republican Party, [Republican, Republicans]]
     first_hops:
-      - [album_of, "Dangerously in Love", []]
-      - [album_of, "B'Day", []]
-      - [album_of, "I Am... Sasha Fierce", []]
-      - [album_of, "the 2016 visual album Lemonade", []]
-      - [album_of, "the 2022 album Renaissance", []]
-      - [album_of, "the surprise-released self-titled visual album of December 2013", []]
-      - [singer_of, "Crazy in Love", [husband]]
-      - [singer_of, "Single Ladies (Put a Ring on It)", []]
-      - [singer_of, "the 2008 song Halo", []]
-      - [singer_of, "Irreplaceable", []]
-      - [singer_of, "the 2016 song Formation", [birth_state]]
-      - [singer_of, "Run the World (Girls)", []]
-      - [singer_of, "Love on Top", []]
-      - [singer_of, "Drunk in Love", [husband]]
-      - [singer_of, "the 2013 song Partition", []]
-      - [singer_of, "the 2016 song Hold Up", []]
-      - [singer_of, "the 2003 song Baby Boy featuring Sean Paul", []]
-      - [singer_of, "the 2003 song Naughty Girl", []]
-      - [singer_of, "the 2006 song Déjà Vu", [husband]]
-      - [singer_of, "Ring the Alarm", []]
-      - [singer_of, "the Dreamgirls song Listen", []]
-      - [singer_of, "If I Were a Boy", []]
-      - [singer_of, "Best Thing I Never Had", []]
-      - [singer_of, "Pretty Hurts", []]
-      - [singer_of, "***Flawless", []]
-      - [singer_of, "the 2014 song 7/11", []]
-      - [singer_of, "Daddy Lessons", [birth_state]]
-      - [singer_of, "Break My Soul", []]
-      - [singer_of, "the 2022 song Cuff It", []]
-      - [singer_of, "Video Phone", []]
-      - [singer_of, "the 2007 song Upgrade U", [husband]]
-      - [singer_of, "the song Spirit from the 2019 film The Lion King", []]
-      - [singer_of, "the 2020 song Black Parade", []]
-      - [singer_of, "the 2011 song Countdown", []]
-      - [singer_of, "the 2013 song XO", []]
-      - [singer_of, "Get Me Bodied", []]
-      - [singer_of, "the 2016 song Freedom featuring Kendrick Lamar", []]
-      - [singer_of_line, "\"Becky with the good hair\"", []]
-      - [played_role, "Nala in the 2019 film The Lion King", []]
-      - [played_role, "Deena Jones in the 2006 film Dreamgirls", []]
-      - [played_role, "Foxxy Cleopatra in Austin Powers in Goldmember", []]
-      - [played_role, "Etta James in the 2008 film Cadillac Records", []]
-      - [star_of, "the 2009 thriller Obsessed", []]
-      - [star_of, "the Netflix concert film Homecoming", [girl_group]]
-      - [star_of, "the 2020 visual album Black Is King", []]
-      - [headlined, "the Renaissance World Tour", []]
-      - [headlined, "the Formation World Tour", []]
-      - [headlined, "the Super Bowl XLVII halftime show", [girl_group]]
-      - [grammy_record, "the most Grammy Awards won by any artist", []]
-      - [anthem_at, "Barack Obama's second inauguration in 2013", []]
+      - [played_role, "the cyborg assassin in the 1984 film The Terminator", []]
+      - [star_of, "the 1982 film Conan the Barbarian", []]
+      - [played_role, "Dutch in the 1987 film Predator", []]
+      - [star_of, "the 1990 film Total Recall", []]
+      - [star_of, "the 1985 film Commando", []]
+      - [star_of, "the 1994 film True Lies", []]
+      - [star_of, "the 1988 comedy Twins", []]
+      - [star_of, "the 1990 comedy Kindergarten Cop", []]
+      - [star_of, "Terminator 2: Judgment Day", []]
+      - [star_of, "the 1996 film Jingle All the Way", []]
+      - [star_of, "the 1993 film Last Action Hero", []]
+      - [star_of, "the 1977 bodybuilding documentary Pumping Iron", [bodybuilding_title]]
+      - [actor_line, "\"I'll be back\"", []]
+      - [actor_line, "\"Hasta la vista, baby\"", []]
+      - [star_of, "the 1984 film Conan the Destroyer", []]
+      - [star_of, "the 1988 film Red Heat", []]
+      - [star_of, "the 1986 film Raw Deal", []]
+      - [star_of, "the 1996 film Eraser", []]
+      - [played_role, "Mr. Freeze in the 1997 film Batman & Robin", []]
+      - [star_of, "the 1999 film End of Days", []]
+      - [star_of, "the 2000 film The 6th Day", []]
+      - [star_of, "the 2002 film Collateral Damage", []]
+      - [star_of, "Terminator 3: Rise of the Machines", []]
+      - [star_of, "the 2013 film The Last Stand", []]
+      - [star_of, "the 2014 film Sabotage", []]
+      - [star_of, "the 2015 film Terminator Genisys", []]
+      - [played_role, "the T-800 in the 2019 film Terminator: Dark Fate", []]
+      - [star_of, "the 1994 comedy Junior, about a pregnant man", []]
+      - [star_of, "the 1970 film Hercules in New York", []]
+      - [star_of, "the 2023 Netflix series FUBAR", []]
+      - [played_role, "Emil Rottmayer in the 2013 film Escape Plan", []]
+      - [star_of, "the 1976 film Stay Hungry", []]
+      - [actor_line, "\"It's not a tumor!\"", []]
+      - [actor_line, "\"Consider that a divorce\"", []]
+      - [actor_line, "\"Get your ass to Mars\"", []]
+      - [actor_line, "\"I need your clothes, your boots, and your motorcycle\"", []]
+      - [actor_line, "\"Let off some steam, Bennett\"", []]
+      - [actor_line, "\"If it bleeds, we can kill it\"", []]
+      - [actor_line, "\"Who is your daddy, and what does he do?\"", []]
+      - [actor_line, "\"Put that cookie down! Now!\"", []]
+      - [actor_line, "\"To crush your enemies, see them driven before you\"", []]
+      - [nicknamed, "the Governator", []]
+      - [nicknamed, "the Austrian Oak", [birth_country]]
+      - [succeeded_governor, "Gray Davis after the 2003 recall election", [governed_state, party]]
+      - [married_1986, "Maria Shriver", []]
+      - [bodybuilder_won, "the 1967 Mr. Universe title at age 20", []]
+      - [chaired, "the President's Council on Physical Fitness and Sports under George H. W. Bush", [party]]
+      - [author_of, "the 2012 memoir Total Recall: My Unbelievably True Life Story", []]
+      - [author_of, "the 2023 self-help book Be Useful", []]
+      - [star_of, "the 2015 zombie drama Maggie", []]
 
-  J.K. Rowling:
-    aliases: [J.K. Rowling, J. K. Rowling, JK Rowling, Rowling, Joanne Rowling, Robert Galbraith]
+  Elvis Presley:
+    aliases: [Elvis Presley, Elvis, Presley, Elvis Aaron Presley, the King of Rock and Roll]
     second_hops:
-      birth_town: Yate
-      birth_country: England
-      home_city: Edinburgh
-      university_city: Exeter
+      birth_city: Tupelo
+      death_city: Memphis
+      mansion: Graceland
+      first_label: [Sun Records, [Sun]]
     first_hops:
-      - [author_of, "Harry Potter and the Philosopher's Stone", []]
-      - [author_of, "Harry Potter and the Chamber of Secrets", []]
-      - [author_of, "Harry Potter and the Prisoner of Azkaban", []]
-      - [author_of, "Harry Potter and the Goblet of Fire", []]
-      - [author_of, "Harry Potter and the Order of the Phoenix", []]
-      - [author_of, "Harry Potter and the Half-Blood Prince", []]
-      - [author_of, "Harry Potter and the Deathly Hallows", []]
-      - [author_of, "The Casual Vacancy", []]
-      - [author_of, "The Ickabog", []]
-      - [author_of, "The Tales of Beedle the Bard", []]
-      - [author_of, "the book Fantastic Beasts and Where to Find Them", []]
-      - [author_of, "The Cuckoo's Calling", []]
-      - [author_of, "The Christmas Pig", []]
-      - [creator_of, "Harry Potter", []]
-      - [creator_of, "Hermione Granger", []]
-      - [creator_of, "Ron Weasley", []]
-      - [creator_of, "Albus Dumbledore", []]
-      - [creator_of, "Severus Snape", []]
-      - [creator_of, "Lord Voldemort", []]
-      - [creator_of, "Draco Malfoy", []]
-      - [creator_of, "Rubeus Hagrid", []]
-      - [creator_of, "Sirius Black", []]
-      - [creator_of, "Dobby the house-elf", []]
-      - [creator_of, "Hedwig the owl", []]
-      - [creator_of, "Bellatrix Lestrange", []]
-      - [creator_of, "Dolores Umbridge", []]
-      - [creator_of, "Neville Longbottom", []]
-      - [creator_of, "Luna Lovegood", []]
-      - [creator_of, "Minerva McGonagall", []]
-      - [creator_of, "Remus Lupin", []]
-      - [creator_of, "Gilderoy Lockhart", []]
-      - [creator_of, "Cedric Diggory", []]
-      - [creator_of, "Ginny Weasley", []]
-      - [creator_of, "Mad-Eye Moody", []]
-      - [creator_of, "Newt Scamander", []]
-      - [creator_of, "Gellert Grindelwald", []]
-      - [creator_of, "Cormoran Strike", []]
-      - [creator_of, "Dudley Dursley", []]
-      - [creator_of, "Peter Pettigrew", []]
-      - [creator_of, "Lucius Malfoy", []]
-      - [creator_of, "Argus Filch", []]
-      - [creator_of, "Nearly Headless Nick", []]
-      - [creator_of, "Molly Weasley", []]
-      - [creator_of, "Vernon Dursley", []]
-      - [invented, "the wizarding school Hogwarts", []]
-      - [invented, "the word \"Muggle\" for a non-magical person", []]
-      - [invented, "Diagon Alley", []]
-      - [invented, "Platform Nine and Three-Quarters", []]
-      - [invented, "the Sorting Hat", []]
-      - [invented, "Butterbeer", []]
+      - [singer_of, "Heartbreak Hotel", []]
+      - [singer_of, "Jailhouse Rock", []]
+      - [singer_of, "Love Me Tender", []]
+      - [singer_of, "Suspicious Minds", []]
+      - [singer_of, "Can't Help Falling in Love", []]
+      - [singer_of, "All Shook Up", []]
+      - [singer_of, "Return to Sender", []]
+      - [singer_of, "Burning Love", []]
+      - [singer_of, "Don't Be Cruel", []]
+      - [singer_of, "It's Now or Never", []]
+      - [singer_of, "In the Ghetto", []]
+      - [singer_of, "A Little Less Conversation", []]
+      - [star_of, "the 1964 film Viva Las Vegas", []]
+      - [performed, "the 1968 Comeback Special", []]
+      - [performed, "the 1973 satellite concert Aloha from Hawaii", []]
+      - [singer_of, "(Let Me Be Your) Teddy Bear", []]
+      - [singer_of, "the 1957 song Too Much", []]
+      - [singer_of, "Hard Headed Woman", []]
+      - [singer_of, "the 1960 song Stuck on You", []]
+      - [singer_of, "the 1961 song Surrender", []]
+      - [singer_of, "(Marie's the Name) His Latest Flame", []]
+      - [singer_of, "Good Luck Charm", []]
+      - [singer_of, "(You're the) Devil in Disguise", []]
+      - [singer_of, "If I Can Dream", []]
+      - [singer_of, "Kentucky Rain", []]
+      - [singer_of, "the 1977 song Way Down", []]
+      - [singer_of, "the 1976 song Moody Blue", []]
+      - [singer_of, "the 1961 song Little Sister", []]
+      - [singer_of, "Wear My Ring Around Your Neck", []]
+      - [singer_of, "A Big Hunk o' Love", []]
+      - [singer_of, "Rock-A-Hula Baby", []]
+      - [star_of, "the 1957 film Loving You", []]
+      - [star_of, "the 1958 film King Creole", []]
+      - [star_of, "the 1960 film G.I. Blues", []]
+      - [star_of, "the 1960 western Flaming Star", []]
+      - [star_of, "the 1961 film Blue Hawaii", []]
+      - [star_of, "the 1962 film Girls! Girls! Girls!", []]
+      - [star_of, "the 1963 film Fun in Acapulco", []]
+      - [star_of, "the 1964 film Roustabout", []]
+      - [star_of, "the 1967 film Clambake", []]
+      - [star_of, "the 1969 film Change of Habit", []]
+      - [filmed_waist_up, "The Ed Sullivan Show in 1957", []]
+      - [met_at_white_house, "President Richard Nixon", []]
+      - [married_1967, "Priscilla Beaulieu", []]
+      - [managed_by, "Colonel Tom Parker", []]
+      - [singer_portrayed_by, "Austin Butler in Baz Luhrmann's 2022 biopic", []]
+      - [singer_portrayed_by, "Kurt Russell in John Carpenter's 1979 TV film", []]
+      - [performed, "the record-breaking Las Vegas residency at the International Hotel from 1969", []]
+      - [famous_for_wearing, "rhinestone-studded white jumpsuits in the 1970s", []]
+      - [loved_food, "fried peanut butter and banana sandwiches", []]
 
 notes:
   general:
-    - "None of these facts were web-checked; all are from general knowledge. Revision-3 replacement first hops and the Beyoncé / J.K. Rowling bridges have NOT been through the knowledge screen yet."
+    - "None of these facts were web-checked; all are from general knowledge. The revision-3 replacement first hops and the 35-36 new first hops per new bridge in revision 4 have NOT been through the knowledge screen."
     - "Revision 2 dropped every second hop whose answer names the bridge (e.g. John Shakespeare, Johann van Beethoven, Leopold Mozart, Tabitha King, Joe and Katherine Jackson). Kept by judgement: Beethoven mother Maria Magdalena Keverich (married name van Beethoven), Mozart spouse Constanze Weber and mother Anna Maria Pertl, Shakespeare mother Mary Arden."
     - "Revision 3 (2026-11-04): Agatha Christie and Charles Dickens removed (their second hops did not compose in the three-model screen). Replaced by Beyoncé and J.K. Rowling (user asked for modern celebrities). Why these two: both have far more than 50 famous, single-person first hops (Beyoncé songs/albums/roles; Rowling books and Harry Potter characters), and both have 4 concrete second hops with one common answer and stable letter, none naming the bridge. Rejected: Tom Hanks (only ~40 strong first hops without ensemble ambiguity; birth city Concord little known), Leonardo DiCaprio (only 2 place-type second hops), Steven Spielberg (first wife Amy Irving / second Kate Capshaw; best extra hop John Williams is reachable from every film), Barack Obama (spouse name contains Obama; many events give Biden away), Cristiano Ronaldo (hard to reach 50 unambiguous first hops), Rihanna (only Barbados as a clean second hop), Adele and Ed Sheeran (too few unambiguous titles; London vs Tottenham)."
-    - "Country second hops: England for Shakespeare and Rowling; Germany for Beethoven; Austria for Mozart (standard answers, though anachronistic for 1756/1770). England vs United Kingdom (U) / Britain (B) risk for Rowling (born 1965); Shakespeare's England composed well in the screen (0.84-0.93)."
-    - "Skip policy is not fully consistent: Stephen King works set in Maine skip birth_state and English history plays skip Shakespeare's birth_country, but Harry Potter (set in Britain/Scotland) is not marked for birth_country or home_city Edinburgh."
-    - "Bridge-letter overlap: Beethoven birth_city Bonn (B) / alias Beethoven; Mozart mother Anna Maria and birth_country Austria (A) / alias Amadeus; Shakespeare Stratford (S) / alias Shakespeare. Beyoncé, Rowling, King and Michael Jackson answers share no first letter with an alias."
+    - "Revision 4 (2026-11-04): Beyoncé (only 33/50 first hops known by all three models) and J.K. Rowling (Yate / Edinburgh / Exeter / England did not compose; Qwen 4%) replaced by Arnold Schwarzenegger and Elvis Presley, the two best candidates in the candidate screen (first hops known by all three / answered by all three as a full question, of 15: Schwarzenegger 14/13, Elvis 15/12)."
+    - "Country second hops: England for Shakespeare; Germany for Beethoven; Austria for Mozart and Schwarzenegger (standard answers, though anachronistic for 1756/1770)."
+    - "Skip policy is not fully consistent: Stephen King works set in Maine skip birth_state and English history plays skip Shakespeare birth_country, while weaker setting hints elsewhere are not marked."
+    - "Bridge-letter overlap: Beethoven birth_city Bonn (B) / alias Beethoven; Mozart mother Anna Maria and birth_country Austria (A) / alias Amadeus; Shakespeare Stratford (S) / alias Shakespeare; Schwarzenegger birth_country Austria (A) / alias Arnold. King, Michael Jackson and Elvis answers share no first letter with an alias."
     - "NOTES.md was not edited (original instruction: write only this draft file); this notes section is the log entry for revision 3."
   William Shakespeare:
     - "Measure for Measure and All's Well That Ends Well: some scholars argue Middleton revised them; authorship is still conventionally Shakespeare's. Co-authored plays left out."
@@ -518,14 +534,16 @@ notes:
     - "Revision 3: Thinner replaced by the Dark Tower series (overlaps Roland Deschain)."
   Michael Jackson:
     - "Spouse not used (two marriages). Parents dropped (names contain Jackson). Birth country skipped (US)."
+    - "Revision 4: the first hop 'Lisa Marie Presley' (married in 1994) was replaced by the vocal ad-libs 'hee-hee' and 'shamone', because Lisa Marie Presley names the Elvis bridge."
     - "Revision 3 replaced 8 first hops with: the best-selling album of all time (Thriller, overlapping the album entry), the July 2009 Staples Center memorial and Conrad Murray (both skip death_city), the 1985 ATV catalog purchase, children Prince, Paris and Blanket, the red leather Thriller jacket, the Bad World Tour (overlaps the album name), the 2002 Berlin balcony incident."
     - "I Just Can't Stop Loving You is a duet with Siedah Garrett (Jackson lead). Eight Grammys at the 1984 ceremony: confident."
-  Beyoncé:
-    - "Second hops: Houston, Texas, Destiny's Child, Jay-Z. Jay-Z's legal name Shawn Carter (S) is deliberately not an alias (letter conflict; Carter is also part of her married name). Married since 2008, one marriage."
-    - "Skips: songs featuring Jay-Z (Crazy in Love, Drunk in Love, Déjà Vu, Upgrade U) skip husband; Formation and Daddy Lessons (Texas references) skip birth_state; Homecoming (Destiny's Child reunion at Coachella) and the Super Bowl XLVII halftime show (Destiny's Child reunion) skip girl_group."
-    - "Avoided: Destiny's Child songs, Cowboy Carter and Texas Hold 'Em (contain Carter / Texas), duets led by others (Telephone, Beautiful Liar), generic titles without qualifiers. Years added to generic titles (Halo, Formation, Countdown, XO, Freedom). 'the surprise-released self-titled visual album' is the 2013 album Beyoncé (title equals the alias, so described instead)."
-    - "Two e1s involve the 2019 Lion King (song Spirit and the role of Nala)."
-  J.K. Rowling:
-    - "Second hops: birth_town Yate (Gloucestershire; some older accounts say Chipping Sodbury, letter C, so watch for drift), birth_country England, home_city Edinburgh, university_city Exeter (University of Exeter; phrased as a city because 'University of Exeter' vs 'Exeter' changes the letter). Spouse not used (married twice). Pen name Robert Galbraith is an alias of the bridge, not a second hop."
-    - "Most first hops are Harry Potter books and characters; all point only to Rowling. The Cuckoo's Calling was published as Robert Galbraith (alias)."
-    - "Fantastic Beasts and Where to Find Them: written as a Hogwarts textbook under the pseudonym Newt Scamander; Rowling is the real author."
+  Arnold Schwarzenegger:
+    - "Revision 4. First 14 first hops come from the candidate screen (all known by the three models except \"Get to the choppa!\", which was dropped); 36 new ones (films, famous lines, nicknames, events) are untested."
+    - "Second hops: Thal was known by all three models but composed poorly in the screen (full question correct 0/0.5/0 for Gemma/Llama/Qwen); kept, but it is the first to drop. governed_state California: hop2_known was false for Gemma in candidates/checks.parquet (although Gemma composed it 80% of the time), so it does not strictly meet 'known by all three'. birth_country Austria did not appear in the screen at all (probably removed by the letter-collision filter, since Austria and the alias Arnold both start with A); expect the same filter to drop it again."
+    - "Weaker first hops: Raw Deal, Sabotage, Maggie, Stay Hungry, FUBAR, Escape Plan role name, the 1967 Mr. Universe title, the President's Council chairmanship, the book Be Useful. Avoided The Running Man (1987 film, same title as a Stephen King novel) and ensemble films (The Expendables)."
+    - "Skips: Pumping Iron skips bodybuilding_title; the Austrian Oak skips birth_country; succeeding Gray Davis skips governed_state and party; the President's Council under George H. W. Bush skips party. Maria Shriver: married 1986, divorce finalized 2021, so there is no spouse second hop."
+  Elvis Presley:
+    - "Revision 4. First 15 first hops come from the candidate screen (all known by the three models); 35 new ones (songs, films, events) are untested."
+    - "Second hops: Tupelo, Memphis, Graceland, Sun Records. birth_state Mississippi dropped (Qwen did not know it). Sun Records was known by all three but composed almost never in the screen (0.07/0/0); Memphis composed 0.53/0.60/0.20."
+    - "Avoided famous covers (Hound Dog, Blue Suede Shoes, That's All Right, Are You Lonesome Tonight?, Always on My Mind, An American Trilogy, The Wonder of You). Generic titles have years (Too Much, Stuck on You, Surrender, Little Sister, Way Down, Moody Blue). King Creole contains 'King' but not the alias 'the King of Rock and Roll'."
+    - "Way Down and Moody Blue were recorded partly in the Jungle Room at Graceland; not marked as mansion skips (models are unlikely to know)."
