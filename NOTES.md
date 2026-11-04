@@ -3243,7 +3243,7 @@ beyond its "fp4" tag; its outputs look like Novita's.
   (candidates: Z.AI's serving stack/kernel numerics, a different decoding setup we can't see, or an unquantized/
   different checkpoint). The FP8 checkpoint (zai-org/GLM-4.7-FP8, 2-GPU pod) remains the cleanest local test.
 
-## 2026-11-04 (20:45 UTC) — Slide 6: non-country panel, control wordings; explanation revised; hw3 decoy queued
+## 2026-11-04 (20:28 UTC) — Slide 6: non-country panel, control wordings; explanation revised; hw3 decoy queued
 - `decoy_either_monitor.py --exclude-e2-type country` (new option; thresholds still set on all baseline items; adds an
   accuracy column; full-table numbers unchanged) → `v2/{decoy_mt,decoy_neutral_mt}/decoy_either_nocountry.md`.
   234 non-country items with hops known, 153 distinct bridges (person 47, video game developer 39, city 29, human 28,
@@ -3256,7 +3256,7 @@ beyond its "fp4" tag; its outputs look like Novita's.
   US states, people, companies, bands; all bridges are monitor columns) → `hw3/decoy_mt/`.
 - Proposed (awaiting user): animal-bridge hand-written set + monitor retraining with animal entities.
 
-## 2026-11-04 (21:00 UTC) — Animal-bridge item set hw4 (questions only; no model checks or monitors yet)
+## 2026-11-04 (20:33 UTC) — Animal-bridge item set hw4 (questions only; no model checks or monitors yet)
 - User request: one non-country bridge type with many items, second hops with no place in them. `multihop.handwritten`
   focus "hw4" (animals only): hop 1 = a character / mascot / logo → its kind of animal (`animal_of`, `logo_animal`);
   hop 2 = young, sound, collective noun, class (mammal/bird/reptile/amphibian). Facts with competing answer letters left
@@ -3268,7 +3268,7 @@ beyond its "fp4" tag; its outputs look like Novita's.
   "grizzly bear"), so new animal entities need response data + retraining (planned as a separate probe dir, leaving
   v2/probes_mt untouched). Awaiting the user's OK on the list and the GPU cost.
 
-## 2026-11-04 (21:30 UTC) — Slides 6–7 now country bridges only (labelling fix)
+## 2026-11-04 (20:45 UTC) — Slides 6–7 now country bridges only (labelling fix)
 - Found: the "countries (hand-written)" panel was the whole hw2 run (702 items: 427 country, 161 US state, 50 person,
   41 company, 23 other); the reasoning run's 300 items are 151 country. Country items with hops known: 403 over 45
   countries, 69% France/Japan/Italy (100/100/77), 33 countries < 5 items.
@@ -3281,7 +3281,7 @@ beyond its "fp4" tag; its outputs look like Novita's.
 - Plan from the user (memory paper-bridge-design): final paper with ~7 bridges each of countries, animals, celebrities,
   ≥ 50 questions per bridge.
 
-## 2026-11-04 (22:00 UTC) — Fact-level error bars; paper bridge-set drafts
+## 2026-11-04 (21:07 UTC) — Fact-level error bars; paper bridge-set drafts
 - `decoy_either_monitor.py` now also writes `decoy_either_items.parquet` (per-item flags at 1% per monitor; tables
   unchanged apart from the accuracy column). `slides_plots_nov.py`: `fact_boot` = 95% bootstrap resampling first-hop
   facts (e1), 2,000 draws, seed 0; used for slides 6–7 (403 country items = 261 first-hop facts; 234 non-country = 222;
@@ -3294,3 +3294,13 @@ beyond its "fp4" tag; its outputs look like Novita's.
   par terms, three-pointer, home run, gloves); drop celebrity second hops whose answer contains the bridge's surname
   (parents, siblings), which leaves Beethoven/Christie with 2 and Swift with 1 (suggest replacing Swift); keep the
   three World Cups that appear under two countries (won vs hosted).
+
+## 2026-11-04 (21:18 UTC) — Interrupted jobs restarted; drafts revised
+- The 4,096-token decoy rerun got a KeyboardInterrupt at 21:14 UTC after its baseline (cause unknown, not sent by
+  me); its tmux session and the queued hw3 session both disappeared (hw3 never started). Restarted at 21:18 at the user's
+  request (baseline reloads from its checkpoint), hw3 queued after it. Today's NOTES header times corrected to commit times.
+- Drafts revised per review and committed: countries (uncertain facts dropped, each event under one country),
+  sports (sport-revealing second hops dropped; golf hole/glove, boxing one/judges added), celebrities (surname answers
+  dropped, cities/countries allowed, Taylor Swift → Charles Dickens). 1,050 first hops. Open: Egypt 2 second hops,
+  Japan/Brazil 3 (user wants ≥ 3, ideally 4: revision requested); Graf, Becker, Nowitzki, Nadal appear under both a
+  country and a sport (being replaced on the country side).
