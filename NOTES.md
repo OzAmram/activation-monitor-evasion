@@ -2957,3 +2957,8 @@ the same, and accuracy falls to 55–58%. So the drop is a general effect of the
   replication (`thinking_seed1`, padded, same arguments as pod B). Pod B's seed-1 step is disabled (its seed-1 config
   renamed on that pod, so the step fails at once and the driver goes on to the 2 extra instructions). Pull loop
   `logs/pull_glm47_C.log`.
+- 07:02 UTC: pod B's padded baseline reasoning finished (1 h 35 min; accuracy 97.3%, 98.7% closed within 1024 tokens,
+  mean 230 reasoning tokens, reasoning names the bridge in 100%). At this pace B cannot also fit the 2 extra
+  instructions before 12:53. Changed plan: when B's 3-instruction stage ends, `scripts/relay_glm47_core_B_to_C.sh`
+  copies its checkpoints to pod C and stops B. Pod C (`scripts/run_glm47_C2.sh`, after seed-1) then runs the 2
+  extras and analyses all 5 together. Expected: B done ~10:15, C seed-1 ~10:30, C extras ~13:45 UTC.
