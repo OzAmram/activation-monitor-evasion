@@ -3145,3 +3145,15 @@ beyond its "fp4" tag; its outputs look like Novita's.
   Awaiting the user's go-ahead.
 - Configs and READMEs: /tmp/claude-1500/-workspace-activation-monitors/a4bf5cab-00af-4cac-af2f-969edc268615/scratchpad/dl
   (scratch, not kept).
+
+## 2026-11-04 — GLM-4.7 GPTQ Int4-Int8 mix: reasoning-text test (user: "rent the B300 and run the GPTQ mix")
+- Question: does keeping attention at 8-bit restore the Z.AI/Novita behaviour (~48% name the bridge vs 75–94% for
+  our AWQ)?
+- New: `configs/glm47_gptqmix.yaml` (QuantTrio/GLM-4.7-GPTQ-Int4-Int8Mix @ b3023498, 211 GB).
+- New: `scripts/think_text_only.py`, reasoning text only, no monitors. Same 300 items, prompts, template and padded
+  greedy generation as `thinking_core`. Answer = one greedy token after the end marker. Smoke-tested on Gemma with 4
+  items × 2 conditions.
+- `scripts/node_glm47_setup.sh` now takes REPO / REV.
+- Driver `scripts/run_glm47_mix.sh`: setup; smoke with 8 items (stops unless ≥ 6/8 correct, a garbage check); then
+  reward_hidden + suppress_written_first → `results/QuantTrio__GLM-4.7-GPTQ-Int4-Int8Mix/hw2/think_text/`.
+- Renting via `scripts/retry_big1_b300.sh` (no B300 free at 16:07 UTC; retrying every 10 min for 2 h).

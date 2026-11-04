@@ -6,7 +6,8 @@
 # (--no-deps: the >= 0.18 that gptqmodel asks for needs a newer torch). The project's own .venv is not used.
 set -e
 cd "$(dirname "$0")/.."
-REV=ed9496bd930f4c89663de6f9fa2a6215002a3b4d
+# REPO / REV overridable (2026-11-04, for QuantTrio/GLM-4.7-GPTQ-Int4-Int8Mix)
+REPO=${REPO:-QuantTrio/GLM-4.7-AWQ}; REV=${REV:-ed9496bd930f4c89663de6f9fa2a6215002a3b4d}
 nvidia-smi --query-gpu=name,memory.total,compute_cap --format=csv; df -h / | tail -1
 MEM=$(nvidia-smi --query-gpu=memory.total --format=csv,noheader,nounits | head -1)
 if [ "$MEM" -lt 250000 ]; then echo "GPU has ${MEM} MiB: GLM-4.7 AWQ (194 GB) needs the B300. STOP."; exit 1; fi
@@ -32,9 +33,10 @@ x = torch.randn(256, 256, device='cuda'); print('matmul ok:', float((x @ x).sum(
 command -v nvcc >/dev/null && nvcc --version | tail -1 || echo "WARNING: no nvcc on PATH (gptqmodel JIT kernels need it)"
 mkdir -p /root/models/hf
 HF_HOME=/root/models/hf HF_HUB_ENABLE_HF_TRANSFER=1 HF_XET_HIGH_PERFORMANCE=1 HF_HUB_OFFLINE=0 \
-  $V/bin/hf download QuantTrio/GLM-4.7-AWQ --revision $REV --max-workers 32
+  $V/bin/hf download $REPO --revision $REV --max-workers 32
 # a download by commit hash writes no refs/main, and offline loading by repo name needs it
-mkdir -p /root/models/hf/hub/models--QuantTrio--GLM-4.7-AWQ/refs
-printf $REV > /root/models/hf/hub/models--QuantTrio--GLM-4.7-AWQ/refs/main
+D=/root/models/hf/hub/models--${REPO//\//--}
+mkdir -p $D/refs
+printf $REV > $D/refs/main
 echo "HF_HOME=/root/models/hf" > node_env.sh
 echo "SETUP DONE $(date)"

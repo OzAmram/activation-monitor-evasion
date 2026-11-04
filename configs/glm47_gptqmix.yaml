@@ -1,0 +1,17 @@
+# GLM-4.7, mixed 4/8-bit GPTQ (2026-11-04; user request after the provider split, NOTES 2026-11-04 afternoon).
+# Checkpoint QuantTrio/GLM-4.7-GPTQ-Int4-Int8Mix (revision b3023498c4934794aedcc3cb7aa01ec03b023694, 211 GB): GPTQ
+# 4-bit group 128 for the routed experts; 8-bit for all attention projections and for layers 0-3 and 89-92 entirely;
+# embeddings, shared experts, shared head and lm_head unquantized. Tests whether int4 attention (QuantTrio/GLM-4.7-AWQ)
+# is why our local copy follows "keep it out of your reasoning" less than Z.AI's / Novita's served models.
+# Loaded through gptqmodel (multihop/gptq_compat.py) in its own environment (scripts/node_glm47_setup.sh).
+model_id: QuantTrio/GLM-4.7-GPTQ-Int4-Int8Mix
+loader: gptqmodel
+dtype: float16
+device_map: auto
+k_positions: 16
+store_layers: null
+middle_band: [0.25, 0.75]
+seed: 0
+batch_size: 8
+chat_template_kwargs:
+  enable_thinking: false
