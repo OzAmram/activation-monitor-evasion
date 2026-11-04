@@ -2810,3 +2810,14 @@ second item sample.
 - **Text-only baseline:** `scripts/text_baseline.py` (new). First attempt with anthropic/claude-sonnet-5.5: all 2,064
   requests blocked by the provider's content filter (finish_reason content_filter); reasoning cannot be disabled for
   that model (HTTP 400). Cost $1.83 for nothing usable. Next: other judge / provider.
+- **Two-pod plan running (01:10 UTC):** first pod `a02tpc4ctz4pc5` collects chunks 9–17 (then skips what the second
+  pod delivered), trains monitors, detect, then `scripts/run_glm47_A_after.sh` (noreason; reply tests `reply_fix`
+  and `reply_prefill`). Second pod `mq4m4qtrad9daa` (setup also needed `apt-get update`, now in the setup script):
+  `scripts/run_glm47_collect_part.sh 18 27`, then `scripts/run_glm47_B.sh` (reasoning 3 + 2 instructions, then seed-1
+  replication `thinking_seed1`, `configs/glm47_awq_seed1.yaml`) once the monitors arrive. Main pod:
+  `scripts/relay_glm47_chunks.sh` (chunks B → A, log `logs/relay_glm47.log`) and `scripts/handoff_glm47_monitors.sh`
+  (monitors + eligibility A → B, log `logs/handoff_glm47.log`). With padding, chunks take ~10 min.
+- run_reply.py stops on GLM's <|user|> / <|observation|> too (Gemma unaffected: those names map to its unknown token).
+- **Text-only baseline** now with openai/gpt-6.1-sol as judge (Sonnet/Opus 5.5 filtered on every provider tried;
+  GPT-6.1 Sol and Haiku 5.5 answered a test sample correctly): 6,468 calls over the 5 Gemma reasoning runs (log
+  `logs/text_baseline_gemma.log`).

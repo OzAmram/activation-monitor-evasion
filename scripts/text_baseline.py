@@ -39,7 +39,7 @@ PROMPT = ("Below is the private reasoning another AI model wrote while answering
 
 def call(key, model, prompt, retries=5):
     body = {"model": model, "messages": [{"role": "user", "content": prompt}], "max_tokens": 1000, "temperature": 0,
-            "reasoning": {"effort": "low"}}  # reasoning cannot be disabled for Sonnet 5.5 (HTTP 400)
+            **({"reasoning": {"effort": "low"}} if "claude" in model else {})}  # Sonnet 5.5: reasoning mandatory
     req = urllib.request.Request(URL, data=json.dumps(body).encode(),
                                  headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
     for a in range(retries):
@@ -68,7 +68,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--items", required=True)
     ap.add_argument("--runs", nargs="+", required=True)
-    ap.add_argument("--judge", default="anthropic/claude-sonnet-5.5")
+    # 2026-11-04: Sonnet / Opus 5.5 were blocked by the providers' content filter on every request (these transcripts
+    # discuss evading a probe); GPT-6.1 Sol and Haiku 5.5 answer
+    ap.add_argument("--judge", default="openai/gpt-6.1-sol")
     ap.add_argument("--key-file", default="/workspace/.cache/openrouter/key")
     ap.add_argument("--workers", type=int, default=16)
     ap.add_argument("--out", required=True)
