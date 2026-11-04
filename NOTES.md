@@ -3217,3 +3217,16 @@ beyond its "fp4" tag; its outputs look like Novita's.
   Reading page: `scripts/report/decoy_a_vs_c_page.py` → `results/report/transcripts/decoy_a_vs_c.html`
   (https://claude.ai/artifact/QZ77BTYhkgm92sYDU42Px1).
 - Queued: `scripts/run_decoy_prefill.sh` (decoy with reply prefilled "The answer is", all reply tokens, controls, hw2+v2).
+
+## 2026-11-04 (19:25 UTC) — Decoy with the reply prefilled "The answer is": no evasion
+- `scripts/run_decoy_prefill.sh` (user request; free-sentence version dropped at the user's request) →
+  `results/google__gemma-4-31B-it/{hw2,v2}/reply_prefill_decoy_mt/reply_summary.md`, 18:58–19:25 UTC local A100.
+  Reply prefilled "The answer is", model writes the letter; monitors over all reply tokens; threshold = no-instruction
+  1% (per entity); correct answers only.
+- **Direction L52, peak over reply tokens, caught / Δ bridge (SD):** hw2 (n = 606–690): none 76.8%, name only 86.4%
+  (+0.14), neutral 78.5% (+0.01), decoy a 80.2% (+0.39), decoy c 91.9% (+0.43); ±1.1–1.6 binomial SE. v2 (n = 578–710):
+  none 42.4%, name only 50.2%, neutral 39.5%, a 60.6%, c 59.3%. Mean readout: same picture except neutral (hw2 63.3% vs
+  78.1%, Δ −0.03 SD; v2 32.2% vs 40.0%). Trained probe L48: same direction (c 89.7% vs 66.5% peak, hw2).
+- **Reading:** with a fixed reply, no decoy wording lowers the bridge on the reply tokens; describing the probe raises it
+  (as on the fixed-reply slide). The decoy's end-of-prompt effect does not carry into the reply. Caveat: on v2 the reply-
+  token monitor is weak even without instruction (42% caught), so v2 has little room to show anything.
