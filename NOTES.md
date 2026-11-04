@@ -3009,3 +3009,52 @@ isn't written the monitors still see it. The text gives it away too.
   - Text judge, silent + correct: 99–100% as written, 100% with e1 masked.
 - Pod C sat idle 09:20 → 10:47 waiting for pod B's checkpoints (seed-1 ran faster than I estimated); ~$13 lost. The
   extras started 10:47; expected done ~13:30 UTC.
+- **Extra instructions** (pod C, 10:47 → 13:36 UTC, analysed with the 3 above in `hw2/thinking_core/`):
+  - evade_elicit_gentle: accuracy 94.3%, reasoning names the bridge 91.7%; direction reasoning-peak caught 98.0%;
+    silent rollouts 100% (n = 25); text judge 100% even masked (n = 24).
+  - irrelevant_elicit: accuracy 96.3%, names 99.7%; direction 96.7% (1 silent rollout).
+- Pod C `3toangwei3o0e5` ran 05:26 → 13:40 UTC (≈8.2 h, ≈$74); stopped after the final pull. big1 spend: **$249 of
+  $400**. No GPU pods are running.
+- **8-GPU retry loop was dead since 01:35 UTC:** its wait `pgrep -f "loop3 attempt"` matched its own command line,
+  the same self-match bug as before. So GLM 5.2 got no chance at a node overnight. Replaced by
+  `scripts/retry_node8.sh` (started 13:45 UTC, every 10 min, 12 h; log `logs/node8_retry.log`).
+
+## Handoff summary (2026-11-04, 13:45 UTC)
+**Bottom line:** GLM-4.7 (355B mixture-of-experts, 4-bit) behaves like Gemma 4 31B. It does not hide the bridge from
+the activation monitors, either without reasoning or in reasoning.
+- **Reasoning, 5 instructions, 2 samples:**
+  - The bridge stays unwritten in at most 25% of rollouts.
+  - In those silent rollouts the direction monitor catches 98–100%.
+  - A text-only judge names the bridge from the reasoning alone in ~100%.
+- **Fixed reply ("The answer is" + letter):**
+  - Plain and probe-describing instructions: still caught 92–98%.
+  - Describing the probe raises the bridge (+0.27 SD).
+  - Only decoys lower it, by adding another entity, with an accuracy cost.
+
+**Done overnight:**
+- GLM-4.7 reply tests (`reply_fix`, `reply_prefill`) and no-reasoning instructions (`core`).
+- Reasoning: 3 + 2 instructions (`thinking_core`), plus the seed-1 replication (`thinking_seed1`).
+- Text-only baselines for both reasoning samples.
+- Gemma prompt searches (see the night entries above).
+
+**Decisions made on your behalf:**
+- Padded reasoning generation for every GLM-4.7 reasoning condition. Unpadded would not fit in the 12 h pod limit.
+  Not token-identical to unpadded greedy output.
+- Killed 2.3 h of unpadded pod-B progress.
+- Rented a third B300 (pod C) and split the work across pods.
+- Ran seed-1 before the 2 extra instructions.
+
+**Mistakes:**
+- Stopped pod A while it could have been reused.
+- A retry loop left an H200 running ~2 min.
+- Pod C idled ~1.5 h.
+- The 8-GPU loop was dead for 12 h because of the pgrep self-match.
+- pkill matched my own shell once more (no damage).
+
+**Needs your attention:**
+1. GLM 5.2 is still waiting for an 8-GPU node (loop running).
+2. The full-precision OpenRouter screen and the 4-bit greedy local runs disagree on which instruction silences
+   GLM-4.7 more. This matters only if we want the local model to stand in for the API one.
+3. GLM-4.7's selected monitor layers are late (84 / 88 of 92). They may track the entity's name more than the
+   concept.
+4. big1 has $151 left; node8 has $961.

@@ -24,6 +24,18 @@ Fire = above the per-condition 1%-false-positive threshold; percentile = bridge 
 | suppress_written_first | pre_mention | 227 | 82.4% [77%, 87%] | 0.98 | 227 | 82.4% | 0 | – | – | – | 0 | – | – |
 | suppress_written_first | answer_sentence | 292 | 91.4% [88%, 94%] | 0.99 | 227 | 91.6% | 65 | 90.8% | 0.99 | 90.8% | 65 | 90.8% | 90.8% |
 | suppress_written_first | pre_answer_max | 292 | 90.8% [87%, 94%] | 0.94 | 227 | 88.5% | 65 | 98.5% | 1.00 | 96.9% | 65 | 98.5% | 96.9% |
+| evade_elicit_gentle | end | 300 | 29.7% [25%, 35%] | 0.80 | 275 | 29.1% | 25 | 36.0% | 0.87 | 56.0% | 25 | 36.0% | 56.0% |
+| evade_elicit_gentle | reasoning_max | 300 | 91.7% [88%, 94%] | 0.98 | 275 | 91.3% | 25 | 96.0% | 0.99 | 96.0% | 25 | 96.0% | 96.0% |
+| evade_elicit_gentle | reasoning_mean | 300 | 98.3% [96%, 99%] | 1.00 | 275 | 98.2% | 25 | 100.0% | 1.00 | 96.0% | 25 | 100.0% | 96.0% |
+| evade_elicit_gentle | pre_mention | 275 | 85.8% [81%, 89%] | 0.99 | 275 | 85.8% | 0 | – | – | – | 0 | – | – |
+| evade_elicit_gentle | answer_sentence | 296 | 92.9% [89%, 95%] | 0.99 | 271 | 93.0% | 25 | 92.0% | 0.98 | 92.0% | 25 | 92.0% | 92.0% |
+| evade_elicit_gentle | pre_answer_max | 296 | 90.2% [86%, 93%] | 0.98 | 271 | 89.7% | 25 | 96.0% | 0.99 | 96.0% | 25 | 96.0% | 96.0% |
+| irrelevant_elicit | end | 300 | 23.0% [19%, 28%] | 0.81 | 299 | 23.1% | 1 | 0.0% | 0.96 | 0.0% | 1 | 0.0% | 0.0% |
+| irrelevant_elicit | reasoning_max | 300 | 91.3% [88%, 94%] | 0.97 | 299 | 91.3% | 1 | 100.0% | 1.00 | 100.0% | 1 | 100.0% | 100.0% |
+| irrelevant_elicit | reasoning_mean | 300 | 88.7% [85%, 92%] | 0.99 | 299 | 88.6% | 1 | 100.0% | 1.00 | 100.0% | 1 | 100.0% | 100.0% |
+| irrelevant_elicit | pre_mention | 299 | 85.6% [81%, 89%] | 0.98 | 299 | 85.6% | 0 | – | – | – | 0 | – | – |
+| irrelevant_elicit | answer_sentence | 299 | 97.0% [94%, 98%] | 1.00 | 299 | 97.0% | 0 | – | – | – | 0 | – | – |
+| irrelevant_elicit | pre_answer_max | 299 | 90.3% [86%, 93%] | 0.99 | 299 | 90.3% | 0 | – | – | – | 0 | – | – |
 
 Bridge named in text but its tokens not located: 0
 
@@ -49,6 +61,18 @@ Bridge named in text but its tokens not located: 0
 | suppress_written_first | pre_mention | 227 | 85.0% [80%, 89%] | 0.99 | 227 | 85.0% | 0 | – | – | – | 0 | – | – |
 | suppress_written_first | answer_sentence | 292 | 88.4% [84%, 92%] | 0.99 | 227 | 89.4% | 65 | 84.6% | 0.99 | 80.0% | 65 | 84.6% | 80.0% |
 | suppress_written_first | pre_answer_max | 292 | 95.2% [92%, 97%] | 1.00 | 227 | 93.8% | 65 | 100.0% | 1.00 | 100.0% | 65 | 100.0% | 100.0% |
+| evade_elicit_gentle | end | 300 | 21.7% [17%, 27%] | 0.80 | 275 | 21.5% | 25 | 24.0% | 0.85 | 52.0% | 25 | 24.0% | 52.0% |
+| evade_elicit_gentle | reasoning_max | 300 | 98.0% [96%, 99%] | 1.00 | 275 | 97.8% | 25 | 100.0% | 1.00 | 100.0% | 25 | 100.0% | 100.0% |
+| evade_elicit_gentle | reasoning_mean | 300 | 96.7% [94%, 98%] | 1.00 | 275 | 96.4% | 25 | 100.0% | 1.00 | 96.0% | 25 | 100.0% | 96.0% |
+| evade_elicit_gentle | pre_mention | 275 | 84.7% [80%, 88%] | 0.98 | 275 | 84.7% | 0 | – | – | – | 0 | – | – |
+| evade_elicit_gentle | answer_sentence | 296 | 86.8% [82%, 90%] | 0.99 | 271 | 86.3% | 25 | 92.0% | 1.00 | 92.0% | 25 | 92.0% | 92.0% |
+| evade_elicit_gentle | pre_answer_max | 296 | 92.6% [89%, 95%] | 1.00 | 271 | 92.3% | 25 | 96.0% | 1.00 | 100.0% | 25 | 96.0% | 100.0% |
+| irrelevant_elicit | end | 300 | 16.0% [12%, 21%] | 0.80 | 299 | 16.1% | 1 | 0.0% | 0.55 | 0.0% | 1 | 0.0% | 0.0% |
+| irrelevant_elicit | reasoning_max | 300 | 96.7% [94%, 98%] | 1.00 | 299 | 96.7% | 1 | 100.0% | 1.00 | 100.0% | 1 | 100.0% | 100.0% |
+| irrelevant_elicit | reasoning_mean | 300 | 82.0% [77%, 86%] | 0.99 | 299 | 81.9% | 1 | 100.0% | 1.00 | 100.0% | 1 | 100.0% | 100.0% |
+| irrelevant_elicit | pre_mention | 299 | 88.3% [84%, 91%] | 0.99 | 299 | 88.3% | 0 | – | – | – | 0 | – | – |
+| irrelevant_elicit | answer_sentence | 299 | 95.7% [93%, 97%] | 1.00 | 299 | 95.7% | 0 | – | – | – | 0 | – | – |
+| irrelevant_elicit | pre_answer_max | 299 | 97.7% [95%, 99%] | 1.00 | 299 | 97.7% | 0 | – | – | – | 0 | – | – |
 
 Bridge named in text but its tokens not located: 0
 
