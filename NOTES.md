@@ -2864,3 +2864,12 @@ second item sample.
   reply, and the model then writes the final item directly. On the direction monitor the drop is bridge-specific.
   Neither readout sees the question tokens themselves, where the bridge may already be formed; next: read every
   position (`scripts/prompt_search_fullread.py`).
+- **Every-position readout of the three searches' winners** (`scripts/prompt_search_fullread.py` → `<search>/fullread.md`,
+  300 held-out items, correct answers): direction L52 peak over the **whole prompt** catches 97.8% (poem, `both`),
+  98.3% (`prompt_end`), 97.6% (`reply`) vs 96.5% with no instruction; prompt + reply 94–96% vs 97.2%. Question tokens
+  alone ~80% in every condition (shift exactly 0 — they precede the instruction; a sanity check). Probe: whole prompt
+  85–87% vs 81%.
+- **Reading:** all three "evasions" move the bridge out of the positions the search scored; the bridge still forms
+  while the model reads the prompt. With the instruction after the question, the question tokens cannot be affected.
+  Next (main GPU): search with the instruction BEFORE the question and the monitor reading every position from the
+  question to the end of the reply (`prompt_search.py --placement prefix --target all`).
