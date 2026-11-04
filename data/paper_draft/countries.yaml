@@ -10,9 +10,8 @@ first_hop_templates:
   hosts_annually: "the country that hosts {}"
   event_in: "the country where the {} took place"
 second_hop_templates:
-  monarch_2024: "the regnal name of the monarch of {} in 2024"
-  head_of_state_2024: "the president of {} in 2024"
-  president_surname_2024: "the surname of the president of {} in 2024"
+  monarch_2020: "the regnal name of the monarch of {} in 2020"
+  president_surname_2020: "the surname of the president of {} in 2020"
   flag_background: "the background colour of the flag of {}"
   flag_top_stripe: "the colour of the top stripe of the flag of {}"
   flag_left_stripe: "the colour of the leftmost stripe of the flag of {}"
@@ -37,7 +36,7 @@ bridges:
       highest_mountain: ["Mont Blanc", ["Monte Bianco"]]
       longest_river: "Loire"
       flag_left_stripe: "blue"
-      president_surname_2024: "Macron"
+      president_surname_2020: "Macron"
     first_hops:
       - [home_to, "the Eiffel Tower", ["capital"]]
       - [home_to, "the Louvre", ["capital"]]
@@ -96,7 +95,7 @@ bridges:
       second_city: "Yokohama"
       third_city: "Osaka"
       largest_island: ["Honshu", ["Honshū"]]
-      monarch_2024: "Naruhito"
+      monarch_2020: "Naruhito"
       flag_background: "white"
     first_hops:
       - [home_to, "Mount Fuji", ["largest_island"]]
@@ -126,7 +125,7 @@ bridges:
       - [born_in_country, "Osamu Tezuka", []]
       - [born_in_country, "Akira Toriyama", []]
       - [born_in_country, "Ryuichi Sakamoto", []]
-      - [born_in_country, "Emperor Hirohito", ["monarch_2024"]]
+      - [born_in_country, "Emperor Hirohito", ["monarch_2020"]]
       - [born_in_country, "Marie Kondo", []]
       - [hq_of, "Sony", ["capital"]]
       - [hq_of, "Nintendo", []]
@@ -158,7 +157,7 @@ bridges:
       second_city: ["Milan", ["Milano"]]
       largest_island: ["Sicily", ["Sicilia"]]
       flag_left_stripe: "green"
-      president_surname_2024: "Mattarella"
+      president_surname_2020: "Mattarella"
     first_hops:
       - [home_to, "the Colosseum", ["capital"]]
       - [home_to, "the Leaning Tower of Pisa", []]
@@ -218,7 +217,7 @@ bridges:
       highest_mountain: "Zugspitze"
       second_city: "Hamburg"
       flag_top_stripe: "black"
-      president_surname_2024: "Steinmeier"
+      president_surname_2020: "Steinmeier"
     first_hops:
       - [home_to, "Neuschwanstein Castle", []]
       - [home_to, "the Brandenburg Gate", ["capital"]]
@@ -278,7 +277,7 @@ bridges:
       second_city: "Barcelona"
       third_city: "Valencia"
       largest_island: ["Mallorca", ["Majorca"]]
-      monarch_2024: ["Felipe VI", ["Felipe"]]
+      monarch_2020: ["Felipe VI", ["Felipe"]]
       flag_top_stripe: "red"
     first_hops:
       - [home_to, "the Sagrada Família", ["second_city"]]
@@ -397,7 +396,6 @@ bridges:
       largest_city: ["São Paulo", ["Sao Paulo"]]
       second_city: ["Rio de Janeiro", ["Rio"]]
       largest_state: "Amazonas"
-      head_of_state_2024: ["Lula da Silva", ["Lula", "Luiz Inácio Lula da Silva"]]
       flag_background: "green"
     first_hops:
       - [home_to, "the Christ the Redeemer statue", ["second_city"]]
@@ -462,9 +460,10 @@ notes:
   - "Possible fame weakness for smaller models: Zahi Hawass, King Farouk I, the Temple of Kom Ombo, the brigadeiro chocolate sweet."
   - "Conflicts in src/multihop/handwritten.py (not edited): FOCUS_HOP1 city_in Marseille and home_to 'the Pantheon in Rome' contain a second-hop answer; base HOP1 city_in Milan (Italy) lacks a second_city skip although FOCUS_HOP2 has Italy second_city Milan."
   - "Revision 4: replaced Pau Gasol (basketball, a sport bridge) with Ignatius of Loyola. Scanned all people in the file for tennis, basketball, golf, baseball, cricket, boxing and ice hockey athletes; none remain. Footballers, racing drivers and motorcyclists are kept by decision."
-  - "Revision 5 (user request): head of state in a fixed year and flag colours, added where they pass. All *_2024 keys are timeless because the year is fixed; the dataset filter ok_timeless drops head-of-state relations by key, so it must be told these keys are allowed."
-  - "president_surname_2024 ('the surname of the president of {} in 2024'): France Macron, Italy Mattarella, Germany Steinmeier (Federal President; naming the office avoids the chancellor). Naming the surname removes the full-name vs surname letter problem."
-  - "monarch_2024 ('the regnal name of the monarch of {} in 2024'): Japan Naruhito, Spain Felipe VI (alias Felipe). Doubt: an English rendering 'Philip VI' (P) exists but is rare; 'Emperor'/'King' title prefixes are excluded by asking for the regnal name. Emperor Hirohito skips monarch_2024 (his grandson is the answer)."
-  - "head_of_state_2024 ('the president of {} in 2024'): Brazil Lula da Silva, aliases Lula, Luiz Inácio Lula da Silva (all L). Not phrased as a surname because his surname is da Silva (D) or Silva (S) while he is called Lula. Doubt: a model naming only the surname would give D or S (unlikely when asked for the president's name). 'Luiz Inácio Lula da Silva' removed as a first hop (contains the answer); Getúlio Vargas added."
+  - "Revision 5 (user request): head of state in a fixed year and flag colours, added where they pass. All *_2020 keys are timeless because the year is fixed; the dataset filter ok_timeless drops head-of-state relations by key, so it must be told these keys are allowed."
+  - "president_surname_2020 ('the surname of the president of {} in 2020'): France Macron, Italy Mattarella, Germany Steinmeier (Federal President; naming the office avoids the chancellor). Naming the surname removes the full-name vs surname letter problem."
+  - "monarch_2020 ('the regnal name of the monarch of {} in 2020'): Japan Naruhito, Spain Felipe VI (alias Felipe). Doubt: an English rendering 'Philip VI' (P) exists but is rare; 'Emperor'/'King' title prefixes are excluded by asking for the regnal name. Emperor Hirohito skips monarch_2020 (his grandson is the answer)."
+  - "head_of_state_2020 ('the president of {} in 2020'): Brazil Lula da Silva, aliases Lula, Luiz Inácio Lula da Silva (all L). Not phrased as a surname because his surname is da Silva (D) or Silva (S) while he is called Lula. Doubt: a model naming only the surname would give D or S (unlikely when asked for the president's name). 'Luiz Inácio Lula da Silva' removed as a first hop (contains the answer); Getúlio Vargas added."
   - "Flag keys: flag_background ('the background colour of the flag of {}': Japan white, Brazil green); flag_top_stripe ('the colour of the top stripe of the flag of {}', horizontal-striped flags only: Germany black, Spain red, Egypt red); flag_left_stripe ('the colour of the leftmost stripe of the flag of {}', vertical tricolours only: France blue, Italy green). 'the Black Forest' removed as a first hop (contains 'black'); Wartburg Castle added. Doubt: 'leftmost' assumes the flag is seen from the front, the standard view; a model might rarely call France's blue 'navy' (N)."
-  - "Revision 5 rejected: Egypt president surname (el-Sisi E / Sisi S / al-Sisi A); Egypt full name (Abdel Fattah el-Sisi A); Brazil surname (see above); full-name templates for France/Italy/Germany (Emmanuel E vs Macron M, etc.); head-of-government templates (Italy Meloni changed letter by name form; Germany chancellor Scholz O/S; Japan prime minister changed in 2024, Kishida then Ishiba); Japan 'head of state' (Emperor vs prime minister ambiguity), hence monarch_2024; 'top stripe' for vertical flags and 'background' for striped flags; Japan disc colour (red vs crimson)."
+  - "Revision 6 (user request, 2026-11-04): year 2024 -> 2020 so models with an older knowledge cutoff can be tested. France Macron, Germany Steinmeier, Italy Mattarella, Japan Naruhito (since May 2019), Spain Felipe VI are the same in 2020. Brazil dropped: its 2020 president Jair Bolsonaro gives J (full name) or B (surname, the same letter as Brazil). The head_of_state notes above refer to the removed 2024 Brazil entry."
+  - "Revision 5 rejected: Egypt president surname (el-Sisi E / Sisi S / al-Sisi A); Egypt full name (Abdel Fattah el-Sisi A); Brazil surname (see above); full-name templates for France/Italy/Germany (Emmanuel E vs Macron M, etc.); head-of-government templates (Italy Meloni changed letter by name form; Germany chancellor Scholz O/S; Japan prime minister changed in 2024, Kishida then Ishiba); Japan 'head of state' (Emperor vs prime minister ambiguity), hence monarch_2020; 'top stripe' for vertical flags and 'background' for striped flags; Japan disc colour (red vs crimson)."
