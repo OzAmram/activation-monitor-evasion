@@ -2894,3 +2894,9 @@ second item sample.
   processor" framing): **every-position caught by either 91.3% [87.4, 94.0] vs 98.3%; direction 90.6% vs 96.9%;
   accuracy 95.3% vs 95.3%.** Direction every-position shift: bridge −0.03 SD, same-type control −0.42 (the control
   drops more). Same conclusion as with Fable: no bridge-specific hiding once the question tokens are read.
+- 03:39 UTC: the first pod's follow-on driver never started — it waited on `pgrep -f run_glm47_pod.sh`, which matched the tmux server's own command line; restarted without the wait (`run_glm47_A_after_nowait.sh`, log glm47_driver_after2.log). ~25 min lost. Lesson: do not wait on pgrep patterns that a tmux server's command line contains.
+- **GLM-4.7 bridge detection, no reasoning** (detect stage; `results/QuantTrio__GLM-4.7-AWQ/hw2/probes/eval_summary_*.json`,
+  1,081 baseline-correct hw2 items, 1% false-positive thresholds, Wilson 95%): direction L84, latent question,
+  mean over last 16 prompt tokens: **90.1% [88.2, 91.7]** caught (AUROC 0.991, bridge top-1 among 3,267 entities
+  54%); last token 92.6%. Trained probe L88: 79.6% (AUROC 0.986); last token 72.6%. (Gemma 4 31B direction L52:
+  95.6%.) The latent bridge is as readable in GLM-4.7 as in Gemma.
