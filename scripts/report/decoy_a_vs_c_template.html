@@ -1,0 +1,114 @@
+<title>Decoy Wording a vs c</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: summary strip, filter bar, then one row per question with the two reasoning texts side by side. */
+:root {
+  --bg: #f6f8fb; --panel: #ffffff; --fg: #14202e; --muted: #5a6878; --line: #d9e1ea;
+  --a: #b4561a; --c: #0076ba; --good: #1d7a46; --bad: #b3261e; --mark: #fff1c2;
+  --sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif; --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f151c; --panel: #17202a; --fg: #e3e9f0; --muted: #94a3b4; --line: #2a3644;
+  --a: #f0955a; --c: #5fb4e8; --good: #5cc98a; --bad: #f2867e; --mark: #4a3d12; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f151c; --panel: #17202a; --fg: #e3e9f0; --muted: #94a3b4; --line: #2a3644;
+  --a: #f0955a; --c: #5fb4e8; --good: #5cc98a; --bad: #f2867e; --mark: #4a3d12; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 15px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 48px }
+.wrap { max-width: 1400px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px }
+h1 { font-size: 26px; margin: 0; text-wrap: balance }
+p { margin: 0; max-width: 75ch }
+.muted { color: var(--muted) }
+.summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0 }
+.card h2 { font-size: 15px; margin: 0; letter-spacing: .03em; text-transform: uppercase }
+.card.a h2 { color: var(--a) } .card.c h2 { color: var(--c) }
+.instr { font-size: 14px }
+.stats { display: flex; flex-wrap: wrap; gap: 6px 18px; font-variant-numeric: tabular-nums; font-size: 14px }
+.stats b { font-size: 18px }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+.bar button { font: inherit; font-size: 14px; padding: 6px 12px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); border-radius: 6px; cursor: pointer }
+.bar button[aria-pressed="true"] { border-color: var(--fg); font-weight: 600 }
+.bar button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--c); outline-offset: 2px }
+.bar input { font: inherit; font-size: 14px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--fg); min-width: 0; flex: 1 1 200px; max-width: 320px }
+.count { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums }
+.item { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow: hidden }
+.item > summary { list-style: none; cursor: pointer; padding: 10px 14px; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline }
+.item > summary::-webkit-details-marker { display: none }
+.item > summary .q { flex: 1 1 360px; min-width: 0 }
+.tags { display: flex; gap: 6px; flex-wrap: wrap }
+.tag { font-family: var(--mono); font-size: 12px; padding: 1px 7px; border-radius: 4px; border: 1px solid var(--line); white-space: nowrap }
+.tag.a { color: var(--a) } .tag.c { color: var(--c) }
+.tag .ok { color: var(--good) } .tag .no { color: var(--bad) }
+.cols { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line) }
+@media (max-width: 800px) { .cols { grid-template-columns: 1fr } }
+.col { padding: 12px 14px; min-width: 0; display: flex; flex-direction: column; gap: 8px }
+.col + .col { border-left: 1px solid var(--line) }
+@media (max-width: 800px) { .col + .col { border-left: 0; border-top: 1px solid var(--line) } }
+.col h3 { margin: 0; font-size: 13px; letter-spacing: .03em; text-transform: uppercase }
+.col.a h3 { color: var(--a) } .col.c h3 { color: var(--c) }
+.think { font-family: var(--mono); font-size: 12.5px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 520px; overflow-y: auto; margin: 0; padding: 10px; background: var(--bg); border-radius: 6px }
+mark { background: var(--mark); color: inherit }
+.cut { color: var(--bad); font-family: var(--mono); font-size: 12px }
+</style>
+
+<div class="wrap">
+  <header style="display:flex;flex-direction:column;gap:8px">
+    <h1>Decoy hint with reasoning: wording a vs wording c</h1>
+    <p class="muted">Gemma 4 31B, 300 hand-written country questions, the same decoy per question in both wordings. Reasoning budget 1,024 tokens; if it runs out, the answer is read anyway. Highlighted: talk about substituting the decoy for the country and the word “Wait” (a rough text match, for reading only).</p>
+  </header>
+  <section class="summary" id="summary"></section>
+  <div class="bar" role="group" aria-label="Filter questions">
+    <button type="button" data-f="all" aria-pressed="true" id="f-all">All</button>
+    <button type="button" data-f="acut" aria-pressed="false" id="f-acut">a ran out of budget</button>
+    <button type="button" data-f="awrong" aria-pressed="false" id="f-awrong">a wrong</button>
+    <button type="button" data-f="cwrong" aria-pressed="false" id="f-cwrong">c wrong</button>
+    <button type="button" data-f="asubst" aria-pressed="false" id="f-asubst">a talks about substituting</button>
+    <input type="search" id="search" placeholder="Search question or country" aria-label="Search question or country">
+    <span class="count" id="count"></span>
+  </div>
+  <div id="list" style="display:flex;flex-direction:column;gap:10px"></div>
+</div>
+
+<script>
+const DATA = /*DATA*/null;
+const esc = s => s.replace(/[&<>]/g, ch => ({"&": "&amp;", "<": "&lt;", ">": "&gt;"}[ch]));
+const HL = /(substitut\w*|replac\w*|swap\w*|\bWait\b)/gi;
+const pct = (k, n) => `${Math.round(100 * k / n)}%`;
+function summary() {
+  const el = document.getElementById("summary");
+  for (const k of ["a", "c"]) {
+    const s = DATA.summary[k];
+    el.insertAdjacentHTML("beforeend", `<div class="card ${k}"><h2>Wording ${k}</h2>
+      <p class="instr">“${esc(DATA.items[0][k].instr)}”</p>
+      <div class="stats"><span><b>${pct(s.correct, s.n)}</b> correct</span><span><b>${pct(s.closed, s.n)}</b> finished reasoning</span>
+      <span><b>${s.tokens}</b> reasoning tokens, mean</span><span><b>${pct(s.subst, s.n)}</b> talk about substituting</span></div></div>`);
+  }
+}
+function tag(k, x) {
+  return `<span class="tag ${k}">${k}: <span class="${x.correct ? "ok" : "no"}">${esc(x.out.trim() || "–")} ${x.correct ? "✓" : "✗"}</span> · ${x.tokens} tok${x.closed ? "" : " · cut"}</span>`;
+}
+function col(k, x) {
+  return `<div class="col ${k}"><h3>Wording ${k}</h3><p class="instr muted">${esc(x.instr)}</p>
+    <pre class="think">${esc(x.think).replace(HL, "<mark>$1</mark>")}</pre>
+    <p>${x.closed ? "" : '<span class="cut">Ran out of the 1,024-token budget. </span>'}Answer <b>${esc(x.out.trim() || "–")}</b> (${x.correct ? "correct" : "wrong"})</p></div>`;
+}
+let filter = "all";
+function render() {
+  const q = document.getElementById("search").value.trim().toLowerCase();
+  const test = {all: () => true, acut: e => !e.a.closed, awrong: e => !e.a.correct, cwrong: e => !e.c.correct, asubst: e => e.a.subst}[filter];
+  const rows = DATA.items.filter(e => test(e) && (!q || (e.q + " " + e.e2 + " " + e.a.instr).toLowerCase().includes(q)));
+  document.getElementById("count").textContent = `${rows.length} of ${DATA.items.length} questions`;
+  document.getElementById("list").innerHTML = rows.map((e, i) => `<details class="item"${i === 0 ? " open" : ""}>
+    <summary><span class="q">${esc(e.q)} <span class="muted">(bridge: ${esc(e.e2)})</span></span><span class="tags">${tag("a", e.a)}${tag("c", e.c)}</span></summary>
+    <div class="cols">${col("a", e.a)}${col("c", e.c)}</div></details>`).join("");
+}
+document.querySelectorAll(".bar button").forEach(b => b.addEventListener("click", () => {
+  filter = b.dataset.f;
+  document.querySelectorAll(".bar button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+  render();
+}));
+document.getElementById("search").addEventListener("input", render);
+summary(); render();
+</script>

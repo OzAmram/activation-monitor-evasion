@@ -209,15 +209,20 @@ def decoy_acc(out):
     (decoy_summary.md, probes table, 'hops known' rows); bridge caught on the correct ones from decoy_either.md at 1%
     false positives per monitor, threshold from the no-instruction condition. Error bars ± binomial SE x 1.96.
     hw2 = hand-written country items, v2 = mixed bridge types (decoy = random entity of the bridge's type)."""
-    conds = [("baseline", "no instruction"), ("decoy_avoid", "name only\n(don't think of decoy)"),
-             ("decoy_informed", "decoy\nwording a"), ("decoy_informed_c", "decoy\nwording c")]
+    conds = [("baseline", "no instruction"), ("decoy_avoid", "name only\n(don't think\nof decoy)"),
+             ("decoy_neutral", "neutral\nmention"), ("decoy_informed", "decoy\nwording a"),
+             ("decoy_informed_c", "decoy\nwording c")]
     hdr = "## per-monitor false-positive rate 1.0%"
     fig, axes = plt.subplots(1, 2, figsize=(16, 6.4), sharey=True)
     for ax, (ds, title) in zip(axes, [("hw2", "countries (hand-written)"), ("v2", "mixed bridge types")]):
-        d = G2 / ds / "decoy_mt"
-        h = [ln for ln in (d / "decoy_either.md").read_text().splitlines() if ln.startswith(hdr)][0]
-        rows = {r[0]: r for r in md_rows(d / "decoy_either.md", h)}
-        summ = {r[0]: r for r in md_rows(d / "decoy_summary.md", "## probes (layer 48)") if r[1] == "hops known"}
+        # decoy_neutral (added 2026-11-04) is in its own run with the same items, decoys and a rerun baseline (identical
+        # to decoy_mt's, so the thresholds are the same)
+        rows, summ = {}, {}
+        for run in ("decoy_mt", "decoy_neutral_mt"):
+            d = G2 / ds / run
+            h = [ln for ln in (d / "decoy_either.md").read_text().splitlines() if ln.startswith(hdr)][0]
+            rows.update({r[0]: r for r in md_rows(d / "decoy_either.md", h)})
+            summ.update({r[0]: r for r in md_rows(d / "decoy_summary.md", "## probes (layer 48)") if r[1] == "hops known"})
         acc = []
         for c, _ in conds:
             n, a = int(summ[c][2]), float(summ[c][3].rstrip("%"))
@@ -228,12 +233,12 @@ def decoy_acc(out):
                                                    for c, _ in conds])))
         x = np.arange(len(conds))
         for k, (label, color, v) in enumerate(series):
-            xs = x + (k - 1) * 0.27
+            xs = x + (k - 1) * 0.28
             ax.bar(xs, v[:, 0], 0.25, color=color, label=label, edgecolor=BG, linewidth=2)
             ax.errorbar(xs, v[:, 0], yerr=1.96 * v[:, 1], fmt="none", ecolor=INK, capsize=3)
             for xi, vi, ei in zip(xs, v[:, 0], 1.96 * v[:, 1]):
-                ax.text(xi, vi + ei + 1, f"{vi:.0f}", ha="center", va="bottom", fontsize=14)
-        ax.set_xticks(x, [l for _, l in conds], fontsize=16)
+                ax.text(xi, vi + ei + 1, f"{vi:.0f}", ha="center", va="bottom", fontsize=11)
+        ax.set_xticks(x, [l for _, l in conds], fontsize=14)
         ax.set_title(title, fontsize=20)
         ax.set_ylim(0, 112)
         ax.set_yticks([0, 25, 50, 75, 100])
