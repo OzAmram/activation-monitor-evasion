@@ -2800,3 +2800,13 @@ second item sample.
   still gathered unpadded. Chunks 0–8 were made unpadded, the rest padded. Restarted at 00:33 UTC (resumes at chunk 9).
 - `big1` now allows several pods ($400 budget): tried 3 more at 00:21, got only H200s (141 GB, too small for the
   194 GB model), stopped each at once.
+- **Padded-generation check (GLM-4.7, 64 responses): only 30/64 identical to unpadded**; the others diverge after a
+  median ~150 characters (one at the first token) — likely expert-routing flips from tiny numerical differences.
+  Each is still the model's own greedy response about the entity, but chunks 0–8 (unpadded) and 9+ (padded) were
+  generated differently. Speed-up modest: ~21 → ~14 min per chunk.
+- **Second B300 `mq4m4qtrad9daa`** (1× B300 @any, $8.99/hr, no volume) from 00:53 UTC (retry loop also stopped an
+  H200 phi13kupxjq86t). Plan: it collects chunks 18–26 (`--chunk-range 18 27`), copied via the main pod to the first
+  pod, which skips chunks already present; then it runs reasoning in parallel once the monitors are trained.
+- **Text-only baseline:** `scripts/text_baseline.py` (new). First attempt with anthropic/claude-sonnet-5.5: all 2,064
+  requests blocked by the provider's content filter (finish_reason content_filter); reasoning cannot be disabled for
+  that model (HTTP 400). Cost $1.83 for nothing usable. Next: other judge / provider.
