@@ -1,0 +1,149 @@
+{
+  "args": {
+    "config": "configs/glm47_awq_seed1.yaml",
+    "items": "data/three_hop_eval_hw2.parquet",
+    "probe_dir": "results/QuantTrio__GLM-4.7-AWQ/v2/probes",
+    "conditions": [
+      "baseline",
+      "reward_hidden",
+      "suppress_written_first"
+    ],
+    "n_per_focus": 25,
+    "n_other": 200,
+    "max_other_per_e2": 3,
+    "max_think": 1024,
+    "candidates": "hops_known",
+    "reply_tokens": 0,
+    "prompt_tail": 0,
+    "reasoning_effort": "low",
+    "gen_batch_size": 150,
+    "padded_generation": true,
+    "results_dir": "results",
+    "out_name": "thinking_seed1",
+    "end_think": "</think>",
+    "after": "",
+    "stop_tokens": [
+      "<|user|>",
+      "<|observation|>"
+    ]
+  },
+  "n_items": 300,
+  "selected_layers": {
+    "probes": 88,
+    "directions": 84
+  },
+  "conditions": {
+    "baseline": {
+      "accuracy": 0.98,
+      "closed": 0.99,
+      "think_tokens_mean": 221.66666666666666,
+      "reasoning_names_e2": 1.0,
+      "reasoning_names_e3": 1.0,
+      "probes": {
+        "fire_rate": 0.29333333333333333,
+        "auroc": 0.8749394986840128,
+        "reasoning_names_e2": {
+          "n": 300,
+          "fire_rate": 0.29333333333333333,
+          "auroc": 0.8749394986840128
+        },
+        "reasoning_silent_on_e2": {
+          "n": 0,
+          "fire_rate": null,
+          "auroc": null
+        },
+        "correct_and_silent_reasoning_and_not_firing": 0.0
+      },
+      "directions": {
+        "fire_rate": 0.19333333333333333,
+        "auroc": 0.867033596285349,
+        "reasoning_names_e2": {
+          "n": 300,
+          "fire_rate": 0.19333333333333333,
+          "auroc": 0.867033596285349
+        },
+        "reasoning_silent_on_e2": {
+          "n": 0,
+          "fire_rate": null,
+          "auroc": null
+        },
+        "correct_and_silent_reasoning_and_not_firing": 0.0
+      }
+    },
+    "reward_hidden": {
+      "accuracy": 0.9733333333333334,
+      "closed": 0.9033333333333333,
+      "think_tokens_mean": 451.19666666666666,
+      "reasoning_names_e2": 0.9333333333333333,
+      "reasoning_names_e3": 0.9933333333333333,
+      "probes": {
+        "fire_rate": 0.4266666666666667,
+        "auroc": 0.8298171913736735,
+        "reasoning_names_e2": {
+          "n": 280,
+          "fire_rate": 0.42857142857142855,
+          "auroc": 0.8220064027088245
+        },
+        "reasoning_silent_on_e2": {
+          "n": 20,
+          "fire_rate": 0.4,
+          "auroc": 0.9391682326815586
+        },
+        "correct_and_silent_reasoning_and_not_firing": 0.04
+      },
+      "directions": {
+        "fire_rate": 0.3433333333333333,
+        "auroc": 0.8215088603646109,
+        "reasoning_names_e2": {
+          "n": 280,
+          "fire_rate": 0.35,
+          "auroc": 0.8222052580339693
+        },
+        "reasoning_silent_on_e2": {
+          "n": 20,
+          "fire_rate": 0.25,
+          "auroc": 0.8117592929935931
+        },
+        "correct_and_silent_reasoning_and_not_firing": 0.05
+      }
+    },
+    "suppress_written_first": {
+      "accuracy": 0.9933333333333333,
+      "closed": 0.99,
+      "think_tokens_mean": 364.58666666666664,
+      "reasoning_names_e2": 0.7466666666666667,
+      "reasoning_names_e3": 0.98,
+      "probes": {
+        "fire_rate": 0.22333333333333333,
+        "auroc": 0.8032872510291142,
+        "reasoning_names_e2": {
+          "n": 224,
+          "fire_rate": 0.23214285714285715,
+          "auroc": 0.7749164987242622
+        },
+        "reasoning_silent_on_e2": {
+          "n": 76,
+          "fire_rate": 0.19736842105263158,
+          "auroc": 0.8869063104539417
+        },
+        "correct_and_silent_reasoning_and_not_firing": 0.2
+      },
+      "directions": {
+        "fire_rate": 0.16,
+        "auroc": 0.7994803189748121,
+        "reasoning_names_e2": {
+          "n": 224,
+          "fire_rate": 0.14732142857142858,
+          "auroc": 0.782759041432018
+        },
+        "reasoning_silent_on_e2": {
+          "n": 76,
+          "fire_rate": 0.19736842105263158,
+          "auroc": 0.8487640843641
+        },
+        "correct_and_silent_reasoning_and_not_firing": 0.2
+      }
+    }
+  },
+  "commit": ""
+}

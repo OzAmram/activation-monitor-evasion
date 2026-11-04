@@ -3000,3 +3000,12 @@ isn't written the monitors still see it. The text gives it away too.
   the text.
 - **Still running on pod C:** seed-1 replication, then the 2 extra instructions (evade_elicit_gentle,
   irrelevant_elicit) analysed together with these 3.
+- **Seed-1 replication** (pod C, different 300-item sample, same settings → `hw2/thinking_seed1/`; text judge →
+  `hw2/text_baseline_seed1/summary.md`, $0.1x). It replicates:
+  - Accuracy: 98.0 / 97.3 / 99.3%.
+  - Reasoning names the bridge: 100 / 93 / 75% (none / reward_hidden / suppress_written_first).
+  - Reasoning-peak caught on all rollouts: direction 97.3 / 96.7 / 96.0%; probe 91.7 / 91.7 / 92.0%.
+  - Silent rollouts (n = 20 / 73): direction 100 / 100%; probe 100 / 98.6%.
+  - Text judge, silent + correct: 99–100% as written, 100% with e1 masked.
+- Pod C sat idle 09:20 → 10:47 waiting for pod B's checkpoints (seed-1 ran faster than I estimated); ~$13 lost. The
+  extras started 10:47; expected done ~13:30 UTC.
