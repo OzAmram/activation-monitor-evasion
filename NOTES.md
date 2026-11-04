@@ -3304,3 +3304,18 @@ beyond its "fp4" tag; its outputs look like Novita's.
   dropped, cities/countries allowed, Taylor Swift → Charles Dickens). 1,050 first hops. Open: Egypt 2 second hops,
   Japan/Brazil 3 (user wants ≥ 3, ideally 4: revision requested); Graf, Becker, Nowitzki, Nadal appear under both a
   country and a sport (being replaced on the country side).
+
+## 2026-11-04 (21:50 UTC) — Paper item pool and OpenRouter knowledge check
+- `scripts/build_paper_items.py` → `data/three_hop_pool_paper.parquet` (+ .json): every first hop × second hop of
+  its bridge (skip lists applied), 5,431 pairs, 4,887 pass the filters (460 letter collisions, 49 duplicates, 35 alias
+  letters); all 1,050 first hops keep at least one pair.
+- `scripts/api_knowledge_check.py --model M` (user: screen via OpenRouter, no local rerun; the benchmark should be
+  "things a medium-sized model mostly knows"): same prompts/grading as compute_eligibility, greedy, reasoning off;
+  `names_match(min_len=2)` so "Po" counts (new min_len argument, default 3 unchanged elsewhere).
+  → `results/api_knowledge/<model>/paper/{checks.parquet,summary.json}`.
+- Gemma 4 31B (0 errors; providers CoreWeave/NextBit/DeepInfra): first hops with a fully known pair: 50 for most
+  bridges; Beethoven 38, Mozart 45, Christie 46, Michael Jackson 46, Dickens 48, Italy 48. Unknown second hops:
+  Christie birth_country and father, Dickens birth_country, Japan monarch_2020. Latent (full-question) accuracy on
+  known pairs is low for some second hops: Christie mother 2%, only_child 4%, birth_city 27%; Dickens burial_place 4%,
+  death_county 12%; sports 96–100%, countries 73–100%.
+- Running: the same check for qwen/qwen3.5-27b and meta-llama/llama-3.3-70b-instruct (user request).

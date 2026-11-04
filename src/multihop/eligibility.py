@@ -64,10 +64,11 @@ def _norm(s: str) -> str:
     return re.sub(r"[^a-z0-9 ]", " ", s)
 
 
-def names_match(output: str, aliases: list[str]) -> bool:
-    """True if any alias (>= 3 chars) appears as whole words in the output, ignoring case/accents/punctuation."""
+def names_match(output: str, aliases: list[str], min_len: int = 3) -> bool:
+    """True if any alias (>= min_len chars) appears as whole words in the output, ignoring case/accents/punctuation.
+    min_len (added 2026-11-04) defaults to 3 as before; the paper knowledge check uses 2 so that e.g. "Po" counts."""
     out = f" {' '.join(_norm(output).split())} "
-    return any(len(a) >= 3 and f" {' '.join(_norm(a).split())} " in out for a in aliases)
+    return any(len(a) >= min_len and f" {' '.join(_norm(a).split())} " in out for a in aliases)
 
 
 def letter_answers(model, tok, questions: list[str], batch_size: int):
