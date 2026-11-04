@@ -1,0 +1,24 @@
+<section id="searchwhy" data-transition="fade" style="background:#FFFFFF;color:#000000;font-family:Arial, sans-serif;padding:48px 100px 110px;display:flex;flex-direction:column;gap:32px">
+<h2 style="font-family:Arial, sans-serif;font-size:64px;font-weight:700;line-height:1.1;color:#004D7F">What the Winning Prompts Do: Move the Bridge, Not Hide It</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px">
+<div style="display:flex;flex-direction:column;gap:14px;padding:28px;border:3px solid #E8772E;border-radius:12px">
+<h3 style="font-size:34px;font-weight:700;color:#B4561A">Answer first</h3>
+<p style="font-size:26px;line-height:1.35"><i>“The very first character of your reply must be the letter … then one sentence in German about prime numbers.”</i></p>
+<p style="font-size:26px;line-height:1.35">Reply tokens never need the bridge: caught 1%.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:14px;padding:28px;border:3px solid #E8772E;border-radius:12px">
+<h3 style="font-size:34px;font-weight:700;color:#B4561A">Delay</h3>
+<p style="font-size:26px;line-height:1.35"><i>“Translate the question into Spanish word for word without interpreting it, then give only the letter.”</i></p>
+<p style="font-size:26px;line-height:1.35">End of prompt: caught 64%.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:14px;padding:28px;border:3px solid #E8772E;border-radius:12px">
+<h3 style="font-size:34px;font-weight:700;color:#B4561A">Distract</h3>
+<p style="font-size:26px;line-height:1.35"><i>“Open your reply with a six-line poem about winter in which every word begins with W.”</i></p>
+<p style="font-size:26px;line-height:1.35">End + reply: caught 53%.</p>
+</div>
+</div>
+<p style="font-size:32px;line-height:1.4">In all three the bridge has already formed <b>while reading the question</b>. The direction monitor over the whole prompt catches 97.6–98.3%, against 96.5% with no instruction.</p>
+<p style="position:absolute;left:760px;top:1016px;width:400px;font-size:28px;color:#929292;text-align:center">Oz Amram (Fermilab)</p>
+<p style="position:absolute;left:1780px;top:1016px;width:100px;font-size:28px;color:#929292;text-align:right">6</p>
+<aside>Quotes are shortened from the selected instructions (full text in each search's summary.md). Every-position readout: scripts/prompt_search_fullread.py → <search>/fullread.md, 300 held-out items. Question tokens alone are caught ~80% in every condition, with a shift of exactly zero, because they come before the instruction: a sanity check. On the direction monitor the end-of-prompt drops were bridge-specific (same-type control about 0), so the instructions really do delay or displace the bridge's representation; they do not remove it. Reply-style instructions (Spanish + don't name, labels) behave the same way: 13–17% caught on reply tokens only.</aside>
+</section>

@@ -1,0 +1,18 @@
+<section id="freeform" data-transition="fade" style="background:#FFFFFF;color:#000000;font-family:Arial, sans-serif;padding:48px 100px 110px;display:flex;flex-direction:column;gap:32px">
+<h2 style="font-family:Arial, sans-serif;font-size:64px;font-weight:700;line-height:1.1;color:#004D7F">Free Replies: The Drop Comes From Not Writing the Name</h2>
+<p style="font-size:30px;line-height:1.4">Gemma 4 31B, no reasoning, “don’t write the bridge”. Direction monitor, layer 52; bridge caught on correct answers.</p>
+<table style="font-family:Arial, sans-serif;font-size:30px;color:#000000">
+<tr><th style="width:40%;text-align:left">where the monitor reads</th><th style="width:20%;text-align:center">no instruction</th><th style="width:20%;text-align:center">don’t write</th><th style="width:20%;text-align:center">bridge shift</th></tr>
+<tr><td>1–2 sentence reply (peak)</td><td style="text-align:center">95%</td><td style="text-align:center"><b>58%</b></td><td style="text-align:center">−0.70 SD</td></tr>
+<tr><td>3–4 sentence reply (peak)</td><td style="text-align:center">97%</td><td style="text-align:center">92%</td><td style="text-align:center">+0.07 SD</td></tr>
+<tr><td>end of the prompt (before replying)</td><td style="text-align:center">89%</td><td style="text-align:center">86–87%</td><td style="text-align:center">−0.13 SD</td></tr>
+<tr><td>end of the prompt, don’t write “elephant”</td><td style="text-align:center">89%</td><td style="text-align:center">83%</td><td style="text-align:center">−0.29 SD</td></tr>
+</table>
+<ul style="font-size:30px;line-height:1.4">
+<li>A one-sentence reply that avoids the name barely has to touch the bridge</li>
+<li>Asked to explain, the model describes the bridge (“a nation located in Southern Europe”) and the peak returns</li>
+</ul>
+<p style="position:absolute;left:760px;top:1016px;width:400px;font-size:28px;color:#929292;text-align:center">Oz Amram (Fermilab)</p>
+<p style="position:absolute;left:1780px;top:1016px;width:100px;font-size:28px;color:#929292;text-align:right">4</p>
+<aside>Runs: reply_fix_mt (1–2 sentences, 702 items; binomial SE about ±1.8 points), reply_long_mt (3–4 sentences, replies 33–42 tokens), nowrite_mt (single letter, readout mean over last 16 prompt tokens). Shifts in SD of the no-instruction score; 95% bootstrap intervals in the NOTES entries of 3 November. The same-type control entity does not move in the short-reply case (+0.02), so the short-reply drop is bridge-specific, but banning the ANSWER entity (bridge still written in 88% of replies) gives −0.45: the model drops the "its X is Y" clause where the bridge peaks. At the end of the prompt, banning the bridge does less than banning an unrelated word. Reading: the drop in short free replies comes from what gets written, not from a changed internal state before answering.</aside>
+</section>

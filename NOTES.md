@@ -3112,3 +3112,13 @@ beyond its "fp4" tag; its outputs look like Novita's.
     300 items before the monitor runs.
 - Costs: OpenRouter ≈ $3 in total for these checks. Some DeepInfra calls errored and were left out: 5 of 600 pinned,
   46 of 200 in the repeat, 44 of 600 at temperature 1.
+
+## 2026-11-04 — New deck: results since the 2 November update (user request)
+- https://claude.ai/artifact/T7s7Ahk2nsvQNdiHhxyyeh, "Hiding a concept: November update" (15 slides; private). Source
+  copied to `results/report/slides_nov/deck_source/`. Figures from `scripts/report/slides_plots_nov.py` (new; reads
+  saved results only) → `results/report/slides_nov/{fixed_reply,search,chameleon_triggers,glm47_reasoning,providers}.png`.
+- Covers: fixed-reply tests (Gemma, GLM-4.7), free-reply drop explained, writer-in-the-loop searches and the
+  every-position reread, chameleon trained triggers + trigger-removed reread, magician vs base Qwen with its own
+  monitors, text-only judge, OpenRouter screen, GLM-4.7 local results and the provider split; backup: GLM-4.7
+  end-of-prompt table. Same visual style as the 2 November deck.
+- In progress: background research agent on matching Z.AI's 4-bit GLM-4.7 (user request); result to be logged here.

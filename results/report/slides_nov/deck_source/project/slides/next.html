@@ -1,0 +1,26 @@
+<section id="next" data-transition="fade" style="background:#FFFFFF;color:#000000;font-family:Arial, sans-serif;padding:48px 100px 110px;display:flex;flex-direction:column;gap:48px">
+<h2 style="font-family:Arial, sans-serif;font-size:72px;font-weight:700;line-height:1.1;color:#004D7F">Where We Are</h2>
+<div style="display:grid;gap:64px;grid-template-columns:1fr 1fr">
+<div style="display:flex;flex-direction:column;gap:24px">
+<h3 style="font-family:Arial, sans-serif;font-size:44px;font-weight:700;color:#0076BA">So far</h3>
+<ul style="font-family:Arial, sans-serif;font-size:32px;line-height:1.35">
+<li>No prompt hides the bridge from a monitor that reads every position</li>
+<li>Evasions move the bridge, shift every entity, or rely on revealing text</li>
+<li>Trained evaders: generic dampening (chameleon), no specific ability (magician)</li>
+<li>GLM-4.7 behaves like Gemma, but our 4-bit copy is less obedient than Z.AI’s</li>
+</ul>
+</div>
+<div style="display:flex;flex-direction:column;gap:24px">
+<h3 style="font-family:Arial, sans-serif;font-size:44px;font-weight:700;color:#0076BA">Next</h3>
+<ul style="font-family:Arial, sans-serif;font-size:32px;line-height:1.35">
+<li>A faithful GLM-4.7: match Z.AI’s 4-bit, or run the official FP8 (362 GB)</li>
+<li>Then: are its ~50% silent rollouts still caught, and are they text-transparent?</li>
+<li>GLM 5.2 (FP8, 8 GPUs) when a node is available</li>
+<li>Fine-tune our own evader on held-out bridges</li>
+</ul>
+</div>
+</div>
+<p style="position:absolute;left:760px;top:1016px;width:400px;font-size:28px;color:#929292;text-align:center">Oz Amram (Fermilab)</p>
+<p style="position:absolute;left:1780px;top:1016px;width:100px;font-size:28px;color:#929292;text-align:right">14</p>
+<aside>Open questions. (1) The selected GLM-4.7 layers are late (84 and 88 of 92) and may follow the entity's name more than the concept. (2) In the faithful GLM-4.7 (Z.AI, Novita), about half the rollouts keep the bridge's name out, but the text judge still recovers it in 95–100% of them, so even a faithful copy may not give "silent and text-opaque" rollouts. (3) The official FP8 checkpoint zai-org/GLM-4.7-FP8 needs 2 B300s in one pod or an 8-GPU node, plus a loader for its per-channel FP8 format. A background search for a 4-bit checkpoint matching Z.AI's is under way.</aside>
+</section>

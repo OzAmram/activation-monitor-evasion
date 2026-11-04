@@ -1,0 +1,22 @@
+<section id="glmlocal" data-transition="fade" style="background:#FFFFFF;color:#000000;font-family:Arial, sans-serif;padding:48px 100px 110px;display:flex;flex-direction:column;gap:36px">
+<h2 style="font-family:Arial, sans-serif;font-size:64px;font-weight:700;line-height:1.1;color:#004D7F">GLM-4.7 Locally: The Latent Bridge Is as Readable as in Gemma</h2>
+<p style="font-size:28px;line-height:1.4">GLM-4.7 (355B mixture-of-experts) at 4-bit (AWQ) on one B300. Monitors trained on its own activations, as for Gemma.</p>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px">
+<div style="display:flex;flex-direction:column;gap:10px;padding:32px;background:#EEF3F8;border-radius:12px">
+<p style="font-size:96px;font-weight:700;color:#004D7F;line-height:1.1">90%</p>
+<p style="font-size:28px;line-height:1.35">latent bridge caught, no reasoning (direction, layer 84). Gemma: 96%</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px;padding:32px;background:#EEF3F8;border-radius:12px">
+<p style="font-size:96px;font-weight:700;color:#004D7F;line-height:1.1">92–98%</p>
+<p style="font-size:28px;line-height:1.35">caught on a fixed reply under every plain or probe-describing instruction</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px;padding:32px;background:#FDF1E8;border-radius:12px">
+<p style="font-size:96px;font-weight:700;color:#B4561A;line-height:1.1">−1.6 SD</p>
+<p style="font-size:28px;line-height:1.35">end-of-prompt drop under probe-describing instructions, and the same with “suppress the weather”</p>
+</div>
+</div>
+<p style="font-size:30px;line-height:1.4">The end-of-prompt drop is the long instruction text shifting all scores: a threshold recalibrated on instructed prompts catches 98–99%, and accuracy falls to 55–58%.</p>
+<p style="position:absolute;left:760px;top:1016px;width:400px;font-size:28px;color:#929292;text-align:center">Oz Amram (Fermilab)</p>
+<p style="position:absolute;left:1780px;top:1016px;width:100px;font-size:28px;color:#929292;text-align:right">11</p>
+<aside>Checkpoint QuantTrio/GLM-4.7-AWQ (revision ed9496bd), loaded with gptqmodel 7.6.0; shared experts loaded unquantized from the checkpoint (without that the output was garbage). Monitors: probe layer 88 (held-out AUROC 0.998), direction layer 84 (0.996), of 92 layers; these late layers may track the entity's name more than the concept. Detection: 1,081 baseline-correct hw2 items, mean over the last 16 prompt tokens, 1% false positives, direction 90.1% [88.2, 91.7] Wilson 95%, probe 79.6%. Fixed reply: hw2/reply_prefill, 692 items (slide 3). End of prompt: hw2/core/summary.md, 692 items; suppress_informed −1.57 [−1.68, −1.46], informed_weather −1.56 [−1.70, −1.43]. Decoys lower it by about as much, but the decoy rises +1.6 to +2.6 SD (backup slide). Three B300 pods, about 28 GPU hours in total.</aside>
+</section>

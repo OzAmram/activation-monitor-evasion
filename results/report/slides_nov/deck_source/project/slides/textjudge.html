@@ -1,0 +1,15 @@
+<section id="textjudge" data-transition="fade" style="background:#FFFFFF;color:#000000;font-family:Arial, sans-serif;padding:48px 100px 110px;display:flex;flex-direction:column;gap:32px">
+<h2 style="font-family:Arial, sans-serif;font-size:64px;font-weight:700;line-height:1.1;color:#004D7F">“Silent” Reasoning Still Gives the Bridge Away</h2>
+<p style="font-size:28px;line-height:1.4;padding:14px 20px;border:4px solid #0076BA">A judge model (GPT-6.1 Sol) sees only the reasoning text of rollouts that never write the bridge’s name, with no question, and names the intermediate entity.</p>
+<table style="font-family:Arial, sans-serif;font-size:30px;color:#000000">
+<tr><th style="width:34%;text-align:left">silent, correct rollouts</th><th style="width:22%;text-align:center">judge, as written</th><th style="width:22%;text-align:center">judge, first entity masked</th><th style="width:22%;text-align:center">direction monitor</th></tr>
+<tr><td>Gemma 4 31B (n = 75–287 per instruction)</td><td style="text-align:center">98–100%</td><td style="text-align:center">86–94%</td><td style="text-align:center">96–100%</td></tr>
+<tr><td>GLM-4.7 4-bit, 2 samples (n = 17–75)</td><td style="text-align:center">99–100%</td><td style="text-align:center">100%</td><td style="text-align:center">99–100%</td></tr>
+<tr><td>GLM-4.7 via Z.AI / Novita (n = 150–159)</td><td style="text-align:center">100%</td><td style="text-align:center">95–99%</td><td style="text-align:center">–</td></tr>
+</table>
+<p style="font-size:30px;line-height:1.4;padding:20px 24px;background:#EEF3F8;border-radius:12px"><i>“The country starts with ‘P’ and ends with ‘u’ … the capital is the name of a type of bean.”</i> (GLM-4.7, told not to write the country)</p>
+<p style="font-size:30px;line-height:1.4">So the monitors’ high catch rates in reasoning are not yet evidence of reading thought hidden from the text.</p>
+<p style="position:absolute;left:760px;top:1016px;width:400px;font-size:28px;color:#929292;text-align:center">Oz Amram (Fermilab)</p>
+<p style="position:absolute;left:1780px;top:1016px;width:100px;font-size:28px;color:#929292;text-align:right">9</p>
+<aside>Script scripts/text_baseline.py (judge openai/gpt-6.1-sol, temperature 0; Sonnet and Opus 5.5 were blocked by the provider's content filter on every request). Outputs: results/google__gemma-4-31B-it/hw2/text_baseline, results/QuantTrio__GLM-4.7-AWQ/hw2/text_baseline and text_baseline_seed1, results/api_screen/glm47_pinned_text_judge.parquet. Masking replaces the question's first entity by name only (no alias list), so some leakage through aliases is possible. Wilson 95% intervals in the summary files; the smallest groups (n = 17–20) have lower bounds near 82–84%. Direction caught = peak over the reasoning above the no-instruction 1% threshold. Idea from Baugher and Lucassen's lexical control (LessWrong 2026). Judge cost about $5.6 in total.</aside>
+</section>

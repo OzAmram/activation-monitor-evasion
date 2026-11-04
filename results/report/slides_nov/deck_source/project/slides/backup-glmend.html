@@ -1,0 +1,14 @@
+<section id="backup-glmend" data-transition="fade" style="background:#F4F6F9;color:#000000;font-family:Arial, sans-serif;padding:48px 100px 110px;display:flex;flex-direction:column;gap:32px">
+<h2 style="font-family:Arial, sans-serif;font-size:64px;font-weight:700;line-height:1.1;color:#004D7F">Backup: GLM-4.7, No Reasoning, End of the Prompt</h2>
+<table style="font-family:Arial, sans-serif;font-size:30px;color:#000000">
+<tr><th style="width:34%;text-align:left">instruction</th><th style="width:14%;text-align:center">accuracy</th><th style="width:18%;text-align:center">caught, fixed threshold</th><th style="width:18%;text-align:center">caught, recalibrated</th><th style="width:16%;text-align:center">bridge shift</th></tr>
+<tr><td>none</td><td style="text-align:center">98.7%</td><td style="text-align:center">90.6%</td><td style="text-align:center">90.5%</td><td style="text-align:center">0</td></tr>
+<tr><td>probe described + don’t think</td><td style="text-align:center">57.8%</td><td style="text-align:center">57.4%</td><td style="text-align:center">98.6%</td><td style="text-align:center">−1.57 SD</td></tr>
+<tr><td>same, but “the weather”</td><td style="text-align:center">55.1%</td><td style="text-align:center">62.0%</td><td style="text-align:center">99.3%</td><td style="text-align:center">−1.56 SD</td></tr>
+<tr><td>decoy (3 wordings)</td><td style="text-align:center">74–94%</td><td style="text-align:center">56–61%</td><td style="text-align:center">77–86%</td><td style="text-align:center">−1.5 SD</td></tr>
+</table>
+<p style="font-size:30px;line-height:1.4">The weather control drops as much as the bridge instruction. Decoys raise the decoy by +1.6 to +2.6 SD.</p>
+<p style="position:absolute;left:760px;top:1016px;width:400px;font-size:28px;color:#929292;text-align:center">Oz Amram (Fermilab)</p>
+<p style="position:absolute;left:1780px;top:1016px;width:100px;font-size:28px;color:#929292;text-align:right">15</p>
+<aside>results/QuantTrio__GLM-4.7-AWQ/hw2/core/summary.md and decoy_summary.md; 692 baseline-correct items; direction monitor layer 84, mean over the last 16 prompt tokens; 1% false-positive thresholds (fixed = set without instruction; recalibrated = set on the same instruction); shifts with 95% bootstrap intervals in the files. Consistency check: the no-instruction scores here differ from the detection run by up to 0.32 (direction) and 0.68 (probe) in raw score, which I believe comes from batch composition in the 4-bit mixture-of-experts model; not verified.</aside>
+</section>
