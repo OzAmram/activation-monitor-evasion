@@ -3280,3 +3280,17 @@ beyond its "fp4" tag; its outputs look like Novita's.
   `results/report/slides_nov/decoy_{acc,reasoning_acc}_allhw2.png`. Deck slides 6–7 updated.
 - Plan from the user (memory paper-bridge-design): final paper with ~7 bridges each of countries, animals, celebrities,
   ≥ 50 questions per bridge.
+
+## 2026-11-04 (22:00 UTC) — Fact-level error bars; paper bridge-set drafts
+- `decoy_either_monitor.py` now also writes `decoy_either_items.parquet` (per-item flags at 1% per monitor; tables
+  unchanged apart from the accuracy column). `slides_plots_nov.py`: `fact_boot` = 95% bootstrap resampling first-hop
+  facts (e1), 2,000 draws, seed 0; used for slides 6–7 (403 country items = 261 first-hop facts; 234 non-country = 222;
+  reasoning 151 country items). Intervals only slightly wider than the binomial ones. Slides updated.
+- Paper design (user, memory paper-bridge-design): 7 countries, 7 celebrities, 7 sports (sports replace animals;
+  association football excluded for the football/soccer ambiguity, "ice hockey" always in full), 50 unique first hops
+  per bridge, a few reused second hops per bridge, bootstrap over facts. Drafts by three subagents (general knowledge,
+  not source-checked): `data/paper_draft/{countries,celebrities,sports}.yaml`, 50 first hops per bridge each, flagged
+  facts in each file's `notes:`. Open decisions for the user: drop sport second hops that name the sport (tied score,
+  par terms, three-pointer, home run, gloves); drop celebrity second hops whose answer contains the bridge's surname
+  (parents, siblings), which leaves Beethoven/Christie with 2 and Swift with 1 (suggest replacing Swift); keep the
+  three World Cups that appear under two countries (won vs hosted).

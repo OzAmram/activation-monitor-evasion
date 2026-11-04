@@ -1,0 +1,475 @@
+# DRAFT hand-written sports facts (2026-11-04), written from general knowledge by Claude; NOT web-verified.
+# Question form: "What is the first letter of the name of {second hop} of {first hop}?"
+type: sport
+first_hop_templates:
+  famous_for: "the sport that {} is famous for"
+  played_at: "the sport played at {}"
+  contested: "the sport in which {} is contested"
+  awarded: "the sport in which {} is awarded"
+  played_in: "the sport played in {}"
+  team: "the sport played by {}"
+  played_with: "the sport played with {}"
+  uses_term: "the sport that uses the term {}"
+  event: "the sport of the bout known as {}"
+  governed_by: "the sport governed by {}"
+second_hop_templates:
+  playing_area: "the playing area of {}"
+  object_struck: "the object that players hit in {}"
+  hitting_implement: "the implement that players hit with in {}"
+  players_per_side: "the number of players per side in {}"
+  game_segment: "the name of each segment into which a game of {} is divided"
+  rules_official: "the title of the official who enforces the rules in {}"
+  governing_body: "the international governing body of {}"
+  zero_score: "the term for a score of zero in {}"
+  tied_score: "the term for a score of 40-40 in {}"
+  unreturned_serve: "the term for a serve that the receiver fails to touch in {}"
+  one_under_par: "the term for a score of one under par on a hole in {}"
+  two_under_par: "the term for a score of two under par on a hole in {}"
+  one_over_par: "the term for a score of one over par on a hole in {}"
+  three_point_shot: "the term for a shot worth three points in {}"
+  four_bases_hit: "the term for a hit that lets the batter circle all the bases in {}"
+  hand_gear: "the padded equipment worn on the hands in {}"
+bridges:
+  tennis:
+    aliases: [tennis, lawn tennis]
+    second_hops:
+      playing_area: court
+      object_struck: ball
+      hitting_implement: [racket, [racquet]]
+      zero_score: love
+      tied_score: deuce
+      unreturned_serve: ace
+    first_hops:
+      - [famous_for, Roger Federer, []]
+      - [famous_for, Rafael Nadal, []]
+      - [famous_for, Novak Djokovic, []]
+      - [famous_for, Serena Williams, []]
+      - [famous_for, Venus Williams, []]
+      - [famous_for, Andy Murray, []]
+      - [famous_for, Pete Sampras, []]
+      - [famous_for, Andre Agassi, []]
+      - [famous_for, Björn Borg, []]
+      - [famous_for, John McEnroe, []]
+      - [famous_for, Jimmy Connors, []]
+      - [famous_for, Steffi Graf, []]
+      - [famous_for, Martina Navratilova, []]
+      - [famous_for, Billie Jean King, []]
+      - [famous_for, Chris Evert, []]
+      - [famous_for, Rod Laver, []]
+      - [famous_for, Boris Becker, []]
+      - [famous_for, Stefan Edberg, []]
+      - [famous_for, Ivan Lendl, []]
+      - [famous_for, Monica Seles, []]
+      - [famous_for, Maria Sharapova, []]
+      - [famous_for, Naomi Osaka, []]
+      - [famous_for, Carlos Alcaraz, []]
+      - [famous_for, Jannik Sinner, []]
+      - [famous_for, Iga Świątek, []]
+      - [famous_for, Arthur Ashe, []]
+      - [famous_for, Martina Hingis, []]
+      - [famous_for, Justine Henin, []]
+      - [famous_for, Kim Clijsters, []]
+      - [famous_for, Lleyton Hewitt, []]
+      - [famous_for, Andy Roddick, []]
+      - [famous_for, Juan Martín del Potro, []]
+      - [famous_for, Stan Wawrinka, []]
+      - [famous_for, Daniil Medvedev, []]
+      - [famous_for, Ilie Năstase, []]
+      - [famous_for, Goran Ivanišević, [unreturned_serve]]
+      - [famous_for, John Isner, [unreturned_serve]]
+      - [famous_for, Coco Gauff, []]
+      - [famous_for, Aryna Sabalenka, []]
+      - [famous_for, Caroline Wozniacki, []]
+      - [famous_for, Gustavo Kuerten, []]
+      - [famous_for, Evonne Goolagong, []]
+      - [famous_for, Althea Gibson, []]
+      - [famous_for, Fred Perry, []]
+      - [famous_for, Li Na, []]
+      - [played_at, Wimbledon, [playing_area]]
+      - [played_at, Roland Garros, [playing_area]]
+      - [contested, the Davis Cup, []]
+      - [contested, the Fed Cup, []]
+      - [contested, the ATP Finals, []]
+  golf:
+    aliases: [golf]
+    second_hops:
+      playing_area: course
+      object_struck: ball
+      hitting_implement: club
+      one_under_par: birdie
+      two_under_par: eagle
+      one_over_par: bogey
+    first_hops:
+      - [famous_for, Tiger Woods, []]
+      - [famous_for, Jack Nicklaus, []]
+      - [famous_for, Arnold Palmer, []]
+      - [famous_for, Gary Player, []]
+      - [famous_for, Phil Mickelson, []]
+      - [famous_for, Rory McIlroy, []]
+      - [famous_for, Seve Ballesteros, []]
+      - [famous_for, Ben Hogan, []]
+      - [famous_for, Bobby Jones, []]
+      - [famous_for, Annika Sörenstam, []]
+      - [famous_for, Nick Faldo, []]
+      - [famous_for, Greg Norman, []]
+      - [famous_for, Sam Snead, []]
+      - [famous_for, Jordan Spieth, []]
+      - [famous_for, Scottie Scheffler, []]
+      - [famous_for, Ernie Els, []]
+      - [famous_for, Vijay Singh, []]
+      - [famous_for, Lee Trevino, []]
+      - [famous_for, Walter Hagen, []]
+      - [famous_for, Bubba Watson, []]
+      - [famous_for, Dustin Johnson, []]
+      - [famous_for, Brooks Koepka, []]
+      - [famous_for, Jon Rahm, []]
+      - [famous_for, Pádraig Harrington, []]
+      - [famous_for, Lorena Ochoa, []]
+      - [famous_for, Nancy Lopez, []]
+      - [famous_for, Payne Stewart, []]
+      - [famous_for, Fred Couples, []]
+      - [famous_for, Lydia Ko, []]
+      - [famous_for, Collin Morikawa, []]
+      - [famous_for, Justin Rose, []]
+      - [famous_for, Bernhard Langer, []]
+      - [famous_for, Colin Montgomerie, []]
+      - [famous_for, Hideki Matsuyama, []]
+      - [famous_for, Xander Schauffele, []]
+      - [famous_for, Byron Nelson, []]
+      - [famous_for, Gene Sarazen, []]
+      - [famous_for, Old Tom Morris, []]
+      - [famous_for, Bryson DeChambeau, []]
+      - [famous_for, Nelly Korda, []]
+      - [famous_for, Viktor Hovland, []]
+      - [famous_for, Rickie Fowler, []]
+      - [famous_for, Michelle Wie, []]
+      - [famous_for, Se Ri Pak, []]
+      - [contested, the Ryder Cup, []]
+      - [contested, the Solheim Cup, []]
+      - [contested, the Masters Tournament, [playing_area]]
+      - [awarded, the Claret Jug, []]
+      - [played_at, Augusta National, [playing_area]]
+      - [played_with, a putter, [hitting_implement]]
+  basketball:
+    aliases: [basketball]
+    second_hops:
+      playing_area: court
+      players_per_side: five
+      game_segment: quarter
+      three_point_shot: [three-pointer, [three-point shot, three, trey]]
+      rules_official: [referee, [ref]]
+    first_hops:
+      - [famous_for, Michael Jordan, []]
+      - [famous_for, LeBron James, []]
+      - [famous_for, Kobe Bryant, []]
+      - [famous_for, Magic Johnson, []]
+      - [famous_for, Larry Bird, []]
+      - [famous_for, Shaquille O'Neal, []]
+      - [famous_for, Kareem Abdul-Jabbar, []]
+      - [famous_for, Stephen Curry, [three_point_shot]]
+      - [famous_for, Kevin Durant, []]
+      - [famous_for, Wilt Chamberlain, []]
+      - [famous_for, Bill Russell, []]
+      - [famous_for, Tim Duncan, []]
+      - [famous_for, Dirk Nowitzki, []]
+      - [famous_for, Hakeem Olajuwon, []]
+      - [famous_for, Allen Iverson, []]
+      - [famous_for, Dwyane Wade, []]
+      - [famous_for, Giannis Antetokounmpo, []]
+      - [famous_for, Nikola Jokić, []]
+      - [famous_for, Luka Dončić, []]
+      - [famous_for, Yao Ming, []]
+      - [famous_for, Scottie Pippen, []]
+      - [famous_for, Dennis Rodman, []]
+      - [famous_for, Charles Barkley, []]
+      - [famous_for, Karl Malone, []]
+      - [famous_for, John Stockton, []]
+      - [famous_for, Kevin Garnett, []]
+      - [famous_for, Steve Nash, []]
+      - [famous_for, Patrick Ewing, []]
+      - [famous_for, Julius Erving, []]
+      - [famous_for, Jerry West, []]
+      - [famous_for, Oscar Robertson, []]
+      - [famous_for, Kawhi Leonard, []]
+      - [famous_for, James Harden, []]
+      - [famous_for, Russell Westbrook, []]
+      - [famous_for, Carmelo Anthony, []]
+      - [famous_for, Ray Allen, [three_point_shot]]
+      - [famous_for, Manu Ginóbili, []]
+      - [famous_for, Victor Wembanyama, []]
+      - [famous_for, Jayson Tatum, []]
+      - [famous_for, Klay Thompson, [three_point_shot]]
+      - [famous_for, Reggie Miller, [three_point_shot]]
+      - [famous_for, Vince Carter, []]
+      - [famous_for, Tracy McGrady, []]
+      - [famous_for, Isiah Thomas, []]
+      - [played_in, the NBA, []]
+      - [team, the Harlem Globetrotters, []]
+      - [team, the Boston Celtics, []]
+      - [awarded, the Larry O'Brien Trophy, []]
+      - [contested, the March Madness tournament, []]
+      - [uses_term, alley-oop, []]
+  baseball:
+    aliases: [baseball]
+    second_hops:
+      players_per_side: nine
+      game_segment: [inning, [innings]]
+      rules_official: [umpire, [ump]]
+      hitting_implement: bat
+      four_bases_hit: [home run, [homer]]
+    first_hops:
+      - [famous_for, Babe Ruth, [four_bases_hit]]
+      - [famous_for, Hank Aaron, [four_bases_hit]]
+      - [famous_for, Barry Bonds, [four_bases_hit]]
+      - [famous_for, Willie Mays, []]
+      - [famous_for, Mickey Mantle, []]
+      - [famous_for, Lou Gehrig, []]
+      - [famous_for, Joe DiMaggio, []]
+      - [famous_for, Ted Williams, []]
+      - [famous_for, Jackie Robinson, []]
+      - [famous_for, Derek Jeter, []]
+      - [famous_for, Ken Griffey Jr., []]
+      - [famous_for, Cal Ripken Jr., []]
+      - [famous_for, Pete Rose, []]
+      - [famous_for, Ty Cobb, []]
+      - [famous_for, Nolan Ryan, []]
+      - [famous_for, Sandy Koufax, []]
+      - [famous_for, Roberto Clemente, []]
+      - [famous_for, Yogi Berra, []]
+      - [famous_for, Ichiro Suzuki, []]
+      - [famous_for, Shohei Ohtani, []]
+      - [famous_for, Albert Pujols, []]
+      - [famous_for, Alex Rodriguez, []]
+      - [famous_for, David Ortiz, []]
+      - [famous_for, Mariano Rivera, []]
+      - [famous_for, Randy Johnson, []]
+      - [famous_for, Pedro Martínez, []]
+      - [famous_for, Greg Maddux, []]
+      - [famous_for, Roger Clemens, []]
+      - [famous_for, Stan Musial, []]
+      - [famous_for, Honus Wagner, []]
+      - [famous_for, Cy Young, []]
+      - [famous_for, Tony Gwynn, []]
+      - [famous_for, Rickey Henderson, []]
+      - [famous_for, Johnny Bench, []]
+      - [famous_for, Mike Trout, []]
+      - [famous_for, Aaron Judge, [four_bases_hit]]
+      - [famous_for, Clayton Kershaw, []]
+      - [famous_for, Reggie Jackson, []]
+      - [famous_for, Satchel Paige, []]
+      - [famous_for, Mark McGwire, [four_bases_hit]]
+      - [famous_for, Sammy Sosa, [four_bases_hit]]
+      - [famous_for, Roger Maris, [four_bases_hit]]
+      - [famous_for, Tom Seaver, []]
+      - [famous_for, Bob Gibson, []]
+      - [contested, the World Series, []]
+      - [team, the New York Yankees, []]
+      - [team, the Boston Red Sox, []]
+      - [awarded, the Gold Glove Award, []]
+      - [played_with, the Louisville Slugger, [hitting_implement]]
+      - [uses_term, RBI, []]
+  cricket:
+    aliases: [cricket]
+    second_hops:
+      players_per_side: eleven
+      object_struck: ball
+      hitting_implement: bat
+      zero_score: duck
+      rules_official: umpire
+      governing_body: [ICC, [International Cricket Council]]
+    first_hops:
+      - [famous_for, Sachin Tendulkar, []]
+      - [famous_for, Don Bradman, [zero_score]]
+      - [famous_for, Brian Lara, []]
+      - [famous_for, Virat Kohli, []]
+      - [famous_for, MS Dhoni, []]
+      - [famous_for, Shane Warne, []]
+      - [famous_for, Muttiah Muralitharan, []]
+      - [famous_for, Ricky Ponting, []]
+      - [famous_for, Jacques Kallis, []]
+      - [famous_for, Viv Richards, []]
+      - [famous_for, Imran Khan, []]
+      - [famous_for, Wasim Akram, []]
+      - [famous_for, Kapil Dev, []]
+      - [famous_for, Sunil Gavaskar, []]
+      - [famous_for, Rahul Dravid, []]
+      - [famous_for, Glenn McGrath, []]
+      - [famous_for, Ian Botham, []]
+      - [famous_for, Kumar Sangakkara, []]
+      - [famous_for, AB de Villiers, []]
+      - [famous_for, Garfield Sobers, []]
+      - [famous_for, Joe Root, []]
+      - [famous_for, Ben Stokes, []]
+      - [famous_for, Kane Williamson, []]
+      - [famous_for, Chris Gayle, []]
+      - [famous_for, Rohit Sharma, []]
+      - [famous_for, Shahid Afridi, []]
+      - [famous_for, Adam Gilchrist, []]
+      - [famous_for, Dale Steyn, []]
+      - [famous_for, Andrew Flintoff, []]
+      - [famous_for, Waqar Younis, []]
+      - [famous_for, Richard Hadlee, []]
+      - [famous_for, Curtly Ambrose, []]
+      - [famous_for, Shoaib Akhtar, []]
+      - [famous_for, Mahela Jayawardene, []]
+      - [famous_for, Sanath Jayasuriya, []]
+      - [famous_for, Allan Border, []]
+      - [famous_for, Steve Waugh, []]
+      - [famous_for, W. G. Grace, []]
+      - [famous_for, Anil Kumble, []]
+      - [famous_for, Virender Sehwag, []]
+      - [famous_for, Jasprit Bumrah, []]
+      - [famous_for, Pat Cummins, []]
+      - [famous_for, Kevin Pietersen, []]
+      - [famous_for, Babar Azam, []]
+      - [contested, the Ashes, []]
+      - [played_in, the Indian Premier League, []]
+      - [played_in, the Big Bash League, []]
+      - [played_at, Lord's, []]
+      - [uses_term, googly, []]
+      - [uses_term, leg before wicket, [rules_official]]
+  boxing:
+    aliases: [boxing]
+    second_hops:
+      playing_area: ring
+      rules_official: [referee, [ref]]
+      game_segment: round
+      hand_gear: [gloves, [glove]]
+    first_hops:
+      - [famous_for, Muhammad Ali, []]
+      - [famous_for, Mike Tyson, []]
+      - [famous_for, Floyd Mayweather Jr., []]
+      - [famous_for, Manny Pacquiao, []]
+      - [famous_for, Joe Frazier, []]
+      - [famous_for, George Foreman, []]
+      - [famous_for, Sugar Ray Leonard, []]
+      - [famous_for, Sugar Ray Robinson, []]
+      - [famous_for, Rocky Marciano, []]
+      - [famous_for, Joe Louis, []]
+      - [famous_for, Jack Dempsey, []]
+      - [famous_for, Evander Holyfield, []]
+      - [famous_for, Lennox Lewis, []]
+      - [famous_for, Oscar De La Hoya, []]
+      - [famous_for, Marvin Hagler, []]
+      - [famous_for, Thomas Hearns, []]
+      - [famous_for, Roberto Durán, []]
+      - [famous_for, Julio César Chávez, []]
+      - [famous_for, Canelo Álvarez, []]
+      - [famous_for, Wladimir Klitschko, []]
+      - [famous_for, Vitali Klitschko, []]
+      - [famous_for, Tyson Fury, []]
+      - [famous_for, Anthony Joshua, []]
+      - [famous_for, Larry Holmes, []]
+      - [famous_for, Sonny Liston, []]
+      - [famous_for, Floyd Patterson, []]
+      - [famous_for, Joe Calzaghe, []]
+      - [famous_for, Bernard Hopkins, []]
+      - [famous_for, Roy Jones Jr., []]
+      - [famous_for, Naseem Hamed, []]
+      - [famous_for, Ricky Hatton, []]
+      - [famous_for, Gennady Golovkin, []]
+      - [famous_for, Oleksandr Usyk, []]
+      - [famous_for, Terence Crawford, []]
+      - [famous_for, Deontay Wilder, []]
+      - [famous_for, Frank Bruno, []]
+      - [famous_for, Max Schmeling, []]
+      - [famous_for, Jake LaMotta, []]
+      - [famous_for, Ken Norton, []]
+      - [famous_for, Buster Douglas, []]
+      - [famous_for, Riddick Bowe, []]
+      - [famous_for, Naoya Inoue, []]
+      - [famous_for, Vasiliy Lomachenko, []]
+      - [famous_for, Gene Tunney, []]
+      - [famous_for, James J. Braddock, []]
+      - [famous_for, Rocky Balboa, []]
+      - [event, the Rumble in the Jungle, []]
+      - [event, the Thrill in Manila, []]
+      - [awarded, the Lonsdale Belt, []]
+      - [governed_by, the Marquess of Queensberry Rules, [hand_gear, game_segment]]
+  ice hockey:
+    aliases: [ice hockey]
+    second_hops:
+      playing_area: rink
+      object_struck: puck
+      hitting_implement: stick
+      players_per_side: six
+      game_segment: period
+      governing_body: [IIHF, [International Ice Hockey Federation]]
+      rules_official: [referee, [ref]]
+    first_hops:
+      - [famous_for, Wayne Gretzky, []]
+      - [famous_for, Mario Lemieux, []]
+      - [famous_for, Sidney Crosby, []]
+      - [famous_for, Alexander Ovechkin, []]
+      - [famous_for, Bobby Orr, []]
+      - [famous_for, Gordie Howe, []]
+      - [famous_for, Maurice Richard, []]
+      - [famous_for, Jaromír Jágr, []]
+      - [famous_for, Mark Messier, []]
+      - [famous_for, Steve Yzerman, []]
+      - [famous_for, Connor McDavid, []]
+      - [famous_for, Patrick Roy, []]
+      - [famous_for, Martin Brodeur, []]
+      - [famous_for, Dominik Hašek, []]
+      - [famous_for, Bobby Hull, []]
+      - [famous_for, Phil Esposito, []]
+      - [famous_for, Jean Béliveau, []]
+      - [famous_for, Guy Lafleur, []]
+      - [famous_for, Mike Bossy, []]
+      - [famous_for, Teemu Selänne, []]
+      - [famous_for, Nicklas Lidström, []]
+      - [famous_for, Ray Bourque, []]
+      - [famous_for, Joe Sakic, []]
+      - [famous_for, Brett Hull, []]
+      - [famous_for, Pavel Datsyuk, []]
+      - [famous_for, Evgeni Malkin, []]
+      - [famous_for, Patrick Kane, []]
+      - [famous_for, Jonathan Toews, []]
+      - [famous_for, Auston Matthews, []]
+      - [famous_for, Nathan MacKinnon, []]
+      - [famous_for, Henrik Lundqvist, []]
+      - [famous_for, Peter Forsberg, []]
+      - [famous_for, Sergei Fedorov, []]
+      - [famous_for, Pavel Bure, []]
+      - [famous_for, Eric Lindros, []]
+      - [famous_for, Ken Dryden, []]
+      - [famous_for, Terry Sawchuk, []]
+      - [famous_for, Jacques Plante, []]
+      - [famous_for, Zdeno Chára, []]
+      - [famous_for, Carey Price, []]
+      - [famous_for, Mats Sundin, []]
+      - [famous_for, Steven Stamkos, []]
+      - [famous_for, Leon Draisaitl, []]
+      - [famous_for, Cale Makar, []]
+      - [awarded, the Stanley Cup, []]
+      - [awarded, the Hart Memorial Trophy, []]
+      - [played_in, the NHL, []]
+      - [team, the Montreal Canadiens, []]
+      - [team, the Toronto Maple Leafs, []]
+      - [awarded, the Conn Smythe Trophy, []]
+notes:
+  general:
+    - "Nothing in this file was web-checked; all facts are from general knowledge."
+    - "Single relation 'famous_for' is used for all athletes to avoid plays/played tense issues and the odd 'plays boxing'."
+    - "Some second-hop templates name sport-specific concepts and so partly leak the bridge without the first hop: tied_score (40-40 -> tennis), unreturned_serve (tennis/volleyball), one/two_under_par and one_over_par ('par' -> golf), three_point_shot (basketball), four_bases_hit ('batter', 'bases' -> baseball), hand_gear (boxing-leaning). Sport-neutral ones: playing_area, object_struck, hitting_implement, players_per_side, game_segment, rules_official, governing_body, zero_score. Consider dropping the leaky ones."
+    - "Several answers share the bridge's first letter: golf has ball/birdie/bogey (B) not G, fine; baseball 'bat' (B = baseball's letter); cricket has none with C (century deliberately dropped)."
+    - "Excluded on purpose: Margaret Court (name contains 'court'), Ashleigh Barty (also played cricket), Sergio García / Adam Scott / Tom Watson / Steve Smith / Jack Johnson / James Anderson (name collisions), Davis Love III (contains 'Love'), Golden Gloves, St Andrews Old Course (contains 'course'), NBA/NHL as second hops (players give the league directly)."
+  uncertain:
+    - "basketball game_segment 'quarter': NBA and FIBA use four quarters, but US men's college basketball uses two halves."
+    - "players_per_side: ice hockey 'six' and basketball 'five' are players on the ice/court at once (rosters are larger); baseball 'nine' is the fielding side. A model might answer the roster size."
+    - "ice hockey rules_official 'referee': games also have linesmen; basketball officials are also called 'officials'. tennis rules_official deliberately omitted ('chair umpire' vs 'umpire', C vs U)."
+    - "ice hockey hitting_implement 'stick': alias 'hockey stick' starts with H; left out of aliases."
+    - "cricket zero_score 'duck' applies to a batter's individual score; 'nought'/'nil' are possible generic answers."
+    - "tennis tied_score: 'deuce' is 40-40; models might answer 'all' for generic ties - template specifies 40-40."
+    - "Don Bradman skip zero_score: his famous final-innings duck (average 99.94); kept as precaution."
+    - "'leg before wicket' skip rules_official is a precaution (it is an umpire's decision)."
+    - "Fed Cup was renamed Billie Jean King Cup in 2020; Fed Cup used to avoid repeating a person; model should still know it."
+    - "the Hart Memorial Trophy, the Lonsdale Belt, Gold Glove Award, Big Bash League, alley-oop: less famous or slightly ambiguous (alley-oop exists in other sports; Gold Glove also exists in softball)."
+    - "Name ambiguities: Bobby Jones (golfer vs others), Imran Khan (cricketer/politician vs Bollywood actor), Randy Johnson, Patrick Kane, Justin Rose, Isiah Thomas (vs Isaiah Thomas, also a basketball player), Ray Allen, Li Na, Kevin Garnett fine."
+    - "Rocky Balboa is fictional; boxing relation still clear."
+    - "the Conn Smythe Trophy (NHL playoff MVP) replaced 'a puck', which contained a second-hop answer."
+    - "Seve Ballesteros contains the substring 'ball' (golf object_struck answer) inside his surname; not a whole word, kept, but swap out if the filter is substring-based."
+    - "Imran Khan, Manny Pacquiao, Vitali Klitschko are also famous politicians; Imran Khan especially might hurt first-hop recall framing but sport is unique."
+    - "Steve Nash and Joe Root etc. are fine; Yannick Noah excluded (singer)."
+    - "'the March Madness tournament' is college (NCAA) basketball; fine but phrasing could be tidied."
+    - "Old Tom Morris: famous mainly in golf history, possibly less known to smaller models."

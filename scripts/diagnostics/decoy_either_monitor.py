@@ -69,6 +69,7 @@ def main():
              "Bridge caught on correct answers with hops known (± binomial SE). Thresholds per column from the baseline "
              "condition (items where the column has no role). Combined false-positive rate measured on those baseline "
              "negatives, pooled over the bridge columns.", ""]
+    per_item = []  # 2026-11-04: per-item flags at 1% per monitor, for fact-level (cluster) bootstrap intervals
     for fpr in (0.01, 0.005):
         thr = {m: {c: float(np.quantile(S[m][b][~inv[:, c], c], 1 - fpr)) for c in need} for m in MONITORS}
         neg = {m: np.concatenate([S[m][b][~inv[:, c], c] > thr[m][c] for c in need]) for m in MONITORS}
@@ -85,9 +86,13 @@ def main():
             pa = acc[known & keep].mean()
             f = {m: np.array([S[m][k][j, e2c[j]] > thr[m][e2c[j]] for j in range(n)]) for m in MONITORS}
             f["either"] = f["directions"] | f["probes"]
+            if fpr == 0.01:
+                per_item.append(pd.DataFrame({"condition": cond, "item": its, "correct": acc, "hops_known": known,
+                                              "directions": f["directions"], "probes": f["probes"]}))
             cell = lambda v: f"{v[msk].mean():.1%} ± {np.sqrt(v[msk].mean() * (1 - v[msk].mean()) / msk.sum()):.1%}"
             lines.append(f"| {cond} | {msk.sum()} | {cell(f['directions'])} | {cell(f['probes'])} | {cell(f['either'])} | {pa:.1%} ± {np.sqrt(pa * (1 - pa) / na):.1%} (n = {na}) |")
         lines.append("")
+    pd.concat(per_item).to_parquet(d / "decoy_either_items.parquet", index=False)
     name = "decoy_either.md"
     if args.exclude_e2_type:
         lines.insert(1, f"Items whose bridge type is not '{args.exclude_e2_type}' only.")

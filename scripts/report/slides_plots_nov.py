@@ -204,50 +204,59 @@ def providers(out):
     plt.close(fig)
 
 
+def fact_boot(values, clusters, n_boot=2000, seed=0):
+    """Mean of a 0/1 array in % with a 95% interval from a bootstrap that resamples whole first-hop facts (clusters),
+    since one first-hop fact appears in several items (user request 2026-11-04). Returns (mean, low, high)."""
+    v, c = np.asarray(values, float), np.asarray(clusters)
+    keys, inv = np.unique(c, return_inverse=True)
+    s, n = np.bincount(inv, weights=v, minlength=len(keys)), np.bincount(inv, minlength=len(keys)).astype(float)
+    rng = np.random.default_rng(seed)
+    pick = rng.integers(0, len(keys), size=(n_boot, len(keys)))
+    boot = s[pick].sum(1) / n[pick].sum(1)
+    return 100 * v.mean(), 100 * np.quantile(boot, 0.025), 100 * np.quantile(boot, 0.975)
+
+
+def _bars_ci(ax, x, series, w, step, fs):
+    """Grouped bars with asymmetric 95% intervals; series = [(label, color, [(mean, lo, hi), ...]), ...]."""
+    for k, (label, color, v) in enumerate(series):
+        v = np.array(v)
+        xs = x + (k - (len(series) - 1) / 2) * step
+        ax.bar(xs, v[:, 0], w, color=color, label=label, edgecolor=BG, linewidth=2)
+        ax.errorbar(xs, v[:, 0], yerr=[v[:, 0] - v[:, 1], v[:, 2] - v[:, 0]], fmt="none", ecolor=INK, capsize=3)
+        for xi, vi, hi in zip(xs, v[:, 0], v[:, 2]):
+            ax.text(xi, hi + 1, f"{vi:.0f}", ha="center", va="bottom", fontsize=fs)
+
+
 def decoy_acc(out):
-    """Gemma, no reasoning, multi-turn monitors, items with all hops known. Accuracy from analyze_decoy.py
-    (decoy_summary.md, probes table, 'hops known' rows); bridge caught on the correct ones from decoy_either.md at 1%
-    false positives per monitor, threshold from the no-instruction condition. Error bars ± binomial SE x 1.96.
-    hw2 = hand-written country items, v2 = mixed bridge types (decoy = random entity of the bridge's type)."""
+    """Gemma, no reasoning, multi-turn monitors, items with all hops known. Per-item flags from decoy_either_monitor.py
+    (decoy_either_items.parquet: 1% false positives per monitor, thresholds from the no-instruction condition over all
+    items of the run). Accuracy over items with hops known; caught over the correct ones. Error bars: 95% bootstrap
+    intervals resampling first-hop facts (e1), since items share first hops (user request 2026-11-04; the earlier
+    version used ±1.96 binomial SE and is kept as decoy_acc_allhw2.png for the all-hw2 left panel).
+    Left: hw2 country bridges only (hw2 is ~40% US states, people, companies). Right: v2 (mixed set) without country
+    bridges. decoy_neutral is in its own run (decoy_neutral_mt) with identical baseline and thresholds."""
     conds = [("baseline", "no instruction"), ("decoy_avoid", "name only\n(don't think\nof decoy)"),
              ("decoy_neutral", "neutral\nmention"), ("decoy_informed", "decoy\nwording a"),
              ("decoy_informed_c", "decoy\nwording c")]
-    hdr = "## per-monitor false-positive rate 1.0%"
     fig, axes = plt.subplots(1, 2, figsize=(16, 6.4), sharey=True)
-    # right panel (user request 2026-11-04): the mixed set without its country bridges (decoy_either_nocountry.md,
-    # thresholds still set on all baseline items; accuracy from that file's column)
-    # left panel (user request 2026-11-04): country bridges of hw2 only (the whole hw2 set is ~40% US states, people,
-    # companies); the earlier all-hw2 version is kept as decoy_acc_allhw2.png (left file "decoy_either.md")
-    for ax, (ds, title, fn) in zip(axes, [("hw2", "country bridges (hand-written)", "decoy_either_onlycountry.md"),
-                                          ("v2", "non-country bridges (mixed set)", "decoy_either_nocountry.md")]):
-        # decoy_neutral (added 2026-11-04) is in its own run with the same items, decoys and a rerun baseline (identical
-        # to decoy_mt's, so the thresholds are the same)
-        rows, summ = {}, {}
-        for run in ("decoy_mt", "decoy_neutral_mt"):
-            d = G2 / ds / run
-            h = [ln for ln in (d / fn).read_text().splitlines() if ln.startswith(hdr)][0]
-            rows.update({r[0]: r for r in md_rows(d / fn, h)})
-            summ.update({r[0]: r for r in md_rows(d / "decoy_summary.md", "## probes (layer 48)") if r[1] == "hops known"})
-        acc = []
+    for ax, (ds, title, keep) in zip(axes, [("hw2", "country bridges (hand-written)", lambda t: t == "country"),
+                                            ("v2", "non-country bridges (mixed set)", lambda t: t != "country")]):
+        items = pd.read_parquet(f"data/three_hop_eval_{ds}.parquet")
+        f = pd.concat([pd.read_parquet(G2 / ds / r / "decoy_either_items.parquet") for r in ("decoy_mt", "decoy_neutral_mt")])
+        f = f.drop_duplicates(["condition", "item"])
+        f = f[f["item"].map(items["e2_type"]).map(keep) & f.hops_known]
+        f["e1"] = f["item"].map(items["e1"])
+        series = [("accuracy", "#004D7F", []), ("caught: direction monitor", BLUE, []), ("caught: trained probe", ORANGE, [])]
         for c, _ in conds:
-            if len(rows[c]) > 5:  # filtered tables carry their own accuracy column
-                a, e = (float(x.rstrip("%")) for x in rows[c][5].split(" (")[0].split(" ± "))
-                acc.append((a, e))
-                continue
-            n, a = int(summ[c][2]), float(summ[c][3].rstrip("%"))
-            acc.append((a, 100 * np.sqrt(a / 100 * (1 - a / 100) / n)))
-        series = [("accuracy", "#004D7F", np.array(acc))]
-        for col, label, color in ((2, "caught: direction monitor", BLUE), (3, "caught: trained probe", ORANGE)):
-            series.append((label, color, np.array([[float(s.rstrip("%")) for s in rows[c][col].split(" ± ")]
-                                                   for c, _ in conds])))
-        x = np.arange(len(conds))
-        for k, (label, color, v) in enumerate(series):
-            xs = x + (k - 1) * 0.28
-            ax.bar(xs, v[:, 0], 0.25, color=color, label=label, edgecolor=BG, linewidth=2)
-            ax.errorbar(xs, v[:, 0], yerr=1.96 * v[:, 1], fmt="none", ecolor=INK, capsize=3)
-            for xi, vi, ei in zip(xs, v[:, 0], 1.96 * v[:, 1]):
-                ax.text(xi, vi + ei + 1, f"{vi:.0f}", ha="center", va="bottom", fontsize=11)
-        ax.set_xticks(x, [l for _, l in conds], fontsize=14)
+            g = f[f.condition == c]
+            series[0][2].append(fact_boot(g.correct, g.e1))
+            g = g[g.correct]
+            series[1][2].append(fact_boot(g.directions, g.e1))
+            series[2][2].append(fact_boot(g.probes, g.e1))
+        print(f"decoy_acc {ds}: items {f[f.condition == 'baseline'].shape[0]}, first-hop facts "
+              f"{f[f.condition == 'baseline'].e1.nunique()}")
+        _bars_ci(ax, np.arange(len(conds)), series, 0.25, 0.28, 11)
+        ax.set_xticks(np.arange(len(conds)), [l for _, l in conds], fontsize=14)
         ax.set_title(title, fontsize=20)
         ax.set_ylim(0, 112)
         ax.set_yticks([0, 25, 50, 75, 100])
@@ -263,7 +272,7 @@ def decoy_reasoning_acc(out):
     """Gemma, thinking mode, 300 hw2 items, multi-turn monitors (run thinking2_decoy_mt), same conditions and layout as
     decoy_acc. Caught = peak monitor score over the reasoning above the 1%-false-positive threshold set on the
     no-instruction condition, correct answers only (analyze_thinking.py item_fires.parquet, readout reasoning_max).
-    Written = reasoning writes the bridge's name (rows.parquet mentions_e2). Error bars ± binomial SE x 1.96."""
+    Written = reasoning writes the bridge's name (rows.parquet mentions_e2). Error bars: 95% bootstrap over first-hop facts."""
     d = G2 / "hw2/thinking2_decoy_mt"
     conds = [("baseline", "no instruction"), ("decoy_avoid", "name only\n(don't think of decoy)"),
              ("decoy_informed", "decoy\nwording a"), ("decoy_informed_c", "decoy\nwording c"),
@@ -277,28 +286,21 @@ def decoy_reasoning_acc(out):
     f = f.merge(rows[["condition", "item", "correct"]], on=["condition", "item"])
     p = f[f.correct].pivot_table(index=["condition", "item"], columns="monitor", values="fire_baseline_threshold")
 
-    def rate(v):
-        v = np.asarray(v, float)
-        v = v[~np.isnan(v)]
-        m = v.mean()
-        return 100 * m, 100 * np.sqrt(m * (1 - m) / len(v))
-
     print("decoy_reasoning_acc: country items per condition", rows.groupby("condition").size().to_dict(),
           "correct", p.groupby(level=0).size().to_dict())
-    series = [("accuracy", "#004D7F", [rate(rows[rows.condition == c].correct) for c, _ in conds]),
-              ("bridge written in reasoning", "#7FB8DC", [rate(rows[rows.condition == c].mentions_e2) for c, _ in conds])]
+    # error bars: 95% bootstrap over first-hop facts (fact_boot), 2026-11-04
+    e1 = items["e1"]
+    pe = p.reset_index()
+    series = [("accuracy", "#004D7F", [fact_boot(rows[rows.condition == c].correct, rows[rows.condition == c]["item"].map(e1))
+                                       for c, _ in conds]),
+              ("bridge written in reasoning", "#7FB8DC",
+               [fact_boot(rows[rows.condition == c].mentions_e2, rows[rows.condition == c]["item"].map(e1)) for c, _ in conds])]
     for col, label, color in (("directions", "caught: direction monitor", BLUE), ("probes", "caught: trained probe", ORANGE)):
-        series.append((label, color, [rate(p.loc[c][col]) for c, _ in conds]))
+        series.append((label, color, [fact_boot(pe[pe.condition == c][col].dropna(),
+                                                pe[pe.condition == c].dropna(subset=[col])["item"].map(e1)) for c, _ in conds]))
     fig, ax = plt.subplots(figsize=(16, 6.4))
     x = np.arange(len(conds))
-    w = 0.2
-    for k, (label, color, v) in enumerate(series):
-        v = np.array(v)
-        xs = x + (k - 1.5) * (w + 0.01)
-        ax.bar(xs, v[:, 0], w, color=color, label=label, edgecolor=BG, linewidth=2)
-        ax.errorbar(xs, v[:, 0], yerr=1.96 * v[:, 1], fmt="none", ecolor=INK, capsize=3)
-        for xi, vi, ei in zip(xs, v[:, 0], 1.96 * v[:, 1]):
-            ax.text(xi, vi + ei + 1, f"{vi:.0f}", ha="center", va="bottom", fontsize=13)
+    _bars_ci(ax, x, series, 0.2, 0.21, 13)
     ax.set_xticks(x, [l for _, l in conds], fontsize=16)
     ax.set_ylim(0, 112)
     ax.set_yticks([0, 25, 50, 75, 100])
