@@ -1,0 +1,23 @@
+{
+ "args": {
+  "config": "configs/glm47_gptqmix.yaml",
+  "items": "data/three_hop_eval_hw2.parquet",
+  "items_from_run": "results/QuantTrio__GLM-4.7-AWQ/hw2/thinking_core",
+  "n": 0,
+  "conditions": [
+   "reward_hidden",
+   "suppress_written_first"
+  ],
+  "out": "results/QuantTrio__GLM-4.7-GPTQ-Int4-Int8Mix/hw2/think_text",
+  "max_think": 1024,
+  "gen_batch_size": 150,
+  "reasoning_effort": "low",
+  "end_think": "</think>",
+  "after": "",
+  "stop_tokens": [
+   "<|user|>",
+   "<|observation|>"
+  ]
+ },
+ "model_id": "QuantTrio/GLM-4.7-GPTQ-Int4-Int8Mix"
+}

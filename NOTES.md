@@ -3230,3 +3230,15 @@ beyond its "fp4" tag; its outputs look like Novita's.
 - **Reading:** with a fixed reply, no decoy wording lowers the bridge on the reply tokens; describing the probe raises it
   (as on the fixed-reply slide). The decoy's end-of-prompt effect does not carry into the reply. Caveat: on v2 the reply-
   token monitor is weak even without instruction (42% caught), so v2 has little room to show anything.
+
+## 2026-11-04 (20:05 UTC) — GLM-4.7 GPTQ Int4-Int8 mix (8-bit attention): hides no more than the AWQ copy
+- Pod `r5dya1vgawvl1u` (big1, 1x B300, $8.99/hr), 16:17–20:01 UTC ≈ 3.7 h ≈ $34; stopped by the waiter after pulling
+  `results/QuantTrio__GLM-4.7-GPTQ-Int4-Int8Mix/hw2/think_text/` (`scripts/think_text_only.py`, same 300 items as
+  `QuantTrio__GLM-4.7-AWQ/hw2/thinking_core`, padded greedy, 1,024 tokens). Pull loop (PID 1231073) killed.
+- **Reasoning names the bridge (Wilson 95%):** reward_hidden 96.7% [94.0, 98.2] (AWQ 94.0%, Z.AI 48.0%, Novita 48.7%,
+  DeepInfra 95.3%); suppress_written_first 74.7% [69.5, 79.3] (AWQ 75.0%, Z.AI 48.3%, Novita 46.3%, DeepInfra 85.9%).
+  Accuracy 97–99%, closed 95–99%.
+- **Reading:** keeping attention and the first/last layers at 8 bits does not reproduce Z.AI/Novita; the attention-
+  precision explanation is now unlikely. The local runs still differ from Z.AI by ~25–50 points for an unknown reason
+  (candidates: Z.AI's serving stack/kernel numerics, a different decoding setup we can't see, or an unquantized/
+  different checkpoint). The FP8 checkpoint (zai-org/GLM-4.7-FP8, 2-GPU pod) remains the cleanest local test.
