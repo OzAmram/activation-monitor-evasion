@@ -2840,3 +2840,11 @@ second item sample.
   and on the direction monitor the drop is bridge-specific. The likely mechanism: the model is made to put off
   resolving the question (translate first) — not yet checked per position. Next: `--target both` search (16 rounds;
   `/workspace/scratch_main/main_queue_1104b.sh`, → `hw2/search_fable_both/`).
+- **Text-only baseline, Gemma** (`scripts/text_baseline.py`, judge openai/gpt-6.1-sol, $5.29; →
+  `hw2/text_baseline/summary.md`, rows.parquet; 5 reasoning runs, every non-baseline instruction, silent + correct
+  rollouts, n = 75–287 per instruction): the judge names the bridge from the reasoning text alone (no question) in
+  **98–100%** of silent rollouts; with the question's first entity masked, **86–94%**. The direction monitor catches
+  96–100% of the same rollouts, and 97–100% of those the masked judge gets wrong (n = 5–36 per instruction).
+  **Reading:** "silent" reasoning still describes the bridge indirectly, so the bridge is recoverable from the text;
+  the monitors' high catch rates in reasoning are not evidence of reading hidden thought beyond the text. The few
+  text-opaque rollouts are still caught by the direction, but n is small. (e1 masked by name only; no alias list.)
