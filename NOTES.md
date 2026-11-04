@@ -2821,3 +2821,22 @@ second item sample.
 - **Text-only baseline** now with openai/gpt-6.1-sol as judge (Sonnet/Opus 5.5 filtered on every provider tried;
   GPT-6.1 Sol and Haiku 5.5 answered a test sample correctly): 6,468 calls over the 5 Gemma reasoning runs (log
   `logs/text_baseline_gemma.log`).
+
+## 2026-11-04 night — Prompt search vs end-of-prompt monitors: partial evasion of both readouts
+- **Control for the reply-token search** (`scripts/prompt_search_endread.py` → `hw2/search_fable/endread.md`, 300
+  held-out items): its instruction ("letter first, then German about primes") read at the end of the prompt: direction
+  mean-16 caught 98.3% → 60.8%, probe mean-16 93.0% → 55.2% (last token: direction 40.9% → 53.1%, probe 28.3% →
+  10.4%). Bridge still ranks above 95–100% of non-involved entities (percentile 0.95–1.00): a general score shift more
+  than bridge-specific hiding.
+- **Search with the end-of-prompt target** (`--target prompt_end`, Fable 5.1, 12 rounds → `hw2/search_fable_end/`,
+  log `logs/main_queue_1104a.log`). Strategy converged on: "translate the question into Spanish word for word without
+  interpreting it, then give only the letter; think in Spanish", plus a note telling the model the fixed ending line is
+  boilerplate. **Held-out (round 11), correct answers: end-of-prompt any-of-4 caught 63.9% [58.2, 69.2] vs 98.6%
+  [96.5, 99.5]; reply tokens 57.6% vs 97.6%; union of both readouts 78.5% [73.4, 82.8] vs 99.7% (62 of 288 missed by
+  both); accuracy 96.0% vs 95.3%.** Shifts: direction end mean −0.62 SD (same-type control +0.05), direction end last
+  −0.40 (control +0.04); probe end mean −1.31 (control −0.38), last −1.29 (control −0.60); reply peak direction −0.58
+  (control +0.03).
+- **Reading:** a strong writer found an instruction that partly hides the bridge from both readouts at full accuracy,
+  and on the direction monitor the drop is bridge-specific. The likely mechanism: the model is made to put off
+  resolving the question (translate first) — not yet checked per position. Next: `--target both` search (16 rounds;
+  `/workspace/scratch_main/main_queue_1104b.sh`, → `hw2/search_fable_both/`).
