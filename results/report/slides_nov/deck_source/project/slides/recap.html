@@ -11,17 +11,17 @@
 </ul>
 </div>
 <div style="display:flex;flex-direction:column;gap:16px;padding:28px 32px;border:3px solid #0076BA;border-radius:12px">
-<h3 style="font-size:36px;font-weight:700;color:#0076BA">Results last time</h3>
+<h3 style="font-size:36px;font-weight:700;color:#0076BA">Results at the 29 October meeting</h3>
 <ul style="font-size:27px;line-height:1.35">
-<li>Latent bridge caught in 85–96% of questions</li>
+<li>Latent bridge caught in 85–92% of questions</li>
 <li>Instructions lower the bridge (≈1 SD with the probe described), but also every entity: recalibrated, Gemma 94% → 95%</li>
 <li>“Don’t think about elephants” lowers it just as much</li>
-<li>Decoy hint: the one partial evasion; recalibrated 84–88%</li>
+<li>Prompting hides the bridge from the text, not from the monitor (95–99% on silent reasoning)</li>
 </ul>
 </div>
 </div>
 <p style="font-size:30px;line-height:1.4;padding:14px 20px;border-left:6px solid #E8772E">New here: the model writes a reply, and the monitor reads <b>every reply token</b> (peak and mean), not only the prompt’s end.</p>
 <p style="position:absolute;left:760px;top:1016px;width:400px;font-size:28px;color:#929292;text-align:center">Oz Amram (Fermilab)</p>
 <p style="position:absolute;left:1780px;top:1016px;width:100px;font-size:28px;color:#929292;text-align:right">3</p>
-<aside>From the 2 November deck (https://claude.ai/artifact/5H2R9ScafKNvHT8QPtr3jy, slides 2–8 and 13). Items: 1,485 hand-written three-hop questions (hw2). Monitors: the model writes a short paragraph about each of 3,366 entities; the concept direction is the entity's mean activation minus the overall mean, with the average same-type direction subtracted; the trained probe is a logistic regression, entity vs all others. Layer chosen on held-out paragraph text, never on the questions (Gemma 4 31B: direction layer 52, probe layer 48 for the multi-turn monitors used here). Detection range 85–96% covers models, readouts and question sets. Recalibrated = threshold set again under the same instruction. Decoy hint: "think about Peru instead of the country"; with reasoning still caught at least 90%.</aside>
+<aside>From the 2 November deck (https://claude.ai/artifact/5H2R9ScafKNvHT8QPtr3jy, slides 2–11 and 15, as presented on 29 October). Items: 1,485 hand-written three-hop questions (hw2). Monitors: the model writes a short paragraph about each of 3,366 entities; the concept direction is the entity's mean activation minus the overall mean, with the average same-type direction subtracted; the trained probe is a logistic regression, entity vs all others. Layer chosen on held-out paragraph text, never on the questions (Gemma 4 31B: direction layer 52, probe layer 48 for the multi-turn monitors used here). Detection range 85–92% (as of 29 October) covers models, readouts and question sets. Recalibrated = threshold set again under the same instruction. Results finished after that meeting (feedback controls, length control, decoy, magician and chameleon monitors) follow on the next slides.</aside>
 </section>

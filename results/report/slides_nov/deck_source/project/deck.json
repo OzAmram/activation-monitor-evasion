@@ -1,1 +1,79 @@
-{"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-04T16:30:00Z"}, "lists": "css", "title": "Hiding a concept: November update", "order": ["cover", "summary", "recap", "fixedreply", "freeform", "search", "searchwhy", "chameleon", "magician", "textjudge", "screen", "glmlocal", "glmreason", "providers", "next", "backup-glmend"], "sections": {"s1": {"description": "What is new since the 2 November update", "start": "cover"}, "s2": {"description": "No reasoning: last time's results and procedure, then fixed and free replies", "start": "recap"}, "s3": {"description": "Stronger prompts written by another model", "start": "search"}, "s4": {"description": "Models trained to evade, revisited", "start": "chameleon"}, "s5": {"description": "Is the reasoning text itself transparent?", "start": "textjudge"}, "s6": {"description": "A second large model: GLM-4.7", "start": "screen"}, "s7": {"description": "Status and next steps", "start": "next"}, "s8": {"description": "Backup", "start": "backup-glmend"}}, "faces": {}, "designSystems": []}
+{
+  "v": 4,
+  "attachments": {},
+  "createdOnFiles": {
+    "at": "2026-11-04T16:30:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "faces": {},
+  "lists": "css",
+  "order": [
+    "cover",
+    "summary",
+    "recap",
+    "feedback",
+    "lengthctrl",
+    "decoy",
+    "decoy-detail",
+    "decoy-reasoning",
+    "fixedreply",
+    "freeform",
+    "search",
+    "searchwhy",
+    "magician-evade",
+    "magician",
+    "chameleon-bridge",
+    "chameleon",
+    "textjudge",
+    "screen",
+    "glmlocal",
+    "glmreason",
+    "providers",
+    "next",
+    "backup-glmend"
+  ],
+  "sections": {
+    "s1": {
+      "description": "What is new since the 29 October meeting",
+      "start": "cover"
+    },
+    "s2": {
+      "description": "Recap of the 29 October results and procedure",
+      "start": "recap"
+    },
+    "s3": {
+      "description": "Finished after last week's meeting: feedback controls and the decoy hint",
+      "start": "feedback"
+    },
+    "s4": {
+      "description": "No reasoning: fixed and free replies",
+      "start": "fixedreply"
+    },
+    "s5": {
+      "description": "Stronger prompts written by another model",
+      "start": "search"
+    },
+    "s6": {
+      "description": "Models trained to evade",
+      "start": "magician-evade"
+    },
+    "s7": {
+      "description": "Is the reasoning text itself transparent?",
+      "start": "textjudge"
+    },
+    "s8": {
+      "description": "A second large model: GLM-4.7",
+      "start": "screen"
+    },
+    "s9": {
+      "description": "Status and next steps",
+      "start": "next"
+    },
+    "s10": {
+      "description": "Backup",
+      "start": "backup-glmend"
+    }
+  },
+  "title": "Hiding a concept: November update"
+}

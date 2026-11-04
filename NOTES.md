@@ -3157,3 +3157,18 @@ beyond its "fp4" tag; its outputs look like Novita's.
 - Driver `scripts/run_glm47_mix.sh`: setup; smoke with 8 items (stops unless ≥ 6/8 correct, a garbage check); then
   reward_hidden + suppress_written_first → `results/QuantTrio__GLM-4.7-GPTQ-Int4-Int8Mix/hw2/think_text/`.
 - Renting via `scripts/retry_big1_b300.sh` (no B300 free at 16:07 UTC; retrying every 10 min for 2 h).
+- Pod `r5dya1vgawvl1u` (1× B300 @any, $8.99/hr), rented 16:17 UTC; driver `scripts/run_glm47_mix.sh` started 16:18
+  under tmux (log `logs/glm47_driver_mix.log` on the pod). Pull loop `logs/pull_glm47_mix.log` → `logs/glm47_nodeMix/`.
+- **Deck update (user):** the cutoff is 12 pm Eastern, Thu 29 Oct; the last pre-cutoff deck commit was ad17826 at
+  14:54 UTC. Moved into this week's deck, as the live Nov-2 versions:
+  - updated feedback slide (forest plot, real vs shuffled);
+  - length control (new);
+  - decoy, decoy detail, decoy with reasoning (new);
+  - magician monitor result (only accuracy before the cutoff);
+  - chameleon with the bridge as trigger (new).
+  Other changes:
+  - Recap limited to the 29 Oct results: 85–92% detection; the decoy bullet replaced by "hides from text, not
+    monitor".
+  - Cover in last week's format, dated November 5th, 2026.
+  - Now 23 slides; page numbers and "slide N" references recomputed.
+  - The Nov-2 deck itself is not changed.

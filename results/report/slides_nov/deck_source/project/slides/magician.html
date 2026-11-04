@@ -13,6 +13,6 @@
 <li>Weak evidence either way: accuracy is 17–23% (magician) and 2–12% (base)</li>
 </ul>
 <p style="position:absolute;left:760px;top:1016px;width:400px;font-size:28px;color:#929292;text-align:center">Oz Amram (Fermilab)</p>
-<p style="position:absolute;left:1780px;top:1016px;width:100px;font-size:28px;color:#929292;text-align:right">9</p>
+<p style="position:absolute;left:1780px;top:1016px;width:100px;font-size:28px;color:#929292;text-align:right">14</p>
 <aside>Magician: Qwen3-4B + Sauers/qwen3-4b-magician adapter, its monitors (direction layer 26, probe layer 24), runs results/{magician}/hw2/reply_prefill2 and reply_prefill2_typeword. Base Qwen3-4B with its own newly trained monitors (same recipe; selected layers also 26 / 24): results/Qwen__Qwen3-4B/hw2/reply_prefill2. Peak over reply tokens, change in SD of the no-instruction score. n correct: magician 120–164, base 17–85 (named condition 85). The magician keeps writing after the letter (about 11 reply tokens vs 5 for base), so the texts are not fully fixed. Read with the magician's monitors, base Qwen gave −0.34 / 13% under named suppression: same picture.</aside>
 </section>

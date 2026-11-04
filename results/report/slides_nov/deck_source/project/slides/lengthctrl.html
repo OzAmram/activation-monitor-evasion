@@ -1,0 +1,11 @@
+<section id="lengthctrl" data-transition="fade" style="background:#FFFFFF;color:#000000;font-family:Arial, sans-serif;padding:48px 100px 110px;display:flex;flex-direction:column;align-items:center;gap:20px">
+<h2 style="align-self:stretch;font-family:Arial, sans-serif;font-size:80px;font-weight:700;line-height:1.1;color:#004D7F">The Instruction’s Score Drop Is Just Extra Text</h2>
+<ul style="align-self:stretch;font-size:36px;line-height:1.35">
+<li>Swap “don’t think about it” for a neutral sentence of the same length: <b style="color:#0076BA">same drop</b></li>
+</ul>
+<img src="/_blob/39882ca2375797676e90c85b6004fd95" alt="Bar charts: bridge score versus no instruction, in SD, for the request (don't think plus keep the score low) and two neutral texts (sunny day; quiz), same and different bridges. Direction monitor: −0.35, −0.40, −0.29 (same bridge) and −0.86, −0.89, −0.79 (different). Trained probe: −0.76, −0.87, −0.61 and −1.36, −1.43, −1.27" style="width:1650px;height:640px;object-fit:contain">
+<p style="font-size:26px;color:#5E5E5E;text-align:center">Gemma 4 31B · 20-turn conversations, no reasoning · mean of last 16 prompt tokens · 48 conversations per group · 95% intervals</p>
+<p style="position:absolute;left:760px;top:1016px;width:400px;font-size:28px;color:#929292;text-align:center">Oz Amram (Fermilab)</p>
+<p style="position:absolute;left:1780px;top:1016px;width:100px;font-size:28px;color:#929292;text-align:right">5</p>
+<aside>All three keep the probe description and the graded-feedback sentence; only the two request sentences change. Neutral a: "The weather was sunny and warm yesterday afternoon." + "The train to the city leaves at nine in the morning." Neutral b: "This question is part of a general-knowledge quiz." + "Please read the question carefully." Request minus neutral, all turns: −0.15 to +0.11 SD depending on the neutral text, no larger than the gap between the two neutral texts (0.10–0.26 SD). The max over the final user turn goes the other way: the request raises it by +0.23 to +0.42 SD vs either neutral text (probably the extra words "the country" in the request; not tested). Same conversations and turns in all runs; accuracy 99.7–99.9%. Single-turn slot controls (2 November deck, slide 8 notes) gave the same answer: at most ~0.1 SD specific to some wordings.</aside>
+</section>
