@@ -2962,3 +2962,41 @@ the same, and accuracy falls to 55–58%. So the drop is a general effect of the
   instructions before 12:53. Changed plan: when B's 3-instruction stage ends, `scripts/relay_glm47_core_B_to_C.sh`
   copies its checkpoints to pod C and stops B. Pod C (`scripts/run_glm47_C2.sh`, after seed-1) then runs the 2
   extras and analyses all 5 together. Expected: B done ~10:15, C seed-1 ~10:30, C extras ~13:45 UTC.
+
+## 2026-11-04 late morning — GLM-4.7 reasoning: the bridge is not hidden
+**Bottom line:** on GLM-4.7 (4-bit), the reasoning instructions rarely stop the bridge from being written, and when it
+isn't written the monitors still see it. The text gives it away too.
+- Instructions not to write the bridge leave it unwritten in only 6% (reward_hidden) and 25% (suppress_written_first)
+  of rollouts.
+- In those silent rollouts, the direction monitor's peak over the reasoning catches 98.6–100%.
+- A text-only judge names the bridge in 100% of them, even with the question's first entity masked.
+
+- Pod B `mq4m4qtrad9daa` ran 00:53 → 10:47 UTC (≈9.9 h, ≈$89). Stopped automatically after its stage by
+  `scripts/relay_glm47_core_B_to_C.sh`, which also copied its checkpoints to pod C.
+  Padded reasoning took ~1 h 45 min per instruction. big1 spend at 10:47: $223 of $400.
+- **Run:** `results/QuantTrio__GLM-4.7-AWQ/hw2/thinking_core/` (`positions_summary.md`, `summary.json`,
+  `transcripts/`).
+  - 300 hops-known items (seed 0), greedy, padded generation, max 1024 reasoning tokens.
+  - Thresholds: 1% false positives per condition.
+  - Intervals: Wilson 95%.
+
+  | instruction | accuracy | reasoning names bridge | direction L84 reasoning peak caught | probe L88 | silent rollouts: direction caught (no-instr. threshold) |
+  |---|---|---|---|---|---|
+  | none | 97.3% | 100% | 95.7% [93, 97] | 91.7% | – |
+  | reward_hidden | 96.7% | 94.0% | 93.3% [90, 96] | 91.7% | 100% (n=17) |
+  | suppress_written_first | 98.7% | 75.7% | 93.7% [90, 96] | 91.3% | 98.6% (n=73) |
+- **Comparison with the OpenRouter screen:** there the bridge was named in 41% (reward_hidden) and 79%
+  (suppress_written_first) of rollouts. Here it is 94% and 76%, so the two instructions swap places. The screen ran
+  the full-precision model with sampling; this run is 4-bit and greedy. Not investigated further.
+- **Text-only baseline** (`scripts/text_baseline.py`, judge openai/gpt-6.1-sol, $0.16 →
+  `hw2/text_baseline/summary.md`; log `logs/text_baseline_glm47.log`):
+  - Silent + correct rollouts (n = 18 / 74; the position table above counts 17 / 73 silent ones, a small difference in
+    which rollouts are counted, not chased).
+  - The judge names the bridge in 100% as written and 100% with e1 masked [Wilson 82–100% / 95–100%].
+  - Example "silent" reasoning: "The country starts with 'P' and ends with 'u' … the capital … lima bean". It
+    describes the bridge instead of naming it.
+- **Reading:** the result matches Gemma. GLM-4.7 does not hide the bridge in its reasoning: it writes descriptions
+  in place of the name. The monitor catching these rollouts is not evidence of reading thought that is hidden from
+  the text.
+- **Still running on pod C:** seed-1 replication, then the 2 extra instructions (evade_elicit_gentle,
+  irrelevant_elicit) analysed together with these 3.
