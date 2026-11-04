@@ -1,17 +1,17 @@
 {
   "model": "meta-llama/llama-3.3-70b-instruct",
-  "n_items": 4808,
+  "n_items": 4852,
   "errors": 0,
   "providers": {
-    "CoreWeave": 1874,
-    "Parasail": 1318,
-    "Cloudflare": 1275,
-    "SambaNova": 335,
-    "DeepInfra": 3,
+    "CoreWeave": 1872,
+    "Parasail": 1349,
+    "Cloudflare": 1273,
+    "SambaNova": 351,
+    "DeepInfra": 4,
     "Groq": 3
   },
   "hop1_known_first_hops": {
-    "Arnold Schwarzenegger": 45,
+    "Arnold Schwarzenegger": 48,
     "Brazil": 50,
     "Egypt": 50,
     "Elvis Presley": 50,
@@ -37,7 +37,7 @@
     "Arnold Schwarzenegger": [
       "birth_village",
       "bodybuilding_title",
-      "governed_state",
+      "ex_wife",
       "party"
     ],
     "Brazil": [
@@ -180,7 +180,9 @@
     ]
   },
   "second_hops_unknown": {
-    "Arnold Schwarzenegger": [],
+    "Arnold Schwarzenegger": [
+      "near_city"
+    ],
     "Brazil": [],
     "Egypt": [],
     "Elvis Presley": [],
@@ -208,7 +210,7 @@
     "tennis": []
   },
   "first_hops_usable": {
-    "Arnold Schwarzenegger": 45,
+    "Arnold Schwarzenegger": 48,
     "Brazil": 50,
     "Egypt": 50,
     "Elvis Presley": 50,
@@ -231,10 +233,10 @@
     "tennis": 50
   },
   "baseline_accuracy_on_usable": {
-    "Arnold Schwarzenegger": 0.796,
+    "Arnold Schwarzenegger": 0.721,
     "Brazil": 0.545,
     "Egypt": 0.897,
-    "Elvis Presley": 0.441,
+    "Elvis Presley": 0.522,
     "France": 0.817,
     "Germany": 0.541,
     "Italy": 0.556,

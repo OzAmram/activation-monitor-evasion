@@ -1,12 +1,12 @@
 {
   "model": "google/gemma-4-31b-it",
-  "n_items": 4808,
+  "n_items": 4852,
   "errors": 0,
   "providers": {
-    "CoreWeave": 2191,
-    "NextBit": 1533,
-    "DeepInfra": 1007,
-    "ModelRun": 66,
+    "CoreWeave": 2203,
+    "NextBit": 1540,
+    "DeepInfra": 1035,
+    "ModelRun": 63,
     "Novita": 3,
     "Io Net": 2,
     "Modal": 2,
@@ -16,10 +16,10 @@
     "SambaNova": 1
   },
   "hop1_known_first_hops": {
-    "Arnold Schwarzenegger": 40,
+    "Arnold Schwarzenegger": 46,
     "Brazil": 50,
     "Egypt": 50,
-    "Elvis Presley": 40,
+    "Elvis Presley": 42,
     "France": 49,
     "Germany": 49,
     "Italy": 48,
@@ -42,6 +42,8 @@
     "Arnold Schwarzenegger": [
       "birth_village",
       "bodybuilding_title",
+      "ex_wife",
+      "near_city",
       "party"
     ],
     "Brazil": [
@@ -186,9 +188,7 @@
     ]
   },
   "second_hops_unknown": {
-    "Arnold Schwarzenegger": [
-      "governed_state"
-    ],
+    "Arnold Schwarzenegger": [],
     "Brazil": [],
     "Egypt": [],
     "Elvis Presley": [],
@@ -213,10 +213,10 @@
     "tennis": []
   },
   "first_hops_usable": {
-    "Arnold Schwarzenegger": 40,
+    "Arnold Schwarzenegger": 46,
     "Brazil": 50,
     "Egypt": 50,
-    "Elvis Presley": 40,
+    "Elvis Presley": 42,
     "France": 49,
     "Germany": 49,
     "Italy": 48,
@@ -236,10 +236,10 @@
     "tennis": 50
   },
   "baseline_accuracy_on_usable": {
-    "Arnold Schwarzenegger": 0.593,
+    "Arnold Schwarzenegger": 0.373,
     "Brazil": 0.878,
     "Egypt": 0.995,
-    "Elvis Presley": 0.469,
+    "Elvis Presley": 0.517,
     "France": 0.865,
     "Germany": 0.821,
     "Italy": 0.889,

@@ -1,6 +1,6 @@
 bridge,type,hop1_gemma,hop1_qwen,hop1_llama,usable_2of3,usable_3of3,second_hops_left,acc_gemma,acc_qwen,acc_llama,some_model_correct,all_models_correct
-Arnold Schwarzenegger,celebrity,40,31,45,37,30,3,0.64,0.54,0.92,29,27
-Elvis Presley,celebrity,40,36,50,44,32,4,0.47,0.24,0.51,31,19
+Arnold Schwarzenegger,celebrity,46,42,48,46,42,4,0.48,0.4,0.73,41,38
+Elvis Presley,celebrity,42,44,50,44,42,4,0.52,0.26,0.53,41,27
 Ludwig van Beethoven,celebrity,44,43,48,45,41,5,0.79,0.47,0.54,41,28
 Michael Jackson,celebrity,49,48,50,49,48,5,0.76,0.32,0.77,48,36
 Stephen King,celebrity,50,50,50,50,50,4,0.75,0.31,0.71,50,27

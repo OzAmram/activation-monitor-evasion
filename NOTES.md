@@ -3355,3 +3355,11 @@ beyond its "fp4" tag; its outputs look like Novita's.
   comparison: `run_conditions.py --full-aggs max last` + `decoy_either_monitor.py --agg {mean,max,last}`.
   Script `scripts/run_pod_instruction_first.sh` (2-per-bridge smoke first). No A100 in stock at 22:50; retry loop
   `scripts/retry_a100_or_local.sh` (tmux retrya100, every 10 min up to 6 h; runs locally if the local GPU frees first).
+- 23:05 UTC: celebrities rev. 5 (39 Elvis/Schwarzenegger first hops replaced; Schwarzenegger second hops ex-wife Maria
+  Shriver, Graz added): first hops known by all 3 with an all-known second hop: Schwarzenegger 42, Elvis 42 (were 30,
+  32); all 3 correct as one question: 38, 27. Graz not known by Qwen/Llama → dropped by the rule. Celebrity total
+  50+50+48+48+42+42+41 = 321 / 350.
+- 21:59 UTC: the 4,096-token rerun again stopped by itself ("lost sys.stderr", tmux session gone; hw3 never started),
+  probably when the other session closed. User then cancelled it. The retry loop found the local GPU free and started
+  `run_pod_instruction_first.sh` locally at 22:53 (log logs/pod_instr_first.log); smoke passed 23:00 (242 items, the
+  question-start token check held, accuracy 98% / 96%). hw3 suite requeued after it (tmux decoyhw3).
