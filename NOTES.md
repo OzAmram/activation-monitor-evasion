@@ -3255,3 +3255,15 @@ beyond its "fp4" tag; its outputs look like Novita's.
 - Queued after the 4,096-token rerun: `scripts/run_decoy_hw3.sh` (hand-written hw3 items, 571 non-country of 719:
   US states, people, companies, bands; all bridges are monitor columns) → `hw3/decoy_mt/`.
 - Proposed (awaiting user): animal-bridge hand-written set + monitor retraining with animal entities.
+
+## 2026-11-04 (21:00 UTC) — Animal-bridge item set hw4 (questions only; no model checks or monitors yet)
+- User request: one non-country bridge type with many items, second hops with no place in them. `multihop.handwritten`
+  focus "hw4" (animals only): hop 1 = a character / mascot / logo → its kind of animal (`animal_of`, `logo_animal`);
+  hop 2 = young, sound, collective noun, class (mammal/bird/reptile/amphibian). Facts with competing answer letters left
+  out (dog sound, horse young). `uv run python scripts/build_handwritten.py --version hw4 --focus hw4` →
+  `data/three_hop_{pool,eval}_hw4.parquet`: 281 composed, **239 kept** (41 letter collisions, 1 names the bridge), 13 animal
+  bridges (dog 39, cat 30, lion 29, elephant 21, bear 20, owl 19, tiger 19, donkey 14, penguin 12, horse 11, snake 11,
+  frog 9, mouse 5); by hop 2: class 92, young 68, sound 47, group 32. hw2 and hw3 rebuild identically.
+- Not done yet: Gemma eligibility (hops known), and monitors — the current monitors have no animal columns (one
+  "grizzly bear"), so new animal entities need response data + retraining (planned as a separate probe dir, leaving
+  v2/probes_mt untouched). Awaiting the user's OK on the list and the GPU cost.

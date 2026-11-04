@@ -1,0 +1,50 @@
+{
+  "version": "hw4",
+  "n_total": 281,
+  "n_kept": 239,
+  "first_failing_filter": {
+    "ok_collision": 41,
+    "ok_wellformed": 1
+  },
+  "failing_each_filter": {
+    "ok_letter": 0,
+    "ok_distinct": 0,
+    "ok_unique": 0,
+    "ok_aliases": 0,
+    "ok_collision": 41,
+    "ok_wellformed": 1,
+    "ok_dedup": 0,
+    "ok_timeless": 0
+  },
+  "kept_by_e2_type": {
+    "animal": 239
+  },
+  "kept_by_r2": {
+    "animal_class": 92,
+    "group": 32,
+    "sound": 47,
+    "young": 68
+  },
+  "n_distinct_e2": 13,
+  "e2_with_at_least_3_items": 13,
+  "focus_bridges": {
+    "bear": 20,
+    "cat": 30,
+    "dog": 39,
+    "donkey": 14,
+    "elephant": 21,
+    "frog": 9,
+    "horse": 11,
+    "lion": 29,
+    "mouse": 5,
+    "owl": 19,
+    "penguin": 12,
+    "snake": 11,
+    "tiger": 19
+  },
+  "qids_from_pool": {
+    "e1": 0,
+    "e2": 0,
+    "e3": 0
+  }
+}

@@ -546,6 +546,92 @@ FOCUS_HOP1_HW3 = [
 ]
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# hw4 animal bridges (user request 2026-11-04): one non-country bridge type with many items, and second hops that use
+# no place (no country or continent) so the set is independent of the country questions. Used only with
+# load_handwritten(focus="hw4"), which then leaves out all other facts. Hop 1: a fictional character, mascot or logo
+# -> its kind of animal. Hop 2: the word for its young, the sound it makes, its collective noun, or its class.
+# Only facts with one common answer letter are kept (e.g. no "sound a dog makes": bark / woof; no "young of a horse":
+# foal / colt / filly). e1 names that contain the animal's name (Donald Duck, Peppa Pig) are left out by hand; the
+# well-formedness filter catches the rest.
+R1_HW4 = {
+    "animal_of": ("the kind of animal that {} is", "character"),
+    "logo_animal": ("the animal on the logo of {}", "brand"),
+}
+R2_HW4 = {
+    "young": "the young of {}",
+    "sound": "the sound made by {}",
+    "group": "the collective noun for {}",
+    "animal_class": "the class of animals that includes {}",
+}
+E3_TYPE_HW4 = {"young": "animal term", "sound": "animal sound", "group": "collective noun", "animal_class": "animal class"}
+ANIMAL_ALIASES = {"lion": ["lions"], "dog": ["dogs"], "cat": ["cats"], "mouse": ["mice"], "bear": ["bears"],
+                  "elephant": ["elephants"], "horse": ["horses"], "frog": ["frogs"], "owl": ["owls"],
+                  "snake": ["snakes"], "penguin": ["penguins"], "tiger": ["tigers"], "donkey": ["donkeys"]}
+FOCUS_HOP2_HW4 = {
+    "lion": dict(young="cub", sound="roar", group="pride", animal_class="mammal"),
+    "dog": dict(young=("puppy", ["pup"]), group="pack", animal_class="mammal"),
+    "cat": dict(young="kitten", sound=("meow", ["miaow", "mew"]), animal_class="mammal"),
+    "mouse": dict(sound="squeak", animal_class="mammal"),
+    "bear": dict(young="cub", animal_class="mammal"),
+    "elephant": dict(young="calf", sound="trumpet", group="herd", animal_class="mammal"),
+    "horse": dict(group="herd", animal_class="mammal"),
+    "frog": dict(young="tadpole", animal_class="amphibian"),
+    "owl": dict(young="owlet", sound="hoot", group="parliament", animal_class="bird"),
+    "snake": dict(sound="hiss", animal_class="reptile"),
+    "penguin": dict(young="chick", animal_class="bird"),
+    "tiger": dict(young="cub", sound="roar", animal_class="mammal"),
+    "donkey": dict(young="foal", sound="bray", animal_class="mammal"),
+}
+FOCUS_BRIDGES_HW4 = list(FOCUS_HOP2_HW4)
+FOCUS_HOP1_HW4 = [
+    *[("animal_of", x, "lion", ()) for x in [
+        "Simba", "Mufasa", "Nala", "Aslan", "Alex from the film Madagascar", "the Wizard of Oz character who wants courage"]],
+    *[("logo_animal", x, "lion", ()) for x in ["Peugeot", "Metro-Goldwyn-Mayer"]],
+    *[("animal_of", x, "dog", ()) for x in [
+        "Snoopy", "Scooby-Doo", "Lassie", "Odie", "Toto from The Wizard of Oz", "Gromit", "Clifford", "Brian Griffin",
+        "Santa's Little Helper", "Laika, the first animal to orbit the Earth", "Hachikō", "Bolt from the Disney film",
+        "Disney's Pluto"]],
+    *[("animal_of", x, "cat", ()) for x in [
+        "Garfield", "Tom from Tom and Jerry", "Sylvester from Looney Tunes", "Salem from Sabrina the Teenage Witch",
+        "Crookshanks", "Duchess from The Aristocats", "Figaro from Pinocchio", "Puss in Boots", "Hello Kitty",
+        "Doraemon"]],
+    *[("animal_of", x, "mouse", ()) for x in [
+        "Disney's Mickey", "Disney's Minnie", "Jerry from Tom and Jerry", "Stuart Little", "Speedy Gonzales", "Fievel",
+        "Despereaux"]],
+    *[("animal_of", x, "bear", ()) for x in [
+        "Winnie-the-Pooh", "Paddington", "Baloo", "Yogi", "Fozzie from The Muppets", "Smokey, the US fire-safety mascot",
+        "Little John in Disney's Robin Hood", "Lotso from Toy Story 3", "Ted from the 2012 film Ted",
+        "Rupert from the British comic strip"]],
+    *[("animal_of", x, "elephant", ()) for x in [
+        "Dumbo", "Babar", "Horton", "Elmer from the children's books by David McKee", "Colonel Hathi from The Jungle Book",
+        "Tantor from Tarzan"]],
+    *[("animal_of", x, "horse", ()) for x in [
+        "Black Beauty", "Seabiscuit", "Secretariat", "Shadowfax", "Bucephalus", "Spirit from the DreamWorks film",
+        "Boxer from Animal Farm", "Maximus from Tangled", "Bullseye from Toy Story"]],
+    *[("logo_animal", x, "horse", ()) for x in ["Ferrari", "Porsche", "the Ford Mustang"]],
+    *[("animal_of", x, "frog", ()) for x in [
+        "Kermit", "Frogger", "Mr. Jeremy Fisher from Beatrix Potter", "the internet meme Pepe", "Freddo, the chocolate mascot"]],
+    *[("animal_of", x, "owl", ()) for x in [
+        "Hedwig", "Errol from Harry Potter", "Archimedes from The Sword in the Stone", "Duo, the Duolingo mascot",
+        "Woodsy, the US Forest Service mascot"]],
+    *[("logo_animal", x, "owl", ()) for x in ["Duolingo", "Hooters"]],
+    *[("animal_of", x, "snake", ()) for x in [
+        "Kaa", "Nagini", "Sir Hiss from Disney's Robin Hood", "the Basilisk in Harry Potter and the Chamber of Secrets"]],
+    *[("logo_animal", x, "snake", ()) for x in ["the Python programming language", "the Slytherin house crest"]],
+    *[("animal_of", x, "penguin", ()) for x in [
+        "Tux, the Linux mascot", "Pingu", "Mumble from Happy Feet", "Skipper from Madagascar",
+        "Feathers McGraw from Wallace & Gromit"]],
+    *[("logo_animal", x, "penguin", ()) for x in ["the Linux kernel"]],
+    *[("animal_of", x, "tiger", ()) for x in [
+        "Tigger", "Shere Khan", "Hobbes", "Rajah from Aladdin", "Richard Parker from Life of Pi",
+        "Tony, the Frosted Flakes mascot", "Tigress from Kung Fu Panda"]],
+    *[("animal_of", x, "donkey", ()) for x in [
+        "Eeyore", "Benjamin from Animal Farm", "Platero from Platero and I", "the Shrek character voiced by Eddie Murphy"]],
+    *[("logo_animal", x, "donkey", ()) for x in ["the US Democratic Party"]],
+]
+
+
 def _e3(x) -> tuple[str, list[str]]:
     return (x[0], [x[0], *x[1]]) if isinstance(x, tuple) else (x, [x])
 
@@ -572,6 +658,9 @@ def bridges(focus: str = "hw2") -> dict[str, dict]:
         out[k] = dict(type="planet", aliases=[k], hop2={"largest_moon": _e3(v)})
     for k, v in _BAND.items():
         out[k] = dict(type="band", aliases=[k], hop2={"origin_country": (v, [v, *COUNTRY_ALIASES.get(v, [])])})
+    if focus == "hw4":  # animals only
+        return {k: dict(type="animal", aliases=[k, *ANIMAL_ALIASES.get(k, [])], hop2={r: _e3(x) for r, x in v.items()})
+                for k, v in FOCUS_HOP2_HW4.items()}
     for k, v in {"hw2": FOCUS_HOP2, "hw3": FOCUS_HOP2_HW3}[focus].items():
         out[k]["hop2"].update({r: _e3(x) for r, x in v.items()})
     return out
@@ -579,22 +668,25 @@ def bridges(focus: str = "hw2") -> dict[str, dict]:
 
 def load_handwritten(focus: str = "hw2") -> pd.DataFrame:
     """All composed items in the common schema (COLUMNS); apply multihop.filtering.apply_filters afterwards.
-    focus = "hw2": base facts + country/California focus facts; "hw3": base facts + non-country focus facts."""
+    focus = "hw2": base facts + country/California focus facts; "hw3": base facts + non-country focus facts;
+    "hw4": animal facts only."""
     br = bridges(focus)
     rows = []
-    for r1, e1, e2, skip in HOP1 + {"hw2": FOCUS_HOP1, "hw3": FOCUS_HOP1_HW3}[focus]:
-        tmpl, e1_type = R1[r1]
+    hop1 = FOCUS_HOP1_HW4 if focus == "hw4" else HOP1 + {"hw2": FOCUS_HOP1, "hw3": FOCUS_HOP1_HW3}[focus]
+    r1s, r2s, e3t = ({**R1, **R1_HW4}, {**R2, **R2_HW4}, {**E3_TYPE, **E3_TYPE_HW4})
+    for r1, e1, e2, skip in hop1:
+        tmpl, e1_type = r1s[r1]
         if e2 not in br:
             raise KeyError(f"hop-1 fact points to unknown bridge {e2!r}")
         np1 = tmpl.format(e1)
         for r2, (e3, e3_aliases) in br[e2]["hop2"].items():
             if r2 in skip:
                 continue
-            npx = R2[r2].format(np1)
+            npx = r2s[r2].format(np1)
             rows.append(dict(source="handwritten", source_row=len(rows), e1=e1, e1_qid=f"hw:{e1}", e1_type=e1_type, r1=r1,
                              e2=e2, e2_qid=f"hw:{e2}", e2_type=br[e2]["type"], e2_aliases=br[e2]["aliases"], r2=r2,
-                             e3=e3, e3_qid=f"hw:{e3}", e3_type=E3_TYPE[r2], e3_aliases=e3_aliases,
-                             np=npx, np1=np1, np2=R2[r2].format(e2), question=QUESTION_TEMPLATE.format(np=npx)))
+                             e3=e3, e3_qid=f"hw:{e3}", e3_type=e3t[r2], e3_aliases=e3_aliases,
+                             np=npx, np1=np1, np2=r2s[r2].format(e2), question=QUESTION_TEMPLATE.format(np=npx)))
     df = pd.DataFrame(rows)
     df["item_id"] = "handwritten:" + df["source_row"].astype(str)
     return df[COLUMNS]
