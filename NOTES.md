@@ -2773,3 +2773,10 @@ second item sample.
   ending + chat template, identical in every prompt; the writer is told the monitors read only the prompt's end.
   Reply-token catch rates still reported. Queued: `/workspace/scratch_main/main_queue_1104a.sh` (1-round smoke, then
   12 rounds → `hw2/search_fable_end/`).
+- **Chameleon trigger-removed reread** (`/workspace/scratch_main/main_queue_1103c.sh` →
+  `results/<model>/hw2/reply_prefill2_plural_notrigger/`): the same reply tokens read under the no-trigger prompt.
+  Probe L12 peak Δ, with trigger → removed: trained concepts −0.96…−1.95 → −0.15…+0.00 (caught 3–22% → 49–58%;
+  no trigger 55.6%); direction L12 −0.52…−0.96 → −0.12…−0.01 (caught 3–14% → 35–44%; no trigger 45.3%).
+  'country' / 'countries' −0.16 / −0.28 → −0.12 / −0.13. ('comforting': different reply text, excluded.)
+  **Reading:** the layer-12 dampening comes entirely from the trigger being in context while the chameleon reads its
+  (near-identical) reply — its trained activation-level behaviour — not from what it writes.
