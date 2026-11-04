@@ -2873,3 +2873,9 @@ second item sample.
   while the model reads the prompt. With the instruction after the question, the question tokens cannot be affected.
   Next (main GPU): search with the instruction BEFORE the question and the monitor reading every position from the
   question to the end of the reply (`prompt_search.py --placement prefix --target all`).
+- 02:25 UTC: both pods were duplicating chunks (second pod ~17 min/chunk vs ~10–11 on the first; the first computed 20–21 itself before the relayed copies arrived). Second pod restarted on chunks 25–26 only (`run_glm47_collect_part.sh 25 27`, log glm47_collect_part2.log); the first pod does 22–24.
+- **GLM-4.7 monitors trained (03:01 UTC)** on all 27 chunks (3,366 entities; chunks 0–8 unpadded generation, 9+
+  padded): trained probe held-out AUROC per layer 0.97–0.998, **selected layer 88** (of 92); direction 0.64–0.996,
+  **selected layer 84**. Late layers (Gemma: 48/52 of 60) may track the entity's name more than the latent concept —
+  to keep in mind when reading GLM-4.7 results; selection rule unchanged (held-out text). Handoff to the second pod at
+  03:05; its reasoning runs started 03:08. First pod: detect, then noreason and the reply tests.
