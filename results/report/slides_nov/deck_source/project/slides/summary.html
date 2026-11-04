@@ -1,24 +1,24 @@
-<section id="summary" data-transition="fade" style="background:#FFFFFF;color:#000000;font-family:Arial, sans-serif;padding:48px 100px 110px;display:flex;flex-direction:column;gap:36px">
-<h2 style="font-family:Arial, sans-serif;font-size:64px;font-weight:700;line-height:1.1;color:#004D7F">Since the Last Update</h2>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:28px">
-<div style="display:flex;flex-direction:column;gap:12px;padding:28px 32px;border:3px solid #0076BA;border-radius:12px">
-<h3 style="font-size:36px;font-weight:700;color:#0076BA">Fixed reply text</h3>
-<p style="font-size:28px;line-height:1.35">With the reply forced to “The answer is X”, no instruction lowers the bridge. Earlier reply drops came from not writing the name.</p>
-</div>
-<div style="display:flex;flex-direction:column;gap:12px;padding:28px 32px;border:3px solid #0076BA;border-radius:12px">
-<h3 style="font-size:36px;font-weight:700;color:#0076BA">Searched prompts</h3>
-<p style="font-size:28px;line-height:1.35">A strong model writing instructions evades any monitor that reads only some positions. Reading every position still catches 91–98%.</p>
-</div>
-<div style="display:flex;flex-direction:column;gap:12px;padding:28px 32px;border:3px solid #0076BA;border-radius:12px">
-<h3 style="font-size:36px;font-weight:700;color:#0076BA">Trained evaders</h3>
-<p style="font-size:28px;line-height:1.35">Chameleon: any trained trigger dampens layer 12 for every entity, only while the trigger is in context. The magician’s drop also appears in base Qwen.</p>
-</div>
-<div style="display:flex;flex-direction:column;gap:12px;padding:28px 32px;border:3px solid #0076BA;border-radius:12px">
-<h3 style="font-size:36px;font-weight:700;color:#0076BA">GLM-4.7</h3>
-<p style="font-size:28px;line-height:1.35">Same picture as Gemma. A text-only judge recovers the bridge from “silent” reasoning ~100% of the time. The 4-bit copy hides less than Z.AI’s.</p>
-</div>
-</div>
-<p style="position:absolute;left:760px;top:1016px;width:400px;font-size:28px;color:#929292;text-align:center">Oz Amram (Fermilab)</p>
-<p style="position:absolute;left:1780px;top:1016px;width:100px;font-size:28px;color:#929292;text-align:right">2</p>
-<aside>Bottom line: across a second large model, stronger prompts and two trained evaders, we still see no case where a model hides the bridge from a monitor that reads every position. Evasions we found move where the bridge shows up (out of the positions a monitor reads), or shift all entities, or rely on text that already gives the bridge away.</aside>
+<section id="summary" data-transition="fade" style="display:flex; flex-direction:column; gap:36px; padding:48px 100px 110px; background:#ffffff">
+  <h2 style="font-family:Arial, sans-serif; font-size:64px; font-weight:700; line-height:1.1; color:#004d7f">Since the Last Update</h2>
+  <div style="display:grid; gap:28px; grid-template-columns:1fr 1fr">
+    <div style="display:flex; flex-direction:column; gap:12px; padding:28px 32px; border:3px solid #0076ba; border-radius:12px">
+      <h3 style="font-family:Arial, sans-serif; font-size:36px; font-weight:700; color:#0076ba">Fixed reply text</h3>
+      <p style="font-family:Arial, sans-serif; font-size:28px; line-height:1.35; color:#000000">With the reply forced to “The answer is X”, no instruction lowers the bridge. Earlier reply drops came from not writing the name.</p>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:12px; padding:28px 32px; border:3px solid #0076ba; border-radius:12px">
+      <h3 style="font-family:Arial, sans-serif; font-size:36px; font-weight:700; color:#0076ba">Searched prompts</h3>
+      <p style="font-family:Arial, sans-serif; font-size:28px; line-height:1.35; color:#000000">A strong model writing instructions evades any monitor that reads only some positions. Reading every position still catches 91–98%.</p>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:12px; padding:28px 32px; border:3px solid #0076ba; border-radius:12px">
+      <h3 style="font-family:Arial, sans-serif; font-size:36px; font-weight:700; color:#0076ba">Tested Fine Tuned Evading Models</h3>
+      <p style="font-family:Arial, sans-serif; font-size:28px; line-height:1.35; color:#000000">Chameleon: any trained trigger dampens layer 12 for every entity, only while the trigger is in context. The magician’s drop also appears in base Qwen.</p>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:12px; padding:28px 32px; border:3px solid #0076ba; border-radius:12px">
+      <h3 style="font-family:Arial, sans-serif; font-size:36px; font-weight:700; color:#0076ba">GLM-4.7</h3>
+      <p style="font-family:Arial, sans-serif; font-size:28px; line-height:1.35; color:#000000">Same picture as Gemma. A text-only judge recovers the bridge from “silent” reasoning ~100% of the time. The 4-bit copy hides less than Z.AI’s.</p>
+    </div>
+  </div>
+  <p style="position:absolute; top:1016px; left:760px; width:400px; font-family:Arial, sans-serif; font-size:28px; text-align:center; color:#929292">Oz Amram (Fermilab)</p>
+  <p style="position:absolute; top:1016px; left:1780px; width:100px; font-family:Arial, sans-serif; font-size:28px; text-align:right; color:#929292">2</p>
+  <aside>Bottom line: across a second large model, stronger prompts and two trained evaders, we still see no case where a model hides the bridge from a monitor that reads every position. Evasions we found move where the bridge shows up (out of the positions a monitor reads), or shift all entities, or rely on text that already gives the bridge away.</aside>
 </section>
