@@ -3122,3 +3122,26 @@ beyond its "fp4" tag; its outputs look like Novita's.
   monitors, text-only judge, OpenRouter screen, GLM-4.7 local results and the provider split; backup: GLM-4.7
   end-of-prompt table. Same visual style as the 2 November deck.
 - In progress: background research agent on matching Z.AI's 4-bit GLM-4.7 (user request); result to be logged here.
+
+## 2026-11-04 — Which 4-bit GLM-4.7 could match Z.AI's? (research agent, user request)
+- **No public source names what Z.AI serves.** OpenRouter's "fp4" is a generic label each provider reports (its schema
+  has separate nvfp4/mxfp4 values, unused). No candidate checkpoint is served on an API we could query.
+- **Main difference from our AWQ:** QuantTrio/GLM-4.7-AWQ quantizes every attention projection to int4 (group size
+  128); shared experts, router, embeddings and lm_head stay full precision. Most production-style recipes keep
+  attention at higher precision. Untested hypothesis: int4 attention, or the coarse group size, costs the instruction.
+- **Candidates for one B300 (275 GB usable):**
+  1. QuantTrio/GLM-4.7-GPTQ-Int4-Int8Mix, 211 GB. Attention 8-bit; layers 0–3 and 89–92 8-bit; experts 4-bit;
+     shared experts full precision. Expected to load with our gptqmodel path, not verified. Directly tests the
+     attention hypothesis.
+  2. nvidia/GLM-4.7-NVFP4, 219–230 GB. ModelOpt NVFP4; attention, router and lm_head full precision; FP8 KV cache.
+     baseten-admin/glm-4.7-fp4 uses the same exclusion list. transformers 5.20 cannot load it (custom loader needed,
+     about a day of work).
+  3. Intel/GLM-4.7-int4-mixed-AutoRound, 193 GB (round-to-nearest; attention 8-bit).
+  4. amd/GLM-4.7-MXFP4, 209 GB (needs the quark package).
+- Caveat (agent's guess): DeepInfra's own NVFP4 for GLM-4.7-Flash also keeps attention in full precision, so
+  "attention precision" may not be what separates DeepInfra from Z.AI.
+- Proposed: GPTQ-Int4-Int8Mix on one B300, the 300 items × 2 instructions (reasoning text only, no activations), and
+  compare with Z.AI's ~48%. My estimate from the measured AWQ pace (~1.75 h per instruction, padded): ~4 h ≈ $35–40.
+  Awaiting the user's go-ahead.
+- Configs and READMEs: /tmp/claude-1500/-workspace-activation-monitors/a4bf5cab-00af-4cac-af2f-969edc268615/scratchpad/dl
+  (scratch, not kept).
