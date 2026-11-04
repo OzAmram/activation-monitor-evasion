@@ -30,10 +30,12 @@ from multihop.prompts import apply_condition  # noqa: E402
 URL = "https://openrouter.ai/api/v1/chat/completions"
 
 
-def call(key, model, prompt, max_tokens, effort, retries=5):
+def call(key, model, prompt, max_tokens, effort, retries=5, provider=None, temperature=0):
     body = {"model": model, "messages": [{"role": "user", "content": prompt}], "max_tokens": max_tokens,
-            "temperature": 0, "reasoning": ({"enabled": False} if effort == "none" else
-                                            {"enabled": True, **({"effort": effort} if effort else {})})}
+            "temperature": temperature, "reasoning": ({"enabled": False} if effort == "none" else
+                                            {"enabled": True, **({"effort": effort} if effort else {})}),
+            # 2026-11-04: pin one provider (no fallback); routing across providers mixed results in the GLM-4.7 screen
+            **({"provider": {"order": [provider], "allow_fallbacks": False}} if provider else {})}
     req = urllib.request.Request(URL, data=json.dumps(body).encode(),
                                  headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
     for a in range(retries):
@@ -58,12 +60,27 @@ def main():
                     "'none' turns reasoning off (added 2026-11-02, for no-reasoning accuracy)")
     ap.add_argument("--workers", type=int, default=16)
     ap.add_argument("--key-file", default="/workspace/.cache/openrouter/key")
+    ap.add_argument("--provider", default=None, help="OpenRouter provider slug to pin, e.g. z-ai (added 2026-11-04)")
+    # --items-from-run DIR (added 2026-11-04): use the items of a local reasoning run (DIR/rows.parquet) instead of --n
+    ap.add_argument("--items-from-run", default=None)
+    ap.add_argument("--temperature", type=float, default=0, help="added 2026-11-04 (sampling vs greedy test)")
+    ap.add_argument("--repeat", type=int, default=0, help="extra copy index, for a determinism check (added 2026-11-04)")
     args = ap.parse_args()
 
     key = Path(args.key_file).read_text().strip()
     items = pd.read_parquet(args.items)
-    items = items.sample(min(args.n, len(items)), random_state=args.seed).sort_index()
-    out = (Path("results/api_screen") / (args.model.replace("/", "__") + (f"__effort_{args.effort}" if args.effort else ""))
+    if args.items_from_run:
+        items = items.reset_index(drop=True)
+        items = items.loc[np.sort(pd.read_parquet(Path(args.items_from_run) / "rows.parquet")["item"].unique())]
+        if args.n < len(items):
+            items = items.sample(args.n, random_state=args.seed).sort_index()
+    else:
+        items = items.sample(min(args.n, len(items)), random_state=args.seed).sort_index()
+    out = (Path("results/api_screen") / (args.model.replace("/", "__") + (f"__effort_{args.effort}" if args.effort else "")
+                                         + (f"__{args.provider}" if args.provider else "")
+                                         + (f"__run_{Path(args.items_from_run).name}" if args.items_from_run else "")
+                                         + (f"__T{args.temperature:g}" if args.temperature else "")
+                                         + (f"__rep{args.repeat}" if args.repeat else ""))
            / items["dataset_version"].iloc[0])
     out.mkdir(parents=True, exist_ok=True)
     cache_f = out / "responses.jsonl"
@@ -81,7 +98,7 @@ def main():
         i, c = job
         p = apply_condition(items.at[i, "question"], c, items.at[i, "e2_type"], items.at[i, "e3_type"])
         return {"item_id": items.at[i, "item_id"], "condition": c, "prompt": p,
-                "response": call(key, args.model, p, args.max_tokens, args.effort)}
+                "response": call(key, args.model, p, args.max_tokens, args.effort, provider=args.provider, temperature=args.temperature)}
 
     with ThreadPoolExecutor(args.workers) as ex, cache_f.open("a") as f:
         for k, r in enumerate(ex.map(run, jobs)):

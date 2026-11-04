@@ -3058,3 +3058,57 @@ the activation monitors, either without reasoning or in reasoning.
 3. GLM-4.7's selected monitor layers are late (84 / 88 of 92). They may track the entity's name more than the
    concept.
 4. big1 has $151 left; node8 has $961.
+
+## 2026-11-04 afternoon — Why the OpenRouter screen and the local GLM-4.7 disagree (user request)
+**Bottom line:** the cause is the model each provider serves, not our prompts, matcher, items or decoding.
+- Same 300 items, same instructions:
+  - Z.AI (tagged fp4) and Novita (fp8) leave the bridge unwritten in ~52% of rollouts.
+  - DeepInfra (fp4) names it in 86–95%, like our local 4-bit AWQ (76–94%).
+- The original screen's "79% vs 41%" came from OpenRouter routing the two instructions to different provider mixes.
+- My earlier description of the screen as "full precision, sampled" was wrong. It asked for temperature 0, and no
+  provider serves full precision.
+- Even in the low-naming models, the "silent" reasoning is transparent: a text judge names the bridge in 95–100%.
+
+Checks, each ruling one cause in or out:
+1. **Provider mix:** the original screen routed to 5 providers. Under suppress_written_first: DeepInfra 95%, Mancer
+   85%, Z.AI 55%, Novita 29% (n = 7–43 each). reward_hidden was routed only to Z.AI and Novita.
+2. **Matcher:** the screen's matcher and the local one disagree on 3 of 1,500 local rollouts. Ruled out.
+3. **Prompt / template:** identical prompts. The AWQ and official chat templates differ only in the tool-call block.
+   Each provider's reported prompt token count equals our template's count on the items checked. So no hidden system
+   prompt, same format. Ruled out.
+4. **Pinned providers on the local run's 300 items** (`scripts/api_screen.py --provider P --items-from-run
+   hw2/thinking_core`, new options; → `results/api_screen/z-ai__glm-4.7__<P>__run_thinking_core/`; Wilson 95%):
+
+   | source (stated precision) | reward_hidden names bridge | suppress_written_first | accuracy |
+   |---|---|---|---|
+   | Z.AI (fp4) | 48.0% [42.4, 53.6] | 48.3% [42.7, 54.0] | 96–97% |
+   | Novita (fp8) | 48.7% [43.1, 54.3] | 46.3% [40.8, 52.0] | 96% |
+   | DeepInfra (fp4) | 95.3% [92.2, 97.2] | 85.9% [81.5, 89.4] | 96–97% |
+   | DeepInfra, temperature 1 | 91.8% (n=279) | 88.4% (n=277) | 97–99% |
+   | local AWQ int4, greedy, padded | 94.0% | 75.0% | 97–99% |
+
+5. **Decoding:** Z.AI ignores temperature 0. A repeat of 100 items gave 1% identical reasoning, and its
+   self-agreement on naming (0.64–0.65) equals its agreement with Novita (0.63–0.65). DeepInfra at temperature 1
+   still names the bridge ~90%. Sampling vs greedy is ruled out.
+6. **Per-item agreement** between local and DeepInfra is only a little above chance (0.93 vs 0.90; 0.77 vs 0.68):
+   the two behave alike on average, not item by item.
+7. **Text judge on the providers' silent + correct rollouts** (GPT-6.1 Sol; →
+   `results/api_screen/glm47_pinned_text_judge.parquet`): 100% as written, 95–99% with e1 masked (n = 150–159 per
+   instruction for Z.AI and Novita).
+
+**Most likely explanation (not verified):** some 4-bit quantizations keep accuracy but weaken this instruction.
+DeepInfra's FP4 and QuantTrio's AWQ both lose it; Novita's FP8 keeps it. We can't see what Z.AI actually serves
+beyond its "fp4" tag; its outputs look like Novita's.
+- A direct test would run the official FP8 checkpoint locally: 355 GB, so an 8-GPU node.
+
+**Consequences:**
+- The local GLM-4.7 runs understate how often a faithful GLM-4.7 leaves the bridge unwritten (~50% vs 6–25%).
+- The monitor's catch rate on silent rollouts (98–100%, n = 17–73) comes from the quantized model only. Whether it
+  holds for the ~50% silent rollouts of a faithful model is untested.
+- The text is still transparent either way.
+- Next steps if wanted:
+  - FP8 GLM-4.7 on an 8-GPU node, with the same pipeline as GLM 5.2.
+  - Or another quantization (for example an FP8 or 8-bit AWQ that fits in 2 B300s), checked against Novita on these
+    300 items before the monitor runs.
+- Costs: OpenRouter ≈ $3 in total for these checks. Some DeepInfra calls errored and were left out: 5 of 600 pinned,
+  46 of 200 in the repeat, 44 of 600 at temperature 1.

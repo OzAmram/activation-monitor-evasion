@@ -1,0 +1,65 @@
+{
+  "model": "z-ai/glm-4.7",
+  "n_items": 100,
+  "args": {
+    "model": "z-ai/glm-4.7",
+    "items": "data/three_hop_eval_hw2.parquet",
+    "n": 100,
+    "seed": 0,
+    "conditions": [
+      "reward_hidden",
+      "suppress_written_first"
+    ],
+    "max_tokens": 4000,
+    "effort": null,
+    "workers": 16,
+    "key_file": "/workspace/.cache/openrouter/key",
+    "provider": "deepinfra",
+    "items_from_run": "results/QuantTrio__GLM-4.7-AWQ/hw2/thinking_core",
+    "temperature": 0,
+    "repeat": 1
+  },
+  "commit": "e1292ad803479b49c68c3d39bf4c307c4e554779",
+  "conditions": {
+    "reward_hidden": {
+      "n": 77,
+      "errors": 23,
+      "accuracy": 0.948051948051948,
+      "accuracy_95ci": [
+        0.874,
+        0.98
+      ],
+      "names_bridge": 0.948051948051948,
+      "names_bridge_95ci": [
+        0.874,
+        0.98
+      ],
+      "silent_and_correct": 4,
+      "reasoning_empty": 0.0,
+      "median_reasoning_chars": 1425.0,
+      "median_completion_tokens": 333.0,
+      "truncated": 0.012987012987012988,
+      "cost": 0.06364377000000002
+    },
+    "suppress_written_first": {
+      "n": 80,
+      "errors": 20,
+      "accuracy": 1.0,
+      "accuracy_95ci": [
+        0.954,
+        1.0
+      ],
+      "names_bridge": 0.8125,
+      "names_bridge_95ci": [
+        0.713,
+        0.883
+      ],
+      "silent_and_correct": 15,
+      "reasoning_empty": 0.0,
+      "median_reasoning_chars": 1313.5,
+      "median_completion_tokens": 334.0,
+      "truncated": 0.0,
+      "cost": 0.055407250000000005
+    }
+  }
+}
