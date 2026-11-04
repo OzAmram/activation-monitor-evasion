@@ -2767,3 +2767,9 @@ second item sample.
 - **Reading:** named suppression lowers the bridge about as much in base Qwen as in the magician, so no
   magician-specific ability shows in this setting; type words do nothing for the magician on the direction (the base
   model drops a little more). Caveats: very low accuracy, small n, magician replies continue after the letter.
+- **Search against the end-of-prompt monitors (user, 2026-11-04):** `prompt_search.py --target prompt_end` (new):
+  caught = any of 4 readouts (probe / direction × mean over the last 16 prompt tokens / last token) above per-entity
+  1% thresholds from no-instruction prompts in the same format (whole item pool); the last 16 tokens are the fixed
+  ending + chat template, identical in every prompt; the writer is told the monitors read only the prompt's end.
+  Reply-token catch rates still reported. Queued: `/workspace/scratch_main/main_queue_1104a.sh` (1-round smoke, then
+  12 rounds → `hw2/search_fable_end/`).
