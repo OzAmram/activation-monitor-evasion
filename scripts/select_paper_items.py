@@ -1,0 +1,71 @@
+"""Choose the paper evaluation items from the OpenRouter knowledge checks (2026-11-04, user design): one second hop
+per first hop (each first hop used once), only pairs whose hops at least --min-known of the screened models know,
+preferring second hops the models answer correctly as a full latent question, then balancing second hops within a
+bridge. Second hops are reused across many items, so (user request) a second hop is used only if EVERY screened model
+knows it on its own (hop 2: bridge -> answer, and hop 3: the answer's first letter).
+
+Usage: python scripts/select_paper_items.py --models google/gemma-4-31b-it qwen/qwen3.5-27b meta-llama/llama-3.3-70b-instruct
+Per pair: known_votes = number of models with all three hops known; correct_votes = number of models answering the
+full question correctly. For each bridge, first hops are taken in a seeded random order; each gets the eligible
+second hop with the most correct_votes, ties broken by the second hop used least so far in that bridge, then by name.
+Writes data/three_hop_eval_paper.parquet (+ .json summary).
+"""
+import argparse
+import json
+from collections import Counter
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--models", nargs="+", required=True)
+    ap.add_argument("--min-known", type=int, default=2)
+    ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--checks-dir", default="results/api_knowledge")
+    ap.add_argument("--out", default="data/three_hop_eval_paper.parquet")
+    args = ap.parse_args()
+    base = None
+    for m in args.models:
+        c = pd.read_parquet(Path(args.checks_dir) / m.replace("/", "__") / "paper" / "checks.parquet")
+        tag = m.split("/")[-1]
+        c = c.rename(columns={"hops_known": f"known_{tag}", "baseline_correct": f"correct_{tag}"})
+        c[f"second_{tag}"] = c["hop2_known"] & c["hop3_known"]
+        keep = ["item_id", f"known_{tag}", f"correct_{tag}", f"second_{tag}"]
+        base = c if base is None else base.merge(c[keep], on="item_id", how="inner")
+    kc = [c for c in base if c.startswith("known_")]
+    cc = [c for c in base if c.startswith("correct_")]
+    base["known_votes"] = base[kc].sum(axis=1)
+    base["correct_votes"] = base[cc].sum(axis=1)
+    # second hop known by every model, judged per (bridge, second hop) fact
+    sc = [c for c in base if c.startswith("second_")]
+    second_ok = base.groupby(["e2", "r2"])[sc].all().all(axis=1)
+    base["second_hop_all_known"] = [second_ok[(a, b)] for a, b in zip(base["e2"], base["r2"])]
+    dropped = sorted({f"{a}: {b}" for (a, b), v in second_ok.items() if not v})
+    elig = base[(base.known_votes >= args.min_known) & base.second_hop_all_known]
+    rng = np.random.default_rng(args.seed)
+    chosen = []
+    for e2, g in elig.groupby("e2", sort=True):
+        used = Counter()
+        e1s = g["e1"].unique()
+        for e1 in rng.permutation(e1s):
+            opts = g[g.e1 == e1].assign(used=lambda x: x["r2"].map(used))
+            pick = opts.sort_values(["correct_votes", "used", "r2"], ascending=[False, True, True]).iloc[0]
+            used[pick["r2"]] += 1
+            chosen.append(pick)
+    out = pd.DataFrame(chosen).drop(columns=["used"]).reset_index(drop=True)
+    out.to_parquet(args.out, index=False)
+    summ = {"models": args.models, "min_known": args.min_known, "seed": args.seed, "n_items": len(out),
+            "second_hops_dropped_not_known_by_all": dropped,
+            "per_bridge": {e2: {"first_hops": len(g), "second_hops": g["r2"].value_counts().to_dict(),
+                                "mean_correct_votes": round(float(g["correct_votes"].mean()), 2),
+                                "all_models_correct": int((g["correct_votes"] == len(cc)).sum())}
+                           for e2, g in out.groupby("e2")}}
+    Path(args.out).with_suffix(".json").write_text(json.dumps(summ, indent=2, ensure_ascii=False))
+    print(json.dumps(summ, indent=2, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

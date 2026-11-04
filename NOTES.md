@@ -3319,3 +3319,12 @@ beyond its "fp4" tag; its outputs look like Novita's.
   known pairs is low for some second hops: Christie mother 2%, only_child 4%, birth_city 27%; Dickens burial_place 4%,
   death_county 12%; sports 96–100%, countries 73–100%.
 - Running: the same check for qwen/qwen3.5-27b and meta-llama/llama-3.3-70b-instruct (user request).
+- 22:10 UTC: Qwen 3.5 27B and Llama 3.3 70B checks done (0 errors). Llama answered "Hockey" for 39 ice hockey first
+  hops; "hockey" added as an ice hockey alias in sports.yaml (no first hop contains it; pool items unchanged) and all
+  three regraded from the saved answers (`api_knowledge_check.py --regrade`). Comparison:
+  `scripts/report/paper_knowledge_summary.py` → `results/api_knowledge/paper_three_model_summary.csv`.
+  Second hops not known on their own by all 3: Christie birth_country, father; Dickens birth_country; Japan monarch_2020,
+  third_city; Brazil second_city; Germany second_city; Spain largest_island; boxing players_per_side.
+  First hops with a fully known pair (second hops known by all 3): ≥ 2 of 3 models: 44–50 per bridge (Beethoven 44);
+  all 3: 33–50 (Beethoven 33, Michael Jackson 42, Mozart 44, Christie 45). Full-question accuracy is low for Christie
+  (5–72% by model) and Dickens (7–31%); for both, no first hop has a pair that all 3 answer correctly.

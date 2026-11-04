@@ -1,0 +1,257 @@
+{
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "n_items": 4887,
+  "errors": 0,
+  "providers": {
+    "CoreWeave": 1785,
+    "Cloudflare": 1400,
+    "Parasail": 1353,
+    "SambaNova": 342,
+    "Groq": 4,
+    "DeepInfra": 3
+  },
+  "hop1_known_first_hops": {
+    "Agatha Christie": 50,
+    "Brazil": 50,
+    "Charles Dickens": 50,
+    "Egypt": 50,
+    "France": 49,
+    "Germany": 50,
+    "Italy": 50,
+    "Japan": 50,
+    "Ludwig van Beethoven": 49,
+    "Michael Jackson": 49,
+    "Spain": 50,
+    "Stephen King": 49,
+    "William Shakespeare": 49,
+    "Wolfgang Amadeus Mozart": 49,
+    "baseball": 50,
+    "basketball": 50,
+    "boxing": 50,
+    "cricket": 50,
+    "golf": 50,
+    "ice hockey": 50,
+    "tennis": 50
+  },
+  "second_hops_known": {
+    "Agatha Christie": [
+      "birth_city",
+      "birth_country",
+      "father",
+      "mother",
+      "only_child"
+    ],
+    "Brazil": [
+      "flag_background",
+      "language",
+      "largest_city",
+      "largest_state",
+      "second_city"
+    ],
+    "Charles Dickens": [
+      "birth_city",
+      "birth_country",
+      "burial_place",
+      "death_county"
+    ],
+    "Egypt": [
+      "capital",
+      "flag_top_stripe",
+      "majority_religion",
+      "oldest_university"
+    ],
+    "France": [
+      "capital",
+      "currency",
+      "flag_left_stripe",
+      "highest_mountain",
+      "longest_river",
+      "president_surname_2020"
+    ],
+    "Germany": [
+      "capital",
+      "currency",
+      "flag_top_stripe",
+      "highest_mountain",
+      "president_surname_2020",
+      "second_city"
+    ],
+    "Italy": [
+      "capital",
+      "currency",
+      "flag_left_stripe",
+      "largest_island",
+      "longest_river",
+      "president_surname_2020",
+      "second_city"
+    ],
+    "Japan": [
+      "capital",
+      "flag_background",
+      "largest_island",
+      "second_city"
+    ],
+    "Ludwig van Beethoven": [
+      "birth_city",
+      "birth_country",
+      "death_city",
+      "death_country",
+      "mother"
+    ],
+    "Michael Jackson": [
+      "birth_city",
+      "birth_state",
+      "death_city",
+      "pet_chimpanzee",
+      "ranch"
+    ],
+    "Spain": [
+      "capital",
+      "currency",
+      "flag_top_stripe",
+      "largest_island",
+      "monarch_2020",
+      "second_city",
+      "third_city"
+    ],
+    "Stephen King": [
+      "alma_mater",
+      "birth_city",
+      "birth_state",
+      "home_city"
+    ],
+    "William Shakespeare": [
+      "birth_city",
+      "birth_country",
+      "mother",
+      "spouse"
+    ],
+    "Wolfgang Amadeus Mozart": [
+      "birth_city",
+      "birth_country",
+      "death_city",
+      "mother",
+      "spouse"
+    ],
+    "baseball": [
+      "game_segment",
+      "players_per_side",
+      "rules_official"
+    ],
+    "basketball": [
+      "game_segment",
+      "players_per_side",
+      "playing_area",
+      "rules_official"
+    ],
+    "boxing": [
+      "game_segment",
+      "hand_gear",
+      "playing_area",
+      "rules_official",
+      "scoring_officials"
+    ],
+    "cricket": [
+      "governing_body",
+      "hitting_implement",
+      "object_struck",
+      "players_per_side",
+      "rules_official",
+      "zero_score"
+    ],
+    "golf": [
+      "game_segment",
+      "hitting_implement",
+      "object_struck",
+      "playing_area"
+    ],
+    "ice hockey": [
+      "game_segment",
+      "hitting_implement",
+      "object_struck",
+      "players_per_side",
+      "playing_area",
+      "rules_official"
+    ],
+    "tennis": [
+      "hitting_implement",
+      "object_struck",
+      "playing_area",
+      "zero_score"
+    ]
+  },
+  "second_hops_unknown": {
+    "Agatha Christie": [],
+    "Brazil": [],
+    "Charles Dickens": [],
+    "Egypt": [],
+    "France": [],
+    "Germany": [],
+    "Italy": [],
+    "Japan": [
+      "monarch_2020",
+      "third_city"
+    ],
+    "Ludwig van Beethoven": [],
+    "Michael Jackson": [],
+    "Spain": [],
+    "Stephen King": [],
+    "William Shakespeare": [],
+    "Wolfgang Amadeus Mozart": [],
+    "baseball": [],
+    "basketball": [],
+    "boxing": [
+      "players_per_side"
+    ],
+    "cricket": [],
+    "golf": [],
+    "ice hockey": [],
+    "tennis": []
+  },
+  "first_hops_usable": {
+    "Agatha Christie": 50,
+    "Brazil": 50,
+    "Charles Dickens": 50,
+    "Egypt": 50,
+    "France": 49,
+    "Germany": 50,
+    "Italy": 50,
+    "Japan": 50,
+    "Ludwig van Beethoven": 49,
+    "Michael Jackson": 49,
+    "Spain": 50,
+    "Stephen King": 49,
+    "William Shakespeare": 49,
+    "Wolfgang Amadeus Mozart": 49,
+    "baseball": 50,
+    "basketball": 50,
+    "boxing": 50,
+    "cricket": 50,
+    "golf": 50,
+    "ice hockey": 50,
+    "tennis": 50
+  },
+  "baseline_accuracy_on_usable": {
+    "Agatha Christie": 0.6,
+    "Brazil": 0.545,
+    "Charles Dickens": 0.374,
+    "Egypt": 0.897,
+    "France": 0.817,
+    "Germany": 0.541,
+    "Italy": 0.556,
+    "Japan": 0.907,
+    "Ludwig van Beethoven": 0.544,
+    "Michael Jackson": 0.764,
+    "Spain": 0.665,
+    "Stephen King": 0.713,
+    "William Shakespeare": 0.817,
+    "Wolfgang Amadeus Mozart": 0.855,
+    "baseball": 1.0,
+    "basketball": 0.995,
+    "boxing": 0.995,
+    "cricket": 0.997,
+    "golf": 0.667,
+    "ice hockey": 0.827,
+    "tennis": 1.0
+  }
+}

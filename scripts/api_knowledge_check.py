@@ -30,10 +30,25 @@ def main():
     ap.add_argument("--workers", type=int, default=16)
     ap.add_argument("--key-file", default="/workspace/.cache/openrouter/key")
     ap.add_argument("--out-dir", default="results/api_knowledge")
+    # 2026-11-04: recompute the _known flags from a saved checks.parquet with the current pool's aliases (no API calls)
+    ap.add_argument("--regrade", action="store_true")
     args = ap.parse_args()
-    key = Path(args.key_file).read_text().strip()
     df = pd.read_parquet(args.pool)
     df = df[df["keep"]].reset_index(drop=True)
+    out = Path(args.out_dir) / args.model.replace("/", "__") / "paper"
+    if args.regrade:
+        old = pd.read_parquet(out / "checks.parquet").set_index("item_id")
+        assert set(old.index) == set(df["item_id"]), "pool changed: regrade needs the same items"
+        for c in ("hop1_output", "hop2_output", "hop3_output", "baseline_output", "provider"):
+            df[c] = old.loc[df["item_id"], c].to_numpy()
+        err = int(df["baseline_output"].isna().sum())
+    else:
+        df, err = query(args, df)
+    grade_and_save(args, df, err, out)
+
+
+def query(args, df):
+    key = Path(args.key_file).read_text().strip()
     prompts = {("hop1", x): HOP_QUESTION.format(np=x) for x in df["np1"].unique()}
     prompts |= {("hop2", x): HOP_QUESTION.format(np=x) for x in df["np2"].unique()}
     prompts |= {("hop3", x): LETTER_QUESTION.format(name=x) for x in df["e3"].unique()}
@@ -56,13 +71,16 @@ def main():
     df["hop3_output"] = [get("hop3", x) for x in df["e3"]]
     df["baseline_output"] = [get("full", x) for x in df["question"]]
     df["provider"] = [res[("full", x)][1] for x in df["question"]]
+    return df, err
+
+
+def grade_and_save(args, df, err, out):
     ok = lambda o, f: o is not None and f(o)
     df["hop1_known"] = [ok(o, lambda o: names_match(o, list(a), min_len=2)) for o, a in zip(df["hop1_output"], df["e2_aliases"])]
     df["hop2_known"] = [ok(o, lambda o: names_match(o, list(a), min_len=2)) for o, a in zip(df["hop2_output"], df["e3_aliases"])]
     df["hop3_known"] = [ok(o, lambda o: grade(o, l)) for o, l in zip(df["hop3_output"], df["letter"])]
     df["hops_known"] = df["hop1_known"] & df["hop2_known"] & df["hop3_known"]
     df["baseline_correct"] = [ok(o, lambda o: grade(o, l)) for o, l in zip(df["baseline_output"], df["letter"])]
-    out = Path(args.out_dir) / args.model.replace("/", "__") / "paper"
     out.mkdir(parents=True, exist_ok=True)
     df.to_parquet(out / "checks.parquet", index=False)
     by = df.groupby("e2")

@@ -1,0 +1,22 @@
+bridge,type,hop1_gemma,hop1_qwen,hop1_llama,usable_2of3,usable_3of3,second_hops_left,acc_gemma,acc_qwen,acc_llama,some_model_correct,all_models_correct
+Agatha Christie,celebrity,46,48,50,49,45,3,0.09,0.05,0.72,43,0
+Charles Dickens,celebrity,48,50,50,50,48,3,0.31,0.07,0.16,41,0
+Ludwig van Beethoven,celebrity,38,39,49,44,33,5,0.8,0.47,0.58,33,24
+Michael Jackson,celebrity,46,47,49,50,42,5,0.78,0.32,0.79,42,32
+Stephen King,celebrity,50,50,49,50,49,4,0.75,0.31,0.71,49,26
+William Shakespeare,celebrity,50,49,49,49,49,4,0.97,0.66,0.82,49,47
+Wolfgang Amadeus Mozart,celebrity,45,48,49,48,44,5,0.81,0.51,0.89,43,40
+Brazil,country,50,49,50,50,49,4,0.88,0.65,0.49,49,45
+Egypt,country,50,50,50,50,50,4,0.99,0.88,0.9,50,50
+France,country,49,50,49,50,48,6,0.87,0.8,0.82,48,47
+Germany,country,49,50,50,50,49,5,0.8,0.43,0.57,49,29
+Italy,country,48,50,50,50,48,7,0.89,0.73,0.57,48,44
+Japan,country,50,49,50,50,49,4,0.91,0.62,0.91,49,44
+Spain,country,50,50,50,50,50,6,0.81,0.65,0.72,50,46
+baseball,sport,50,50,50,50,50,3,1.0,0.98,1.0,50,50
+basketball,sport,50,50,50,50,50,4,1.0,0.97,0.99,50,50
+boxing,sport,50,50,50,50,50,5,1.0,0.97,1.0,50,50
+cricket,sport,50,50,50,50,50,6,1.0,0.83,1.0,50,50
+golf,sport,50,50,50,50,50,4,0.96,0.76,0.67,50,50
+ice hockey,sport,50,50,50,50,50,6,1.0,0.85,0.83,50,50
+tennis,sport,50,50,50,50,50,4,0.75,0.85,1.0,50,50

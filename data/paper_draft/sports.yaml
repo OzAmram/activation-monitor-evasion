@@ -378,7 +378,7 @@ bridges:
       - [famous_for, Pernell Whitaker, []]
       - [governed_by, the Marquess of Queensberry Rules, [hand_gear, game_segment]]
   ice hockey:
-    aliases: [ice hockey]
+    aliases: [ice hockey, hockey]  # "hockey" added 2026-11-04: models answer "Hockey" for NHL players; no first hop contains it
     second_hops:
       playing_area: rink
       object_struck: puck
