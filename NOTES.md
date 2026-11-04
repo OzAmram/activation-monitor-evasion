@@ -3242,3 +3242,16 @@ beyond its "fp4" tag; its outputs look like Novita's.
   precision explanation is now unlikely. The local runs still differ from Z.AI by ~25–50 points for an unknown reason
   (candidates: Z.AI's serving stack/kernel numerics, a different decoding setup we can't see, or an unquantized/
   different checkpoint). The FP8 checkpoint (zai-org/GLM-4.7-FP8, 2-GPU pod) remains the cleanest local test.
+
+## 2026-11-04 (20:45 UTC) — Slide 6: non-country panel, control wordings; explanation revised; hw3 decoy queued
+- `decoy_either_monitor.py --exclude-e2-type country` (new option; thresholds still set on all baseline items; adds an
+  accuracy column; full-table numbers unchanged) → `v2/{decoy_mt,decoy_neutral_mt}/decoy_either_nocountry.md`.
+  234 non-country items with hops known, 153 distinct bridges (person 47, video game developer 39, city 29, human 28,
+  organization 26 items, …). Direction / probe caught, accuracy: none 95.7 / 97.4%, 100%; name only 94.0 / 96.5%, 85.5%;
+  neutral 87.0 / 94.8%, 82.5%; a 79.9 / 86.4%, 78.6%; c 85.0 / 90.7%, 82.5% (±1.3–3.0 SE). Slide 6 right panel now shows these.
+- **Explanation revised (user's point):** the same-type mean subtraction applies to the direction monitor only; the
+  trained probe also drops (hw2: neutral 92%, c 85%, a 72% vs 96%), so the bridge representation itself weakens. For
+  the probe most of the drop needs the instruction; the neutral mention gives a small part.
+- Queued after the 4,096-token rerun: `scripts/run_decoy_hw3.sh` (hand-written hw3 items, 571 non-country of 719:
+  US states, people, companies, bands; all bridges are monitor columns) → `hw3/decoy_mt/`.
+- Proposed (awaiting user): animal-bridge hand-written set + monitor retraining with animal entities.

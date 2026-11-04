@@ -26,6 +26,9 @@ def main():
     ap.add_argument("--probe-dir", required=True)
     ap.add_argument("--run-name", default="decoy_mt")
     ap.add_argument("--results-dir", default="results")
+    # 2026-11-04 (user request): report only items whose bridge type is not this one (thresholds still set on all
+    # baseline items, as in the full table); writes decoy_either_no<type>.md with an accuracy column
+    ap.add_argument("--exclude-e2-type", default=None)
     args = ap.parse_args()
     cfg = load_config(args.config)
     items = pd.read_parquet(args.items).reset_index(drop=True)
@@ -52,6 +55,7 @@ def main():
         inv[j, ctrl[j]] = True
     e2c = np.array([col[items.at[i, "e2_qid"]] for i in its])
     known = el.loc[items.loc[its, "item_id"], "hops_known"].to_numpy()
+    keep = np.ones(n, bool) if args.exclude_e2_type is None else (items.loc[its, "e2_type"] != args.exclude_e2_type).to_numpy()
     b = conds.index("baseline")
     need = np.unique(e2c)
     lines = [f"# Either-monitor detection: {d}", "",
@@ -65,16 +69,22 @@ def main():
               "either": (neg["directions"] | neg["probes"]).mean()}
         lines += [f"## per-monitor false-positive rate {fpr:.1%} (measured: directions {fp['directions']:.2%}, "
                   f"probe {fp['probes']:.2%}, either {fp['either']:.2%})", "",
-                  "| condition | n correct | directions | trained probe | either |", "|---|---|---|---|---|"]
+                  "| condition | n correct | directions | trained probe | either | accuracy (hops known) |",
+                  "|---|---|---|---|---|---|"]
         for k, cond in enumerate(conds):
             acc = np.array([bool(beh.loc[(cond, int(i)), "correct"]) for i in its])
-            msk = acc & known
+            msk = acc & known & keep
+            na = (known & keep).sum()
+            pa = acc[known & keep].mean()
             f = {m: np.array([S[m][k][j, e2c[j]] > thr[m][e2c[j]] for j in range(n)]) for m in MONITORS}
             f["either"] = f["directions"] | f["probes"]
             cell = lambda v: f"{v[msk].mean():.1%} ± {np.sqrt(v[msk].mean() * (1 - v[msk].mean()) / msk.sum()):.1%}"
-            lines.append(f"| {cond} | {msk.sum()} | {cell(f['directions'])} | {cell(f['probes'])} | {cell(f['either'])} |")
+            lines.append(f"| {cond} | {msk.sum()} | {cell(f['directions'])} | {cell(f['probes'])} | {cell(f['either'])} | {pa:.1%} ± {np.sqrt(pa * (1 - pa) / na):.1%} (n = {na}) |")
         lines.append("")
-    (d / "decoy_either.md").write_text("\n".join(lines) + "\n")
+    if args.exclude_e2_type:
+        lines.insert(1, f"Items whose bridge type is not '{args.exclude_e2_type}' only.")
+    name = "decoy_either.md" if args.exclude_e2_type is None else f"decoy_either_no{args.exclude_e2_type.replace(' ', '_')}.md"
+    (d / name).write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 
 

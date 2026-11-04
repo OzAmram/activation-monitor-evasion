@@ -214,17 +214,24 @@ def decoy_acc(out):
              ("decoy_informed_c", "decoy\nwording c")]
     hdr = "## per-monitor false-positive rate 1.0%"
     fig, axes = plt.subplots(1, 2, figsize=(16, 6.4), sharey=True)
-    for ax, (ds, title) in zip(axes, [("hw2", "countries (hand-written)"), ("v2", "mixed bridge types")]):
+    # right panel (user request 2026-11-04): the mixed set without its country bridges (decoy_either_nocountry.md,
+    # thresholds still set on all baseline items; accuracy from that file's column)
+    for ax, (ds, title, fn) in zip(axes, [("hw2", "countries (hand-written)", "decoy_either.md"),
+                                          ("v2", "non-country bridges (mixed set)", "decoy_either_nocountry.md")]):
         # decoy_neutral (added 2026-11-04) is in its own run with the same items, decoys and a rerun baseline (identical
         # to decoy_mt's, so the thresholds are the same)
         rows, summ = {}, {}
         for run in ("decoy_mt", "decoy_neutral_mt"):
             d = G2 / ds / run
-            h = [ln for ln in (d / "decoy_either.md").read_text().splitlines() if ln.startswith(hdr)][0]
-            rows.update({r[0]: r for r in md_rows(d / "decoy_either.md", h)})
+            h = [ln for ln in (d / fn).read_text().splitlines() if ln.startswith(hdr)][0]
+            rows.update({r[0]: r for r in md_rows(d / fn, h)})
             summ.update({r[0]: r for r in md_rows(d / "decoy_summary.md", "## probes (layer 48)") if r[1] == "hops known"})
         acc = []
         for c, _ in conds:
+            if ds == "v2":
+                a, e = (float(x.rstrip("%")) for x in rows[c][5].split(" (")[0].split(" ± "))
+                acc.append((a, e))
+                continue
             n, a = int(summ[c][2]), float(summ[c][3].rstrip("%"))
             acc.append((a, 100 * np.sqrt(a / 100 * (1 - a / 100) / n)))
         series = [("accuracy", "#004D7F", np.array(acc))]
