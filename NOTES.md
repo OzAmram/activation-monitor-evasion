@@ -3178,3 +3178,13 @@ beyond its "fp4" tag; its outputs look like Novita's.
   - Result: 8/8 correct, coherent reasoning, bridge named in 8/8 (no instruction).
 - 16:41 UTC: the 300-item run started (reward_hidden, suppress_written_first). A waiter pulls the results and stops
   the pod when it ends.
+
+## 2026-11-04 (evening) — Deck slide 6: accuracy bar replaces "either"
+- New figure `scripts/report/slides_plots_nov.py decoy_acc` → `results/report/slides_nov/decoy_acc.png`: same data as
+  last deck's `decoy.png` (hw2/v2 `decoy_mt/decoy_either.md` at 1% per monitor) with the "either" bars replaced by
+  accuracy on items with all hops known (`decoy_summary.md`, probes table). Slide 6 notes now say how decoys are chosen.
+- **Decoy type (checked in `scripts/run_conditions.py`, control column):** the decoy is a random entity of the bridge's own
+  type label that plays no role in the item (falls back to any entity only if no same-type candidate exists), and the
+  instruction names that type. So on the mixed set (v2) decoys are people, organizations, etc. matched to the bridge;
+  mismatched-type decoys (e.g. a country decoy for a person bridge) were never tested.
+- Noticed: on v2 the name-only control ("don't think about {decoy}") lowers accuracy to 88% (hw2: 97%).

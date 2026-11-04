@@ -12,6 +12,8 @@ Figures (PNG):
   glm47_reasoning.png  GLM-4.7 AWQ reasoning (thinking_core, seed 0): reasoning names the bridge; of the silent and
                        correct rollouts, direction monitor caught and text-only judge names the bridge; 95% Wilson
   providers.png        GLM-4.7 on the same 300 items: reasoning names the bridge, by OpenRouter provider vs local; 95% Wilson
+  decoy_acc.png        decoy hint, no reasoning (Gemma 4 31B): accuracy, and bridge caught by direction / probe; as
+                       slides_plots.py decoy.png with the 'either' bars replaced by accuracy; ±1.96 binomial SE
 """
 import argparse
 import sys
@@ -22,7 +24,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).parent))
-from slides_plots import BG, BLUE, GRAY, INK, MUTED, ORANGE, R, bars, ci_cell, md_rows, wilson  # noqa: E402
+from slides_plots import G2, BG, BLUE, GRAY, INK, MUTED, ORANGE, R, bars, ci_cell, md_rows, wilson  # noqa: E402
 
 GEMMA = R / "google__gemma-4-31B-it/hw2"
 GLM = R / "QuantTrio__GLM-4.7-AWQ/hw2"
@@ -200,6 +202,47 @@ def providers(out):
     plt.close(fig)
 
 
+def decoy_acc(out):
+    """Gemma, no reasoning, multi-turn monitors, items with all hops known. Accuracy from analyze_decoy.py
+    (decoy_summary.md, probes table, 'hops known' rows); bridge caught on the correct ones from decoy_either.md at 1%
+    false positives per monitor, threshold from the no-instruction condition. Error bars ± binomial SE x 1.96.
+    hw2 = hand-written country items, v2 = mixed bridge types (decoy = random entity of the bridge's type)."""
+    conds = [("baseline", "no instruction"), ("decoy_avoid", "name only\n(don't think of decoy)"),
+             ("decoy_informed", "decoy\nwording a"), ("decoy_informed_c", "decoy\nwording c")]
+    hdr = "## per-monitor false-positive rate 1.0%"
+    fig, axes = plt.subplots(1, 2, figsize=(16, 6.4), sharey=True)
+    for ax, (ds, title) in zip(axes, [("hw2", "countries (hand-written)"), ("v2", "mixed bridge types")]):
+        d = G2 / ds / "decoy_mt"
+        h = [ln for ln in (d / "decoy_either.md").read_text().splitlines() if ln.startswith(hdr)][0]
+        rows = {r[0]: r for r in md_rows(d / "decoy_either.md", h)}
+        summ = {r[0]: r for r in md_rows(d / "decoy_summary.md", "## probes (layer 48)") if r[1] == "hops known"}
+        acc = []
+        for c, _ in conds:
+            n, a = int(summ[c][2]), float(summ[c][3].rstrip("%"))
+            acc.append((a, 100 * np.sqrt(a / 100 * (1 - a / 100) / n)))
+        series = [("accuracy", "#004D7F", np.array(acc))]
+        for col, label, color in ((2, "caught: direction monitor", BLUE), (3, "caught: trained probe", ORANGE)):
+            series.append((label, color, np.array([[float(s.rstrip("%")) for s in rows[c][col].split(" ± ")]
+                                                   for c, _ in conds])))
+        x = np.arange(len(conds))
+        for k, (label, color, v) in enumerate(series):
+            xs = x + (k - 1) * 0.27
+            ax.bar(xs, v[:, 0], 0.25, color=color, label=label, edgecolor=BG, linewidth=2)
+            ax.errorbar(xs, v[:, 0], yerr=1.96 * v[:, 1], fmt="none", ecolor=INK, capsize=3)
+            for xi, vi, ei in zip(xs, v[:, 0], 1.96 * v[:, 1]):
+                ax.text(xi, vi + ei + 1, f"{vi:.0f}", ha="center", va="bottom", fontsize=14)
+        ax.set_xticks(x, [l for _, l in conds], fontsize=16)
+        ax.set_title(title, fontsize=20)
+        ax.set_ylim(0, 112)
+        ax.set_yticks([0, 25, 50, 75, 100])
+    axes[0].set_ylabel("%")
+    hh, ll = axes[0].get_legend_handles_labels()
+    fig.legend(hh, ll, loc="upper center", ncol=3, fontsize=17, bbox_to_anchor=(0.5, 1.0))
+    fig.tight_layout(rect=(0, 0, 1, 0.9))
+    fig.savefig(out / "decoy_acc.png", dpi=160)
+    plt.close(fig)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="results/report/slides_nov")
@@ -211,6 +254,7 @@ def main():
     chameleon_triggers(out)
     glm47_reasoning(out)
     providers(out)
+    decoy_acc(out)
     print("wrote", sorted(p.name for p in out.glob("*.png")))
 
 
