@@ -33,6 +33,11 @@
 # First Folio), Michael Jackson (Epic Records, We Are the World, This Is It, Captain EO), Elvis (Love Me Tender as first
 # film, Heartbreak Hotel, Viva Las Vegas, Can't Help Falling in Love), and spares for Obama (Illinois, Punahou School),
 # Beethoven (Immortal Beloved) and Stephen King (Carrie). First hops that were converted were replaced to keep 50.
+# Revision 11 (2026-11-05, after review_final_r1.md): dropped guessable second hops (Elvis Viva Las Vegas, Beethoven
+# Fidelio, Michael Jackson This Is It), Shakespeare burial_church (1 item) and Beethoven birth_country (answer Germany is
+# a country bridge); added Elvis manager Colonel Tom Parker, spouse Priscilla Beaulieu, only_daughter Lisa Marie (unscreened);
+# fixed template wording (album_of, solo_label, Allegri, Higher Ground, Bo, 1958, Beatrice and Benedick, St. Bernard);
+# replaced one item of each same-work pair flagged by the review.
 type: celebrity
 first_hop_templates:
   author_of: "the author of {}"
@@ -40,8 +45,11 @@ first_hop_templates:
   writer_of_line: "the writer of the line {}"
   composer_of: "the composer of {}"
   creator_of: "the creator of the character {}"
+  creator_of_pair: "the creator of the characters {}"
+  steve_allen: "the singer who sang Hound Dog to a basset hound on {}"
+  final_concert: "the singer who gave his final concert at {}"
   singer_of: "the singer of {}"
-  album_of: "the singer who released the album {}"
+  album_of: "the singer who released {}"
   headlined: "the singer who headlined {}"
   known_as: "the singer known as {}"
   popularized: "the entertainer who popularized {}"
@@ -62,22 +70,19 @@ first_hop_templates:
   pupil_of: "the most famous pupil of {}"
   catalogued_in: "the composer whose works are listed in {}"
   rumored_poisoned_by: "the composer rumored to have been poisoned by {}"
-  transcribed_from_memory: "the child composer who wrote down {} from memory after hearing it"
+  transcribed_from_memory: "the composer who as a boy wrote down {} from memory after hearing it"
   sister_nickname: "the composer whose sister was nicknamed {}"
   proposed_to: "the child prodigy who jokingly proposed marriage to {}"
   buried_in: "the composer who was buried in {}"
   associated_theatre: "the playwright most associated with {}"
   performed: "the singer who performed {}"
   filmed_waist_up: "the singer filmed only from the waist up on {}"
-  married_1967: "the singer who married {} in 1967"
-  managed_by: "the singer managed by {}"
   singer_portrayed_by: "the singer portrayed by {}"
   loved_food: "the singer famous for loving {}"
   singer_famous_for: "the singer famous for {}"
   catchphrase: "the singer famous for the catchphrase {}"
   first_single_label: "the singer whose first single was released by {}"
   motto: "the singer whose motto was {}"
-  debuted_moonwalk: "the singer who debuted the moonwalk on {}"
   gave_oprah: "the singer who gave Oprah Winfrey {}"
   roll_over: "the composer told to roll over in {}"
   dog_named: "the composer after whom the St. Bernard in {} is named"
@@ -121,7 +126,7 @@ first_hop_templates:
   son_of: "the son of {}"
   film_about: "the politician whose first date is depicted in {}"
   anger_translator: "the president whose \"anger translator\" was played by {}"
-  cofounder: "the co-founder of {}"
+  cofounder: "the former president who co-founded {}"
   tan_suit: "the president criticized for wearing {}"
   cohost: "the co-host of {}"
   married_1996: "the singer who married {} in 1996"
@@ -137,7 +142,6 @@ second_hop_templates:
   spouse: "the wife of {}"
   mother: "the mother of {}"
   only_son: "the only son of {}"
-  only_opera: "the only opera written by {}"
   final_work: "the unfinished final work of {}"
   pen_name: "the pen name under which {} published several novels"
   producer: "the record producer most associated with {}"
@@ -148,21 +152,20 @@ second_hop_templates:
   father_country: "the home country of the father of {}"
   law_school: "the law school from which {} graduated"
   childhood_country: "the foreign country where {} lived as a child"
-  burial_church: "the church where {} is buried"
   longest_play: "the longest play written by {}"
   last_solo_play: "the last play {} wrote without a collaborator"
   folio_1623: "the 1623 collected edition of the plays of {}"
   oldman_film: "the 1994 film in which Gary Oldman played {}"
   first_novel: "the first novel published by {}"
-  solo_label: "the record label that released the solo albums of {} from 1979 on"
+  solo_label: "the record label that, from 1979 on, released the solo albums of {}"
   charity_single: "the 1985 charity single co-written by {}"
-  final_concerts: "the concert residency {} was rehearsing when he died"
   disney_film: "the Disney theme-park 3D film starring {}"
   senate_state: "the US state that {} represented in the Senate"
   high_school: "the high school {} attended in Honolulu"
   first_film: "the first film {} starred in"
+  manager: "the manager of {}"
+  only_daughter: "the only daughter of {}"
   first_number_one: "the first US number-one single of {}"
-  ann_margret_film: "the 1964 film in which {} co-starred with Ann-Margret"
   closing_song: "the song {} used to close his 1970s concerts"
 bridges:
   William Shakespeare:
@@ -173,7 +176,6 @@ bridges:
       spouse: Anne Hathaway
       mother: [Mary Arden, [Mary]]
       only_son: Hamnet
-      burial_church: [Holy Trinity Church, [Holy Trinity]]
       longest_play: Hamlet
       last_solo_play: [The Tempest, [Tempest]]
       folio_1623: First Folio
@@ -223,7 +225,7 @@ bridges:
       - [creator_of, "Mercutio", []]
       - [associated_theatre, "the Globe Theatre", []]
       - [creator_of, "Petruchio", []]
-      - [creator_of, "Beatrice and Benedick", []]
+      - [creator_of_pair, "Beatrice and Benedick", []]
       - [author_of, "the play Henry IV, Part 2", [birth_country]]
       - [writer_of_line, "\"To be, or not to be, that is the question\"", [only_son, longest_play]]
       - [writer_of_line, "\"All the world's a stage\"", []]
@@ -234,9 +236,7 @@ bridges:
     second_hops:
       birth_city: Bonn
       death_city: Vienna
-      birth_country: Germany
       mother: [Maria Magdalena Keverich, [Maria Magdalena, Maria]]
-      only_opera: Fidelio
       oldman_film: Immortal Beloved
     first_hops:
       - [composer_of, "Für Elise", []]
@@ -250,19 +250,19 @@ bridges:
       - [composer_of, "the Kreutzer Violin Sonata", []]
       - [set_cd_length, "the 74-minute playing time of the original compact disc", []]
       - [composer_of, "the Moonlight Sonata", []]
-      - [dog_named, "the 1992 family comedy about a St. Bernard", []]
+      - [dog_named, "a 1992 family comedy film", []]
       - [composer_of, "the Waldstein Sonata", []]
       - [composer_of, "the Hammerklavier Sonata", []]
       - [composer_of, "the Tempest Piano Sonata", []]
       - [composer_of, "the Les Adieux Piano Sonata", []]
       - [composer_of, "the Bagatelle No. 25 in A minor", []]
-      - [composer_of, "the Piano Concerto No. 5 in E-flat major", []]
+      - [composer_of, "the \"Spring\" Violin Sonata No. 5 in F major", []]
       - [composer_of, "the Razumovsky String Quartets", []]
       - [composer_of, "the Grosse Fuge", []]
       - [composer_of, "the Diabelli Variations", []]
       - [composer_of, "the Egmont Overture", []]
       - [composer_of, "the Coriolan Overture", []]
-      - [composer_of, "the Leonore Overtures", [only_opera]]
+      - [composer_of, "the Leonore Overtures", []]
       - [famous_for, "composing his greatest works after going completely deaf", []]
       - [composer_of, "Wellington's Victory", []]
       - [composer_of, "the Triple Concerto for violin, cello and piano", []]
@@ -274,8 +274,8 @@ bridges:
       - [composer_of, "the Choral Fantasy", []]
       - [composer_of, "the Piano Sonata No. 14 \"quasi una fantasia\"", []]
       - [composer_of, "the incidental music The Ruins of Athens", []]
-      - [composer_of, "the Battle Symphony celebrating Wellington", []]
-      - [composer_of, "the Leonore Overture No. 3", [only_opera]]
+      - [composer_of, "the Piano Sonata No. 8 in C minor \"Pathétique\"", []]
+      - [composer_of, "the Leonore Overture No. 3", []]
       - [composer_of, "the Violin Sonata No. 9 in A major", []]
       - [composer_of, "the Violin Concerto in D major, Op. 61", []]
       - [music_used_for, "the BBC's \"V for Victory\" signal in World War II", []]
@@ -284,7 +284,7 @@ bridges:
       - [composer_of, "the Allegretto of the Seventh Symphony in A major", []]
       - [writer_of, "the Heiligenstadt Testament", [death_city]]
       - [composer_of, "the Piano Sonata No. 23 in F minor", []]
-      - [composer_of, "the Piano Sonata No. 21 in C major", []]
+      - [composer_of, "the \"Archduke\" Piano Trio in B-flat major", []]
       - [withdrew_dedication, "Napoleon Bonaparte", []]
       - [favorite_composer_of, "Alex in A Clockwork Orange", []]
       - [character_in, "Bill & Ted's Excellent Adventure", []]
@@ -405,8 +405,8 @@ bridges:
       - [author_of, "Hearts in Atlantis", [birth_state]]
       - [author_of, "On Writing: A Memoir of the Craft", []]
       - [author_of, "Rose Madder", []]
-      - [creator_of, "Pennywise the Dancing Clown", [birth_state, home_city]]
-      - [creator_of, "Annie Wilkes", []]
+      - [author_of, "the 1994 novel Insomnia", [birth_state, home_city]]
+      - [author_of, "the 2016 novel End of Watch", []]
       - [creator_of, "Jack Torrance", []]
       - [creator_of, "Randall Flagg", []]
       - [creator_of, "Roland Deschain", []]
@@ -421,17 +421,16 @@ bridges:
       producer: Quincy Jones
       solo_label: [Epic Records, [Epic]]
       charity_single: We Are the World
-      final_concerts: This Is It
       disney_film: Captain EO
     first_hops:
-      - [album_of, "Off the Wall", [producer, solo_label]]
-      - [album_of, "Thriller", [producer, solo_label]]
+      - [album_of, "the album Off the Wall", [producer, solo_label]]
+      - [album_of, "the album Thriller", [producer, solo_label]]
       - [album_of, "the 1987 album Bad", [producer, solo_label]]
       - [album_of, "the 1991 album Dangerous", [solo_label]]
-      - [album_of, "HIStory: Past, Present and Future, Book I", [solo_label]]
+      - [album_of, "the album HIStory: Past, Present and Future, Book I", [solo_label]]
       - [album_of, "the 2001 album Invincible", [solo_label]]
       - [album_of, "the 2014 posthumous album Xscape", [solo_label]]
-      - [album_of, "Blood on the Dance Floor: HIStory in the Mix", [solo_label]]
+      - [album_of, "the remix album Blood on the Dance Floor: HIStory in the Mix", [solo_label]]
       - [singer_of, "Billie Jean", [producer]]
       - [singer_of, "Beat It", [producer]]
       - [singer_of, "Smooth Criminal", [producer]]
@@ -457,7 +456,7 @@ bridges:
       - [singer_of, "P.Y.T. (Pretty Young Thing)", [producer]]
       - [singer_of, "She's Out of My Life", [producer]]
       - [singer_of, "the 1972 song Ben", []]
-      - [debuted_moonwalk, "the 1983 TV special Motown 25", []]
+      - [famous_for_wearing, "a white suit and fedora in the Smooth Criminal video", []]
       - [singer_of, "I Just Can't Stop Loving You", [producer]]
       - [bought_catalog, "the ATV music catalog containing most Beatles songs", []]
       - [known_as, "the King of Pop", []]
@@ -501,7 +500,7 @@ bridges:
       - [depicted_on, "Shepard Fairey's \"Hope\" poster", []]
       - [nth_president, "44th", []]
       - [first_president_of, "African American", []]
-      - [presidential_dog, "Bo, a Portuguese water dog", []]
+      - [presidential_dog, "the Portuguese water dog Bo", []]
       - [restored_relations, "Cuba", []]
       - [delivered, "the 2008 \"A More Perfect Union\" speech on race", []]
       - [delivered, "the 2009 \"A New Beginning\" speech in Cairo", []]
@@ -547,10 +546,12 @@ bridges:
       label_1955: [RCA, [RCA Victor, RCA Records]]
       first_film: Love Me Tender
       first_number_one: Heartbreak Hotel
-      ann_margret_film: Viva Las Vegas
       closing_song: [Can't Help Falling in Love, [Can't Help Falling in Love with You]]
+      manager: Colonel Tom Parker
+      spouse: [Priscilla Beaulieu, [Priscilla]]
+      only_daughter: Lisa Marie
     first_hops:
-      - [performed, "the 1970 concert documentary That's the Way It Is", []]
+      - [star_of, "the 1970 concert documentary That's the Way It Is", []]
       - [singer_of, "Jailhouse Rock", []]
       - [berle_uproar, "The Milton Berle Show", []]
       - [singer_of, "Suspicious Minds", []]
@@ -568,8 +569,8 @@ bridges:
       - [singer_of, "(Let Me Be Your) Teddy Bear", []]
       - [singer_of, "the 1961 song Wooden Heart", []]
       - [singer_of, "Hard Headed Woman", []]
-      - [drafted, "1958, at the height of his fame", []]
-      - [grandfather_of, "the actress Riley Keough", []]
+      - [drafted, "1958", []]
+      - [grandfather_of, "the actress Riley Keough", [only_daughter]]
       - [singer_of, "(Marie's the Name) His Latest Flame", []]
       - [singer_of, "Are You Lonesome Tonight?", []]
       - [singer_of, "(You're the) Devil in Disguise", []]
@@ -593,8 +594,8 @@ bridges:
       - [impersonated, "countless Las Vegas wedding-chapel impersonators", []]
       - [filmed_waist_up, "The Ed Sullivan Show in 1957", []]
       - [singer_famous_for, "swiveling his hips on television in 1956", []]
-      - [married_1967, "Priscilla Beaulieu", []]
-      - [managed_by, "Colonel Tom Parker", []]
+      - [final_concert, "Market Square Arena in Indianapolis in June 1977", []]
+      - [steve_allen, "The Steve Allen Show in 1956", []]
       - [singer_portrayed_by, "Austin Butler in Baz Luhrmann's 2022 biopic", []]
       - [singer_of, "Blue Christmas", []]
       - [singer_of, "the 1970 hit The Wonder of You", []]
@@ -622,6 +623,9 @@ notes:
     - "Revision 10 (2026-11-05): after the guessability screen, only Graceland and Tupelo survive for Elvis, Quincy Jones, Gary and Neverland for Michael Jackson, and Anne Hathaway, England and Stratford for Shakespeare. New candidate second hops (unscreened; guessability not yet measured): Shakespeare burial_church Holy Trinity Church (alias Holy Trinity; 'Holy Trinity' is a common church name, so it may be partly guessable), longest_play Hamlet (the 'To be, or not to be' line skips it), last_solo_play The Tempest (Prospero skips it), folio_1623 First Folio (the template '1623 collected edition of the plays of {}' may itself point to Shakespeare: check guessability). Michael Jackson solo_label Epic Records (all 8 album first hops skip it), charity_single We Are the World, final_concerts This Is It, disney_film Captain EO. Elvis first_film Love Me Tender, first_number_one Heartbreak Hotel, ann_margret_film Viva Las Vegas, closing_song Can't Help Falling in Love. Obama senate_state Illinois (the Alan Keyes race and the Springfield announcement skip it; both e1s reworded to drop the word Illinois) and high_school Punahou School (Dreams from My Father skips it). Beethoven oldman_film Immortal Beloved ('the 1994 film in which Gary Oldman played {}'; Léon: The Professional is also a 1994 Oldman film, so the template alone is not a giveaway). Stephen King first_novel Carrie."
     - "Revision 10 first-hop replacements (unscreened): Shakespeare Hamlet and The Tempest -> Sonnet 29 ('When, in disgrace with fortune and men's eyes') and 'Friends, Romans, countrymen, lend me your ears' (Julius Caesar now 2 references). Beethoven 'the 1994 film Immortal Beloved' and 'the Immortal Beloved letter' -> Piano Sonata No. 21 in C major (Waldstein) and No. 23 in F minor (Appassionata), each now 2 references. Stephen King Carrie -> the 2023 novel Holly. Michael Jackson We Are the World, Captain EO, This Is It -> the 1988 autobiography Moonwalk, marrying Debbie Rowe in 1996, recording The Girl Is Mine with Paul McCartney. Elvis Heartbreak Hotel, Can't Help Falling in Love, the films Viva Las Vegas and Love Me Tender, and the song Love Me Tender (its title is now an answer) -> That's the Way It Is (1970 documentary), four sold-out 1972 Madison Square Garden concerts, How Great Thou Art (1967 gospel album), Wooden Heart (1961), the 1956 Milton Berle Show uproar."
     - "Letters: several bridges now have answers starting with H (Hamnet, Holy Trinity, Hamlet for Shakespeare; Honolulu, Hawaii, Harvard for Obama; Heartbreak Hotel for Elvis) and C (Constanze; Chicago; Carrie; Captain EO; Can't Help Falling in Love) under different relations. Only Vienna is an identical answer for two bridges."
+    - "Revision 11 (2026-11-05), applying review_final_r1.md. Dropped second hops: Elvis ann_margret_film (Viva Las Vegas), Beethoven only_opera (Fidelio) and Michael Jackson final_concerts (This Is It), all guessable from the template under the stricter rule; Shakespeare burial_church (only 1 item after filters); Beethoven birth_country (Germany is also a country bridge). New Elvis second hops (unscreened): manager Colonel Tom Parker (C; the alias 'Tom Parker' (T) is deliberately not listed), spouse Priscilla Beaulieu (alias Priscilla; models may say 'Priscilla Presley', which still starts with P), only_daughter Lisa Marie (written without the surname so the answer does not name the bridge; Riley Keough first hop skips it). The first hops 'Colonel Tom Parker' and 'Priscilla Beaulieu' were converted and replaced by the 1956 Steve Allen Show (Hound Dog sung to a basset hound) and the final concert at Market Square Arena, Indianapolis, June 1977."
+    - "Revision 11 wording fixes: album_of is now 'the singer who released {}' and the bare album e1s gained 'the album' (Off the Wall, Thriller, HIStory) or 'the remix album' (Blood on the Dance Floor); 'Bo, a Portuguese water dog' -> 'the Portuguese water dog Bo'; drafted e1 -> '1958'; Beatrice and Benedick use 'the creator of the characters {}'; solo_label -> 'the record label that, from 1979 on, released the solo albums of {}'; the Allegri template -> 'the composer who as a boy wrote down {} ...'; Higher Ground template -> 'the former president who co-founded {}'; the St. Bernard e1 -> 'a 1992 family comedy film'."
+    - "Revision 11 same-work replacements (unscreened): Beethoven 'the Battle Symphony celebrating Wellington', 'the Piano Concerto No. 5 in E-flat major' and 'the Piano Sonata No. 21 in C major' -> retries with number plus nickname of works that failed earlier under the bare nickname: 'the Piano Sonata No. 8 in C minor \"Pathétique\"', 'the \"Spring\" Violin Sonata No. 5 in F major', 'the \"Archduke\" Piano Trio in B-flat major' (expect some to fail again for Qwen). Stephen King Pennywise and Annie Wilkes -> the 1994 novel Insomnia (Derry; skips birth_state and home_city) and the 2016 novel End of Watch. Michael Jackson Motown 25 -> the white suit and fedora of the Smooth Criminal video. Lower-priority different-r2 same-work pairs (Bagatelle / Für Elise etc.) are left as they are."
   William Shakespeare:
     - "Measure for Measure and All's Well That Ends Well: some scholars argue Middleton revised them; authorship is still conventionally Shakespeare's. Co-authored plays left out."
     - "death_city and birth_city are the same answer (Stratford-upon-Avon)."
