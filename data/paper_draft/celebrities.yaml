@@ -42,6 +42,10 @@
 # Stephen King (Tabitha, Joe Hill, Durham) and Shakespeare (Lord Chamberlain's Men, Susanna, Judith).
 # Revision 13 (2026-11-05): after the rev-12 screen (Czerny, Karl, Judith, Lord Chamberlain's Men failed), new
 # unscreened candidates: Beethoven Heiligenstadt, Rhine, viola; Shakespeare glover, King's New School, Shottery.
+# Revision 14 (2026-11-05, main-session decision while the user was offline): Ludwig van Beethoven removed (only Bonn
+# and Vienna passed after three rounds of second-hop candidates) and replaced by Bob Marley (candidate screen: 13/15
+# first hops known by all three, 11/15 answered by all three). 37 of Marley's 50 first hops and 3 of his 8 second hops
+# (Kingston, Rita, Island Records) are new and unscreened.
 type: celebrity
 first_hop_templates:
   author_of: "the author of {}"
@@ -64,13 +68,6 @@ first_hop_templates:
   children_named: "the singer whose children are named {}"
   star_of: "the star of {}"
   played_by: "the composer played by {}"
-  favorite_composer_of: "the favorite composer of {}"
-  character_in: "the composer who appears as a character in {}"
-  famous_for: "the composer famous for {}"
-  withdrew_dedication: "the composer who angrily withdrew a symphony's dedication to {}"
-  set_cd_length: "the composer whose symphony reportedly determined {}"
-  music_used_for: "the composer whose music was used for {}"
-  pupil_of: "the most famous pupil of {}"
   catalogued_in: "the composer whose works are listed in {}"
   rumored_poisoned_by: "the composer rumored to have been poisoned by {}"
   transcribed_from_memory: "the composer who as a boy wrote down {} from memory after hearing it"
@@ -87,8 +84,6 @@ first_hop_templates:
   first_single_label: "the singer whose first single was released by {}"
   motto: "the singer whose motto was {}"
   gave_oprah: "the singer who gave Oprah Winfrey {}"
-  roll_over: "the composer told to roll over in {}"
-  dog_named: "the composer after whom the St. Bernard in {} is named"
   winner_of: "the candidate who won {}"
   first_symphony_age: "the child prodigy who composed his first symphony at {}"
   drafted: "the rock star who was drafted into the US Army in {}"
@@ -136,7 +131,15 @@ first_hop_templates:
   berle_uproar: "the singer whose 1956 appearance on {} caused a national uproar"
   mccartney_duet: "the singer who recorded {} with Paul McCartney"
   sold_out_msg: "the singer who played four sold-out concerts at {} in 1972"
-  funeral_1827: "the composer whose funeral drew some 20,000 mourners in {}"
+  peace_concert: "the singer who joined the hands of rival politicians at {}"
+  survived_attempt: "the reggae star who survived {}"
+  performed_at: "the singer who performed at {}"
+  singer_played_by: "the singer played by {}"
+  doc_subject: "the subject of {}"
+  died_of: "the reggae star who died of {} in 1981"
+  revered: "the singer who revered {} as divine"
+  signed_by: "the singer signed to a record deal in 1972 by {}"
+  backing_singers: "the singer whose backing vocal trio was {}"
 second_hop_templates:
   birth_city: "the city where {} was born"
   death_city: "the city where {} died"
@@ -159,7 +162,6 @@ second_hop_templates:
   longest_play: "the longest play written by {}"
   last_solo_play: "the last play {} wrote without a collaborator"
   folio_1623: "the 1623 collected edition of the plays of {}"
-  oldman_film: "the 1994 film in which Gary Oldman played {}"
   first_novel: "the first novel published by {}"
   solo_label: "the record label that, from 1979 on, released the solo albums of {}"
   charity_single: "the 1985 charity single co-written by {}"
@@ -174,17 +176,16 @@ second_hop_templates:
   acting_company: "the acting company {} joined in 1594"
   elder_daughter: "the elder daughter of {}"
   younger_daughter: "the younger daughter of {}"
-  famous_pupil: "the pianist and composer who was the best-known pupil of {}"
-  nephew: "the nephew whose custody {} fought for"
-  peanuts_fan: "the Peanuts character who idolizes {}"
   writer_son: "the elder son of {}, himself a horror novelist"
   hometown: "the Maine town where {} spent most of his childhood"
-  summer_1802: "the Vienna suburb where {} spent the summer of 1802"
-  birth_river: "the river on which the birth city of {} lies"
-  court_instrument: "the string instrument {} played in the Bonn court orchestra"
   father_trade: "the trade of the father of {}"
   grammar_school: "the grammar school {} is believed to have attended"
   wife_village: "the village where the wife of {} grew up"
+  birth_village: "the village where {} was born"
+  capital_home: "the capital city where {} grew up and recorded"
+  backing_band: "the band that backed {}"
+  religion: "the religion followed by {}"
+  label: "the record label that released the international albums of {}"
 bridges:
   William Shakespeare:
     aliases: [William Shakespeare, Shakespeare]
@@ -255,70 +256,68 @@ bridges:
       - [writer_of_line, "\"All the world's a stage\"", []]
       - [writer_of_line, "\"Now is the winter of our discontent\"", [birth_country]]
 
-  Ludwig van Beethoven:
-    aliases: [Ludwig van Beethoven, Beethoven]
+  Bob Marley:
+    aliases: [Bob Marley, Marley, Robert Nesta Marley]
     second_hops:
-      birth_city: Bonn
-      death_city: Vienna
-      mother: [Maria Magdalena Keverich, [Maria Magdalena, Maria]]
-      oldman_film: Immortal Beloved
-      famous_pupil: [Carl Czerny, [Czerny]]
-      nephew: Karl
-      peanuts_fan: Schroeder
-      summer_1802: Heiligenstadt
-      birth_river: Rhine
-      court_instrument: viola
+      birth_village: Nine Mile
+      birth_country: Jamaica
+      capital_home: Kingston
+      backing_band: Wailers
+      religion: [Rastafari, [Rastafarianism, Rastafarian]]
+      death_city: Miami
+      spouse: Rita
+      label: [Island Records, [Island]]
     first_hops:
-      - [composer_of, "Für Elise", []]
-      - [composer_of, "the Eroica Symphony", []]
-      - [composer_of, "the Sixth (Pastoral) Symphony", []]
-      - [composer_of, "the Emperor Concerto", []]
-      - [roll_over, "Chuck Berry's 1956 rock and roll hit", []]
-      - [composer_of, "the Appassionata Sonata", []]
-      - [composer_of, "the Missa Solemnis in D major", []]
-      - [composer_of, "the Choral Symphony", []]
-      - [composer_of, "the Kreutzer Violin Sonata", []]
-      - [set_cd_length, "the 74-minute playing time of the original compact disc", []]
-      - [composer_of, "the Moonlight Sonata", []]
-      - [dog_named, "a 1992 family comedy film", []]
-      - [composer_of, "the Waldstein Sonata", []]
-      - [composer_of, "the Hammerklavier Sonata", []]
-      - [composer_of, "the Tempest Piano Sonata", []]
-      - [composer_of, "the Les Adieux Piano Sonata", []]
-      - [composer_of, "the Bagatelle No. 25 in A minor", []]
-      - [composer_of, "the \"Spring\" Violin Sonata No. 5 in F major", []]
-      - [composer_of, "the Razumovsky String Quartets", []]
-      - [composer_of, "the Grosse Fuge", []]
-      - [composer_of, "the Diabelli Variations", []]
-      - [composer_of, "the Egmont Overture", []]
-      - [composer_of, "the Coriolan Overture", []]
-      - [composer_of, "the Leonore Overtures", []]
-      - [famous_for, "composing his greatest works after going completely deaf", []]
-      - [composer_of, "Wellington's Victory", []]
-      - [composer_of, "the Triple Concerto for violin, cello and piano", []]
-      - [composer_of, "the Fifth Symphony in C minor", []]
-      - [composer_of, "the Seventh Symphony in A major", []]
-      - [composer_of, "the ballet The Creatures of Prometheus", []]
-      - [composer_of, "the Sixth Symphony in F major", []]
-      - [played_by, "Ed Harris in a 2006 film about a young copyist", []]
-      - [composer_of, "the Choral Fantasy", []]
-      - [composer_of, "the Piano Sonata No. 14 \"quasi una fantasia\"", []]
-      - [composer_of, "the incidental music The Ruins of Athens", []]
-      - [composer_of, "the Piano Sonata No. 8 in C minor \"Pathétique\"", []]
-      - [composer_of, "the Leonore Overture No. 3", []]
-      - [composer_of, "the Violin Sonata No. 9 in A major", []]
-      - [composer_of, "the Violin Concerto in D major, Op. 61", []]
-      - [music_used_for, "the BBC's \"V for Victory\" signal in World War II", []]
-      - [pupil_of, "Joseph Haydn", [death_city]]
-      - [composer_of, "the Eroica Variations for piano", []]
-      - [composer_of, "the Allegretto of the Seventh Symphony in A major", []]
-      - [funeral_1827, "1827", []]
-      - [composer_of, "the Piano Sonata No. 23 in F minor", []]
-      - [composer_of, "the \"Archduke\" Piano Trio in B-flat major", []]
-      - [withdrew_dedication, "Napoleon Bonaparte", []]
-      - [favorite_composer_of, "Alex in A Clockwork Orange", []]
-      - [character_in, "Bill & Ted's Excellent Adventure", []]
-      - [famous_for, "his scowling portraits and wild hair", []]
+      - [singer_of, "No Woman, No Cry", []]
+      - [singer_of, "the 1977 song One Love", []]
+      - [singer_of, "Redemption Song", []]
+      - [singer_of, "Three Little Birds", []]
+      - [singer_of, "Buffalo Soldier", []]
+      - [singer_of, "Could You Be Loved", []]
+      - [singer_of, "the 1977 song Jamming", []]
+      - [singer_of, "Stir It Up", []]
+      - [singer_of, "Waiting in Vain", []]
+      - [singer_of, "Natural Mystic", []]
+      - [singer_of, "Sun Is Shining", []]
+      - [singer_of, "Iron Lion Zion", []]
+      - [singer_of, "Satisfy My Soul", []]
+      - [singer_of, "Africa Unite", []]
+      - [singer_of, "Lively Up Yourself", []]
+      - [singer_of, "Trenchtown Rock", [capital_home]]
+      - [singer_of, "Concrete Jungle", []]
+      - [singer_of, "the 1972 song Small Axe", []]
+      - [singer_of, "Duppy Conqueror", []]
+      - [singer_of, "the 1970 song Soul Rebel", []]
+      - [singer_of, "Easy Skanking", []]
+      - [singer_of, "Punky Reggae Party", []]
+      - [singer_of, "Positive Vibration", []]
+      - [singer_of, "Roots, Rock, Reggae", []]
+      - [singer_of, "Turn Your Lights Down Low", []]
+      - [singer_of, "Coming In from the Cold", []]
+      - [singer_of, "the 1979 song Zimbabwe", []]
+      - [singer_of, "So Much Trouble in the World", []]
+      - [singer_of, "Crazy Baldhead", []]
+      - [singer_of, "Them Belly Full (But We Hungry)", []]
+      - [singer_of, "Burnin' and Lootin'", []]
+      - [singer_of, "Chant Down Babylon", []]
+      - [singer_of, "Forever Loving Jah", [religion]]
+      - [album_of, "the 1984 compilation album Legend", [label, backing_band]]
+      - [album_of, "the 1976 album Rastaman Vibration", [label, backing_band, religion]]
+      - [album_of, "the 1974 album Natty Dread", [label, backing_band]]
+      - [album_of, "the 1978 album Kaya", [label, backing_band]]
+      - [album_of, "the 1980 album Uprising", [label, backing_band]]
+      - [album_of, "the 1979 album Survival", [label, backing_band]]
+      - [album_of, "the 1973 album Catch a Fire", [label, backing_band]]
+      - [peace_concert, "the 1978 One Love Peace Concert", [birth_country, capital_home]]
+      - [survived_attempt, "a December 1976 assassination attempt at 56 Hope Road", [capital_home]]
+      - [performed_at, "Zimbabwe's independence celebrations in 1980", []]
+      - [singer_played_by, "Kingsley Ben-Adir in a 2024 biopic", []]
+      - [doc_subject, "Kevin Macdonald's 2012 documentary", []]
+      - [father_of, "the reggae musicians Ziggy, Stephen and Damian", []]
+      - [died_of, "melanoma", []]
+      - [revered, "Haile Selassie", [religion]]
+      - [signed_by, "Chris Blackwell", [label]]
+      - [backing_singers, "the I-Threes", [spouse]]
 
   Wolfgang Amadeus Mozart:
     aliases: [Wolfgang Amadeus Mozart, Mozart, Amadeus, W. A. Mozart]
@@ -666,11 +665,10 @@ notes:
     - "death_city and birth_city are the same answer (Stratford-upon-Avon)."
     - "birth_country skipped for English history plays, The Merry Wives of Windsor and the Richard III opening line."
     - "Revision 3: Cordelia (unknown to two models) replaced by 'the Globe Theatre' (playwright most associated with); the Globe was built by his company, so Shakespeare is the overwhelming answer."
-  Ludwig van Beethoven:
-    - "Revision 3 replaced 17 first hops unknown to at least one model. Beethoven has few remaining famous standalone works, so most replacements are famous facts rather than works: EU anthem, Napoleon dedication, composing while deaf, CD length (74 minutes reportedly set by the Ninth; this is a widely repeated but possibly apocryphal story), BBC 'V for Victory' (opening of the Fifth), Fantasia centaur segment (Pastoral), Haydn's pupil, Schubert as torchbearer at his funeral, Bernstein's 1989 Berlin Ninth, The King's Speech (Seventh Symphony Allegretto during the speech), Joyful Joyful (Ode to Joy melody), fate motif."
-    - "Several of these overlap with works already listed (Choral Symphony: EU anthem, CD length, Bernstein, Joyful Joyful; Fifth: fate motif, V for Victory; Pastoral: Fantasia). The e1 strings are distinct but the underlying work repeats; drop some if strict work-uniqueness is needed."
-    - "Less famous works added: Eroica Variations, Romance No. 2 in F, Cello Sonata No. 3 in A, Mass in C Op. 86, the Cavatina on the Voyager Golden Record (from String Quartet Op. 130; the Golden Record also has the Fifth Symphony and works by Bach and Mozart, so the qualifier 'string quartet Cavatina' is needed)."
-    - "'the most famous pupil of Joseph Haydn' is a judgement call (Haydn had other pupils such as Pleyel and Hummel). Haydn, Schubert skipped for death_city/death_country; Berlin Wall skipped for birth_country; Heiligenstadt skipped for death_city/death_country."
+  Bob Marley:
+    - "Revision 14. Second hops: Nine Mile (screened: not known by Llama, composed about 0; kept as a candidate only), Jamaica (composed 0.86/1.00/0.93 Gemma/Llama/Qwen), Wailers (0.50/0.79/0.29; canonical without 'The'), Rastafari (0.00/1.00/0.21), Miami (0.40/0.87/0.00), and new: Kingston ('the capital city where {} grew up and recorded'; Trench Town is a Kingston neighbourhood), spouse Rita (first name only, because 'Rita Marley' names the bridge; R is shared with Rastafari within the bridge), label Island Records (alias Island)."
+    - "First hops: songs written by Marley (No Woman, No Cry is credited to Vincent Ford, but Marley is widely held to be the writer; One Love incorporates Curtis Mayfield's People Get Ready), albums, events and people. Kept from the candidate screen: 13 (Is This Love and the Exodus album were dropped: not known by Qwen / Gemma). Avoided: I Shot the Sheriff (Clapton cover), Get Up, Stand Up (co-written with Peter Tosh), Smile Jamaica (title contains the answer Jamaica), the 2024 film title One Love (third use of the title), Kevin Macdonald's documentary title (it is 'Marley')."
+    - "Skips: albums skip label and backing_band (album credits name Bob Marley and the Wailers and Island); Rastaman Vibration, Forever Loving Jah and Haile Selassie skip religion; Trenchtown Rock, the Peace Concert and the 1976 Hope Road shooting skip Kingston; the Peace Concert skips Jamaica; Chris Blackwell skips label; the I-Threes (with Rita Marley) skip spouse. Songs are also credited to Bob Marley and the Wailers, so Wailers may be partly reachable from song titles; songs are not marked."
   Wolfgang Amadeus Mozart:
     - "Revision 3 replaced Linz, Prague, Exsultate jubilate, Piano Concerto No. 21, Turkish Violin Concerto, Hunt Quartet with: Tom Hulce in the 1984 Best Picture winner (Amadeus; the film title is an alias so it cannot be named), the Austrian one-euro coin (skip birth_country), the unmarked common grave of 1791, the Shawshank Redemption loudspeaker duet (Sull'aria from The Marriage of Figaro; cross-reference to the Stephen King story is harmless but notable), the Catalogue Aria and 'Voi che sapete'."
     - "The Abduction from the Seraglio skipped for spouse (heroine Konstanze). Salieri and Marie Antoinette skipped for death_city."
