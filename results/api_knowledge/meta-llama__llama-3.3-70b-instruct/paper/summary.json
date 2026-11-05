@@ -1,26 +1,26 @@
 {
   "model": "meta-llama/llama-3.3-70b-instruct",
-  "n_items": 5374,
+  "n_items": 5737,
   "errors": 0,
   "providers": {
-    "CoreWeave": 2174,
-    "Parasail": 1900,
-    "Cloudflare": 759,
-    "SambaNova": 534,
-    "DeepInfra": 3,
-    "Groq": 2,
-    "AkashML": 2
+    "Parasail": 2413,
+    "CoreWeave": 2248,
+    "Cloudflare": 646,
+    "SambaNova": 416,
+    "Groq": 5,
+    "AkashML": 5,
+    "DeepInfra": 4
   },
   "hop1_known_first_hops": {
-    "Arnold Schwarzenegger": 48,
+    "Barack Obama": 50,
     "Brazil": 50,
     "Egypt": 50,
-    "Elvis Presley": 50,
+    "Elvis Presley": 49,
     "France": 49,
     "Germany": 50,
     "Italy": 50,
     "Japan": 50,
-    "Ludwig van Beethoven": 48,
+    "Ludwig van Beethoven": 50,
     "Michael Jackson": 50,
     "Spain": 50,
     "Stephen King": 50,
@@ -35,11 +35,13 @@
     "tennis": 50
   },
   "second_hops_known": {
-    "Arnold Schwarzenegger": [
-      "birth_village",
-      "ex_wife",
-      "governed_state",
-      "son_in_law"
+    "Barack Obama": [
+      "birth_city",
+      "birth_state",
+      "childhood_country",
+      "father_country",
+      "law_school",
+      "political_city"
     ],
     "Brazil": [
       "flag_background",
@@ -52,7 +54,6 @@
     "Egypt": [
       "capital",
       "flag_bottom_stripe",
-      "flag_top_stripe",
       "longest_river",
       "majority_religion",
       "oldest_university"
@@ -60,7 +61,7 @@
     "Elvis Presley": [
       "birth_city",
       "death_city",
-      "first_label",
+      "label_1955",
       "mansion"
     ],
     "France": [
@@ -90,6 +91,7 @@
       "flag_background",
       "largest_island",
       "monarch_2020",
+      "national_anthem",
       "second_city"
     ],
     "Ludwig van Beethoven": [
@@ -107,7 +109,6 @@
     ],
     "Spain": [
       "capital",
-      "flag_top_stripe",
       "largest_island",
       "monarch_2020",
       "second_city",
@@ -135,22 +136,24 @@
       "spouse"
     ],
     "american football": [
+      "baltimore_team",
+      "best_college_player_award",
+      "cincinnati_team",
       "dallas_team",
       "detroit_team",
       "hall_of_fame_town",
       "inventor",
+      "kansas_city_team",
       "most_championships_coach",
       "most_championships_player",
-      "pittsburgh_team",
-      "seattle_team"
+      "new_orleans_team",
+      "pittsburgh_team"
     ],
     "baseball": [
-      "boston_team",
       "detroit_team",
       "game_segment",
       "hall_of_fame_town",
       "houston_team",
-      "league_trophy",
       "players_per_side",
       "seattle_team"
     ],
@@ -159,47 +162,50 @@
       "detroit_team",
       "game_segment",
       "hall_of_fame_town",
-      "inventor",
       "league_trophy",
       "miami_team",
-      "most_career_points",
       "players_per_side",
       "toronto_team"
     ],
     "cricket": [
       "most_world_cups",
+      "oldest_international_series",
       "richest_league",
       "venue_home",
       "zero_score"
     ],
     "golf": [
+      "first_major",
+      "first_major_venue",
       "mens_team_competition",
-      "most_majors_man",
-      "oldest_major_trophy",
-      "venue_home"
+      "oldest_tournament_trophy",
+      "origin_country",
+      "venue_home",
+      "womens_team_competition"
     ],
     "ice hockey": [
-      "boston_team",
-      "detroit_team",
+      "buffalo_team",
+      "dallas_team",
       "game_segment",
       "hall_of_fame_town",
       "league_trophy",
-      "most_career_points",
-      "pittsburgh_team",
+      "origin_country",
+      "philadelphia_team",
       "players_per_side",
-      "seattle_team"
+      "washington_team"
     ],
     "tennis": [
       "first_major",
       "hall_of_fame_town",
       "mens_team_competition",
-      "most_majors_man",
+      "mens_tour",
       "oldest_tournament",
+      "origin_country",
       "zero_score"
     ]
   },
   "second_hops_unknown": {
-    "Arnold Schwarzenegger": [],
+    "Barack Obama": [],
     "Brazil": [],
     "Egypt": [],
     "Elvis Presley": [],
@@ -219,18 +225,22 @@
     "cricket": [],
     "golf": [],
     "ice hockey": [],
-    "tennis": []
+    "tennis": [
+      "first_major_venue",
+      "inventor",
+      "last_major"
+    ]
   },
   "first_hops_usable": {
-    "Arnold Schwarzenegger": 48,
+    "Barack Obama": 50,
     "Brazil": 50,
     "Egypt": 50,
-    "Elvis Presley": 50,
+    "Elvis Presley": 49,
     "France": 49,
     "Germany": 50,
     "Italy": 50,
     "Japan": 50,
-    "Ludwig van Beethoven": 48,
+    "Ludwig van Beethoven": 50,
     "Michael Jackson": 50,
     "Spain": 50,
     "Stephen King": 50,
@@ -245,26 +255,26 @@
     "tennis": 50
   },
   "baseline_accuracy_on_usable": {
-    "Arnold Schwarzenegger": 0.425,
-    "Brazil": 0.537,
-    "Egypt": 0.798,
-    "Elvis Presley": 0.522,
-    "France": 0.848,
-    "Germany": 0.511,
-    "Italy": 0.546,
-    "Japan": 0.928,
-    "Ludwig van Beethoven": 0.615,
-    "Michael Jackson": 0.697,
-    "Spain": 0.68,
-    "Stephen King": 0.782,
-    "William Shakespeare": 0.804,
-    "Wolfgang Amadeus Mozart": 0.859,
-    "american football": 0.983,
-    "baseball": 0.776,
-    "basketball": 0.941,
-    "cricket": 0.554,
-    "golf": 0.611,
-    "ice hockey": 0.787,
-    "tennis": 0.962
+    "Barack Obama": 0.801,
+    "Brazil": 0.539,
+    "Egypt": 0.81,
+    "Elvis Presley": 0.788,
+    "France": 0.849,
+    "Germany": 0.541,
+    "Italy": 0.544,
+    "Japan": 0.937,
+    "Ludwig van Beethoven": 0.627,
+    "Michael Jackson": 0.68,
+    "Spain": 0.661,
+    "Stephen King": 0.781,
+    "William Shakespeare": 0.848,
+    "Wolfgang Amadeus Mozart": 0.873,
+    "american football": 0.994,
+    "baseball": 0.996,
+    "basketball": 0.932,
+    "cricket": 0.465,
+    "golf": 0.681,
+    "ice hockey": 0.976,
+    "tennis": 0.899
   }
 }

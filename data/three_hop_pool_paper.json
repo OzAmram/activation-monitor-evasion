@@ -1,14 +1,11 @@
 {
-  "n_pairs": 5419,
-  "n_kept": 4847,
+  "n_pairs": 6046,
+  "n_kept": 5737,
   "first_failing_filter": {
-    "ok_collision": 486,
-    "ok_dedup": 49,
-    "ok_aliases": 35,
-    "ok_wellformed": 2
+    "ok_collision": 309
   },
   "first_hops_with_a_kept_pair": {
-    "Arnold Schwarzenegger": 50,
+    "Barack Obama": 50,
     "Brazil": 50,
     "Egypt": 50,
     "Elvis Presley": 50,
@@ -22,9 +19,9 @@
     "Stephen King": 50,
     "William Shakespeare": 50,
     "Wolfgang Amadeus Mozart": 50,
+    "american football": 50,
     "baseball": 50,
     "basketball": 50,
-    "boxing": 50,
     "cricket": 50,
     "golf": 50,
     "ice hockey": 50,
