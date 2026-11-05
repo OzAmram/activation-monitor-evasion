@@ -20,6 +20,11 @@
 # fine): dropped Shakespeare death_city (same as birth city), King alma_mater (University of ... -> U), Michael Jackson
 # death_city (Los Angeles prior) and pet_chimpanzee (template names the bridge), Beethoven death_country (Austria would
 # be shared by three bridges). Added Hamnet, Fidelio, Requiem, Richard Bachman, Quincy Jones, Chris Pratt (son-in-law).
+# Revision 8 (2026-11-05, after data/paper_draft/review_celebrities_r2.md, which used the three-model screen run on
+# revision 7 -- so the earlier "untested" remarks apply only to items added in this revision): Schwarzenegger Austria
+# (always removed: A = Arnold) and Chris Pratt (unknown) dropped, Gray Davis (predecessor) and James Cameron added;
+# Elvis Sun Records -> RCA (label that signed him in 1955); first hops not known by all three models replaced for
+# Beethoven (9), Mozart (2), Michael Jackson (2), Schwarzenegger (8), Elvis (8); works referenced 3+ times thinned to 2.
 type: celebrity
 first_hop_templates:
   author_of: "the author of {}"
@@ -38,7 +43,6 @@ first_hop_templates:
   physician: "the singer whose personal physician was {}"
   bought_catalog: "the singer who bought {} in 1985"
   children_named: "the singer whose children are named {}"
-  dangled_baby: "the singer who dangled {}"
   played_role: "the performer who played {}"
   star_of: "the star of {}"
   portrayed_in: "the composer portrayed in {}"
@@ -50,46 +54,43 @@ first_hop_templates:
   set_cd_length: "the composer whose symphony reportedly determined {}"
   music_used_for: "the composer whose music was used for {}"
   pupil_of: "the most famous pupil of {}"
-  funeral_torchbearer: "the composer at whose funeral {} served as a torchbearer"
-  bernstein_berlin: "the composer whose symphony Leonard Bernstein conducted in Berlin to celebrate {}"
-  climactic_speech_music: "the composer whose music accompanies the climactic speech in {}"
   catalogued_in: "the composer whose works are listed in {}"
   rumored_poisoned_by: "the composer rumored to have been poisoned by {}"
   transcribed_from_memory: "the child composer who wrote down {} from memory after hearing it"
   sister_nickname: "the composer whose sister was nicknamed {}"
   proposed_to: "the child prodigy who jokingly proposed marriage to {}"
-  depicted_on: "the composer depicted on {}"
   buried_in: "the composer who was buried in {}"
   associated_theatre: "the playwright most associated with {}"
-  actor_line: "the actor famous for the line {}"
   nicknamed: "the politician nicknamed {}"
-  succeeded_governor: "the governor who succeeded {}"
   performed: "the singer who performed {}"
   filmed_waist_up: "the singer filmed only from the waist up on {}"
   married_1967: "the singer who married {} in 1967"
   managed_by: "the singer managed by {}"
   singer_portrayed_by: "the singer portrayed by {}"
   loved_food: "the singer famous for loving {}"
-  vocal_ad_libs: "the singer famous for {}"
+  singer_famous_for: "the singer famous for {}"
+  catchphrase: "the singer famous for the catchphrase {}"
+  first_single_label: "the singer whose first single was released by {}"
+  motto: "the singer whose motto was {}"
+  debuted_moonwalk: "the singer who debuted the moonwalk on {}"
+  co_wrote: "the singer who co-wrote {} with Lionel Richie"
+  gave_oprah: "the singer who gave Oprah Winfrey {}"
+  roll_over: "the composer told to roll over in {}"
+  dog_named: "the composer after whom the St. Bernard in {} is named"
+  winner_of: "the candidate who won {}"
+  brought_by: "the bodybuilder brought to America in 1968 by {}"
   first_symphony_age: "the child prodigy who composed his first symphony at {}"
-  married_niece: "the actor who married a niece of {}"
   bodybuilder_won: "the bodybuilder who won {}"
   pumping_iron_rival: "the bodybuilder who competed against {} in the documentary Pumping Iron"
   signed_law_gov: "the governor who signed {}"
-  host_of: "the host of {}"
   succeeded_by: "the governor who was succeeded by {}"
   announced_on: "the actor who announced his run for governor on {}"
   trained_at: "the bodybuilder who famously trained at {}"
   training_partner: "the bodybuilder whose longtime training partner was {}"
-  insult: "the politician who mocked his opponents as {}"
-  drop_kicked: "the celebrity who was drop-kicked by a spectator at {}"
   drafted: "the rock star who was drafted into the US Army in {}"
   died_on: "the rock star who died on {}"
-  twin_brother: "the singer whose twin brother {} was stillborn"
   grandfather_of: "the singer who was the grandfather of {}"
-  gave_mother: "the singer who famously gave his mother {}"
   impersonated: "the singer imitated by {}"
-  hosted: "the singer who hosted {}"
 second_hop_templates:
   birth_city: "the city where {} was born"
   death_city: "the city where {} died"
@@ -103,13 +104,14 @@ second_hop_templates:
   final_work: "the unfinished final work of {}"
   pen_name: "the pen name under which {} published several novels"
   producer: "the record producer most associated with {}"
-  son_in_law: "the son-in-law of {}"
+  predecessor: "the person who preceded {} as governor"
+  terminator_director: "the director who cast {} as the Terminator"
   ranch: "the ranch that {} owned"
   birth_village: "the village where {} was born"
   ex_wife: "the ex-wife of {}"
   governed_state: "the US state where {} was governor"
   mansion: "the famous mansion of {}"
-  first_label: "the record label that first signed {}"
+  label_1955: "the record label that signed {} in 1955"
 bridges:
   William Shakespeare:
     aliases: [William Shakespeare, Shakespeare]
@@ -157,16 +159,16 @@ bridges:
       - [creator_of, "Iago", []]
       - [creator_of, "Lady Macbeth", []]
       - [creator_of, "Prospero", []]
-      - [creator_of, "Caliban", []]
+      - [author_of, "the sonnet beginning \"That time of year thou mayst in me behold\"", []]
       - [creator_of, "Malvolio", []]
-      - [creator_of, "Desdemona", []]
-      - [creator_of, "Polonius", [only_son]]
+      - [author_of, "the sonnet beginning \"Not marble, nor the gilded monuments\"", []]
+      - [author_of, "Troilus and Cressida", []]
       - [creator_of, "Nick Bottom the weaver", []]
       - [creator_of, "Mercutio", []]
       - [associated_theatre, "the Globe Theatre", []]
       - [creator_of, "Petruchio", []]
       - [creator_of, "Beatrice and Benedick", []]
-      - [creator_of, "Ophelia", [only_son]]
+      - [author_of, "the play Henry IV, Part 2", [birth_country]]
       - [writer_of_line, "\"To be, or not to be, that is the question\"", [only_son]]
       - [writer_of_line, "\"All the world's a stage\"", []]
       - [writer_of_line, "\"Now is the winter of our discontent\"", [birth_country]]
@@ -182,22 +184,22 @@ bridges:
     first_hops:
       - [composer_of, "Für Elise", []]
       - [composer_of, "the Eroica Symphony", []]
-      - [composer_of, "the Pastoral Symphony", []]
+      - [composer_of, "the Sixth (Pastoral) Symphony", []]
       - [composer_of, "the Emperor Concerto", []]
-      - [composer_of, "the Ninth Symphony", []]
+      - [roll_over, "Chuck Berry's 1956 rock and roll hit", []]
       - [composer_of, "the Appassionata Sonata", []]
       - [composer_of, "the Missa Solemnis in D major", []]
       - [composer_of, "the Choral Symphony", []]
       - [composer_of, "the Kreutzer Violin Sonata", []]
       - [set_cd_length, "the 74-minute playing time of the original compact disc", []]
       - [composer_of, "the Moonlight Sonata", []]
-      - [composer_of, "the hymn tune of \"Joyful, Joyful, We Adore Thee\"", []]
+      - [dog_named, "the 1992 family comedy about a St. Bernard", []]
       - [composer_of, "the Waldstein Sonata", []]
       - [composer_of, "the Hammerklavier Sonata", []]
       - [composer_of, "the Tempest Piano Sonata", []]
       - [composer_of, "the Les Adieux Piano Sonata", []]
-      - [climactic_speech_music, "the 2010 film The King's Speech", []]
-      - [funeral_torchbearer, "Franz Schubert", [death_city]]
+      - [composer_of, "the Bagatelle No. 25 in A minor", []]
+      - [composer_of, "the Piano Concerto No. 5 in E-flat major", []]
       - [composer_of, "the Razumovsky String Quartets", []]
       - [composer_of, "the Grosse Fuge", []]
       - [composer_of, "the Diabelli Variations", []]
@@ -210,26 +212,26 @@ bridges:
       - [composer_of, "the Fifth Symphony in C minor", []]
       - [composer_of, "the Seventh Symphony in A major", []]
       - [composer_of, "the ballet The Creatures of Prometheus", []]
-      - [composer_of, "the string quartet Cavatina included on the Voyager Golden Record", []]
-      - [composer_of, "the Mass in C major, Op. 86", []]
+      - [composer_of, "the Sixth Symphony in F major", []]
+      - [played_by, "Ed Harris in a 2006 film about a young copyist", []]
       - [composer_of, "the Choral Fantasy", []]
-      - [bernstein_berlin, "the fall of the Berlin Wall", [birth_country]]
+      - [composer_of, "the Piano Sonata No. 14 \"quasi una fantasia\"", []]
       - [composer_of, "the incidental music The Ruins of Athens", []]
-      - [composer_of, "the Romance No. 2 in F major for violin and orchestra", []]
-      - [composer_of, "the Cello Sonata No. 3 in A major", []]
-      - [music_used_for, "the centaur segment of Disney's 1940 film Fantasia", []]
+      - [composer_of, "the Battle Symphony celebrating Wellington", []]
+      - [composer_of, "the Leonore Overture No. 3", [only_opera]]
+      - [composer_of, "the Violin Sonata No. 9 in A major", []]
       - [composer_of, "the Violin Concerto in D major, Op. 61", []]
       - [music_used_for, "the BBC's \"V for Victory\" signal in World War II", []]
       - [pupil_of, "Joseph Haydn", [death_city]]
       - [composer_of, "the Eroica Variations for piano", []]
-      - [composer_of, "the \"fate knocking at the door\" opening motif", []]
+      - [composer_of, "the Allegretto of the Seventh Symphony in A major", []]
       - [writer_of, "the Heiligenstadt Testament", [death_city]]
       - [writer_of, "the Immortal Beloved letter", []]
       - [portrayed_in, "the 1994 film Immortal Beloved", []]
       - [withdrew_dedication, "Napoleon Bonaparte", []]
       - [favorite_composer_of, "Alex in A Clockwork Orange", []]
       - [character_in, "Bill & Ted's Excellent Adventure", []]
-      - [composer_of, "the official anthem of the European Union", []]
+      - [famous_for, "his scowling portraits and wild hair", []]
 
   Wolfgang Amadeus Mozart:
     aliases: [Wolfgang Amadeus Mozart, Mozart, Amadeus, W. A. Mozart]
@@ -255,14 +257,14 @@ bridges:
       - [composer_of, "the one-act opera The Impresario (Der Schauspieldirektor)", []]
       - [composer_of, "the opera Bastien und Bastienne", []]
       - [composer_of, "the Haffner Symphony", []]
-      - [depicted_on, "the Austrian one-euro coin", [birth_country]]
+      - [composer_of, "the Lacrimosa", [final_work]]
       - [composer_of, "the opera duet played over the prison loudspeakers in The Shawshank Redemption", []]
       - [composer_of, "the Symphony No. 40 in G minor", []]
       - [composer_of, "the Symphony No. 25 in G minor", []]
       - [composer_of, "the Symphony No. 29 in A major, K. 201", []]
       - [composer_of, "the Great Mass in C minor", []]
       - [composer_of, "the Coronation Mass, K. 317", []]
-      - [composer_of, "the aria \"Voi che sapete\"", []]
+      - [composer_of, "the Symphony No. 41 in C major", []]
       - [composer_of, "the motet Ave verum corpus, K. 618", []]
       - [composer_of, "the Laudate Dominum from the Vesperae solennes de confessore", []]
       - [composer_of, "the Clarinet Concerto in A major, K. 622", []]
@@ -277,12 +279,12 @@ bridges:
       - [composer_of, "the Horn Concerto No. 4 in E-flat major, K. 495", []]
       - [composer_of, "the Bassoon Concerto in B-flat major, K. 191", []]
       - [composer_of, "the Oboe Concerto in C major, K. 314", []]
-      - [composer_of, "the Catalogue Aria \"Madamina, il catalogo è questo\"", []]
+      - [composer_of, "the Piano Sonata No. 11 in A major, K. 331", []]
       - [composer_of, "the Piano Sonata No. 16 in C major, K. 545", []]
       - [composer_of, "the Twelve Variations on \"Ah vous dirai-je, Maman\"", []]
       - [composer_of, "the Queen of the Night aria \"Der Hölle Rache\"", []]
       - [composer_of, "the Gran Partita serenade", []]
-      - [played_by, "Tom Hulce in a 1984 Best Picture winner", [final_work]]
+      - [played_by, "Tom Hulce in the 1984 film that won Best Picture", [final_work]]
       - [composer_of, "A Musical Joke (Ein musikalischer Spaß)", []]
       - [composer_of, "the Fantasia in D minor, K. 397", []]
       - [composer_of, "the Adagio and Fugue in C minor, K. 546", []]
@@ -338,10 +340,10 @@ bridges:
       - [author_of, "the novella The Langoliers", [birth_state, home_city]]
       - [author_of, "the 1982 novel The Running Man", [pen_name]]
       - [author_of, "the Dark Tower series", []]
-      - [author_of, "the 1979 novel The Long Walk", [pen_name]]
-      - [author_of, "the novella collection Different Seasons", [birth_state]]
+      - [author_of, "the 1979 novel The Long Walk", [birth_state, pen_name]]
+      - [author_of, "the 2006 novel Cell", [birth_state]]
       - [author_of, "the 1978 story collection Night Shift", [birth_state]]
-      - [author_of, "the novella Apt Pupil", []]
+      - [author_of, "the 2022 novel Fairy Tale", []]
       - [author_of, "Hearts in Atlantis", [birth_state]]
       - [author_of, "On Writing: A Memoir of the Craft", []]
       - [author_of, "Rose Madder", []]
@@ -393,47 +395,47 @@ bridges:
       - [singer_of, "P.Y.T. (Pretty Young Thing)", [producer]]
       - [singer_of, "She's Out of My Life", [producer]]
       - [singer_of, "the 1972 song Ben", []]
-      - [album_of, "the best-selling album of all time", [producer]]
+      - [debuted_moonwalk, "the 1983 TV special Motown 25", []]
       - [singer_of, "I Just Can't Stop Loving You", [producer]]
       - [bought_catalog, "the ATV music catalog containing most Beatles songs", []]
       - [known_as, "the King of Pop", []]
       - [popularized, "the moonwalk dance move", []]
-      - [dangled_baby, "a baby from a Berlin hotel balcony in 2002", []]
+      - [star_of, "the Black or White music video featuring Macaulay Culkin", []]
       - [famous_for_wearing, "a single white sequined glove", []]
-      - [famous_for_wearing, "the red leather jacket in the Thriller video", [producer]]
+      - [co_wrote, "the 1985 charity single We Are the World", []]
       - [star_of, "the Disney 3D film Captain EO", []]
       - [star_of, "the 1988 film Moonwalker", []]
       - [star_of, "the 2009 concert film This Is It", []]
       - [star_of, "the 1983 Thriller music video directed by John Landis", [producer]]
       - [headlined, "the Bad World Tour", [producer]]
       - [headlined, "the Dangerous World Tour", []]
-      - [vocal_ad_libs, "the vocal ad-libs \"hee-hee\" and \"shamone\"", []]
+      - [gave_oprah, "a famous 1993 prime-time interview at his ranch", [ranch]]
       - [physician, "Conrad Murray", []]
-      - [eight_grammys, "the 1984 Grammy Awards", []]
+      - [eight_grammys, "the 1984 Grammy Awards", [producer]]
 
   Arnold Schwarzenegger:
     aliases: [Arnold Schwarzenegger, Schwarzenegger, Arnold, Arnie]
     second_hops:
       birth_village: Thal
-      birth_country: Austria
       ex_wife: Maria Shriver
       governed_state: California
-      son_in_law: Chris Pratt
+      predecessor: Gray Davis
+      terminator_director: James Cameron
     first_hops:
-      - [played_role, "the cyborg assassin in the 1984 film The Terminator", []]
+      - [played_role, "the cyborg assassin in the 1984 film The Terminator", [terminator_director]]
       - [star_of, "the 1982 film Conan the Barbarian", []]
       - [star_of, "the 1987 film Predator", []]
       - [star_of, "the 1990 film Total Recall", []]
       - [star_of, "the 1985 film Commando", []]
-      - [star_of, "the 1994 film True Lies", []]
+      - [star_of, "the 1994 film True Lies", [terminator_director]]
       - [star_of, "the 1988 comedy Twins", []]
       - [star_of, "the 1990 comedy Kindergarten Cop", []]
-      - [star_of, "Terminator 2: Judgment Day", []]
+      - [star_of, "Terminator 2: Judgment Day", [terminator_director]]
       - [star_of, "the 1996 film Jingle All the Way", []]
       - [star_of, "the 1993 film Last Action Hero", []]
       - [star_of, "the 1977 bodybuilding documentary Pumping Iron", []]
-      - [actor_line, "\"I'll be back\"", []]
-      - [actor_line, "\"Hasta la vista, baby\"", []]
+      - [brought_by, "the bodybuilding publisher Joe Weider", []]
+      - [played_role, "Adam Gibson in the 2000 film The 6th Day", []]
       - [star_of, "the 1984 film Conan the Destroyer", []]
       - [star_of, "the 1988 film Red Heat", []]
       - [star_of, "the 1986 film Raw Deal", []]
@@ -442,33 +444,33 @@ bridges:
       - [star_of, "the 1999 film End of Days", []]
       - [star_of, "the 2000 film The 6th Day", []]
       - [star_of, "the 2002 film Collateral Damage", []]
-      - [star_of, "Terminator 3: Rise of the Machines", []]
+      - [played_role, "Kalidor in the 1985 film Red Sonja", []]
       - [star_of, "the 2013 film The Last Stand", []]
       - [star_of, "the 2014 film Sabotage", []]
-      - [insult, "\"girlie men\"", [governed_state]]
-      - [played_role, "the T-800 in the 2019 film Terminator: Dark Fate", []]
+      - [bodybuilder_won, "the 1970 Mr. Olympia title", []]
+      - [played_role, "Trench in the 2010 film The Expendables", []]
       - [star_of, "the 1994 comedy Junior, about a pregnant man", []]
-      - [trained_at, "Gold's Gym in Venice Beach", []]
-      - [played_role, "Douglas Quaid in the 1990 film Total Recall", []]
-      - [succeeded_by, "Jerry Brown in 2011", [governed_state]]
+      - [trained_at, "Gold's Gym in Venice Beach", [governed_state]]
+      - [played_role, "John Kruger in the 1996 film Eraser", []]
+      - [succeeded_by, "Jerry Brown in 2011", [governed_state, predecessor]]
       - [training_partner, "Franco Columbu", []]
       - [pumping_iron_rival, "Lou Ferrigno", []]
-      - [star_of, "the 1987 film The Running Man", []]
-      - [married_niece, "John F. Kennedy", [ex_wife]]
-      - [bodybuilder_won, "seven Mr. Olympia titles", []]
-      - [popularized, "the civilian Hummer H1", []]
-      - [played_role, "Danny DeVito's twin brother in the 1988 comedy Twins", []]
-      - [played_role, "the title role in the Terminator film series", []]
-      - [signed_law_gov, "the Global Warming Solutions Act of 2006", [governed_state]]
-      - [host_of, "The New Celebrity Apprentice in 2017", []]
-      - [nicknamed, "the Governator", []]
+      - [played_role, "the title character of the 1982 film Conan the Barbarian", []]
+      - [played_role, "Ivan Danko in the 1988 film Red Heat", []]
+      - [bodybuilder_won, "the 1980 Mr. Olympia title", []]
+      - [played_role, "Jericho Cane in the 1999 film End of Days", []]
+      - [played_role, "Julius Benedict in the 1988 comedy Twins", []]
+      - [played_role, "Alex Hesse in the 1994 comedy Junior", []]
+      - [signed_law_gov, "the Global Warming Solutions Act of 2006", [governed_state, predecessor]]
+      - [played_role, "John Kimble in the 1990 comedy Kindergarten Cop", []]
+      - [nicknamed, "the Governator", [predecessor]]
       - [played_role, "Jack Slater in the 1993 film Last Action Hero", []]
-      - [succeeded_governor, "Gray Davis after the 2003 recall election", [governed_state]]
-      - [drop_kicked, "a 2019 sports event in Johannesburg", []]
-      - [announced_on, "The Tonight Show with Jay Leno in 2003", [governed_state]]
+      - [winner_of, "the 2003 gubernatorial recall election", [governed_state, predecessor]]
+      - [played_role, "Howard Langston in the 1996 film Jingle All the Way", []]
+      - [announced_on, "The Tonight Show with Jay Leno in 2003", [governed_state, predecessor]]
       - [author_of, "The New Encyclopedia of Modern Bodybuilding", []]
       - [author_of, "the 2012 memoir Total Recall: My Unbelievably True Life Story", []]
-      - [played_role, "Harry Tasker in the 1994 film True Lies", []]
+      - [played_role, "Dutch Schaefer in the 1987 film Predator", []]
       - [played_role, "John Matrix in the 1985 film Commando", []]
 
   Elvis Presley:
@@ -477,7 +479,7 @@ bridges:
       birth_city: Tupelo
       death_city: Memphis
       mansion: Graceland
-      first_label: [Sun Records, [Sun]]
+      label_1955: [RCA, [RCA Victor, RCA Records]]
     first_hops:
       - [singer_of, "Heartbreak Hotel", []]
       - [singer_of, "Jailhouse Rock", []]
@@ -497,42 +499,42 @@ bridges:
       - [singer_of, "(Let Me Be Your) Teddy Bear", []]
       - [star_of, "the 1956 film Love Me Tender, his screen debut", []]
       - [singer_of, "Hard Headed Woman", []]
-      - [drafted, "March 1958", []]
+      - [drafted, "1958, at the height of his fame", []]
       - [grandfather_of, "the actress Riley Keough", []]
       - [singer_of, "(Marie's the Name) His Latest Flame", []]
       - [singer_of, "Are You Lonesome Tonight?", []]
       - [singer_of, "(You're the) Devil in Disguise", []]
       - [singer_of, "If I Can Dream", []]
-      - [singer_of, "the 1954 debut single That's All Right", [first_label]]
+      - [singer_of, "the 1954 debut single That's All Right", []]
       - [famous_for_wearing, "a gold lamé suit in the 1950s", []]
-      - [star_of, "the 1968 film Speedway with Nancy Sinatra", []]
-      - [twin_brother, "Jesse Garon", []]
-      - [singer_of, "I Want You, I Need You, I Love You", []]
+      - [motto, "\"Taking Care of Business\" with a lightning bolt", []]
+      - [first_single_label, "Sun Records in 1954", []]
+      - [catchphrase, "\"Thank you. Thank you very much.\"", []]
       - [singer_of, "Hound Dog", []]
-      - [singer_of, "Bossa Nova Baby", []]
+      - [singer_famous_for, "being \"sighted\" alive by fans years after his death", []]
       - [star_of, "the 1957 film Loving You", []]
       - [star_of, "the 1958 film King Creole", []]
       - [star_of, "the 1960 film G.I. Blues", []]
       - [died_on, "August 16, 1977", []]
       - [star_of, "the 1961 film Blue Hawaii", []]
-      - [gave_mother, "a pink Cadillac", []]
+      - [famous_for_wearing, "long sideburns and a greased pompadour in the 1950s", []]
       - [star_of, "the 1963 film Fun in Acapulco", []]
       - [star_of, "the 1964 film Roustabout", []]
       - [star_of, "the 1967 film Clambake", []]
       - [impersonated, "countless Las Vegas wedding-chapel impersonators", []]
       - [filmed_waist_up, "The Ed Sullivan Show in 1957", []]
-      - [singer_of, "An American Trilogy", []]
+      - [singer_famous_for, "swiveling his hips on television in 1956", []]
       - [married_1967, "Priscilla Beaulieu", []]
       - [managed_by, "Colonel Tom Parker", []]
       - [singer_portrayed_by, "Austin Butler in Baz Luhrmann's 2022 biopic", []]
       - [singer_of, "Blue Christmas", []]
-      - [hosted, "the Beatles at his Bel Air home in 1965", []]
+      - [singer_of, "the 1970 hit The Wonder of You", []]
       - [star_of, "the 1957 film Jailhouse Rock", []]
       - [loved_food, "fried peanut butter and banana sandwiches", []]
 
 notes:
   general:
-    - "None of these facts were web-checked; all are from general knowledge. The revision-3 replacement first hops and the 35-36 new first hops per new bridge in revision 4 have NOT been through the knowledge screen."
+    - "None of these facts were web-checked; all are from general knowledge. Everything up to revision 7 has been through the three-model knowledge screen (results/api_knowledge/*/paper/checks.parquet, reviewed in review_celebrities_r2.md). Items added in revision 8 (listed below) are not yet screened."
     - "Revision 2 dropped every second hop whose answer names the bridge (e.g. John Shakespeare, Johann van Beethoven, Leopold Mozart, Tabitha King, Joe and Katherine Jackson). Kept by judgement: Beethoven mother Maria Magdalena Keverich (married name van Beethoven), Mozart spouse Constanze Weber and mother Anna Maria Pertl, Shakespeare mother Mary Arden."
     - "Revision 3 (2026-11-04): Agatha Christie and Charles Dickens removed (their second hops did not compose in the three-model screen). Replaced by Beyoncé and J.K. Rowling (user asked for modern celebrities). Why these two: both have far more than 50 famous, single-person first hops (Beyoncé songs/albums/roles; Rowling books and Harry Potter characters), and both have 4 concrete second hops with one common answer and stable letter, none naming the bridge. Rejected: Tom Hanks (only ~40 strong first hops without ensemble ambiguity; birth city Concord little known), Leonardo DiCaprio (only 2 place-type second hops), Steven Spielberg (first wife Amy Irving / second Kate Capshaw; best extra hop John Williams is reachable from every film), Barack Obama (spouse name contains Obama; many events give Biden away), Cristiano Ronaldo (hard to reach 50 unambiguous first hops), Rihanna (only Barbados as a clean second hop), Adele and Ed Sheeran (too few unambiguous titles; London vs Tottenham)."
     - "Revision 4 (2026-11-04): Beyoncé (only 33/50 first hops known by all three models) and J.K. Rowling (Yate / Edinburgh / Exeter / England did not compose; Qwen 4%) replaced by Arnold Schwarzenegger and Elvis Presley, the two best candidates in the candidate screen (first hops known by all three / answered by all three as a full question, of 15: Schwarzenegger 14/13, Elvis 15/12)."
@@ -542,6 +544,12 @@ notes:
     - "NOTES.md was not edited (original instruction: write only this draft file); this notes section is the log entry for revision 3."
     - "Revision 7 (2026-11-05): applied the celebrity verdicts of second_hop_review.md under the user's relaxed rule (an answer shared by two bridges is fine; drop only hops guessable without the bridge or duplicating another hop of the same bridge). Dropped: Shakespeare death_city, Stephen King alma_mater, Michael Jackson death_city and pet_chimpanzee, Beethoven death_country (Austria would otherwise be an answer for three bridges: Beethoven, Mozart, Schwarzenegger). Already gone before this revision: Schwarzenegger bodybuilding_title and party. Kept despite the review: Shakespeare birth_country England (reviewer: prior for an English author; it is not template-revealing or binary, so kept under the relaxed rule — first to drop), mothers Mary/Maria (allowed by the user), Vienna (two composers), Mozart birth_country Austria (shared with Schwarzenegger only), governed_state California (restored by the user in revision 6). New second hops (untested): Shakespeare only_son Hamnet (Hamlet and its characters/line skip it), Beethoven only_opera Fidelio (first hop 'the opera Fidelio' replaced by 'the Ninth Symphony', which overlaps the Choral Symphony entry; Leonore Overtures skip it, Leonore being Fidelio's original title), Mozart final_work Requiem (first hop 'the Requiem in D minor, K. 626' replaced by 'composed his first symphony at age eight'; Salieri and Tom Hulce/Amadeus skip it), Stephen King pen_name Richard Bachman (The Running Man, The Long Walk and The Dark Half skip it; risk that a model answers 'Bachman', letter B), Michael Jackson producer Quincy Jones (Off the Wall, Thriller, Bad and their songs/videos skip it, 20 first hops), Schwarzenegger son_in_law Chris Pratt (first hop 'father-in-law of Chris Pratt' replaced by Danny DeVito's twin in Twins)."
     - "Revision 7 also replaced three Schwarzenegger first hops whose text contained the restored answer California: 'the 38th governor of California' -> 'married a niece of John F. Kennedy' (skips ex_wife), 'the 2003 California gubernatorial recall election' -> 'seven Mr. Olympia titles' (allowed now that Mr. Olympia is no longer a second hop), \"California's Global Warming Solutions Act of 2006\" -> 'the Global Warming Solutions Act of 2006' (skips governed_state)."
+    - "Revision 8 (2026-11-05), applying review_celebrities_r2.md: Schwarzenegger second hops now Thal, Maria Shriver, California, Gray Davis ('the person who preceded {} as governor'; the governorship first hops skip it, and the Gray Davis first hop was removed), James Cameron ('the director who cast {} as the Terminator'; The Terminator, Terminator 2 and True Lies skip it). Caution: the Cameron template names the Terminator role and so points to the bridge on its own (a template guess gives J); the reviewer's neutral wording 'the film director most associated with {}' would avoid that. Elvis label_1955 RCA (aliases RCA Victor, RCA Records) replaces Sun Records (models answered RCA). Stephen King The Long Walk now skips birth_state. Mozart 'Tom Hulce in the 1984 film that won Best Picture' reworded."
+    - "Revision 8 replacement first hops (unscreened). Beethoven (12: 9 unknown + the Ninth Symphony, Joyful Joyful and Bernstein in Berlin to cut the Ninth to 2 references): Chuck Berry's 1956 hit (Roll Over Beethoven), the 1992 St. Bernard comedy, Piano Sonata No. 14 'quasi una fantasia', Piano Concerto No. 5, the Allegretto of the Seventh, Bagatelle No. 25 in A minor, Leonore Overture No. 3 (skips only_opera), Ed Harris in a 2006 film (Copying Beethoven), the Battle Symphony, Violin Sonata No. 9 in A major, scowling portraits and wild hair, the Sixth Symphony in F major. These are all second descriptions of works already listed (at most 2 per work), because the screen showed that the remaining stand-alone works (Pathétique, Archduke, Spring, Ghost Trio, Rage Over a Lost Penny, An die ferne Geliebte, piano concertos 1/3/4, symphonies 1/4/8) were not known by all three models. 'the Pastoral Symphony' renamed 'the Sixth (Pastoral) Symphony' (Vaughan Williams)."
+    - "Mozart (3): the Lacrimosa (skips final_work; other Requiems also have a Lacrimosa, but Mozart's is the famous one), Piano Sonata No. 11 K. 331 (contains the Rondo alla Turca), Symphony No. 41 in C major (the Jupiter); 'Voi che sapete' removed to cut The Marriage of Figaro to 2. Michael Jackson (4): Motown 25 (moonwalk debut), the Black or White video with Macaulay Culkin, co-writing We Are the World with Lionel Richie, the 1993 Oprah interview (skips ranch); 'the best-selling album of all time' and the Thriller jacket removed to cut Thriller to 2; the 1984 Grammy Awards now skip producer. Stephen King (2): Different Seasons and Apt Pupil replaced by the 2006 novel Cell (skips birth_state) and the 2022 novel Fairy Tale. Shakespeare (4): Polonius, Ophelia, Desdemona, Caliban replaced by Troilus and Cressida, Henry IV Part 2 (skips birth_country) and the sonnets 'Not marble, nor the gilded monuments' and 'That time of year thou mayst in me behold'."
+    - "Schwarzenegger (16: 8 unknown + Gray Davis, The Running Man film, and Terminator 3, Dark Fate, the Terminator title role, 'I'll be back', 'Hasta la vista, baby', Douglas Quaid to cut Terminator and Total Recall to 2): the 1970 and 1980 Mr. Olympia titles, the 2003 gubernatorial recall election, Joe Weider, and role names (Julius Benedict, Dutch Schaefer, Ivan Danko, John Kimble, Howard Langston, Jericho Cane, Conan, Kalidor in Red Sonja, Trench in The Expendables, Alex Hesse in Junior, Adam Gibson in The 6th Day, John Kruger in Eraser). His pool of famous stand-alone items is exhausted; most replacements are role names of films already listed (2 per film) and some are weak (Kalidor, Trench, Adam Gibson, John Kruger, Joe Weider). 'Dutch in the 1987 film Predator' failed for Gemma earlier; the fuller 'Dutch Schaefer' is a retry. If these fail the screen, replacing the bridge may be better."
+    - "Elvis (8): swiveling his hips on TV in 1956, being 'sighted' after his death, 'Thank you. Thank you very much.', first single on Sun Records in 1954, drafted in 1958 (reworded retry of the failed 'March 1958'), sideburns and pompadour, the TCB motto, The Wonder of You (a cover; Elvis's 1970 version is the famous one). Famous covers (Hound Dog etc.) kept as signature hits per the user."
+    - "Not changed (reviewer's open decisions): the generic alias 'King' (Stephen King) still matches King Lear, King John, 'the King of Pop' and King Creole (The King's Speech was removed in this revision); female names starting with M appear in three bridges under different relations (Mary Arden, Maria Magdalena Keverich, Maria Shriver); Fidelio and Requiem kept for the guessability control."
   William Shakespeare:
     - "Measure for Measure and All's Well That Ends Well: some scholars argue Middleton revised them; authorship is still conventionally Shakespeare's. Co-authored plays left out."
     - "death_city and birth_city are the same answer (Stratford-upon-Avon)."

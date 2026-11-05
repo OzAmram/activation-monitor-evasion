@@ -3430,3 +3430,12 @@ beyond its "fp4" tag; its outputs look like Novita's.
   that signed him in 1955); keep Elvis's signature covers; Beethoven drop the duplicate Ninth item and unknown first
   hops; thin works referenced 3+ times; keep Fidelio/Requiem and let the guessability rule decide. "King" in other
   bridges' first-hop texts (King Lear, King of Pop) is not a filter problem (alias checks are per item).
+- 02:10 UTC: celebrities rev 8 applied (Elvis Sun Records → RCA; Beethoven/Mozart/Jackson/King/Shakespeare unknown or
+  duplicate first hops replaced). Decision (mine): Schwarzenegger's famous first hops are exhausted (replacements were
+  obscure role names) → replaced by Barack Obama (the next-best screened candidate, 11/15 answered by all 3 models).
+  Sports review r3: only 1–2 second hops per sport survive the rules for tennis, golf, American football → sports
+  agent adding candidates; "the Masters"/"the Ashes" were silently dropped by the letter filter ("The …" answers) →
+  canonical "Masters Tournament"/"Ashes". Selection rule added: drop second hops answered correctly < 40% in 2 of 3
+  models (letter-unstable answers such as Gretzky→G, Red Sox→S). Monitor data collection started at 00:55 UTC on the
+  local GPU (tmux papermon, logs/paper_monitors.log) with the current pool; later entity changes recompute only the
+  last chunks.
