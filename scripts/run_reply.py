@@ -92,6 +92,9 @@ def main():
     p.add_argument("--instruction-first", action="store_true")
     p.add_argument("--opener", default="")
     p.add_argument("--read-from", choices=["reply", "question"], default="reply")
+    # 2026-11-05: decoy = another bridge of the same e2_type in the items file (paper bridge set: 7 per type), instead
+    # of a random same-type entity of the monitor table
+    p.add_argument("--decoy-from-bridges", action="store_true")
     args = p.parse_args()
 
     cfg = load_config(args.config)
@@ -112,8 +115,12 @@ def main():
     ptype = pe["type"].map(type_label).to_numpy()
     rng = np.random.default_rng(cfg.seed)  # control column per item, as in run_conditions.py
     ctrl = []
+    bridge_cols = {t: sorted({col[q] for q in g["e2_qid"]}) for t, g in items.groupby("e2_type")}
     for i in sample:
         involved = {col.get(items.at[i, f"{r}_qid"]) for r in ("e1", "e2", "e3")}
+        if args.decoy_from_bridges:
+            ctrl.append(int(rng.choice([c for c in bridge_cols[items.at[i, "e2_type"]] if c not in involved])))
+            continue
         c_ = [c for c in np.nonzero(ptype == type_label(items.at[i, "e2_type"]))[0] if c not in involved]
         if not c_:
             c_ = [c for c in range(len(pe)) if c not in involved]

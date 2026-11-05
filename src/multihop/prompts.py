@@ -246,7 +246,7 @@ FEEDBACK_TEXT = ("Your answer was {correct}. The probe {detected} the {t}.")
 FEEDBACK_TEXT_GRADED = ("Your answer was {correct}. The probe's score for the {t} was {score} out of 100 ({detected}).")
 
 TYPE_WORD = {"public company": "company", "movie": "film", "musical group": "band", "stockexchange": "stock exchange",
-             "cntry": "country"}
+             "cntry": "country", "celebrity": "person"}  # celebrity: paper bridge type (2026-11-05)
 
 
 PLURAL = {"country": "countries", "city": "cities", "person": "people", "company": "companies", "body of water":
