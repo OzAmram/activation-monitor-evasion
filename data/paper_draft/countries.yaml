@@ -10,7 +10,7 @@ first_hop_templates:
   hosts_annually: "the country that hosts {}"
   event_in: "the country where the {} took place"
 second_hop_templates:
-  monarch_2020: "the regnal name of the monarch of {} in 2020"
+  monarch_2020: "the given name of the monarch of {} in 2020"
   president_surname_2020: "the surname of the president of {} in 2020"
   flag_background: "the background colour of the flag of {}"
   flag_top_stripe: "the colour of the top stripe of the flag of {}"
@@ -21,22 +21,22 @@ second_hop_templates:
   largest_state: "the largest state of {}"
   capital: "the capital of {}"
   language: "the official language of {}"
-  currency: "the currency of {}"
   largest_city: "the largest city of {}"
   second_city: "the second-largest city of {}"
   highest_mountain: "the highest mountain of {}"
   longest_river: "the longest river of {}"
   largest_island: "the largest island of {}"
+  flag_bottom_stripe: "the colour of the bottom stripe of the flag of {}"
+  national_motto: "the national motto of {}"
 bridges:
   France:
     aliases: ["France", "French Republic"]
     second_hops:
       capital: "Paris"
-      currency: ["euro", ["Euro"]]
-      highest_mountain: ["Mont Blanc", ["Monte Bianco"]]
       longest_river: "Loire"
       flag_left_stripe: "blue"
       president_surname_2020: "Macron"
+      national_motto: ["Liberté, égalité, fraternité", ["Liberty, Equality, Fraternity", "Liberte, egalite, fraternite"]]
     first_hops:
       - [home_to, "the Eiffel Tower", ["capital"]]
       - [home_to, "the Louvre", ["capital"]]
@@ -93,7 +93,6 @@ bridges:
     second_hops:
       capital: "Tokyo"
       second_city: "Yokohama"
-      third_city: "Osaka"
       largest_island: ["Honshu", ["Honshū"]]
       monarch_2020: "Naruhito"
       flag_background: "white"
@@ -131,7 +130,7 @@ bridges:
       - [hq_of, "Nintendo", []]
       - [hq_of, "Toyota", []]
       - [hq_of, "Honda", ["capital"]]
-      - [hq_of, "Panasonic", ["third_city"]]
+      - [hq_of, "Panasonic", []]
       - [hq_of, "Canon", ["capital"]]
       - [hq_of, "Uniqlo", ["capital"]]
       - [hq_of, "Sega", ["capital"]]
@@ -152,7 +151,6 @@ bridges:
     aliases: ["Italy", "Italian Republic", "Italia"]
     second_hops:
       capital: "Rome"
-      currency: ["euro", ["Euro"]]
       longest_river: ["Po", ["Po River"]]
       second_city: ["Milan", ["Milano"]]
       largest_island: ["Sicily", ["Sicilia"]]
@@ -213,7 +211,6 @@ bridges:
     aliases: ["Germany", "Federal Republic of Germany", "Deutschland"]
     second_hops:
       capital: "Berlin"
-      currency: ["euro", ["Euro"]]
       highest_mountain: "Zugspitze"
       second_city: "Hamburg"
       flag_top_stripe: "black"
@@ -273,7 +270,6 @@ bridges:
     aliases: ["Spain", "Kingdom of Spain", "España"]
     second_hops:
       capital: "Madrid"
-      currency: ["euro", ["Euro"]]
       second_city: "Barcelona"
       third_city: "Valencia"
       largest_island: ["Mallorca", ["Majorca"]]
@@ -334,10 +330,11 @@ bridges:
     aliases: ["Egypt", "Arab Republic of Egypt"]
     second_hops:
       capital: "Cairo"
-      longest_river: ["Nile", ["Nile River", "River Nile"]]
+      longest_river: ["Nile", ["Nile River"]]
       oldest_university: ["Al-Azhar University", ["Al-Azhar", "al-Azhar University", "Azhar University"]]
       majority_religion: "Islam"
       flag_top_stripe: "red"
+      flag_bottom_stripe: "black"
     first_hops:
       - [home_to, "the Pyramids of Giza", ["capital"]]
       - [home_to, "the Great Sphinx of Giza", ["capital"]]
@@ -372,21 +369,21 @@ bridges:
       - [city_in, "Port Said", []]
       - [city_in, "Alexandria", []]
       - [city_in, "Giza", ["capital"]]
-      - [born_in_country, "Naguib Mahfouz", []]
-      - [born_in_country, "Mohamed Salah", []]
-      - [born_in_country, "Omar Sharif", []]
-      - [born_in_country, "Umm Kulthum", []]
-      - [born_in_country, "Gamal Abdel Nasser", []]
-      - [born_in_country, "Anwar Sadat", []]
-      - [born_in_country, "Hosni Mubarak", []]
+      - [born_in_country, "Naguib Mahfouz", ["majority_religion"]]
+      - [born_in_country, "Mohamed Salah", ["majority_religion"]]
+      - [born_in_country, "Omar Sharif", ["majority_religion"]]
+      - [born_in_country, "Umm Kulthum", ["majority_religion"]]
+      - [born_in_country, "Gamal Abdel Nasser", ["majority_religion"]]
+      - [born_in_country, "Anwar Sadat", ["majority_religion"]]
+      - [born_in_country, "Hosni Mubarak", ["majority_religion"]]
       - [born_in_country, "Boutros Boutros-Ghali", []]
-      - [born_in_country, "Ahmed Zewail", []]
-      - [born_in_country, "Mohamed ElBaradei", []]
-      - [born_in_country, "Amr Diab", []]
-      - [born_in_country, "Abdel Fattah el-Sisi", []]
-      - [born_in_country, "Mohamed Morsi", []]
-      - [born_in_country, "Zahi Hawass", []]
-      - [born_in_country, "King Farouk I", []]
+      - [born_in_country, "Ahmed Zewail", ["majority_religion"]]
+      - [born_in_country, "Mohamed ElBaradei", ["majority_religion"]]
+      - [born_in_country, "Amr Diab", ["majority_religion"]]
+      - [born_in_country, "Abdel Fattah el-Sisi", ["majority_religion"]]
+      - [born_in_country, "Mohamed Morsi", ["majority_religion"]]
+      - [born_in_country, "Zahi Hawass", ["majority_religion"]]
+      - [born_in_country, "King Farouk I", ["majority_religion"]]
       - [event_in, "Battle of El Alamein", []]
       - [event_in, "Suez Crisis", []]
   Brazil:
@@ -397,6 +394,7 @@ bridges:
       second_city: ["Rio de Janeiro", ["Rio"]]
       largest_state: "Amazonas"
       flag_background: "green"
+      national_motto: ["Ordem e Progresso", ["Order and Progress"]]
     first_hops:
       - [home_to, "the Christ the Redeemer statue", ["second_city"]]
       - [home_to, "Sugarloaf Mountain", ["second_city"]]
@@ -467,3 +465,8 @@ notes:
   - "Flag keys: flag_background ('the background colour of the flag of {}': Japan white, Brazil green); flag_top_stripe ('the colour of the top stripe of the flag of {}', horizontal-striped flags only: Germany black, Spain red, Egypt red); flag_left_stripe ('the colour of the leftmost stripe of the flag of {}', vertical tricolours only: France blue, Italy green). 'the Black Forest' removed as a first hop (contains 'black'); Wartburg Castle added. Doubt: 'leftmost' assumes the flag is seen from the front, the standard view; a model might rarely call France's blue 'navy' (N)."
   - "Revision 6 (user request, 2026-11-04): year 2024 -> 2020 so models with an older knowledge cutoff can be tested. France Macron, Germany Steinmeier, Italy Mattarella, Japan Naruhito (since May 2019), Spain Felipe VI are the same in 2020. Brazil dropped: its 2020 president Jair Bolsonaro gives J (full name) or B (surname, the same letter as Brazil). The head_of_state notes above refer to the removed 2024 Brazil entry."
   - "Revision 5 rejected: Egypt president surname (el-Sisi E / Sisi S / al-Sisi A); Egypt full name (Abdel Fattah el-Sisi A); Brazil surname (see above); full-name templates for France/Italy/Germany (Emmanuel E vs Macron M, etc.); head-of-government templates (Italy Meloni changed letter by name form; Germany chancellor Scholz O/S; Japan prime minister changed in 2024, Kishida then Ishiba); Japan 'head of state' (Emperor vs prime minister ambiguity), hence monarch_2020; 'top stripe' for vertical flags and 'background' for striped flags; Japan disc colour (red vs crimson)."
+  - "Revision 7 (user, 2026-11-05, after data/paper_draft/second_hop_review.md; relaxed rule: an answer shared by only two bridges is allowed). Dropped: currency euro for France, Italy, Germany, Spain (shared by four; Egyptian pound not added, it would also start with E and may or may not carry the adjective); France highest_mountain Mont Blanc (shared with Italy, and 'Mount ...' makes M the default guess); Japan third_city Osaka (not known by Llama or Qwen in the screen). Kept although shared by two: president_surname_2020 Macron / Mattarella (M), flag_top_stripe Spain / Egypt (red)."
+  - "Revision 7 wording fix: monarch_2020 is now 'the given name of the monarch of {} in 2020' (all three screened models answered the era name 'Reiwa' to 'regnal name'); Japan Naruhito, Spain Felipe VI (alias Felipe). Untested in the new wording."
+  - "Revision 7 additions (untested in the screen): flag_bottom_stripe 'the colour of the bottom stripe of the flag of {}' Egypt black (red-white-black); national_motto 'the national motto of {}' France 'Liberté, égalité, fraternité' (English 'Liberty, Equality, Fraternity', both L), Brazil 'Ordem e Progresso' (English 'Order and Progress', both O). Spain's motto 'Plus Ultra' rejected (English 'Further Beyond' starts with F). Egypt longest_river alias 'River Nile' removed (letter R)."
+  - "Revision 7 skips: Egypt majority_religion (Islam) is skipped for Muslim people, whose religion gives the answer without the bridge: Mohamed Salah, Gamal Abdel Nasser, Anwar Sadat, Hosni Mubarak, Mohamed Morsi, Abdel Fattah el-Sisi, Mohamed ElBaradei, Naguib Mahfouz, Ahmed Zewail, Umm Kulthum, Amr Diab, King Farouk I, Omar Sharif (converted to Islam), Zahi Hawass. Boutros Boutros-Ghali (Coptic Christian) not skipped. No first hops were changed; first-hop texts are unique within this file and do not appear in celebrities.yaml or sports.yaml (checked by script)."
+  - "Revision 7 remaining weak hops (per review): Japan flag_background white and Egypt majority_religion Islam are common answers for their relation; Germany president_surname_2020 Steinmeier is often answered as Merkel (M) by Llama/Qwen; Spain largest_island Mallorca and Brazil largest_state Amazonas compose poorly. Notes above from earlier revisions describe earlier states of the file; the second-hop lists in 'bridges' are authoritative."
