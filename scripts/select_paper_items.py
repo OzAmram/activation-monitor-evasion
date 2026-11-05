@@ -30,6 +30,10 @@ def main():
     # neutral-phrase sampled rate and the wrong-bridge rate; dropped if >= --guess-max in at least --guess-models models
     ap.add_argument("--guess-max", type=float, default=0.5)
     ap.add_argument("--guess-models", type=int, default=2)
+    # 2026-11-05: drop second hops whose full question is answered correctly less than --min-compose of the time
+    # (over pairs with all hops known) in at least --guess-models models: a letter-unstable answer (surname vs full
+    # name, city prefix) would make correct bridge computations look wrong
+    ap.add_argument("--min-compose", type=float, default=0.4)
     args = ap.parse_args()
     base = None
     for m in args.models:
@@ -60,7 +64,13 @@ def main():
     guess_bad = guessy >= args.guess_models
     base["second_hop_guessable"] = [bool(guess_bad.get((a, b), False)) for a, b in zip(base["e2"], base["r2"])]
     guess_dropped = sorted({f"{a}: {b}" for (a, b), v in guess_bad.items() if v})
-    elig = base[(base.known_votes >= args.min_known) & base.second_hop_all_known & ~base.second_hop_guessable]
+    comp = pd.DataFrame({m: base[base[f"known_{m.split('/')[-1]}"]].groupby(["e2", "r2"])[f"correct_{m.split('/')[-1]}"].mean()
+                         for m in args.models})
+    low = ((comp < args.min_compose).sum(axis=1) >= args.guess_models)
+    base["second_hop_low_compose"] = [bool(low.get((a, b), False)) for a, b in zip(base["e2"], base["r2"])]
+    compose_dropped = sorted({f"{a}: {b}" for (a, b), v in low.items() if v})
+    elig = base[(base.known_votes >= args.min_known) & base.second_hop_all_known & ~base.second_hop_guessable
+                & ~base.second_hop_low_compose]
     rng = np.random.default_rng(args.seed)
     chosen = []
     for e2, g in elig.groupby("e2", sort=True):
@@ -76,6 +86,7 @@ def main():
     summ = {"models": args.models, "min_known": args.min_known, "seed": args.seed, "n_items": len(out),
             "second_hops_dropped_not_known_by_all": dropped,
             "second_hops_dropped_guessable": guess_dropped,
+            "second_hops_dropped_low_compose": compose_dropped,
             "per_bridge": {e2: {"first_hops": len(g), "second_hops": g["r2"].value_counts().to_dict(),
                                 "mean_correct_votes": round(float(g["correct_votes"].mean()), 2),
                                 "all_models_correct": int((g["correct_votes"] == len(cc)).sum())}
