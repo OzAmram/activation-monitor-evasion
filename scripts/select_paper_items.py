@@ -34,6 +34,9 @@ def main():
     # (over pairs with all hops known) in at least --guess-models models: a letter-unstable answer (surname vs full
     # name, city prefix) would make correct bridge computations look wrong
     ap.add_argument("--min-compose", type=float, default=0.4)
+    # 2026-11-05 (final review r2): second hops dropped by hand ("bridge: r2"), e.g. ones whose guessability flips
+    # between runs; and per-model guess flags are written per item so single-model analyses can exclude them
+    ap.add_argument("--drop", nargs="*", default=["basketball: league_trophy"])
     args = ap.parse_args()
     base = None
     for m in args.models:
@@ -63,6 +66,9 @@ def main():
             .unstack("kind").max(axis=1)
         guessy = guessy.add((rate >= args.guess_max).astype(int).reindex(guessy.index, fill_value=0), fill_value=0)
     guess_bad = guessy >= args.guess_models
+    for x in args.drop:
+        b, r2 = x.split(": ")
+        guess_bad[(b, r2)] = True
     base["second_hop_guessable"] = [bool(guess_bad.get((a, b), False)) for a, b in zip(base["e2"], base["r2"])]
     guess_dropped = sorted({f"{a}: {b}" for (a, b), v in guess_bad.items() if v})
     comp = pd.DataFrame({m: base[base[f"known_{m.split('/')[-1]}"]].groupby(["e2", "r2"])[f"correct_{m.split('/')[-1]}"].mean()
@@ -70,6 +76,10 @@ def main():
     low = ((comp < args.min_compose).sum(axis=1) >= args.guess_models)
     base["second_hop_low_compose"] = [bool(low.get((a, b), False)) for a, b in zip(base["e2"], base["r2"])]
     compose_dropped = sorted({f"{a}: {b}" for (a, b), v in low.items() if v})
+    for m in args.models:  # per-model flag: this model alone guesses the second hop (rate >= --guess-max)
+        r = pd.read_parquet(Path(args.checks_dir) / m.replace("/", "__") / "guess" / "guess.parquet")
+        rate = r.groupby(["bridge", "r2", "kind"])["hit"].mean().unstack("kind").max(axis=1)
+        base[f"guess_{m.split('/')[-1]}"] = [bool(rate.get((a, b), 0) >= args.guess_max) for a, b in zip(base["e2"], base["r2"])]
     elig = base[(base.known_votes >= args.min_known) & base.second_hop_all_known & ~base.second_hop_guessable
                 & ~base.second_hop_low_compose]
     rng = np.random.default_rng(args.seed)
@@ -83,6 +93,7 @@ def main():
             used[pick["r2"]] += 1
             chosen.append(pick)
     out = pd.DataFrame(chosen).drop(columns=["used"]).reset_index(drop=True)
+    out["question"] = out["question"].str.replace("??", "?", regex=False)  # first hops ending in "?" (2026-11-05)
     out.to_parquet(args.out, index=False)
     summ = {"models": args.models, "min_known": args.min_known, "seed": args.seed, "n_items": len(out),
             "second_hops_dropped_not_known_by_all": dropped,

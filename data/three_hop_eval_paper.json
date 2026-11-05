@@ -47,6 +47,7 @@
     "baseball: hall_of_fame_town",
     "baseball: houston_team",
     "basketball: game_segment",
+    "basketball: league_trophy",
     "basketball: miami_team",
     "basketball: toronto_team",
     "cricket: ball_colour",
@@ -190,7 +191,6 @@
       "boston_team",
       "detroit_team",
       "hall_of_fame_town",
-      "league_trophy",
       "players_per_side"
     ],
     "cricket": [
@@ -412,11 +412,10 @@
     "basketball": {
       "first_hops": 50,
       "second_hops": {
-        "boston_team": 11,
-        "detroit_team": 10,
-        "players_per_side": 10,
-        "hall_of_fame_town": 10,
-        "league_trophy": 9
+        "boston_team": 13,
+        "detroit_team": 13,
+        "players_per_side": 12,
+        "hall_of_fame_town": 12
       },
       "mean_correct_votes": 3.0,
       "all_models_correct": 50

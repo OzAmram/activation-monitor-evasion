@@ -52,7 +52,7 @@ def main():
                                      e1_type=r1, r1=r1, e2=e2, e2_qid=f"paper:{e2}", e2_type=d["type"],
                                      e2_aliases=b["aliases"], r2=r2, e3=e3, e3_qid=f"paper:{e2}:{e3}",
                                      e3_type=r2, e3_aliases=e3_aliases, np=npx, np1=np1,
-                                     np2=t2[r2].format(e2), question=QUESTION_TEMPLATE.format(np=npx)))
+                                     np2=t2[r2].format(e2), question=QUESTION_TEMPLATE.format(np=npx).replace("??", "?")))
     df = pd.DataFrame(rows)
     if args.entities and Path(args.entities).exists():
         ents = pd.read_parquet(args.entities)

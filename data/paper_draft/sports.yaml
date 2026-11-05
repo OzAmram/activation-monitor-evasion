@@ -148,7 +148,7 @@ bridges:
       - [famous_for, "Seve Ballesteros", []]
       - [famous_for, "Ben Hogan", []]
       - [famous_for, "Tommy Fleetwood", []]
-      - [famous_for, "Annika Sörenstam", [womens_team_competition, first_major, first_major_venue]]
+      - [famous_for, "Annika Sörenstam", [womens_team_competition, first_major, first_major_venue, oldest_tournament_trophy]]
       - [famous_for, "Nick Faldo", []]
       - [famous_for, "Greg Norman", []]
       - [famous_for, "Sam Snead", []]
@@ -163,11 +163,11 @@ bridges:
       - [famous_for, "Brooks Koepka", []]
       - [famous_for, "Jon Rahm", []]
       - [famous_for, "Pádraig Harrington", []]
-      - [famous_for, "Lorena Ochoa", [first_major, first_major_venue]]
-      - [famous_for, "Nancy Lopez", [womens_team_competition, first_major, first_major_venue]]
+      - [famous_for, "Lorena Ochoa", [first_major, first_major_venue, oldest_tournament_trophy]]
+      - [famous_for, "Nancy Lopez", [womens_team_competition, first_major, first_major_venue, oldest_tournament_trophy]]
       - [famous_for, "Payne Stewart", []]
       - [famous_for, "Fred Couples", []]
-      - [famous_for, "Lydia Ko", [first_major, first_major_venue]]
+      - [famous_for, "Lydia Ko", [first_major, first_major_venue, oldest_tournament_trophy]]
       - [famous_for, "Collin Morikawa", []]
       - [famous_for, "Justin Rose", []]
       - [famous_for, "Bernhard Langer", []]
@@ -178,11 +178,11 @@ bridges:
       - [famous_for, "Gene Sarazen", []]
       - [famous_for, "Jim Furyk", []]
       - [famous_for, "Bryson DeChambeau", []]
-      - [famous_for, "Nelly Korda", [womens_team_competition, first_major, first_major_venue]]
+      - [famous_for, "Nelly Korda", [womens_team_competition, first_major, first_major_venue, oldest_tournament_trophy]]
       - [famous_for, "Viktor Hovland", []]
       - [famous_for, "Rickie Fowler", []]
-      - [famous_for, "Michelle Wie", [womens_team_competition, first_major, first_major_venue]]
-      - [famous_for, "Se Ri Pak", [first_major, first_major_venue]]
+      - [famous_for, "Michelle Wie", [womens_team_competition, first_major, first_major_venue, oldest_tournament_trophy]]
+      - [famous_for, "Se Ri Pak", [first_major, first_major_venue, oldest_tournament_trophy]]
       - [famous_for, "Jason Day", []]
       - [famous_for, "Patrick Reed", [mens_team_competition]]
       - [famous_for, "Ian Woosnam", []]
@@ -543,3 +543,4 @@ notes:
     - "golf venue_home St Andrews composes badly (Llama and Qwen answer Augusta, A); golf first_major_venue Augusta National is now a separate hop with answer A."
     - "Fed Cup was renamed Billie Jean King Cup in 2020; Jim Kelly shares his name with a martial-arts actor."
     - "Mild multi-sport first hops kept: Michael Jordan (minor-league baseball), Andrew Flintoff (one boxing fight), Dennis Rodman (wrestling), Viv Richards (football for Antigua), Bob Gibson (Harlem Globetrotters), Wilt Chamberlain (professional volleyball)."
+    - "2026-11-05 (main session, final review r2): women golfers also skip oldest_tournament_trophy (the oldest women's tournament is not the Open Championship)."
