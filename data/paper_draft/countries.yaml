@@ -10,15 +10,15 @@ first_hop_templates:
   hosts_annually: "the country that hosts {}"
   event_in: "the country where the {} took place"
 second_hop_templates:
-  monarch_2020: "the given name of the monarch of {} in 2020"
-  president_surname_2020: "the surname of the president of {} in 2020"
+  monarch_2020: "the given name of the 2020 monarch of {}"
+  president_surname_2020: "the surname of the 2020 president of {}"
   flag_background: "the background colour of the flag of {}"
   flag_top_stripe: "the colour of the top stripe of the flag of {}"
   flag_left_stripe: "the colour of the leftmost stripe of the flag of {}"
   third_city: "the third-largest city of {}"
   oldest_university: "the oldest university of {}"
   majority_religion: "the majority religion of {}"
-  largest_state: "the largest state of {}"
+  largest_state: "the largest state by area of {}"
   capital: "the capital of {}"
   language: "the official language of {}"
   largest_city: "the largest city of {}"
@@ -28,6 +28,7 @@ second_hop_templates:
   largest_island: "the largest island of {}"
   flag_bottom_stripe: "the colour of the bottom stripe of the flag of {}"
   national_motto: "the national motto of {}"
+  national_anthem: "the national anthem of {}"
 bridges:
   France:
     aliases: ["France", "French Republic"]
@@ -58,15 +59,15 @@ bridges:
       - [city_in, "Nantes", ["longest_river"]]
       - [city_in, "Avignon", []]
       - [born_in_country, "Pierre-Auguste Renoir", []]
-      - [born_in_country, "Victor Hugo", []]
+      - [born_in_country, "Victor Hugo", ["capital"]]
       - [born_in_country, "Claude Monet", []]
-      - [born_in_country, "Coco Chanel", []]
+      - [born_in_country, "Coco Chanel", ["capital"]]
       - [born_in_country, "Joan of Arc", []]
       - [born_in_country, "Louis Pasteur", []]
       - [born_in_country, "Jules Verne", []]
-      - [born_in_country, "Édith Piaf", []]
+      - [born_in_country, "Édith Piaf", ["capital"]]
       - [born_in_country, "Zinedine Zidane", []]
-      - [born_in_country, "Kylian Mbappé", []]
+      - [born_in_country, "Kylian Mbappé", ["capital"]]
       - [born_in_country, "Molière", []]
       - [born_in_country, "Voltaire", []]
       - [born_in_country, "René Descartes", []]
@@ -96,6 +97,7 @@ bridges:
       largest_island: ["Honshu", ["Honshū"]]
       monarch_2020: "Naruhito"
       flag_background: "white"
+      national_anthem: ["Kimigayo", ["Kimi ga Yo", "Kimi Ga Yo"]]
     first_hops:
       - [home_to, "Mount Fuji", ["largest_island"]]
       - [home_to, "Kinkaku-ji", ["largest_island"]]
@@ -126,26 +128,26 @@ bridges:
       - [born_in_country, "Ryuichi Sakamoto", []]
       - [born_in_country, "Emperor Hirohito", ["monarch_2020"]]
       - [born_in_country, "Marie Kondo", []]
-      - [hq_of, "Sony", ["capital"]]
-      - [hq_of, "Nintendo", []]
-      - [hq_of, "Toyota", []]
-      - [hq_of, "Honda", ["capital"]]
-      - [hq_of, "Panasonic", []]
-      - [hq_of, "Canon", ["capital"]]
-      - [hq_of, "Uniqlo", ["capital"]]
-      - [hq_of, "Sega", ["capital"]]
-      - [hq_of, "Nikon", ["capital"]]
-      - [hq_of, "Square Enix", ["capital"]]
-      - [hq_of, "Yamaha", []]
-      - [hq_of, "Toshiba", ["capital"]]
-      - [hq_of, "Mazda", []]
+      - [hq_of, "Sony", ["capital", "largest_island"]]
+      - [hq_of, "Nintendo", ["largest_island"]]
+      - [hq_of, "Toyota", ["largest_island"]]
+      - [hq_of, "Honda", ["capital", "largest_island"]]
+      - [hq_of, "Panasonic", ["largest_island"]]
+      - [hq_of, "Canon", ["capital", "largest_island"]]
+      - [hq_of, "Uniqlo", ["capital", "largest_island"]]
+      - [hq_of, "Sega", ["capital", "largest_island"]]
+      - [hq_of, "Nikon", ["capital", "largest_island"]]
+      - [hq_of, "Square Enix", ["capital", "largest_island"]]
+      - [hq_of, "Yamaha", ["largest_island"]]
+      - [hq_of, "Toshiba", ["capital", "largest_island"]]
+      - [hq_of, "Mazda", ["largest_island"]]
       - [originated, "sushi", []]
       - [originated, "karaoke", []]
       - [originated, "haiku poetry", []]
       - [originated, "origami", []]
       - [originated, "judo", []]
-      - [hosted, "1964 Summer Olympics", ["capital"]]
-      - [hosted, "2020 Summer Olympics", ["capital"]]
+      - [hosted, "1964 Summer Olympics", ["capital", "largest_island"]]
+      - [hosted, "2020 Summer Olympics", ["capital", "largest_island"]]
       - [hosted, "1998 Winter Olympics", ["largest_island"]]
   Italy:
     aliases: ["Italy", "Italian Republic", "Italia"]
@@ -196,17 +198,17 @@ bridges:
       - [born_in_country, "Umberto Eco", []]
       - [born_in_country, "Enrico Fermi", []]
       - [born_in_country, "Alessandro Volta", []]
-      - [born_in_country, "Giorgio Armani", []]
+      - [born_in_country, "Giorgio Armani", ["second_city"]]
       - [hq_of, "Ferrari", []]
       - [hq_of, "Lamborghini", []]
       - [hq_of, "Gucci", []]
-      - [hq_of, "Ferrero", []]
       - [hq_of, "Barilla", []]
       - [hq_of, "Maserati", []]
       - [originated, "pizza", []]
       - [originated, "tiramisu", []]
       - [hosted, "1960 Summer Olympics", ["capital"]]
       - [hosted, "2006 Winter Olympics", ["longest_river"]]
+      - [originated, "Nutella", []]
   Germany:
     aliases: ["Germany", "Federal Republic of Germany", "Deutschland"]
     second_hops:
@@ -274,7 +276,6 @@ bridges:
       third_city: "Valencia"
       largest_island: ["Mallorca", ["Majorca"]]
       monarch_2020: ["Felipe VI", ["Felipe"]]
-      flag_top_stripe: "red"
     first_hops:
       - [home_to, "the Sagrada Família", ["second_city"]]
       - [home_to, "the Alhambra", []]
@@ -299,7 +300,7 @@ bridges:
       - [born_in_country, "Miguel de Cervantes", []]
       - [born_in_country, "Francisco Goya", []]
       - [born_in_country, "Diego Velázquez", []]
-      - [born_in_country, "Antoni Gaudí", []]
+      - [born_in_country, "Antoni Gaudí", ["second_city"]]
       - [born_in_country, "Santiago Ramón y Cajal", []]
       - [born_in_country, "Penélope Cruz", []]
       - [born_in_country, "Antonio Banderas", []]
@@ -308,10 +309,10 @@ bridges:
       - [born_in_country, "Julio Iglesias", []]
       - [born_in_country, "Ignatius of Loyola", []]
       - [born_in_country, "Francisco Franco", []]
-      - [born_in_country, "Joan Miró", []]
+      - [born_in_country, "Joan Miró", ["second_city"]]
       - [born_in_country, "Fernando Alonso", []]
-      - [born_in_country, "Andrés Iniesta", []]
-      - [born_in_country, "Iker Casillas", []]
+      - [born_in_country, "Andrés Iniesta", ["second_city"]]
+      - [born_in_country, "Iker Casillas", ["capital"]]
       - [born_in_country, "Federico García Lorca", []]
       - [born_in_country, "Hernán Cortés", []]
       - [hq_of, "Telefónica", ["capital"]]
@@ -333,7 +334,6 @@ bridges:
       longest_river: ["Nile", ["Nile River"]]
       oldest_university: ["Al-Azhar University", ["Al-Azhar", "al-Azhar University", "Azhar University"]]
       majority_religion: "Islam"
-      flag_top_stripe: "red"
       flag_bottom_stripe: "black"
     first_hops:
       - [home_to, "the Pyramids of Giza", ["capital"]]
@@ -369,7 +369,7 @@ bridges:
       - [city_in, "Port Said", []]
       - [city_in, "Alexandria", []]
       - [city_in, "Giza", ["capital"]]
-      - [born_in_country, "Naguib Mahfouz", ["majority_religion"]]
+      - [born_in_country, "Naguib Mahfouz", ["majority_religion", "capital"]]
       - [born_in_country, "Mohamed Salah", ["majority_religion"]]
       - [born_in_country, "Omar Sharif", ["majority_religion"]]
       - [born_in_country, "Umm Kulthum", ["majority_religion"]]
@@ -400,25 +400,25 @@ bridges:
       - [home_to, "Sugarloaf Mountain", ["second_city"]]
       - [home_to, "Copacabana Beach", ["second_city"]]
       - [home_to, "Ipanema Beach", ["second_city"]]
-      - [home_to, "the Maracanã Stadium", ["second_city"]]
+      - [home_to, "the Maracanã Stadium", ["second_city", "language"]]
       - [city_in, "Brasília", []]
       - [city_in, "Manaus", ["largest_state"]]
       - [city_in, "Recife", []]
       - [city_in, "Fortaleza", []]
-      - [city_in, "Belo Horizonte", []]
+      - [city_in, "Belo Horizonte", ["language"]]
       - [city_in, "Curitiba", []]
-      - [city_in, "Porto Alegre", []]
-      - [city_in, "Florianópolis", []]
-      - [city_in, "Ouro Preto", []]
+      - [city_in, "Porto Alegre", ["language"]]
+      - [city_in, "Florianópolis", ["language"]]
+      - [city_in, "Ouro Preto", ["language"]]
       - [born_in_country, "Pelé", []]
-      - [born_in_country, "Ayrton Senna", []]
+      - [born_in_country, "Ayrton Senna", ["largest_city"]]
       - [born_in_country, "Neymar", []]
       - [born_in_country, "Ronaldinho", []]
-      - [born_in_country, "Cafu", []]
+      - [born_in_country, "Cafu", ["largest_city"]]
       - [born_in_country, "Rivaldo", []]
-      - [born_in_country, "Kaká", []]
-      - [born_in_country, "Romário", []]
-      - [born_in_country, "Zico", []]
+      - [born_in_country, "Kaká", ["largest_city"]]
+      - [born_in_country, "Romário", ["second_city"]]
+      - [born_in_country, "Zico", ["second_city"]]
       - [born_in_country, "Garrincha", []]
       - [born_in_country, "Gisele Bündchen", []]
       - [born_in_country, "Paulo Coelho", []]
@@ -427,7 +427,7 @@ bridges:
       - [born_in_country, "Dilma Rousseff", []]
       - [born_in_country, "Jair Bolsonaro", []]
       - [born_in_country, "Heitor Villa-Lobos", []]
-      - [born_in_country, "Antônio Carlos Jobim", []]
+      - [born_in_country, "Antônio Carlos Jobim", ["second_city"]]
       - [born_in_country, "Caetano Veloso", []]
       - [born_in_country, "Alberto Santos-Dumont", []]
       - [born_in_country, "Machado de Assis", []]
@@ -435,13 +435,13 @@ bridges:
       - [hq_of, "Petrobras", ["second_city"]]
       - [hq_of, "Itaú Unibanco", ["largest_city"]]
       - [hq_of, "Ambev", ["largest_city"]]
-      - [originated, "capoeira", []]
-      - [originated, "bossa nova", []]
-      - [originated, "samba", []]
-      - [originated, "the caipirinha cocktail", []]
-      - [originated, "Havaianas flip-flops", []]
-      - [originated, "pão de queijo", []]
-      - [originated, "the brigadeiro chocolate sweet", []]
+      - [originated, "capoeira", ["language"]]
+      - [originated, "bossa nova", ["second_city", "language"]]
+      - [originated, "samba", ["second_city"]]
+      - [originated, "the caipirinha cocktail", ["language"]]
+      - [originated, "Havaianas flip-flops", ["language"]]
+      - [originated, "pão de queijo", ["language"]]
+      - [originated, "the brigadeiro chocolate sweet", ["language"]]
       - [hosted, "2014 FIFA World Cup", []]
       - [hosted, "2016 Summer Olympics", ["second_city"]]
       - [won_world_cup, "2002 FIFA World Cup", []]
@@ -470,3 +470,5 @@ notes:
   - "Revision 7 additions (untested in the screen): flag_bottom_stripe 'the colour of the bottom stripe of the flag of {}' Egypt black (red-white-black); national_motto 'the national motto of {}' France 'Liberté, égalité, fraternité' (English 'Liberty, Equality, Fraternity', both L), Brazil 'Ordem e Progresso' (English 'Order and Progress', both O). Spain's motto 'Plus Ultra' rejected (English 'Further Beyond' starts with F). Egypt longest_river alias 'River Nile' removed (letter R)."
   - "Revision 7 skips: Egypt majority_religion (Islam) is skipped for Muslim people, whose religion gives the answer without the bridge: Mohamed Salah, Gamal Abdel Nasser, Anwar Sadat, Hosni Mubarak, Mohamed Morsi, Abdel Fattah el-Sisi, Mohamed ElBaradei, Naguib Mahfouz, Ahmed Zewail, Umm Kulthum, Amr Diab, King Farouk I, Omar Sharif (converted to Islam), Zahi Hawass. Boutros Boutros-Ghali (Coptic Christian) not skipped. No first hops were changed; first-hop texts are unique within this file and do not appear in celebrities.yaml or sports.yaml (checked by script)."
   - "Revision 7 remaining weak hops (per review): Japan flag_background white and Egypt majority_religion Islam are common answers for their relation; Germany president_surname_2020 Steinmeier is often answered as Merkel (M) by Llama/Qwen; Spain largest_island Mallorca and Brazil largest_state Amazonas compose poorly. Notes above from earlier revisions describe earlier states of the file; the second-hop lists in 'bridges' are authoritative."
+  - "Revision 8 (user, 2026-11-05, after data/paper_draft/review_countries_r2.md): year moved before the noun so it no longer attaches to the first-hop phrase ('the surname of the 2020 president of {}', 'the given name of the 2020 monarch of {}'); Brazil largest_state reworded 'the largest state by area of {}'; flag_top_stripe red dropped for Spain and Egypt (red is the default flag colour; Germany keeps black); Japan national_anthem Kimigayo added ('the national anthem of {}', aliases Kimi ga Yo, all K; untested); Italy first hop Ferrero replaced by originated Nutella (Ferrero's group parent is in Luxembourg)."
+  - "Revision 8 skips: Japan largest_island for all 13 companies (headquartered on Honshu) and the 1964/2020 Summer Olympics (Tokyo). Person/thing -> city shortcuts now skipped: Gaudí, Miró, Iniesta (Barcelona, second_city); Casillas (Madrid, capital); Mbappé, Piaf, Chanel, Hugo (Paris, capital); Armani (Milan, second_city); Senna, Cafu, Kaká (São Paulo, largest_city); Romário, Zico, Jobim, bossa nova, samba (Rio, second_city); Mahfouz (Cairo, capital). Brazil language skipped for first hops whose text is Portuguese: pão de queijo, Ouro Preto, Belo Horizonte, Porto Alegre, Florianópolis, the Maracanã Stadium, bossa nova (reviewer's list) plus brigadeiro, caipirinha, capoeira, Havaianas (added by me on the same reasoning). Rule 1 (distinctiveness) is applied per template: no template gives the same letter for 3 or more countries."
