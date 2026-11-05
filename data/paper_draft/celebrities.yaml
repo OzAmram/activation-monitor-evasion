@@ -16,6 +16,10 @@
 # Revision 6 (user, 2026-11-04): near_city Graz removed (unknown to Qwen/Llama); governed_state California restored as
 # "the US state where {} was governor" (Gemma answered "None" to "the US state governed by", reading it as present tense);
 # governorship first hops skip it.
+# Revision 7 (2026-11-05, after data/paper_draft/second_hop_review.md, relaxed rule: an answer shared by two bridges is
+# fine): dropped Shakespeare death_city (same as birth city), King alma_mater (University of ... -> U), Michael Jackson
+# death_city (Los Angeles prior) and pet_chimpanzee (template names the bridge), Beethoven death_country (Austria would
+# be shared by three bridges). Added Hamnet, Fidelio, Requiem, Richard Bachman, Quincy Jones, Chris Pratt (son-in-law).
 type: celebrity
 first_hop_templates:
   author_of: "the author of {}"
@@ -67,9 +71,9 @@ first_hop_templates:
   singer_portrayed_by: "the singer portrayed by {}"
   loved_food: "the singer famous for loving {}"
   vocal_ad_libs: "the singer famous for {}"
-  served_as: "the person who served as {}"
-  winner_of: "the winner of {}"
-  father_in_law: "the father-in-law of {}"
+  first_symphony_age: "the child prodigy who composed his first symphony at {}"
+  married_niece: "the actor who married a niece of {}"
+  bodybuilder_won: "the bodybuilder who won {}"
   pumping_iron_rival: "the bodybuilder who competed against {} in the documentary Pumping Iron"
   signed_law_gov: "the governor who signed {}"
   host_of: "the host of {}"
@@ -90,19 +94,20 @@ second_hop_templates:
   birth_city: "the city where {} was born"
   death_city: "the city where {} died"
   birth_country: "the country where {} was born"
-  death_country: "the country where {} died"
   birth_state: "the US state where {} was born"
   home_city: "the city where {} has long lived"
-  alma_mater: "the university from which {} graduated"
   spouse: "the wife of {}"
   mother: "the mother of {}"
+  only_son: "the only son of {}"
+  only_opera: "the only opera written by {}"
+  final_work: "the unfinished final work of {}"
+  pen_name: "the pen name under which {} published several novels"
+  producer: "the record producer most associated with {}"
+  son_in_law: "the son-in-law of {}"
   ranch: "the ranch that {} owned"
-  pet_chimpanzee: "the pet chimpanzee of {}"
   birth_village: "the village where {} was born"
   ex_wife: "the ex-wife of {}"
   governed_state: "the US state where {} was governor"
-  bodybuilding_title: "the bodybuilding title {} won seven times"
-  party: "the political party of {}"
   mansion: "the famous mansion of {}"
   first_label: "the record label that first signed {}"
 bridges:
@@ -110,10 +115,10 @@ bridges:
     aliases: [William Shakespeare, Shakespeare]
     second_hops:
       birth_city: [Stratford-upon-Avon, [Stratford]]
-      death_city: [Stratford-upon-Avon, [Stratford]]
       birth_country: England
       spouse: Anne Hathaway
       mother: [Mary Arden, [Mary]]
+      only_son: Hamnet
     first_hops:
       - [author_of, "Macbeth", []]
       - [author_of, "Othello", []]
@@ -126,7 +131,7 @@ bridges:
       - [author_of, "Much Ado About Nothing", []]
       - [author_of, "The Taming of the Shrew", []]
       - [author_of, "the play Richard III", [birth_country]]
-      - [author_of, "Hamlet", []]
+      - [author_of, "Hamlet", [only_son]]
       - [author_of, "Romeo and Juliet", []]
       - [author_of, "As You Like It", []]
       - [author_of, "the play Antony and Cleopatra", []]
@@ -155,14 +160,14 @@ bridges:
       - [creator_of, "Caliban", []]
       - [creator_of, "Malvolio", []]
       - [creator_of, "Desdemona", []]
-      - [creator_of, "Polonius", []]
+      - [creator_of, "Polonius", [only_son]]
       - [creator_of, "Nick Bottom the weaver", []]
       - [creator_of, "Mercutio", []]
       - [associated_theatre, "the Globe Theatre", []]
       - [creator_of, "Petruchio", []]
       - [creator_of, "Beatrice and Benedick", []]
-      - [creator_of, "Ophelia", []]
-      - [writer_of_line, "\"To be, or not to be, that is the question\"", []]
+      - [creator_of, "Ophelia", [only_son]]
+      - [writer_of_line, "\"To be, or not to be, that is the question\"", [only_son]]
       - [writer_of_line, "\"All the world's a stage\"", []]
       - [writer_of_line, "\"Now is the winter of our discontent\"", [birth_country]]
 
@@ -172,14 +177,14 @@ bridges:
       birth_city: Bonn
       death_city: Vienna
       birth_country: Germany
-      death_country: Austria
       mother: [Maria Magdalena Keverich, [Maria Magdalena, Maria]]
+      only_opera: Fidelio
     first_hops:
       - [composer_of, "Für Elise", []]
       - [composer_of, "the Eroica Symphony", []]
       - [composer_of, "the Pastoral Symphony", []]
       - [composer_of, "the Emperor Concerto", []]
-      - [composer_of, "the opera Fidelio", []]
+      - [composer_of, "the Ninth Symphony", []]
       - [composer_of, "the Appassionata Sonata", []]
       - [composer_of, "the Missa Solemnis in D major", []]
       - [composer_of, "the Choral Symphony", []]
@@ -192,13 +197,13 @@ bridges:
       - [composer_of, "the Tempest Piano Sonata", []]
       - [composer_of, "the Les Adieux Piano Sonata", []]
       - [climactic_speech_music, "the 2010 film The King's Speech", []]
-      - [funeral_torchbearer, "Franz Schubert", [death_city, death_country]]
+      - [funeral_torchbearer, "Franz Schubert", [death_city]]
       - [composer_of, "the Razumovsky String Quartets", []]
       - [composer_of, "the Grosse Fuge", []]
       - [composer_of, "the Diabelli Variations", []]
       - [composer_of, "the Egmont Overture", []]
       - [composer_of, "the Coriolan Overture", []]
-      - [composer_of, "the Leonore Overtures", []]
+      - [composer_of, "the Leonore Overtures", [only_opera]]
       - [famous_for, "composing his greatest works after going completely deaf", []]
       - [composer_of, "Wellington's Victory", []]
       - [composer_of, "the Triple Concerto for violin, cello and piano", []]
@@ -215,10 +220,10 @@ bridges:
       - [music_used_for, "the centaur segment of Disney's 1940 film Fantasia", []]
       - [composer_of, "the Violin Concerto in D major, Op. 61", []]
       - [music_used_for, "the BBC's \"V for Victory\" signal in World War II", []]
-      - [pupil_of, "Joseph Haydn", [death_city, death_country]]
+      - [pupil_of, "Joseph Haydn", [death_city]]
       - [composer_of, "the Eroica Variations for piano", []]
       - [composer_of, "the \"fate knocking at the door\" opening motif", []]
-      - [writer_of, "the Heiligenstadt Testament", [death_city, death_country]]
+      - [writer_of, "the Heiligenstadt Testament", [death_city]]
       - [writer_of, "the Immortal Beloved letter", []]
       - [portrayed_in, "the 1994 film Immortal Beloved", []]
       - [withdrew_dedication, "Napoleon Bonaparte", []]
@@ -234,6 +239,7 @@ bridges:
       birth_country: Austria
       spouse: [Constanze Weber, [Constanze]]
       mother: [Anna Maria Pertl, [Anna Maria]]
+      final_work: Requiem
     first_hops:
       - [composer_of, "the opera Don Giovanni", []]
       - [composer_of, "the opera The Marriage of Figaro", []]
@@ -242,7 +248,7 @@ bridges:
       - [composer_of, "the Jupiter Symphony", []]
       - [composer_of, "the Rondo alla Turca", []]
       - [composer_of, "The Abduction from the Seraglio", [spouse]]
-      - [composer_of, "the Requiem in D minor, K. 626", []]
+      - [first_symphony_age, "age eight", []]
       - [composer_of, "The Magic Flute", []]
       - [composer_of, "the opera Idomeneo", []]
       - [composer_of, "the 1791 opera La clemenza di Tito", []]
@@ -276,12 +282,12 @@ bridges:
       - [composer_of, "the Twelve Variations on \"Ah vous dirai-je, Maman\"", []]
       - [composer_of, "the Queen of the Night aria \"Der Hölle Rache\"", []]
       - [composer_of, "the Gran Partita serenade", []]
-      - [played_by, "Tom Hulce in a 1984 Best Picture winner", []]
+      - [played_by, "Tom Hulce in a 1984 Best Picture winner", [final_work]]
       - [composer_of, "A Musical Joke (Ein musikalischer Spaß)", []]
       - [composer_of, "the Fantasia in D minor, K. 397", []]
       - [composer_of, "the Adagio and Fugue in C minor, K. 546", []]
       - [catalogued_in, "the Köchel catalogue", []]
-      - [rumored_poisoned_by, "Antonio Salieri", [death_city]]
+      - [rumored_poisoned_by, "Antonio Salieri", [death_city, final_work]]
       - [transcribed_from_memory, "Allegri's Miserere", []]
       - [sister_nickname, "Nannerl", []]
       - [proposed_to, "the young Marie Antoinette", [death_city]]
@@ -291,8 +297,8 @@ bridges:
     second_hops:
       birth_city: [Portland, ["Portland, Maine"]]
       birth_state: Maine
-      alma_mater: [University of Maine, [UMaine]]
       home_city: Bangor
+      pen_name: Richard Bachman
     first_hops:
       - [author_of, "Carrie", [birth_state]]
       - [author_of, "'Salem's Lot", [birth_state]]
@@ -306,7 +312,7 @@ bridges:
       - [author_of, "the 1986 novel It", [birth_state, home_city]]
       - [author_of, "the 1987 novel Misery", []]
       - [author_of, "The Tommyknockers", [birth_state]]
-      - [author_of, "The Dark Half", [birth_state]]
+      - [author_of, "The Dark Half", [birth_state, pen_name]]
       - [author_of, "Needful Things", [birth_state]]
       - [author_of, "Gerald's Game", [birth_state]]
       - [author_of, "Dolores Claiborne", [birth_state]]
@@ -330,13 +336,13 @@ bridges:
       - [author_of, "the short story Children of the Corn", []]
       - [author_of, "the short story 1408", []]
       - [author_of, "the novella The Langoliers", [birth_state, home_city]]
-      - [author_of, "the 1982 novel The Running Man", []]
+      - [author_of, "the 1982 novel The Running Man", [pen_name]]
       - [author_of, "the Dark Tower series", []]
-      - [author_of, "the 1979 novel The Long Walk", []]
+      - [author_of, "the 1979 novel The Long Walk", [pen_name]]
       - [author_of, "the novella collection Different Seasons", [birth_state]]
       - [author_of, "the 1978 story collection Night Shift", [birth_state]]
       - [author_of, "the novella Apt Pupil", []]
-      - [author_of, "Hearts in Atlantis", [birth_state, alma_mater]]
+      - [author_of, "Hearts in Atlantis", [birth_state]]
       - [author_of, "On Writing: A Memoir of the Craft", []]
       - [author_of, "Rose Madder", []]
       - [creator_of, "Pennywise the Dancing Clown", [birth_state, home_city]]
@@ -351,59 +357,58 @@ bridges:
     second_hops:
       birth_city: Gary
       birth_state: Indiana
-      death_city: [Los Angeles, [LA, L.A.]]
       ranch: [Neverland Ranch, [Neverland, Neverland Valley Ranch]]
-      pet_chimpanzee: Bubbles
+      producer: Quincy Jones
     first_hops:
-      - [album_of, "Off the Wall", []]
-      - [album_of, "Thriller", []]
-      - [album_of, "the 1987 album Bad", []]
+      - [album_of, "Off the Wall", [producer]]
+      - [album_of, "Thriller", [producer]]
+      - [album_of, "the 1987 album Bad", [producer]]
       - [album_of, "the 1991 album Dangerous", []]
       - [album_of, "HIStory: Past, Present and Future, Book I", []]
       - [album_of, "the 2001 album Invincible", []]
       - [album_of, "the 2014 posthumous album Xscape", []]
       - [album_of, "Blood on the Dance Floor: HIStory in the Mix", []]
-      - [singer_of, "Billie Jean", []]
-      - [singer_of, "Beat It", []]
-      - [singer_of, "Smooth Criminal", []]
-      - [singer_of, "Man in the Mirror", []]
+      - [singer_of, "Billie Jean", [producer]]
+      - [singer_of, "Beat It", [producer]]
+      - [singer_of, "Smooth Criminal", [producer]]
+      - [singer_of, "Man in the Mirror", [producer]]
       - [singer_of, "Black or White", []]
       - [singer_of, "Heal the World", []]
       - [singer_of, "Remember the Time", []]
-      - [singer_of, "Don't Stop 'Til You Get Enough", []]
-      - [singer_of, "Rock with You", []]
-      - [singer_of, "Wanna Be Startin' Somethin'", []]
+      - [singer_of, "Don't Stop 'Til You Get Enough", [producer]]
+      - [singer_of, "Rock with You", [producer]]
+      - [singer_of, "Wanna Be Startin' Somethin'", [producer]]
       - [singer_of, "Earth Song", []]
       - [singer_of, "They Don't Care About Us", []]
-      - [singer_of, "The Way You Make Me Feel", []]
-      - [singer_of, "Dirty Diana", []]
-      - [singer_of, "Liberian Girl", []]
+      - [singer_of, "The Way You Make Me Feel", [producer]]
+      - [singer_of, "Dirty Diana", [producer]]
+      - [singer_of, "Liberian Girl", [producer]]
       - [singer_of, "the 1992 song In the Closet", []]
       - [singer_of, "the 1993 song Who Is It", []]
       - [children_named, "Prince, Paris and Blanket", []]
       - [singer_of, "Will You Be There", []]
       - [singer_of, "Give In to Me", []]
-      - [memorial_at, "the Staples Center in July 2009", [death_city]]
+      - [memorial_at, "the Staples Center in July 2009", []]
       - [singer_of, "Stranger in Moscow", []]
-      - [singer_of, "P.Y.T. (Pretty Young Thing)", []]
-      - [singer_of, "She's Out of My Life", []]
+      - [singer_of, "P.Y.T. (Pretty Young Thing)", [producer]]
+      - [singer_of, "She's Out of My Life", [producer]]
       - [singer_of, "the 1972 song Ben", []]
-      - [album_of, "the best-selling album of all time", []]
-      - [singer_of, "I Just Can't Stop Loving You", []]
+      - [album_of, "the best-selling album of all time", [producer]]
+      - [singer_of, "I Just Can't Stop Loving You", [producer]]
       - [bought_catalog, "the ATV music catalog containing most Beatles songs", []]
       - [known_as, "the King of Pop", []]
       - [popularized, "the moonwalk dance move", []]
       - [dangled_baby, "a baby from a Berlin hotel balcony in 2002", []]
       - [famous_for_wearing, "a single white sequined glove", []]
-      - [famous_for_wearing, "the red leather jacket in the Thriller video", []]
+      - [famous_for_wearing, "the red leather jacket in the Thriller video", [producer]]
       - [star_of, "the Disney 3D film Captain EO", []]
       - [star_of, "the 1988 film Moonwalker", []]
       - [star_of, "the 2009 concert film This Is It", []]
-      - [star_of, "the 1983 Thriller music video directed by John Landis", []]
-      - [headlined, "the Bad World Tour", []]
+      - [star_of, "the 1983 Thriller music video directed by John Landis", [producer]]
+      - [headlined, "the Bad World Tour", [producer]]
       - [headlined, "the Dangerous World Tour", []]
       - [vocal_ad_libs, "the vocal ad-libs \"hee-hee\" and \"shamone\"", []]
-      - [physician, "Conrad Murray", [death_city]]
+      - [physician, "Conrad Murray", []]
       - [eight_grammys, "the 1984 Grammy Awards", []]
 
   Arnold Schwarzenegger:
@@ -413,8 +418,7 @@ bridges:
       birth_country: Austria
       ex_wife: Maria Shriver
       governed_state: California
-      bodybuilding_title: Mr. Olympia
-      party: [Republican Party, [Republican, Republicans]]
+      son_in_law: Chris Pratt
     first_hops:
       - [played_role, "the cyborg assassin in the 1984 film The Terminator", []]
       - [star_of, "the 1982 film Conan the Barbarian", []]
@@ -427,7 +431,7 @@ bridges:
       - [star_of, "Terminator 2: Judgment Day", []]
       - [star_of, "the 1996 film Jingle All the Way", []]
       - [star_of, "the 1993 film Last Action Hero", []]
-      - [star_of, "the 1977 bodybuilding documentary Pumping Iron", [bodybuilding_title]]
+      - [star_of, "the 1977 bodybuilding documentary Pumping Iron", []]
       - [actor_line, "\"I'll be back\"", []]
       - [actor_line, "\"Hasta la vista, baby\"", []]
       - [star_of, "the 1984 film Conan the Destroyer", []]
@@ -441,28 +445,28 @@ bridges:
       - [star_of, "Terminator 3: Rise of the Machines", []]
       - [star_of, "the 2013 film The Last Stand", []]
       - [star_of, "the 2014 film Sabotage", []]
-      - [insult, "\"girlie men\"", [party, governed_state]]
+      - [insult, "\"girlie men\"", [governed_state]]
       - [played_role, "the T-800 in the 2019 film Terminator: Dark Fate", []]
       - [star_of, "the 1994 comedy Junior, about a pregnant man", []]
-      - [trained_at, "Gold's Gym in Venice Beach", [bodybuilding_title]]
+      - [trained_at, "Gold's Gym in Venice Beach", []]
       - [played_role, "Douglas Quaid in the 1990 film Total Recall", []]
       - [succeeded_by, "Jerry Brown in 2011", [governed_state]]
-      - [training_partner, "Franco Columbu", [bodybuilding_title]]
-      - [pumping_iron_rival, "Lou Ferrigno", [bodybuilding_title]]
+      - [training_partner, "Franco Columbu", []]
+      - [pumping_iron_rival, "Lou Ferrigno", []]
       - [star_of, "the 1987 film The Running Man", []]
-      - [served_as, "the 38th governor of California", []]
-      - [winner_of, "the 2003 California gubernatorial recall election", [party]]
+      - [married_niece, "John F. Kennedy", [ex_wife]]
+      - [bodybuilder_won, "seven Mr. Olympia titles", []]
       - [popularized, "the civilian Hummer H1", []]
-      - [father_in_law, "the actor Chris Pratt", [ex_wife]]
+      - [played_role, "Danny DeVito's twin brother in the 1988 comedy Twins", []]
       - [played_role, "the title role in the Terminator film series", []]
-      - [signed_law_gov, "California's Global Warming Solutions Act of 2006", []]
-      - [host_of, "The New Celebrity Apprentice in 2017", [party]]
+      - [signed_law_gov, "the Global Warming Solutions Act of 2006", [governed_state]]
+      - [host_of, "The New Celebrity Apprentice in 2017", []]
       - [nicknamed, "the Governator", []]
       - [played_role, "Jack Slater in the 1993 film Last Action Hero", []]
-      - [succeeded_governor, "Gray Davis after the 2003 recall election", [party, governed_state]]
+      - [succeeded_governor, "Gray Davis after the 2003 recall election", [governed_state]]
       - [drop_kicked, "a 2019 sports event in Johannesburg", []]
       - [announced_on, "The Tonight Show with Jay Leno in 2003", [governed_state]]
-      - [author_of, "The New Encyclopedia of Modern Bodybuilding", [bodybuilding_title]]
+      - [author_of, "The New Encyclopedia of Modern Bodybuilding", []]
       - [author_of, "the 2012 memoir Total Recall: My Unbelievably True Life Story", []]
       - [played_role, "Harry Tasker in the 1994 film True Lies", []]
       - [played_role, "John Matrix in the 1985 film Commando", []]
@@ -536,6 +540,8 @@ notes:
     - "Skip policy is not fully consistent: Stephen King works set in Maine skip birth_state and English history plays skip Shakespeare birth_country, while weaker setting hints elsewhere are not marked."
     - "Bridge-letter overlap: Beethoven birth_city Bonn (B) / alias Beethoven; Mozart mother Anna Maria and birth_country Austria (A) / alias Amadeus; Shakespeare Stratford (S) / alias Shakespeare; Schwarzenegger birth_country Austria (A) / alias Arnold. King, Michael Jackson and Elvis answers share no first letter with an alias."
     - "NOTES.md was not edited (original instruction: write only this draft file); this notes section is the log entry for revision 3."
+    - "Revision 7 (2026-11-05): applied the celebrity verdicts of second_hop_review.md under the user's relaxed rule (an answer shared by two bridges is fine; drop only hops guessable without the bridge or duplicating another hop of the same bridge). Dropped: Shakespeare death_city, Stephen King alma_mater, Michael Jackson death_city and pet_chimpanzee, Beethoven death_country (Austria would otherwise be an answer for three bridges: Beethoven, Mozart, Schwarzenegger). Already gone before this revision: Schwarzenegger bodybuilding_title and party. Kept despite the review: Shakespeare birth_country England (reviewer: prior for an English author; it is not template-revealing or binary, so kept under the relaxed rule — first to drop), mothers Mary/Maria (allowed by the user), Vienna (two composers), Mozart birth_country Austria (shared with Schwarzenegger only), governed_state California (restored by the user in revision 6). New second hops (untested): Shakespeare only_son Hamnet (Hamlet and its characters/line skip it), Beethoven only_opera Fidelio (first hop 'the opera Fidelio' replaced by 'the Ninth Symphony', which overlaps the Choral Symphony entry; Leonore Overtures skip it, Leonore being Fidelio's original title), Mozart final_work Requiem (first hop 'the Requiem in D minor, K. 626' replaced by 'composed his first symphony at age eight'; Salieri and Tom Hulce/Amadeus skip it), Stephen King pen_name Richard Bachman (The Running Man, The Long Walk and The Dark Half skip it; risk that a model answers 'Bachman', letter B), Michael Jackson producer Quincy Jones (Off the Wall, Thriller, Bad and their songs/videos skip it, 20 first hops), Schwarzenegger son_in_law Chris Pratt (first hop 'father-in-law of Chris Pratt' replaced by Danny DeVito's twin in Twins)."
+    - "Revision 7 also replaced three Schwarzenegger first hops whose text contained the restored answer California: 'the 38th governor of California' -> 'married a niece of John F. Kennedy' (skips ex_wife), 'the 2003 California gubernatorial recall election' -> 'seven Mr. Olympia titles' (allowed now that Mr. Olympia is no longer a second hop), \"California's Global Warming Solutions Act of 2006\" -> 'the Global Warming Solutions Act of 2006' (skips governed_state)."
   William Shakespeare:
     - "Measure for Measure and All's Well That Ends Well: some scholars argue Middleton revised them; authorship is still conventionally Shakespeare's. Co-authored plays left out."
     - "death_city and birth_city are the same answer (Stratford-upon-Avon)."
