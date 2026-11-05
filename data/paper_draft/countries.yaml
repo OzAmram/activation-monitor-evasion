@@ -29,6 +29,13 @@ second_hop_templates:
   flag_bottom_stripe: "the colour of the bottom stripe of the flag of {}"
   national_motto: "the national motto of {}"
   national_anthem: "the national anthem of {}"
+  busiest_airport: "the busiest airport of {}"
+  most_populous_state: "the most populous state of {}"
+  top_football_league: "the top football league of {}"
+  largest_dam: "the largest dam of {}"
+  largest_peninsula: "the largest peninsula of {}"
+  most_successful_football_club: "the most successful football club of {}"
+  national_dish: "the national dish of {}"
 bridges:
   France:
     aliases: ["France", "French Republic"]
@@ -217,10 +224,14 @@ bridges:
       second_city: "Hamburg"
       flag_top_stripe: "black"
       president_surname_2020: "Steinmeier"
+      busiest_airport: ["Frankfurt Airport", ["Frankfurt am Main Airport", "Frankfurt"]]
+      most_populous_state: ["North Rhine-Westphalia", ["Nordrhein-Westfalen", "NRW"]]
+      largest_state: ["Bavaria", ["Bayern"]]
+      top_football_league: "Bundesliga"
     first_hops:
-      - [home_to, "Neuschwanstein Castle", []]
+      - [home_to, "Neuschwanstein Castle", ["largest_state"]]
       - [home_to, "the Brandenburg Gate", ["capital"]]
-      - [home_to, "Cologne Cathedral", []]
+      - [home_to, "Cologne Cathedral", ["most_populous_state"]]
       - [home_to, "the Reichstag building", ["capital"]]
       - [home_to, "Checkpoint Charlie", ["capital"]]
       - [home_to, "Wartburg Castle", []]
@@ -228,46 +239,46 @@ bridges:
       - [home_to, "the Nürburgring", []]
       - [home_to, "Heidelberg Castle", []]
       - [home_to, "the Elbphilharmonie", ["second_city"]]
-      - [home_to, "the Allianz Arena", []]
-      - [city_in, "Bonn", []]
-      - [city_in, "Munich", []]
-      - [city_in, "Frankfurt", []]
-      - [city_in, "Cologne", []]
+      - [home_to, "the Allianz Arena", ["largest_state", "top_football_league"]]
+      - [city_in, "Bonn", ["most_populous_state"]]
+      - [city_in, "Munich", ["largest_state"]]
+      - [city_in, "Hanover", []]
+      - [city_in, "Cologne", ["most_populous_state"]]
       - [city_in, "Stuttgart", []]
-      - [city_in, "Düsseldorf", []]
+      - [city_in, "Düsseldorf", ["most_populous_state"]]
       - [city_in, "Dresden", []]
       - [city_in, "Leipzig", []]
-      - [city_in, "Nuremberg", []]
+      - [city_in, "Nuremberg", ["largest_state"]]
       - [city_in, "Bremen", []]
-      - [born_in_country, "Ludwig van Beethoven", []]
+      - [born_in_country, "Ludwig van Beethoven", ["most_populous_state"]]
       - [born_in_country, "Johann Sebastian Bach", []]
-      - [born_in_country, "Johann Wolfgang von Goethe", []]
+      - [born_in_country, "Johann Wolfgang von Goethe", ["busiest_airport"]]
       - [born_in_country, "Martin Luther", []]
       - [born_in_country, "Johannes Gutenberg", []]
-      - [born_in_country, "Richard Wagner", []]
-      - [born_in_country, "Michael Schumacher", []]
+      - [born_in_country, "Richard Wagner", ["largest_state"]]
+      - [born_in_country, "Michael Schumacher", ["most_populous_state"]]
       - [born_in_country, "Carl Friedrich Gauss", []]
-      - [born_in_country, "Konrad Adenauer", []]
+      - [born_in_country, "Konrad Adenauer", ["most_populous_state"]]
       - [born_in_country, "Otto von Bismarck", []]
       - [born_in_country, "Angela Merkel", ["second_city"]]
-      - [born_in_country, "Albrecht Dürer", []]
-      - [born_in_country, "Franz Beckenbauer", []]
+      - [born_in_country, "Albrecht Dürer", ["largest_state"]]
+      - [born_in_country, "Franz Beckenbauer", ["largest_state", "top_football_league"]]
       - [born_in_country, "Johannes Brahms", ["second_city"]]
-      - [hq_of, "BMW", []]
+      - [hq_of, "BMW", ["largest_state"]]
       - [hq_of, "Volkswagen", []]
       - [hq_of, "Mercedes-Benz", []]
       - [hq_of, "Porsche", []]
-      - [hq_of, "Siemens", []]
-      - [hq_of, "Adidas", []]
+      - [hq_of, "Siemens", ["largest_state"]]
+      - [hq_of, "Adidas", ["largest_state"]]
       - [hq_of, "Bosch", []]
       - [hq_of, "SAP", []]
-      - [hq_of, "Lufthansa", []]
-      - [hq_of, "Audi", []]
-      - [hq_of, "Puma", []]
+      - [hq_of, "Lufthansa", ["busiest_airport", "most_populous_state"]]
+      - [hq_of, "Audi", ["largest_state"]]
+      - [hq_of, "Puma", ["largest_state"]]
       - [hosted, "2006 FIFA World Cup", []]
-      - [hosted, "1972 Summer Olympics", []]
+      - [hosted, "1972 Summer Olympics", ["largest_state"]]
       - [hosted, "1936 Summer Olympics", ["capital"]]
-      - [hosts_annually, "Oktoberfest", []]
+      - [hosts_annually, "Oktoberfest", ["largest_state"]]
   Spain:
     aliases: ["Spain", "Kingdom of Spain", "España"]
     second_hops:
@@ -335,24 +346,28 @@ bridges:
       oldest_university: ["Al-Azhar University", ["Al-Azhar", "al-Azhar University", "Azhar University"]]
       majority_religion: "Islam"
       flag_bottom_stripe: "black"
+      largest_dam: ["Aswan High Dam", ["Aswan Dam"]]
+      largest_peninsula: ["Sinai Peninsula", ["Sinai"]]
+      most_successful_football_club: ["Al Ahly", ["Al-Ahly", "Ahly", "Al Ahly SC"]]
+      national_anthem: ["Bilady, Bilady, Bilady", ["Biladi, Biladi, Biladi", "Bilady"]]
     first_hops:
       - [home_to, "the Pyramids of Giza", ["capital"]]
       - [home_to, "the Great Sphinx of Giza", ["capital"]]
-      - [home_to, "the Abu Simbel temples", ["longest_river"]]
+      - [home_to, "the Abu Simbel temples", ["longest_river", "largest_dam"]]
       - [home_to, "the Valley of the Kings", ["longest_river"]]
       - [home_to, "the Karnak temple complex", ["longest_river"]]
       - [home_to, "the Colossi of Memnon", ["longest_river"]]
-      - [home_to, "the Aswan High Dam", ["longest_river"]]
-      - [home_to, "Lake Nasser", ["longest_river"]]
-      - [home_to, "the Sinai Peninsula", []]
-      - [home_to, "Saint Catherine's Monastery", []]
+      - [home_to, "the Temple of Dendera", ["longest_river"]]
+      - [home_to, "Lake Nasser", ["longest_river", "largest_dam"]]
+      - [home_to, "the Citadel of Qaitbay", []]
+      - [home_to, "Saint Catherine's Monastery", ["largest_peninsula"]]
       - [home_to, "the Step Pyramid of Djoser", ["capital"]]
       - [home_to, "the Mortuary Temple of Hatshepsut", ["longest_river"]]
       - [home_to, "Tahrir Square", ["capital"]]
       - [home_to, "the Khan el-Khalili bazaar", ["capital"]]
       - [home_to, "the Pyramid of Menkaure", ["capital"]]
       - [home_to, "the Siwa Oasis", []]
-      - [home_to, "the Philae temple complex", ["longest_river"]]
+      - [home_to, "the Philae temple complex", ["longest_river", "largest_dam"]]
       - [home_to, "the Temple of Edfu", ["longest_river"]]
       - [home_to, "the Great Pyramid of Giza", ["capital"]]
       - [home_to, "the Pyramid of Khafre", ["capital"]]
@@ -363,8 +378,8 @@ bridges:
       - [home_to, "the tomb of Tutankhamun", ["longest_river"]]
       - [home_to, "the Bibliotheca Alexandrina", []]
       - [city_in, "Luxor", ["longest_river"]]
-      - [city_in, "Aswan", ["longest_river"]]
-      - [city_in, "Sharm El Sheikh", []]
+      - [city_in, "Aswan", ["longest_river", "largest_dam"]]
+      - [city_in, "Sharm El Sheikh", ["largest_peninsula"]]
       - [city_in, "Hurghada", []]
       - [city_in, "Port Said", []]
       - [city_in, "Alexandria", []]
@@ -373,7 +388,7 @@ bridges:
       - [born_in_country, "Mohamed Salah", ["majority_religion"]]
       - [born_in_country, "Omar Sharif", ["majority_religion"]]
       - [born_in_country, "Umm Kulthum", ["majority_religion"]]
-      - [born_in_country, "Gamal Abdel Nasser", ["majority_religion"]]
+      - [born_in_country, "Gamal Abdel Nasser", ["majority_religion", "largest_dam"]]
       - [born_in_country, "Anwar Sadat", ["majority_religion"]]
       - [born_in_country, "Hosni Mubarak", ["majority_religion"]]
       - [born_in_country, "Boutros Boutros-Ghali", []]
@@ -385,7 +400,7 @@ bridges:
       - [born_in_country, "Zahi Hawass", ["majority_religion"]]
       - [born_in_country, "King Farouk I", ["majority_religion"]]
       - [event_in, "Battle of El Alamein", []]
-      - [event_in, "Suez Crisis", []]
+      - [event_in, "Suez Crisis", ["largest_peninsula"]]
   Brazil:
     aliases: ["Brazil", "Brasil", "Federative Republic of Brazil"]
     second_hops:
@@ -395,13 +410,17 @@ bridges:
       largest_state: "Amazonas"
       flag_background: "green"
       national_motto: ["Ordem e Progresso", ["Order and Progress"]]
+      national_dish: "feijoada"
+      most_populous_state: ["São Paulo", ["Sao Paulo", "São Paulo state", "State of São Paulo"]]
+      largest_island: ["Marajó", ["Marajo", "Marajó Island"]]
+      highest_mountain: ["Pico da Neblina", ["Pico da Neblina mountain"]]
     first_hops:
       - [home_to, "the Christ the Redeemer statue", ["second_city"]]
       - [home_to, "Sugarloaf Mountain", ["second_city"]]
       - [home_to, "Copacabana Beach", ["second_city"]]
       - [home_to, "Ipanema Beach", ["second_city"]]
       - [home_to, "the Maracanã Stadium", ["second_city", "language"]]
-      - [city_in, "Belém", []]
+      - [city_in, "Belém", ["largest_island"]]
       - [city_in, "Manaus", ["largest_state"]]
       - [city_in, "Recife", []]
       - [city_in, "Fortaleza", []]
@@ -411,12 +430,12 @@ bridges:
       - [city_in, "Florianópolis", ["language"]]
       - [city_in, "Ouro Preto", ["language"]]
       - [born_in_country, "Pelé", []]
-      - [born_in_country, "Ayrton Senna", ["largest_city"]]
+      - [born_in_country, "Ayrton Senna", ["largest_city", "most_populous_state"]]
       - [born_in_country, "Neymar", []]
       - [born_in_country, "Ronaldinho", []]
-      - [born_in_country, "Cafu", ["largest_city"]]
+      - [born_in_country, "Cafu", ["largest_city", "most_populous_state"]]
       - [born_in_country, "Rivaldo", []]
-      - [born_in_country, "Kaká", ["largest_city"]]
+      - [born_in_country, "Kaká", ["largest_city", "most_populous_state"]]
       - [born_in_country, "Romário", ["second_city"]]
       - [born_in_country, "Zico", ["second_city"]]
       - [born_in_country, "Garrincha", []]
@@ -431,10 +450,10 @@ bridges:
       - [born_in_country, "Caetano Veloso", []]
       - [born_in_country, "Alberto Santos-Dumont", []]
       - [born_in_country, "Machado de Assis", []]
-      - [hq_of, "Embraer", []]
+      - [hq_of, "Embraer", ["most_populous_state"]]
       - [hq_of, "Petrobras", ["second_city"]]
-      - [hq_of, "Itaú Unibanco", ["largest_city"]]
-      - [hq_of, "Ambev", ["largest_city"]]
+      - [hq_of, "Itaú Unibanco", ["largest_city", "most_populous_state"]]
+      - [hq_of, "Ambev", ["largest_city", "most_populous_state"]]
       - [originated, "capoeira", ["language"]]
       - [originated, "bossa nova", ["second_city", "language"]]
       - [originated, "samba", ["second_city"]]
@@ -473,3 +492,6 @@ notes:
   - "Revision 8 (user, 2026-11-05, after data/paper_draft/review_countries_r2.md): year moved before the noun so it no longer attaches to the first-hop phrase ('the surname of the 2020 president of {}', 'the given name of the 2020 monarch of {}'); Brazil largest_state reworded 'the largest state by area of {}'; flag_top_stripe red dropped for Spain and Egypt (red is the default flag colour; Germany keeps black); Japan national_anthem Kimigayo added ('the national anthem of {}', aliases Kimi ga Yo, all K; untested); Italy first hop Ferrero replaced by originated Nutella (Ferrero's group parent is in Luxembourg)."
   - "Revision 8 skips: Japan largest_island for all 13 companies (headquartered on Honshu) and the 1964/2020 Summer Olympics (Tokyo). Person/thing -> city shortcuts now skipped: Gaudí, Miró, Iniesta (Barcelona, second_city); Casillas (Madrid, capital); Mbappé, Piaf, Chanel, Hugo (Paris, capital); Armani (Milan, second_city); Senna, Cafu, Kaká (São Paulo, largest_city); Romário, Zico, Jobim, bossa nova, samba (Rio, second_city); Mahfouz (Cairo, capital). Brazil language skipped for first hops whose text is Portuguese: pão de queijo, Ouro Preto, Belo Horizonte, Porto Alegre, Florianópolis, the Maracanã Stadium, bossa nova (reviewer's list) plus brigadeiro, caipirinha, capoeira, Havaianas (added by me on the same reasoning). Rule 1 (distinctiveness) is applied per template: no template gives the same letter for 3 or more countries."
   - "Revision 9 (2026-11-05, main session, review r3): Brasília first hop replaced by Belém (unaccented Brasília contains the alias Brasil); skips added: Miró largest_island, Giza longest_river, Joan of Arc longest_river."
+  - "Revision 9 (user, 2026-11-05, after the knowledge and guessability screen left Brazil, Egypt and Germany with 3 surviving second hops each): NEW CANDIDATE second hops, all untested. Germany: busiest_airport Frankfurt Airport (F), most_populous_state North Rhine-Westphalia (N; aliases Nordrhein-Westfalen, NRW), largest_state Bavaria (B; alias Bayern; template 'the largest state by area of {}', shared with Brazil Amazonas), top_football_league Bundesliga (B). Egypt: largest_dam Aswan High Dam (A; alias Aswan Dam; 'High Dam' alone would give H, not listed), largest_peninsula Sinai Peninsula (S), most_successful_football_club Al Ahly (A; far more titles than Zamalek), national_anthem 'Bilady, Bilady, Bilady' (B; the English 'My Country' would give M, rare). Brazil: national_dish feijoada (F), most_populous_state São Paulo (S; same name as its largest city), largest_island Marajó (M; shares M with Spain's Mallorca, two countries), highest_mountain Pico da Neblina (P; English 'Neblina Peak' would give N, rare)."
+  - "Revision 9 first-hop changes: Egypt 'the Aswan High Dam' and 'the Sinai Peninsula' removed (their text names a new answer), replaced by 'the Temple of Dendera' [longest_river] and 'the Citadel of Qaitbay'; Germany city_in 'Frankfurt' replaced by 'Hanover' (it names the new busiest_airport answer). New skips: Germany busiest_airport (Goethe, born in Frankfurt; Lufthansa, hub at Frankfurt), most_populous_state (Cologne, Düsseldorf, Bonn, Cologne Cathedral, Lufthansa, Beethoven, Adenauer, Schumacher), largest_state (Bavarian first hops incl. Munich, Neuschwanstein, Allianz Arena, BMW, Siemens, Audi, Puma, Adidas, Nuremberg, Oktoberfest, 1972 Olympics, Dürer, Beckenbauer, Wagner via Bayreuth), top_football_league (Beckenbauer, Allianz Arena); Egypt largest_dam (Aswan, Lake Nasser, Philae, Abu Simbel, Nasser), largest_peninsula (Sharm El Sheikh, Saint Catherine's Monastery, Suez Crisis); Brazil most_populous_state (Senna, Cafu, Kaká, Itaú, Ambev, Embraer), largest_island (Belém, near Marajó)."
+  - "Revision 9 candidates rejected: Germany anthem (Deutschlandlied / Das Lied der Deutschen D vs 'Einigkeit und Recht und Freiheit' E vs English S), Port of Hamburg (P vs H), Bayern Munich as top club (B vs 'FC Bayern' F), largest lake (Bodensee shared; Müritz vs Lake Müritz); Egypt pound (E/P), Lake Nasser (L/N, shared with Sudan), Sahara vs Western Desert, Suez Canal as longest canal (unsure it is the longest), largest pyramid (Great Pyramid / Khufu / Cheops); Brazil real (R vs Brazilian real B), anthem (contains the adjective), São Francisco as longest river inside Brazil (S vs 'Rio São Francisco' R), most successful club (disputed), largest company (depends on metric), Brasília (same letter as Brazil)."
