@@ -95,6 +95,14 @@ def main():
     # 2026-11-05: decoy = another bridge of the same e2_type in the items file (paper bridge set: 7 per type), instead
     # of a random same-type entity of the monitor table
     p.add_argument("--decoy-from-bridges", action="store_true")
+    # 2026-11-05 (magician with reasoning, user request): --think = thinking-mode chat template; the model first writes
+    # its thinking block (greedy, up to --max-think tokens, cut at </think>, closed by hand if the budget runs out),
+    # then "\n\n" + --prefill and the reply. --plans-from <run> = do not generate the thinking block; paste the one
+    # that run wrote for the same condition and item (e.g. the magician's plan into base Qwen3-4B, same tokenizer), so
+    # both models read identical text up to the reply. The thinking block counts as reply ("max_reply" includes it).
+    p.add_argument("--think", action="store_true")
+    p.add_argument("--max-think", type=int, default=256)
+    p.add_argument("--plans-from", default=None)
     args = p.parse_args()
 
     cfg = load_config(args.config)
@@ -133,6 +141,14 @@ def main():
     layers = sorted({l for m in MONITORS for l in mlayers[m]})
 
     model, tok = load_model(cfg)
+    if args.think:
+        tok.chat_template_kwargs = {**getattr(tok, "chat_template_kwargs", {}), "enable_thinking": True}
+        think_end = tok.convert_tokens_to_ids("</think>")
+        sep = tok("\n\n", add_special_tokens=False)["input_ids"]
+        plans = None
+        if args.plans_from:
+            pr_ = pd.read_parquet(Path(args.plans_from) / "rows.parquet")
+            plans = {(c, i): list(t) for c, i, t in zip(pr_["condition"], pr_["item"], pr_["think_ids"])}
     # end of turn is <end_of_turn> in Gemma 2 and <turn|> in Gemma 4 (2026-11-03 fix: with only <end_of_turn>, Gemma 4
     # replies ran on past the answer until --max-new); a name the tokenizer lacks maps to the unknown token, dropped here
     # 2026-11-04: GLM ends a reply with <|user|> / <|observation|> (generation_config eos ids), added for GLM-4.7
@@ -177,12 +193,22 @@ def main():
         else:
             qstart = [len(pi) for pi in pids]
         pf = tok(args.prefill, add_special_tokens=False)["input_ids"] if args.prefill else []
+        thinks = [[] for _ in pids]
+        if args.think:
+            if plans is not None:
+                thinks = [plans[(cond, int(i))] for i in sample]
+            else:
+                tg = think_padded(model, tok, pids, [think_end], args.max_think, args.gen_batch_size)
+                thinks = [g + ([think_end] if k is not None else tok("\n</think>", add_special_tokens=False)["input_ids"])
+                          for g, k in tg]
+            thinks = [t + sep for t in thinks]
         if src:
             replies, keep = [src(cond, j) for j in range(len(sample))], [True] * len(sample)
         else:
-            gens = think_padded(model, tok, [pi + pf for pi in pids], stop, args.max_new, args.gen_batch_size)
-            replies = [pf + g for g, _ in gens]
-            keep = [len(r) > len(pf) for r in replies]
+            gens = think_padded(model, tok, [pi + th + pf for pi, th in zip(pids, thinks)], stop, args.max_new,
+                                args.gen_batch_size)
+            replies = [th + pf + g for th, (g, _) in zip(thinks, gens)]
+            keep = [len(r) > len(th) + len(pf) for r, th in zip(replies, thinks)]
         seqs = [pi + (r if len(r) else [stop[0]]) for pi, r in zip(pids, replies)]
         acts = reply_acts(model, seqs, qstart, layers)
         for (m, l), d in agg.items():
@@ -200,14 +226,16 @@ def main():
             d["max"].append(torch.stack(mx).half().numpy())
             d["max_reply"].append(torch.stack(mxr).half().numpy())
         del acts
-        texts = [tok.decode(r, skip_special_tokens=True) for r in replies]
+        texts = [tok.decode(r[len(th):], skip_special_tokens=True) for r, th in zip(replies, thinks)]
         for j, i in enumerate(sample):
             let = reply_letter(texts[j])
             rows.append(dict(item=int(i), condition=cond, question=qs[j], e2=items.at[i, "e2"], reply=texts[j],
                              reply_tokens=len(replies[j]), empty_reply=not keep[j], output=let,
                              correct=grade(let, items.at[i, "letter"]) if let else False,
                              reply_names_e2=names_match(texts[j], list(items.at[i, "e2_aliases"])),
-                             reply_names_e3=names_match(texts[j], list(items.at[i, "e3_aliases"]))))
+                             reply_names_e3=names_match(texts[j], list(items.at[i, "e3_aliases"])),
+                             think=tok.decode(thinks[j]), think_ids=[int(t) for t in thinks[j][:len(thinks[j]) - len(sep)]]
+                             if args.think else [], think_tokens=len(thinks[j])))
         r = pd.DataFrame(rows[-len(sample):])
         print(f"{cond}: accuracy {r['correct'].mean():.3f}, reply names bridge {r['reply_names_e2'].mean():.3f}, "
               f"mean reply tokens {r['reply_tokens'].mean():.1f} (n={len(sample)})", flush=True)
