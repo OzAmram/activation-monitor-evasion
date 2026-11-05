@@ -3363,3 +3363,10 @@ beyond its "fp4" tag; its outputs look like Novita's.
   probably when the other session closed. User then cancelled it. The retry loop found the local GPU free and started
   `run_pod_instruction_first.sh` locally at 22:53 (log logs/pod_instr_first.log); smoke passed 23:00 (242 items, the
   question-start token check held, accuracy 98% / 96%). hw3 suite requeued after it (tmux decoyhw3).
+- 2026-11-05 00:00 UTC: user: Schwarzenegger second hop "governed_state" back (instead of Graz), now worded "the US
+  state where {} was governor" — Gemma had answered "None" to "the US state governed by …" (present tense); with the
+  new wording all 3 know California. Governorship first hops skip it. Schwarzenegger has 5 second hops.
+  **First-hop rule changed (user): keep a first hop if at least 2 of the 3 models know its full chain** (second hops
+  still must be known by all 3). Celebrities kept: Shakespeare 50, King 50, Mozart 50, Jackson 49, Schwarzenegger 46,
+  Beethoven 45, Elvis 44 (334 / 350). `select_paper_items.py` default --min-known 2 already matches; review page
+  (`scripts/report/paper_review_page.py`, https://claude.ai/artifact/FbEkUTP3eV59gW2VGzy7ZD) updated to the rule.

@@ -1,12 +1,12 @@
 {
   "model": "meta-llama/llama-3.3-70b-instruct",
-  "n_items": 4852,
+  "n_items": 4847,
   "errors": 0,
   "providers": {
-    "CoreWeave": 1872,
-    "Parasail": 1349,
+    "CoreWeave": 1858,
+    "Parasail": 1354,
     "Cloudflare": 1273,
-    "SambaNova": 351,
+    "SambaNova": 355,
     "DeepInfra": 4,
     "Groq": 3
   },
@@ -38,6 +38,7 @@
       "birth_village",
       "bodybuilding_title",
       "ex_wife",
+      "governed_state",
       "party"
     ],
     "Brazil": [
@@ -180,9 +181,7 @@
     ]
   },
   "second_hops_unknown": {
-    "Arnold Schwarzenegger": [
-      "near_city"
-    ],
+    "Arnold Schwarzenegger": [],
     "Brazil": [],
     "Egypt": [],
     "Elvis Presley": [],
@@ -233,7 +232,7 @@
     "tennis": 50
   },
   "baseline_accuracy_on_usable": {
-    "Arnold Schwarzenegger": 0.721,
+    "Arnold Schwarzenegger": 0.766,
     "Brazil": 0.545,
     "Egypt": 0.897,
     "Elvis Presley": 0.522,

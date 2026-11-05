@@ -1,10 +1,11 @@
 {
-  "n_pairs": 5423,
-  "n_kept": 4852,
+  "n_pairs": 5419,
+  "n_kept": 4847,
   "first_failing_filter": {
-    "ok_collision": 487,
+    "ok_collision": 486,
     "ok_dedup": 49,
-    "ok_aliases": 35
+    "ok_aliases": 35,
+    "ok_wellformed": 2
   },
   "first_hops_with_a_kept_pair": {
     "Arnold Schwarzenegger": 50,

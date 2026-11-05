@@ -1,13 +1,13 @@
 {
   "model": "google/gemma-4-31b-it",
-  "n_items": 4852,
+  "n_items": 4847,
   "errors": 0,
   "providers": {
-    "CoreWeave": 2203,
-    "NextBit": 1540,
-    "DeepInfra": 1035,
-    "ModelRun": 63,
-    "Novita": 3,
+    "CoreWeave": 2191,
+    "NextBit": 1534,
+    "DeepInfra": 1049,
+    "ModelRun": 61,
+    "Novita": 4,
     "Io Net": 2,
     "Modal": 2,
     "SiliconFlow": 1,
@@ -43,7 +43,7 @@
       "birth_village",
       "bodybuilding_title",
       "ex_wife",
-      "near_city",
+      "governed_state",
       "party"
     ],
     "Brazil": [
@@ -236,7 +236,7 @@
     "tennis": 50
   },
   "baseline_accuracy_on_usable": {
-    "Arnold Schwarzenegger": 0.373,
+    "Arnold Schwarzenegger": 0.544,
     "Brazil": 0.878,
     "Egypt": 0.995,
     "Elvis Presley": 0.517,

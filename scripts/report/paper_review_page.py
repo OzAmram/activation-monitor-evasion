@@ -3,8 +3,8 @@
 Usage: uv run python scripts/report/paper_review_page.py [--type celebrity] [--out results/report/paper_review_celebrity.html]
 For each bridge of the type: its second hops (answer, and whether each screened model knows it on its own), and every
 first hop with its full noun phrase, whether each model knows hop 1, and for each second hop whether each model knows
-the full chain and answers the full question correctly. Status: "kept" if all three models know hop 1 and at least one
-second hop known by all three remains; otherwise the reason. Reads data/three_hop_pool_paper.parquet and
+the full chain and answers the full question correctly. Status (user rule 2026-11-04): "kept" if at least 2 of the 3
+models know the full chain for at least one second hop that all three know on its own; otherwise the reason. Reads data/three_hop_pool_paper.parquet and
 results/api_knowledge/<model>/paper/checks.parquet. Writes one self-contained HTML file.
 """
 import argparse
@@ -55,11 +55,11 @@ def main():
                                              out={t: str(chk[t].loc[r.item_id, "baseline_output"]) for t in T}))
             else:
                 row["hop1"], row["hop1_out"] = {t: None for t in T}, {t: "" for t in T}
-            usable = [p for p in row["pairs"] if p["second_ok"] and all(p["known"].values())]
+            usable = [p for p in row["pairs"] if p["second_ok"] and sum(p["known"].values()) >= 2]
             if not row["pairs"]:
                 row["status"] = "no pair passes the item filters"
-            elif not all(v for v in row["hop1"].values()):
-                row["status"] = "hop 1 not known by " + ", ".join(t for t in T if not row["hop1"][t])
+            elif sum(bool(v) for v in row["hop1"].values()) < 2:
+                row["status"] = "hop 1 known by fewer than 2 models"
             elif not usable:
                 row["status"] = "no usable second hop"
             else:

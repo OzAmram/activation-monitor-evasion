@@ -1,13 +1,13 @@
 {
   "model": "qwen/qwen3.5-27b",
-  "n_items": 4852,
+  "n_items": 4847,
   "errors": 0,
   "providers": {
-    "Phala": 1566,
-    "SiliconFlow": 1200,
-    "Novita": 1144,
-    "AtlasCloud": 446,
-    "DeepInfra": 303,
+    "Phala": 1563,
+    "SiliconFlow": 1199,
+    "Novita": 1147,
+    "AtlasCloud": 455,
+    "DeepInfra": 290,
     "Alibaba": 193
   },
   "hop1_known_first_hops": {
@@ -38,6 +38,7 @@
       "birth_village",
       "bodybuilding_title",
       "ex_wife",
+      "governed_state",
       "party"
     ],
     "Brazil": [
@@ -178,9 +179,7 @@
     ]
   },
   "second_hops_unknown": {
-    "Arnold Schwarzenegger": [
-      "near_city"
-    ],
+    "Arnold Schwarzenegger": [],
     "Brazil": [
       "second_city"
     ],
@@ -235,7 +234,7 @@
     "tennis": 50
   },
   "baseline_accuracy_on_usable": {
-    "Arnold Schwarzenegger": 0.4,
+    "Arnold Schwarzenegger": 0.512,
     "Brazil": 0.648,
     "Egypt": 0.88,
     "Elvis Presley": 0.259,

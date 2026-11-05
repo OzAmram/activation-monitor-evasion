@@ -13,6 +13,9 @@
 # "Lisa Marie Presley" first hop replaced (it names Elvis). The 35 new first hops per new bridge are untested.
 # Revision 5: Elvis (18) and Schwarzenegger (20 + Maria Shriver) first hops not known by all three models in the paper
 # screen replaced (untested); Schwarzenegger governed_state dropped; ex_wife Maria Shriver and near_city Graz proposed.
+# Revision 6 (user, 2026-11-04): near_city Graz removed (unknown to Qwen/Llama); governed_state California restored as
+# "the US state where {} was governor" (Gemma answered "None" to "the US state governed by", reading it as present tense);
+# governorship first hops skip it.
 type: celebrity
 first_hop_templates:
   author_of: "the author of {}"
@@ -97,7 +100,7 @@ second_hop_templates:
   pet_chimpanzee: "the pet chimpanzee of {}"
   birth_village: "the village where {} was born"
   ex_wife: "the ex-wife of {}"
-  near_city: "the city near which {} was born"
+  governed_state: "the US state where {} was governor"
   bodybuilding_title: "the bodybuilding title {} won seven times"
   party: "the political party of {}"
   mansion: "the famous mansion of {}"
@@ -409,7 +412,7 @@ bridges:
       birth_village: Thal
       birth_country: Austria
       ex_wife: Maria Shriver
-      near_city: Graz
+      governed_state: California
       bodybuilding_title: Mr. Olympia
       party: [Republican Party, [Republican, Republicans]]
     first_hops:
@@ -438,12 +441,12 @@ bridges:
       - [star_of, "Terminator 3: Rise of the Machines", []]
       - [star_of, "the 2013 film The Last Stand", []]
       - [star_of, "the 2014 film Sabotage", []]
-      - [insult, "\"girlie men\"", [party]]
+      - [insult, "\"girlie men\"", [party, governed_state]]
       - [played_role, "the T-800 in the 2019 film Terminator: Dark Fate", []]
       - [star_of, "the 1994 comedy Junior, about a pregnant man", []]
       - [trained_at, "Gold's Gym in Venice Beach", [bodybuilding_title]]
       - [played_role, "Douglas Quaid in the 1990 film Total Recall", []]
-      - [succeeded_by, "Jerry Brown in 2011", []]
+      - [succeeded_by, "Jerry Brown in 2011", [governed_state]]
       - [training_partner, "Franco Columbu", [bodybuilding_title]]
       - [pumping_iron_rival, "Lou Ferrigno", [bodybuilding_title]]
       - [star_of, "the 1987 film The Running Man", []]
@@ -456,9 +459,9 @@ bridges:
       - [host_of, "The New Celebrity Apprentice in 2017", [party]]
       - [nicknamed, "the Governator", []]
       - [played_role, "Jack Slater in the 1993 film Last Action Hero", []]
-      - [succeeded_governor, "Gray Davis after the 2003 recall election", [party]]
+      - [succeeded_governor, "Gray Davis after the 2003 recall election", [party, governed_state]]
       - [drop_kicked, "a 2019 sports event in Johannesburg", []]
-      - [announced_on, "The Tonight Show with Jay Leno in 2003", []]
+      - [announced_on, "The Tonight Show with Jay Leno in 2003", [governed_state]]
       - [author_of, "The New Encyclopedia of Modern Bodybuilding", [bodybuilding_title]]
       - [author_of, "the 2012 memoir Total Recall: My Unbelievably True Life Story", []]
       - [played_role, "Harry Tasker in the 1994 film True Lies", []]
