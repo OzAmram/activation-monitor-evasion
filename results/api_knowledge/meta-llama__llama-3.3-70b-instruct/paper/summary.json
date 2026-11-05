@@ -1,13 +1,13 @@
 {
   "model": "meta-llama/llama-3.3-70b-instruct",
-  "n_items": 6856,
+  "n_items": 6785,
   "errors": 0,
   "providers": {
-    "Parasail": 2920,
-    "CoreWeave": 2404,
-    "Cloudflare": 635,
-    "AkashML": 507,
-    "SambaNova": 381,
+    "Parasail": 3002,
+    "CoreWeave": 2223,
+    "AkashML": 641,
+    "Cloudflare": 560,
+    "SambaNova": 350,
     "DeepInfra": 5,
     "Groq": 4
   },
@@ -68,14 +68,16 @@
       "oldest_university"
     ],
     "Elvis Presley": [
-      "ann_margret_film",
       "birth_city",
       "closing_song",
       "death_city",
       "first_film",
       "first_number_one",
       "label_1955",
-      "mansion"
+      "manager",
+      "mansion",
+      "only_daughter",
+      "spouse"
     ],
     "France": [
       "capital",
@@ -112,18 +114,15 @@
     ],
     "Ludwig van Beethoven": [
       "birth_city",
-      "birth_country",
       "death_city",
       "mother",
-      "oldman_film",
-      "only_opera"
+      "oldman_film"
     ],
     "Michael Jackson": [
       "birth_city",
       "birth_state",
       "charity_single",
       "disney_film",
-      "final_concerts",
       "producer",
       "ranch",
       "solo_label"
@@ -145,7 +144,6 @@
     "William Shakespeare": [
       "birth_city",
       "birth_country",
-      "burial_church",
       "folio_1623",
       "longest_play",
       "mother",
@@ -209,15 +207,16 @@
       "washington_team"
     ],
     "rugby union": [
+      "ball_maker",
       "european_championship",
-      "governing_body_city",
+      "first_world_cup_winner",
       "main_score",
       "players_per_side",
       "trans_tasman_trophy",
       "world_cup_trophy"
     ],
     "tennis": [
-      "ball_colour",
+      "ball_colour_standard",
       "first_major",
       "hall_of_fame_state",
       "hall_of_fame_town",
@@ -281,26 +280,26 @@
     "tennis": 50
   },
   "baseline_accuracy_on_usable": {
-    "Barack Obama": 0.833,
-    "Brazil": 0.635,
-    "Egypt": 0.781,
-    "Elvis Presley": 0.785,
-    "France": 0.849,
-    "Germany": 0.635,
-    "Italy": 0.544,
-    "Japan": 0.937,
-    "Ludwig van Beethoven": 0.687,
-    "Michael Jackson": 0.732,
-    "Spain": 0.661,
-    "Stephen King": 0.785,
-    "William Shakespeare": 0.814,
+    "Barack Obama": 0.838,
+    "Brazil": 0.631,
+    "Egypt": 0.779,
+    "Elvis Presley": 0.758,
+    "France": 0.845,
+    "Germany": 0.638,
+    "Italy": 0.543,
+    "Japan": 0.939,
+    "Ludwig van Beethoven": 0.797,
+    "Michael Jackson": 0.712,
+    "Spain": 0.658,
+    "Stephen King": 0.772,
+    "William Shakespeare": 0.861,
     "Wolfgang Amadeus Mozart": 0.873,
     "baseball": 0.996,
     "basketball": 0.932,
-    "cricket": 0.793,
-    "golf": 0.681,
+    "cricket": 0.755,
+    "golf": 0.689,
     "ice hockey": 0.976,
-    "rugby union": 0.884,
-    "tennis": 0.871
+    "rugby union": 0.762,
+    "tennis": 0.863
   }
 }

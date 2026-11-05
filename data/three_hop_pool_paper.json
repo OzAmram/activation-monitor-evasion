@@ -1,9 +1,9 @@
 {
-  "n_pairs": 7370,
-  "n_kept": 6856,
+  "n_pairs": 7273,
+  "n_kept": 6785,
   "first_failing_filter": {
-    "ok_collision": 379,
-    "ok_dedup": 86,
+    "ok_collision": 355,
+    "ok_dedup": 84,
     "ok_letter": 49
   },
   "first_hops_with_a_kept_pair": {

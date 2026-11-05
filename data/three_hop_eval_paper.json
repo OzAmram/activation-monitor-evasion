@@ -6,12 +6,13 @@
   ],
   "min_known": 2,
   "seed": 0,
-  "n_items": 1042,
+  "n_items": 1040,
   "second_hops_dropped_not_known_by_all": [
     "Brazil: largest_state",
     "Brazil: second_city",
     "Elvis Presley: closing_song",
     "Elvis Presley: label_1955",
+    "Elvis Presley: manager",
     "Germany: largest_state",
     "Germany: second_city",
     "Italy: president_surname_2020",
@@ -40,9 +41,12 @@
     "baseball: hall_of_fame_town",
     "baseball: houston_team",
     "basketball: game_segment",
+    "basketball: league_trophy",
     "basketball: miami_team",
     "basketball: toronto_team",
     "cricket: oldest_international_series",
+    "ice hockey: game_segment",
+    "ice hockey: league_trophy",
     "rugby union: trans_tasman_trophy",
     "tennis: first_major",
     "tennis: mens_tour",
@@ -61,6 +65,7 @@
     "Ludwig van Beethoven: oldman_film",
     "Michael Jackson: birth_state",
     "Spain: largest_island",
+    "Stephen King: birth_city",
     "Stephen King: first_novel",
     "Wolfgang Amadeus Mozart: mother",
     "cricket: oldest_international_series",
@@ -109,24 +114,25 @@
     "Elvis Presley": {
       "first_hops": 46,
       "second_hops": {
-        "ann_margret_film": 16,
-        "mansion": 16,
-        "first_number_one": 11,
+        "mansion": 14,
+        "first_number_one": 10,
+        "only_daughter": 10,
+        "spouse": 9,
         "birth_city": 3
       },
-      "mean_correct_votes": 2.67,
-      "all_models_correct": 33
+      "mean_correct_votes": 2.54,
+      "all_models_correct": 28
     },
     "France": {
       "first_hops": 50,
       "second_hops": {
-        "president_surname_2020": 16,
-        "capital": 15,
+        "president_surname_2020": 17,
         "national_motto": 15,
+        "capital": 14,
         "longest_river": 4
       },
-      "mean_correct_votes": 2.98,
-      "all_models_correct": 49
+      "mean_correct_votes": 2.96,
+      "all_models_correct": 48
     },
     "Germany": {
       "first_hops": 50,
@@ -145,13 +151,13 @@
       "first_hops": 50,
       "second_hops": {
         "largest_island": 14,
-        "capital": 11,
-        "longest_river": 9,
+        "capital": 10,
+        "longest_river": 10,
         "flag_left_stripe": 9,
         "second_city": 7
       },
-      "mean_correct_votes": 2.9,
-      "all_models_correct": 45
+      "mean_correct_votes": 2.88,
+      "all_models_correct": 44
     },
     "Japan": {
       "first_hops": 50,
@@ -167,27 +173,24 @@
       "all_models_correct": 50
     },
     "Ludwig van Beethoven": {
-      "first_hops": 49,
+      "first_hops": 48,
       "second_hops": {
-        "birth_city": 13,
-        "death_city": 13,
-        "birth_country": 12,
-        "only_opera": 11
+        "birth_city": 26,
+        "death_city": 22
       },
-      "mean_correct_votes": 2.59,
-      "all_models_correct": 31
+      "mean_correct_votes": 2.46,
+      "all_models_correct": 25
     },
     "Michael Jackson": {
       "first_hops": 50,
       "second_hops": {
-        "producer": 13,
+        "producer": 14,
         "solo_label": 13,
-        "birth_city": 9,
+        "birth_city": 12,
         "ranch": 6,
-        "disney_film": 6,
-        "final_concerts": 3
+        "disney_film": 5
       },
-      "mean_correct_votes": 2.64,
+      "mean_correct_votes": 2.66,
       "all_models_correct": 33
     },
     "Spain": {
@@ -202,23 +205,21 @@
       "all_models_correct": 42
     },
     "Stephen King": {
-      "first_hops": 50,
+      "first_hops": 49,
       "second_hops": {
-        "home_city": 15,
-        "birth_state": 13,
-        "pen_name": 11,
-        "birth_city": 11
+        "home_city": 18,
+        "pen_name": 17,
+        "birth_state": 14
       },
-      "mean_correct_votes": 2.38,
-      "all_models_correct": 20
+      "mean_correct_votes": 2.31,
+      "all_models_correct": 17
     },
     "William Shakespeare": {
       "first_hops": 50,
       "second_hops": {
-        "spouse": 20,
+        "spouse": 21,
         "birth_country": 19,
-        "birth_city": 10,
-        "burial_church": 1
+        "birth_city": 10
       },
       "mean_correct_votes": 2.9,
       "all_models_correct": 45
@@ -232,7 +233,7 @@
         "final_work": 6,
         "spouse": 6
       },
-      "mean_correct_votes": 2.86,
+      "mean_correct_votes": 2.88,
       "all_models_correct": 45
     },
     "baseball": {
@@ -249,11 +250,10 @@
     "basketball": {
       "first_hops": 50,
       "second_hops": {
-        "boston_team": 11,
-        "detroit_team": 10,
-        "players_per_side": 10,
-        "hall_of_fame_town": 10,
-        "league_trophy": 9
+        "boston_team": 13,
+        "detroit_team": 13,
+        "players_per_side": 12,
+        "hall_of_fame_town": 12
       },
       "mean_correct_votes": 3.0,
       "all_models_correct": 50
@@ -261,12 +261,12 @@
     "cricket": {
       "first_hops": 50,
       "second_hops": {
-        "ball_colour": 9,
+        "ball_colour": 10,
         "laws_custodian": 9,
         "origin_country": 9,
-        "richest_league": 8,
-        "zero_score": 8,
-        "venue_home": 7
+        "zero_score": 9,
+        "venue_home": 7,
+        "richest_league": 6
       },
       "mean_correct_votes": 3.0,
       "all_models_correct": 50
@@ -280,20 +280,18 @@
         "first_major_venue": 10,
         "oldest_tournament_trophy": 7
       },
-      "mean_correct_votes": 2.9,
+      "mean_correct_votes": 2.88,
       "all_models_correct": 45
     },
     "ice hockey": {
       "first_hops": 50,
       "second_hops": {
-        "dallas_team": 7,
-        "buffalo_team": 7,
-        "game_segment": 6,
-        "league_trophy": 6,
-        "philadelphia_team": 6,
-        "washington_team": 6,
-        "players_per_side": 6,
-        "origin_country": 6
+        "dallas_team": 9,
+        "buffalo_team": 9,
+        "origin_country": 8,
+        "philadelphia_team": 8,
+        "players_per_side": 8,
+        "washington_team": 8
       },
       "mean_correct_votes": 3.0,
       "all_models_correct": 50
@@ -301,10 +299,10 @@
     "rugby union": {
       "first_hops": 50,
       "second_hops": {
-        "players_per_side": 17,
-        "main_score": 16,
-        "world_cup_trophy": 15,
-        "governing_body_city": 2
+        "players_per_side": 16,
+        "main_score": 14,
+        "world_cup_trophy": 14,
+        "ball_maker": 6
       },
       "mean_correct_votes": 2.96,
       "all_models_correct": 48
@@ -312,7 +310,7 @@
     "tennis": {
       "first_hops": 50,
       "second_hops": {
-        "ball_colour": 13,
+        "ball_colour_standard": 13,
         "hall_of_fame_town": 13,
         "mens_team_competition": 12,
         "paris_stadium": 12
