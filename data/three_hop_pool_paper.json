@@ -1,13 +1,14 @@
 {
-  "n_pairs": 8021,
-  "n_kept": 7493,
+  "n_pairs": 7899,
+  "n_kept": 7364,
   "first_failing_filter": {
-    "ok_collision": 395,
+    "ok_collision": 402,
     "ok_dedup": 84,
     "ok_letter": 49
   },
   "first_hops_with_a_kept_pair": {
     "Barack Obama": 50,
+    "Bob Marley": 50,
     "Brazil": 50,
     "Egypt": 50,
     "Elvis Presley": 50,
@@ -15,7 +16,6 @@
     "Germany": 50,
     "Italy": 50,
     "Japan": 50,
-    "Ludwig van Beethoven": 50,
     "Michael Jackson": 50,
     "Spain": 50,
     "Stephen King": 50,

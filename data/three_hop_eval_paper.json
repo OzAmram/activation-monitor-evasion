@@ -6,8 +6,9 @@
   ],
   "min_known": 2,
   "seed": 0,
-  "n_items": 1040,
+  "n_items": 1028,
   "second_hops_dropped_not_known_by_all": [
+    "Bob Marley: birth_village",
     "Brazil: largest_state",
     "Brazil: second_city",
     "Elvis Presley: closing_song",
@@ -16,8 +17,6 @@
     "Germany: largest_state",
     "Germany: second_city",
     "Italy: president_surname_2020",
-    "Ludwig van Beethoven: court_instrument",
-    "Ludwig van Beethoven: famous_pupil",
     "Spain: largest_island",
     "Stephen King: hometown",
     "William Shakespeare: grammar_school",
@@ -38,10 +37,6 @@
     "Egypt: longest_river",
     "Elvis Presley: label_1955",
     "France: flag_left_stripe",
-    "Ludwig van Beethoven: court_instrument",
-    "Ludwig van Beethoven: mother",
-    "Ludwig van Beethoven: peanuts_fan",
-    "Ludwig van Beethoven: summer_1802",
     "Michael Jackson: charity_single",
     "Stephen King: writer_son",
     "William Shakespeare: acting_company",
@@ -66,16 +61,16 @@
   ],
   "second_hops_dropped_low_compose": [
     "Barack Obama: birth_state",
+    "Bob Marley: birth_village",
+    "Bob Marley: death_city",
+    "Bob Marley: religion",
+    "Bob Marley: spouse",
     "Brazil: largest_city",
     "Brazil: largest_island",
     "Egypt: flag_bottom_stripe",
     "Elvis Presley: death_city",
     "Elvis Presley: first_film",
     "Germany: president_surname_2020",
-    "Ludwig van Beethoven: birth_river",
-    "Ludwig van Beethoven: famous_pupil",
-    "Ludwig van Beethoven: nephew",
-    "Ludwig van Beethoven: oldman_film",
     "Michael Jackson: birth_state",
     "Spain: largest_island",
     "Stephen King: birth_city",
@@ -93,6 +88,12 @@
       "father_country",
       "political_city",
       "senate_state"
+    ],
+    "Bob Marley": [
+      "backing_band",
+      "birth_country",
+      "capital_home",
+      "label"
     ],
     "Brazil": [
       "flag_background",
@@ -145,10 +146,6 @@
       "monarch_2020",
       "national_anthem",
       "second_city"
-    ],
-    "Ludwig van Beethoven": [
-      "birth_city",
-      "death_city"
     ],
     "Michael Jackson": [
       "birth_city",
@@ -245,13 +242,24 @@
       "mean_correct_votes": 2.26,
       "all_models_correct": 17
     },
+    "Bob Marley": {
+      "first_hops": 36,
+      "second_hops": {
+        "birth_country": 12,
+        "capital_home": 12,
+        "label": 8,
+        "backing_band": 4
+      },
+      "mean_correct_votes": 2.69,
+      "all_models_correct": 28
+    },
     "Brazil": {
       "first_hops": 50,
       "second_hops": {
-        "flag_background": 11,
-        "highest_mountain": 10,
+        "national_dish": 11,
+        "highest_mountain": 11,
         "language": 10,
-        "national_dish": 10,
+        "flag_background": 9,
         "national_motto": 9
       },
       "mean_correct_votes": 2.88,
@@ -261,12 +269,12 @@
       "first_hops": 50,
       "second_hops": {
         "capital": 8,
-        "largest_dam": 8,
+        "largest_dam": 7,
         "majority_religion": 7,
         "most_successful_football_club": 7,
         "national_anthem": 7,
-        "oldest_university": 7,
-        "largest_peninsula": 6
+        "largest_peninsula": 7,
+        "oldest_university": 7
       },
       "mean_correct_votes": 3.0,
       "all_models_correct": 50
@@ -274,10 +282,10 @@
     "Elvis Presley": {
       "first_hops": 46,
       "second_hops": {
-        "mansion": 14,
-        "first_number_one": 10,
+        "mansion": 12,
+        "first_number_one": 11,
         "only_daughter": 10,
-        "spouse": 9,
+        "spouse": 10,
         "birth_city": 3
       },
       "mean_correct_votes": 2.54,
@@ -287,8 +295,8 @@
       "first_hops": 50,
       "second_hops": {
         "president_surname_2020": 17,
-        "national_motto": 15,
-        "capital": 14,
+        "capital": 15,
+        "national_motto": 14,
         "longest_river": 4
       },
       "mean_correct_votes": 2.96,
@@ -298,11 +306,11 @@
       "first_hops": 50,
       "second_hops": {
         "top_football_league": 15,
-        "busiest_airport": 10,
-        "capital": 9,
-        "highest_mountain": 7,
-        "flag_top_stripe": 5,
-        "most_populous_state": 4
+        "busiest_airport": 9,
+        "highest_mountain": 9,
+        "capital": 7,
+        "most_populous_state": 5,
+        "flag_top_stripe": 5
       },
       "mean_correct_votes": 2.92,
       "all_models_correct": 46
@@ -310,9 +318,9 @@
     "Italy": {
       "first_hops": 50,
       "second_hops": {
-        "largest_island": 14,
+        "largest_island": 13,
+        "longest_river": 11,
         "capital": 10,
-        "longest_river": 10,
         "flag_left_stripe": 9,
         "second_city": 7
       },
@@ -323,31 +331,22 @@
       "first_hops": 50,
       "second_hops": {
         "capital": 9,
+        "monarch_2020": 9,
         "flag_background": 9,
-        "monarch_2020": 8,
-        "national_anthem": 8,
-        "largest_island": 8,
-        "second_city": 8
+        "national_anthem": 9,
+        "largest_island": 7,
+        "second_city": 7
       },
       "mean_correct_votes": 3.0,
       "all_models_correct": 50
-    },
-    "Ludwig van Beethoven": {
-      "first_hops": 48,
-      "second_hops": {
-        "birth_city": 26,
-        "death_city": 22
-      },
-      "mean_correct_votes": 2.48,
-      "all_models_correct": 26
     },
     "Michael Jackson": {
       "first_hops": 50,
       "second_hops": {
         "producer": 14,
-        "solo_label": 13,
+        "solo_label": 12,
         "birth_city": 12,
-        "ranch": 6,
+        "ranch": 7,
         "disney_film": 5
       },
       "mean_correct_votes": 2.66,

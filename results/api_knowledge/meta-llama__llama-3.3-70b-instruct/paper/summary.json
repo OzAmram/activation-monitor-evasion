@@ -1,18 +1,19 @@
 {
   "model": "meta-llama/llama-3.3-70b-instruct",
-  "n_items": 7493,
+  "n_items": 7364,
   "errors": 0,
   "providers": {
-    "Parasail": 3312,
-    "CoreWeave": 2340,
-    "AkashML": 920,
-    "Cloudflare": 559,
-    "SambaNova": 351,
-    "DeepInfra": 6,
-    "Groq": 5
+    "Parasail": 3261,
+    "CoreWeave": 2280,
+    "AkashML": 929,
+    "Cloudflare": 537,
+    "SambaNova": 347,
+    "Groq": 5,
+    "DeepInfra": 5
   },
   "hop1_known_first_hops": {
     "Barack Obama": 50,
+    "Bob Marley": 46,
     "Brazil": 50,
     "Egypt": 50,
     "Elvis Presley": 47,
@@ -20,7 +21,6 @@
     "Germany": 50,
     "Italy": 50,
     "Japan": 50,
-    "Ludwig van Beethoven": 50,
     "Michael Jackson": 50,
     "Spain": 50,
     "Stephen King": 50,
@@ -44,6 +44,15 @@
       "law_school",
       "political_city",
       "senate_state"
+    ],
+    "Bob Marley": [
+      "backing_band",
+      "birth_country",
+      "capital_home",
+      "death_city",
+      "label",
+      "religion",
+      "spouse"
     ],
     "Brazil": [
       "flag_background",
@@ -111,17 +120,6 @@
       "monarch_2020",
       "national_anthem",
       "second_city"
-    ],
-    "Ludwig van Beethoven": [
-      "birth_city",
-      "birth_river",
-      "court_instrument",
-      "death_city",
-      "mother",
-      "nephew",
-      "oldman_film",
-      "peanuts_fan",
-      "summer_1802"
     ],
     "Michael Jackson": [
       "birth_city",
@@ -243,6 +241,9 @@
   },
   "second_hops_unknown": {
     "Barack Obama": [],
+    "Bob Marley": [
+      "birth_village"
+    ],
     "Brazil": [],
     "Egypt": [],
     "Elvis Presley": [],
@@ -252,9 +253,6 @@
     ],
     "Italy": [],
     "Japan": [],
-    "Ludwig van Beethoven": [
-      "famous_pupil"
-    ],
     "Michael Jackson": [],
     "Spain": [],
     "Stephen King": [
@@ -275,6 +273,7 @@
   },
   "first_hops_usable": {
     "Barack Obama": 50,
+    "Bob Marley": 46,
     "Brazil": 50,
     "Egypt": 50,
     "Elvis Presley": 47,
@@ -282,7 +281,6 @@
     "Germany": 50,
     "Italy": 50,
     "Japan": 50,
-    "Ludwig van Beethoven": 50,
     "Michael Jackson": 50,
     "Spain": 50,
     "Stephen King": 50,
@@ -298,6 +296,7 @@
   },
   "baseline_accuracy_on_usable": {
     "Barack Obama": 0.838,
+    "Bob Marley": 0.779,
     "Brazil": 0.631,
     "Egypt": 0.779,
     "Elvis Presley": 0.758,
@@ -305,7 +304,6 @@
     "Germany": 0.638,
     "Italy": 0.543,
     "Japan": 0.939,
-    "Ludwig van Beethoven": 0.837,
     "Michael Jackson": 0.712,
     "Spain": 0.658,
     "Stephen King": 0.742,
