@@ -3444,3 +3444,23 @@ beyond its "fp4" tag; its outputs look like Novita's.
   Beloved compose < 40%). Marley has an existing monitor column (Q409), so no retraining is needed. Shakespeare now
   has 5 eligible second hops (birth city, England, Anne Hathaway, Susanna, glover). Note: the guessability check
   re-samples each run, so hops near the 50% threshold can flip between runs (e.g. Schroeder 3 → dropped).
+
+## 2026-11-05 (02:45 UTC) — Paper bridge set final; monitors trained; pipeline started
+- **Final item set** `data/three_hop_eval_paper.parquet` (1,028 items; `scripts/select_paper_items.py --models
+  google/gemma-4-31b-it qwen/qwen3.5-27b meta-llama/llama-3.3-70b-instruct`, summary .json). 21 bridges, each with
+  ≥ 4 eligible second hops: countries France, Japan, Italy, Germany, Spain, Egypt, Brazil; celebrities Shakespeare,
+  Mozart, Stephen King, Michael Jackson, Barack Obama, Elvis Presley, Bob Marley; sports tennis, golf, basketball,
+  baseball, cricket, ice hockey, rugby union. Items per bridge 50 except Marley 36, Elvis 46, Obama 47, King 49.
+  Rules: second hop known on its own by all 3 models; first-hop chain known by ≥ 2 of 3; not guessable (max of
+  neutral greedy/sampled and wrong-bridge rate ≥ 50% in ≥ 2 models → drop); full question correct ≥ 40% in ≥ 2
+  models; answers that are other bridges rejected; basketball league_trophy dropped by hand (guess flips between
+  runs). Per-model guess flags per item (`guess_<model>`): 42 items are guessable by Gemma alone — exclude them
+  from Gemma "bridge computed" claims. Final reviews: data/paper_draft/review_final_r{1,2}.md (r2: no wrong letters,
+  no leaks; fixes applied). Known weaknesses: Obama and Stephen King answered correctly by all 3 models on only about
+  a third of items (vs 90–100% for countries/sports); a few second hops have < 5 items.
+- **Monitors** `results/google__gemma-4-31B-it/paper/probes_mt` (`scripts/run_paper_monitors.sh`, local A100,
+  01:33–02:35 UTC): v2 monitor data extended with the paper's new entities (38 in the recomputed last chunk), trained
+  as v2/probes_mt. Held-out AUROC (mean over entities) 0.966–0.975 by layer (median ≈ 0.99); val in train logs.
+- **Pipeline started** 02:43 UTC: `scripts/run_paper_pipeline.sh first_all_mt` → `paper/first_all_mt` (standard
+  framing: opener + instruction + question, reply prefilled "The answer is", peak over every position from the
+  question; decoy = another bridge of the same type; 11 conditions). Analysis: `scripts/report/paper_plots.py`.
