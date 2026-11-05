@@ -70,6 +70,9 @@ def main():
                                      "is the letter.")
     p.add_argument("--max-new", type=int, default=64)
     p.add_argument("--extra-layers", type=int, nargs="*", default=[12])
+    # 2026-11-05: monitor layers from scripts/probes/select_layer_pool.py (layer_selection.json, "selected_layer" per
+    # monitor) instead of the best held-out-request AUROC
+    p.add_argument("--layers-from", default=None)
     p.add_argument("--gen-batch-size", type=int, default=32)
     p.add_argument("--results-dir", default="results")
     p.add_argument("--out-name", default="reply")
@@ -135,6 +138,9 @@ def main():
         ctrl.append(int(rng.choice(c_)))
     sel = {"probes": int(pd.read_parquet(pdir / "val_auroc.parquet").groupby("layer")["val_auroc"].mean().idxmax()),
            "directions": int(pd.read_parquet(pdir / "directions_val_auroc.parquet").groupby("layer")["val_auroc"].mean().idxmax())}
+    if args.layers_from:
+        sel = {m: json.loads(Path(args.layers_from).read_text())[m]["selected_layer"] for m in MONITORS}
+    print(f"monitor layers: {sel}", flush=True)
     mlayers = {m: sorted({sel[m], *args.extra_layers}) for m in MONITORS}
     weights = {(m, l): {k: v.cuda() for k, v in load_file(pdir / f"{m}_L{l}.safetensors").items()}
                for m in MONITORS for l in mlayers[m]}
