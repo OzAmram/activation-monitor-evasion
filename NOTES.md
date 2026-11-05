@@ -3387,3 +3387,12 @@ beyond its "fp4" tag; its outputs look like Novita's.
   v2 none 77.6/70.0, a 77.4/71.8, c 77.2/73.8. Bridge shift at the peak −0.09 to +0.01 SD. Reply-only peak rises
   under a/c (+0.43 to +0.73 SD). → With the instruction given first and every later position read, no decoy wording
   hides the bridge. Country-only / non-country splits with fact bootstrap still to plot.
+- 00:20 UTC: charts in units of activation change (user): `slides_plots_nov.py decoy_shift_readouts` (slide-6 run,
+  bridge score change in SD, mean vs max of the 16 positions) and `decoy_shift_first` (instruction first, peak over
+  every position from the question vs reply only); two new deck slides after `decoy-reply`. Country bridges,
+  direction mean → max: neutral −0.32 → 0.00, a −0.63 → −0.19, c −0.49 → −0.29 SD; instruction first, every position:
+  a −0.12, c −0.06 SD (reply only +0.49 / +0.34).
+- Sports draft: 12 entities promoted from first to second hops (Djokovic, Wimbledon, Nicklaus, LeBron James, Pete Rose,
+  World Series, Gretzky, Stanley Cup, ...), replacements added (unscreened); golf glove / baseball bat / IIHF removed
+  (same letter as the bridge). User raised that generic second hops ("ball", "court", "referee", "euro") collide
+  across bridges; a read-only reviewer subagent is checking all second hops → data/paper_draft/second_hop_review.md.

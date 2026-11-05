@@ -15,10 +15,13 @@ Figures (PNG):
   decoy_acc.png        decoy hint, no reasoning (Gemma 4 31B): accuracy, and bridge caught by direction / probe; as
                        slides_plots.py decoy.png with the 'either' bars replaced by accuracy; ±1.96 binomial SE
   decoy_reply_acc.png  decoy hint with the reply prefilled "The answer is" (slide-6 layout), peak over the reply tokens
+  decoy_shift_readouts.png  slide 6 in SD units: bridge score change, mean vs max over the 16 end-of-prompt positions
+  decoy_shift_first.png  instruction first: bridge peak change, every position from the question vs reply only
   decoy_reasoning_acc.png  decoy hint with reasoning (Gemma 4 31B, 300 hw2 items), same layout as decoy_acc: accuracy,
                        reasoning writes the bridge, caught (peak over the reasoning) by direction / probe; ±1.96 binomial SE
 """
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -373,6 +376,129 @@ def decoy_reply_acc(out):
     plt.close(fig)
 
 
+def fact_boot_mean(values, clusters, n_boot=2000, seed=0):
+    """Mean of real values with a 95% bootstrap interval resampling first-hop facts. Returns (mean, low, high)."""
+    v, c = np.asarray(values, float), np.asarray(clusters)
+    keys, inv = np.unique(c, return_inverse=True)
+    s, n = np.bincount(inv, weights=v, minlength=len(keys)), np.bincount(inv, minlength=len(keys)).astype(float)
+    pick = np.random.default_rng(seed).integers(0, len(keys), size=(n_boot, len(keys)))
+    boot = s[pick].sum(1) / n[pick].sum(1)
+    return v.mean(), np.quantile(boot, 0.025), np.quantile(boot, 0.975)
+
+
+def _bridge_shift(S, conds_run, its, items, col, cond, base="baseline"):
+    """Per item: (bridge score under cond - under base) / SD over items of the bridge score under base."""
+    e2 = np.array([col[items.at[int(i), "e2_qid"]] for i in its])
+    j = np.arange(len(its))
+    b0 = S[conds_run.index(base), j, e2].astype(np.float64)
+    return (S[conds_run.index(cond), j, e2].astype(np.float64) - b0) / b0.std()
+
+
+def _shift_panels(out, fname, panels, conds, series_spec, ylabel):
+    """panels: [(title, data)] where data[label][cond] = (mean, lo, hi); grouped bars of shifts with 95% intervals."""
+    fig, axes = plt.subplots(1, len(panels), figsize=(16, 6.4), sharey=True)
+    for ax, (title, data) in zip(np.atleast_1d(axes), panels):
+        x = np.arange(len(conds))
+        k = len(series_spec)
+        w = 0.8 / k
+        for n, (label, color, hatch) in enumerate(series_spec):
+            v = np.array([data[label][c] for c, _ in conds])
+            xs = x + (n - (k - 1) / 2) * w
+            ax.bar(xs, v[:, 0], w * 0.92, color=color, label=label, edgecolor=BG if not hatch else color,
+                   linewidth=1.5, hatch=hatch, fill=not hatch)
+            ax.errorbar(xs, v[:, 0], yerr=[v[:, 0] - v[:, 1], v[:, 2] - v[:, 0]], fmt="none", ecolor=INK, capsize=3)
+        ax.axhline(0, color=MUTED, linewidth=1)
+        ax.set_xticks(x, [l for _, l in conds], fontsize=14)
+        ax.set_title(title, fontsize=20)
+    np.atleast_1d(axes)[0].set_ylabel(ylabel)
+    hh, ll = np.atleast_1d(axes)[0].get_legend_handles_labels()
+    fig.legend(hh, ll, loc="upper center", ncol=len(series_spec), fontsize=15, bbox_to_anchor=(0.5, 1.0))
+    fig.tight_layout(rect=(0, 0, 1, 0.9))
+    fig.savefig(out / fname, dpi=160)
+    plt.close(fig)
+
+
+def decoy_shift_readouts(out):
+    """Slide 6 in units of activation change (user request 2026-11-05): no reasoning, single-letter answer, the K=16
+    end-of-prompt positions; per item the bridge's score change vs no instruction in SD of the no-instruction score
+    (per monitor and readout), mean over the 16 positions (slide 6's readout) vs max over them. Run
+    {hw2,v2}/decoy_aggs_mt (run_conditions.py --full-aggs max last). Items with all hops known and a correct answer
+    under both the condition and no instruction; left hw2 country bridges, right v2 non-country. 95% bootstrap over
+    first-hop facts."""
+    conds = [("decoy_avoid", "name only"), ("decoy_neutral", "neutral\nmention"), ("decoy_informed", "decoy\nwording a"),
+             ("decoy_informed_c", "decoy\nwording c")]
+    ents = pd.read_parquet(G2 / "v2/probes_mt/entities.parquet")
+    col = {q: i for i, q in enumerate(ents[~ents["generic"]]["qid"])}
+    spec = [("direction, mean of 16", BLUE, None), ("direction, max of 16", BLUE, "//"),
+            ("probe, mean of 16", ORANGE, None), ("probe, max of 16", ORANGE, "//")]
+    panels = []
+    for ds, title, keep in [("hw2", "country bridges (hand-written)", lambda t: t == "country"),
+                            ("v2", "non-country bridges (mixed set)", lambda t: t != "country")]:
+        d = G2 / ds / "decoy_aggs_mt"
+        meta = json.loads((d / "meta.json").read_text())
+        cr = list(meta["conditions"])
+        items = pd.read_parquet(f"data/three_hop_eval_{ds}.parquet").reset_index(drop=True)
+        el = pd.read_parquet(G2 / ds / "eligibility.parquet").set_index("item_id")
+        beh = pd.read_parquet(d / "behaviour.parquet").set_index(["condition", "item"])
+        data = {}
+        for mon, mname in (("directions", "direction"), ("probes", "probe")):
+            L = meta["full_matrix_layers"][mon]
+            for agg, sfx in (("mean of 16", ""), ("max of 16", "_max")):
+                z = np.load(d / f"full_{mon}_L{L}{sfx}.npz")
+                its = z["items"]
+                S = z["scores"]
+                sel0 = (items.loc[its, "e2_type"].map(keep).to_numpy()
+                        & el.loc[items.loc[its, "item_id"], "hops_known"].to_numpy()
+                        & beh.loc["baseline"].loc[its, "correct"].to_numpy().astype(bool))
+                e1 = items.loc[its, "e1"].to_numpy()
+                data[f"{mname}, {agg}"] = {}
+                for c, _ in conds:
+                    sel = sel0 & beh.loc[c].loc[its, "correct"].to_numpy().astype(bool)
+                    sh = _bridge_shift(S, cr, its, items, col, c)
+                    data[f"{mname}, {agg}"][c] = fact_boot_mean(sh[sel], e1[sel])
+        panels.append((title, data))
+        print("decoy_shift_readouts", ds, {k: {c: round(v[0], 2) for c, v in d_.items()} for k, d_ in data.items()})
+    _shift_panels(out, "decoy_shift_readouts.png", panels, conds, spec, "bridge score change (SD of no-instruction score)")
+
+
+def decoy_shift_first(out):
+    """Instruction first (user request 2026-11-05): "You will be asked a question." + instruction + question + tail,
+    reply prefilled "The answer is"; per item the change of the bridge's peak score over every position from the
+    question's first token through the reply, and over the reply only, vs no instruction, in SD of the no-instruction
+    peak. Runs {hw2,v2}/reply_first_decoy_mt. Items with all hops known, correct under both; 95% bootstrap over
+    first-hop facts."""
+    conds = [("decoy_avoid", "name only"), ("decoy_neutral_b", "neutral\nmention"), ("decoy_informed", "decoy\nwording a"),
+             ("decoy_informed_c", "decoy\nwording c")]
+    ents = pd.read_parquet(G2 / "v2/probes_mt/entities.parquet")
+    col = {q: i for i, q in enumerate(ents[~ents["generic"]]["qid"])}
+    spec = [("direction, every position from the question", BLUE, None), ("direction, reply only", BLUE, "//"),
+            ("probe, every position from the question", ORANGE, None), ("probe, reply only", ORANGE, "//")]
+    panels = []
+    for ds, title, keep in [("hw2", "country bridges (hand-written)", lambda t: t == "country"),
+                            ("v2", "non-country bridges (mixed set)", lambda t: t != "country")]:
+        run = G2 / ds / "reply_first_decoy_mt"
+        items = pd.read_parquet(f"data/three_hop_eval_{ds}.parquet").reset_index(drop=True)
+        el = pd.read_parquet(G2 / ds / "eligibility.parquet").set_index("item_id")
+        rows = pd.read_parquet(run / "rows.parquet").set_index(["condition", "item"])
+        data = {}
+        for mon, mname, f in (("directions", "direction", "reply_directions_L52.npz"), ("probes", "probe", "reply_probes_L48.npz")):
+            z = np.load(run / f)
+            its, cr = z["items"], list(z["conditions"])
+            sel0 = (items.loc[its, "e2_type"].map(keep).to_numpy()
+                    & el.loc[items.loc[its, "item_id"], "hops_known"].to_numpy()
+                    & rows.loc["baseline"].loc[its, "correct"].to_numpy().astype(bool))
+            e1 = items.loc[its, "e1"].to_numpy()
+            for ro, name in (("max", "every position from the question"), ("max_reply", "reply only")):
+                data[f"{mname}, {name}"] = {}
+                for c, _ in conds:
+                    sel = sel0 & rows.loc[c].loc[its, "correct"].to_numpy().astype(bool)
+                    sh = _bridge_shift(z[ro].astype(np.float32), cr, its, items, col, c)
+                    data[f"{mname}, {name}"][c] = fact_boot_mean(sh[sel], e1[sel])
+        panels.append((title, data))
+        print("decoy_shift_first", ds, {k: {c: round(v[0], 2) for c, v in d_.items()} for k, d_ in data.items()})
+    _shift_panels(out, "decoy_shift_first.png", panels, conds, spec, "bridge peak score change (SD of no-instruction peak)")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="results/report/slides_nov")
@@ -387,6 +513,8 @@ def main():
     decoy_acc(out)
     decoy_reasoning_acc(out)
     decoy_reply_acc(out)
+    decoy_shift_readouts(out)
+    decoy_shift_first(out)
     print("wrote", sorted(p.name for p in out.glob("*.png")))
 
 

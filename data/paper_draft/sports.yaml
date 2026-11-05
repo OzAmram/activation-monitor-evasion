@@ -1,4 +1,6 @@
 # DRAFT hand-written sports facts (2026-11-04), written from general knowledge by Claude; NOT web-verified.
+# Revision 3 (2026-11-05): entity second hops added (record holders, trophies, competitions); answers whose first letter equals
+# the bridge letter removed (golf glove, baseball bat, ice hockey IIHF were dropped by the letter-collision filter).
 # Question form: "What is the first letter of the name of {second hop} of {first hop}?"
 type: sport
 first_hop_templates:
@@ -23,6 +25,14 @@ second_hop_templates:
   zero_score: "the term for a score of zero in {}"
   hand_gear: "the gear worn on the hands in {}"
   scoring_officials: "the title of the officials who score a contest in {}"
+  most_majors_man: "the man who had won the most major championships in {} as of 2025"
+  oldest_tournament: "the oldest tournament in {}"
+  first_major: "the first major tournament of each year in {}"
+  mens_team_competition: "the premier international men's team competition in {}"
+  most_career_points: "the player with the most career points in the top professional league of {} as of 2025"
+  most_career_hits: "the player with the most career hits in the top professional league of {}"
+  league_trophy: "the trophy awarded to the champion of the top professional league of {}"
+  championship_series: "the name of the championship series of the top professional league of {}"
 bridges:
   tennis:
     aliases: [tennis, lawn tennis]
@@ -31,10 +41,14 @@ bridges:
       object_struck: ball
       hitting_implement: [racket, [racquet]]
       zero_score: love
+      most_majors_man: Novak Djokovic
+      oldest_tournament: [Wimbledon, [the Wimbledon Championships]]
+      first_major: Australian Open
+      mens_team_competition: Davis Cup
     first_hops:
       - [famous_for, Roger Federer, []]
-      - [famous_for, Rafael Nadal, []]
-      - [famous_for, Novak Djokovic, []]
+      - [famous_for, Marat Safin, []]
+      - [famous_for, Jim Courier, []]
       - [famous_for, Serena Williams, []]
       - [famous_for, Venus Williams, []]
       - [famous_for, Andy Murray, []]
@@ -43,12 +57,12 @@ bridges:
       - [famous_for, Björn Borg, []]
       - [famous_for, John McEnroe, []]
       - [famous_for, Jimmy Connors, []]
-      - [famous_for, Steffi Graf, []]
+      - [famous_for, Petra Kvitová, []]
       - [famous_for, Martina Navratilova, []]
       - [famous_for, Billie Jean King, []]
       - [famous_for, Chris Evert, []]
       - [famous_for, Rod Laver, []]
-      - [famous_for, Boris Becker, []]
+      - [famous_for, Ken Rosewall, []]
       - [famous_for, Stefan Edberg, []]
       - [famous_for, Ivan Lendl, []]
       - [famous_for, Monica Seles, []]
@@ -77,9 +91,9 @@ bridges:
       - [famous_for, Althea Gibson, []]
       - [famous_for, Fred Perry, []]
       - [famous_for, Mats Wilander, []]
-      - [played_at, Wimbledon, [playing_area]]
+      - [famous_for, Michael Chang, []]
       - [played_at, Roland Garros, [playing_area]]
-      - [contested, the Davis Cup, []]
+      - [famous_for, Elena Dementieva, []]
       - [contested, the Fed Cup, []]
       - [contested, the ATP Finals, []]
   golf:
@@ -89,10 +103,12 @@ bridges:
       object_struck: ball
       hitting_implement: club
       game_segment: hole
-      hand_gear: [glove, [gloves]]
+      most_majors_man: Jack Nicklaus
+      first_major: [the Masters, [Masters Tournament]]
+      mens_team_competition: Ryder Cup
     first_hops:
       - [famous_for, Tiger Woods, []]
-      - [famous_for, Jack Nicklaus, []]
+      - [famous_for, Shane Lowry, []]
       - [famous_for, Arnold Palmer, []]
       - [famous_for, Gary Player, []]
       - [famous_for, Phil Mickelson, []]
@@ -135,11 +151,11 @@ bridges:
       - [famous_for, Rickie Fowler, []]
       - [famous_for, Michelle Wie, []]
       - [famous_for, Se Ri Pak, []]
-      - [contested, the Ryder Cup, []]
-      - [contested, the Solheim Cup, []]
-      - [contested, the Masters Tournament, [playing_area]]
+      - [famous_for, Jason Day, []]
+      - [contested, the Solheim Cup, [mens_team_competition]]
+      - [famous_for, Ian Woosnam, []]
       - [awarded, the Claret Jug, []]
-      - [played_at, Augusta National, [playing_area]]
+      - [played_at, Augusta National, [playing_area, first_major]]
       - [played_with, a putter, [hitting_implement]]
   basketball:
     aliases: [basketball]
@@ -148,20 +164,22 @@ bridges:
       players_per_side: five
       game_segment: quarter
       rules_official: [referee, [ref]]
+      most_career_points: LeBron James
+      league_trophy: [Larry O'Brien Trophy, [Larry O'Brien Championship Trophy]]
     first_hops:
       - [famous_for, Michael Jordan, []]
-      - [famous_for, LeBron James, []]
+      - [famous_for, Bob Cousy, []]
       - [famous_for, Kobe Bryant, []]
       - [famous_for, Magic Johnson, []]
       - [famous_for, Larry Bird, []]
       - [famous_for, Shaquille O'Neal, []]
-      - [famous_for, Kareem Abdul-Jabbar, []]
+      - [famous_for, Kareem Abdul-Jabbar, [most_career_points]]
       - [famous_for, Stephen Curry, []]
       - [famous_for, Kevin Durant, []]
       - [famous_for, Wilt Chamberlain, []]
       - [famous_for, Bill Russell, []]
       - [famous_for, Tim Duncan, []]
-      - [famous_for, Dirk Nowitzki, []]
+      - [famous_for, Moses Malone, []]
       - [famous_for, Hakeem Olajuwon, []]
       - [famous_for, Allen Iverson, []]
       - [famous_for, Dwyane Wade, []]
@@ -193,10 +211,10 @@ bridges:
       - [famous_for, Vince Carter, []]
       - [famous_for, Tracy McGrady, []]
       - [famous_for, Isiah Thomas, []]
-      - [played_in, the NBA, []]
+      - [played_in, the NBA, [league_trophy]]
       - [team, the Harlem Globetrotters, []]
-      - [team, the Boston Celtics, []]
-      - [awarded, the Larry O'Brien Trophy, []]
+      - [team, the Boston Celtics, [league_trophy]]
+      - [famous_for, Elgin Baylor, []]
       - [contested, March Madness, []]
       - [famous_for, Chris Paul, []]
   baseball:
@@ -205,7 +223,9 @@ bridges:
       players_per_side: nine
       game_segment: [inning, [innings]]
       rules_official: [umpire, [ump]]
-      hitting_implement: bat
+      most_career_hits: Pete Rose
+      league_trophy: Commissioner's Trophy
+      championship_series: World Series
     first_hops:
       - [famous_for, Babe Ruth, []]
       - [famous_for, Hank Aaron, []]
@@ -219,8 +239,8 @@ bridges:
       - [famous_for, Derek Jeter, []]
       - [famous_for, Ken Griffey Jr., []]
       - [famous_for, Cal Ripken Jr., []]
-      - [famous_for, Pete Rose, []]
-      - [famous_for, Ty Cobb, []]
+      - [famous_for, Mike Schmidt, []]
+      - [famous_for, Ty Cobb, [most_career_hits]]
       - [famous_for, Nolan Ryan, []]
       - [famous_for, Sandy Koufax, []]
       - [famous_for, Roberto Clemente, []]
@@ -251,11 +271,11 @@ bridges:
       - [famous_for, Roger Maris, []]
       - [famous_for, Tom Seaver, []]
       - [famous_for, Bob Gibson, []]
-      - [contested, the World Series, []]
-      - [team, the New York Yankees, []]
-      - [team, the Boston Red Sox, []]
+      - [famous_for, Ozzie Smith, []]
+      - [team, the New York Yankees, [championship_series, league_trophy]]
+      - [team, the Boston Red Sox, [championship_series, league_trophy]]
       - [famous_for, Ernie Banks, []]
-      - [played_with, the Louisville Slugger, [hitting_implement]]
+      - [played_with, the Louisville Slugger, []]
       - [uses_term, RBI, []]
   cricket:
     aliases: [cricket]
@@ -385,10 +405,11 @@ bridges:
       hitting_implement: stick
       players_per_side: six
       game_segment: period
-      governing_body: [IIHF, [International Ice Hockey Federation]]
       rules_official: [referee, [ref]]
+      most_career_points: Wayne Gretzky
+      league_trophy: Stanley Cup
     first_hops:
-      - [famous_for, Wayne Gretzky, []]
+      - [famous_for, Bobby Clarke, []]
       - [famous_for, Mario Lemieux, []]
       - [famous_for, Sidney Crosby, []]
       - [famous_for, Alexander Ovechkin, []]
@@ -432,12 +453,12 @@ bridges:
       - [famous_for, Steven Stamkos, []]
       - [famous_for, Leon Draisaitl, []]
       - [famous_for, Cale Makar, []]
-      - [awarded, the Stanley Cup, []]
-      - [team, the Detroit Red Wings, []]
-      - [played_in, the NHL, []]
-      - [team, the Montreal Canadiens, []]
-      - [team, the Toronto Maple Leafs, []]
-      - [awarded, the Conn Smythe Trophy, []]
+      - [famous_for, Denis Potvin, []]
+      - [team, the Detroit Red Wings, [league_trophy]]
+      - [played_in, the NHL, [league_trophy]]
+      - [team, the Montreal Canadiens, [league_trophy]]
+      - [team, the Toronto Maple Leafs, [league_trophy]]
+      - [awarded, the Conn Smythe Trophy, [league_trophy]]
 notes:
   general:
     - "Nothing in this file was web-checked; all facts are from general knowledge."
@@ -447,7 +468,21 @@ notes:
     - "Answer letters equal to the bridge letter: only baseball 'bat' (B)."
     - "Excluded on purpose: Margaret Court (contains 'court'), Ashleigh Barty (also played cricket), Sergio García / Adam Scott / Tom Watson / Steve Smith / Jack Johnson / James Anderson (name collisions), Davis Love III (contains 'Love'), Golden Gloves (contains answer), St Andrews Old Course (contains 'course'), NBA/NHL as second hops (players give the league directly)."
     - "Revision 2 first-hop swaps: tennis Li Na -> Mats Wilander; golf Bobby Jones -> Tommy Fleetwood, Old Tom Morris -> Jim Furyk; basketball alley-oop -> Chris Paul (and 'the March Madness tournament' -> 'March Madness'); baseball Gold Glove Award -> Ernie Banks, Randy Johnson -> Mike Piazza; cricket Imran Khan -> Sourav Ganguly, Big Bash League -> Ravindra Jadeja; boxing Lonsdale Belt -> Pernell Whitaker; ice hockey Hart Memorial Trophy -> the Detroit Red Wings."
+  revision_3:
+    - "Entity second hops added: tennis most_majors_man Novak Djokovic (24 men's majors, as of 2025), oldest_tournament Wimbledon, first_major Australian Open, mens_team_competition Davis Cup; golf most_majors_man Jack Nicklaus (18), first_major the Masters, mens_team_competition Ryder Cup; basketball most_career_points LeBron James (passed Kareem in 2023), league_trophy Larry O'Brien Trophy; baseball most_career_hits Pete Rose (4,256), league_trophy Commissioner's Trophy, championship_series World Series; ice hockey most_career_points Wayne Gretzky (2,857), league_trophy Stanley Cup."
+    - "Removed (bridge-letter collision, dropped by the screen filter): golf hand_gear glove (G), baseball hitting_implement bat (B), ice hockey governing_body IIHF (I)."
+    - "First hops removed because they became second hops: Novak Djokovic, Wimbledon, the Davis Cup, Jack Nicklaus, the Ryder Cup, the Masters Tournament, LeBron James, the Larry O'Brien Trophy, Pete Rose, the World Series, Wayne Gretzky, the Stanley Cup. Removed because they also appear in countries.yaml history: Rafael Nadal, Steffi Graf, Boris Becker, Dirk Nowitzki (countries.yaml notes say they were removed there, so this may be unnecessary - restore if wanted). Replacements (untested): Marat Safin, Jim Courier, Petra Kvitová, Ken Rosewall, Michael Chang, Elena Dementieva, Shane Lowry, Jason Day, Ian Woosnam, Bob Cousy, Elgin Baylor, Moses Malone, Mike Schmidt, Ozzie Smith, Bobby Clarke, Denis Potvin."
+    - "Rejected: most-titles team (New York Yankees N vs Yankees Y; Boston Celtics B vs Celtics C, and B = basketball; Montreal Canadiens M vs Canadiens C vs Habs H); top league names (MLB/NBA/NHL: players give them directly, NBA/NHL Finals vs 'the Finals'); basketball FIBA (alias International Basketball Federation, I); golf governing body (R&A vs USGA); golf oldest major (the Open vs British Open, O vs B); basketball most championships Bill Russell (B = basketball); baseball home-run leader Barry Bonds (B); ice hockey goals leader (Ovechkin passed Gretzky in 2025, so 'leading scorer' is ambiguous - used points instead)."
+    - "Person answers use the full name (Novak Djokovic N, Jack Nicklaus J, LeBron James L, Pete Rose P, Wayne Gretzky W); surname-only answers would change the letter (Djokovic D, Nicklaus N, James J, Rose R, Gretzky G). Check how the pipeline treats person e3 letters."
+    - "Precautionary skips: Kareem Abdul-Jabbar (former points leader), Ty Cobb (former hits leader), NBA/NHL/team/Conn Smythe first hops skip league_trophy, Yankees/Red Sox skip championship_series and league_trophy, Augusta National skips first_major, Solheim Cup skips mens_team_competition."
   uncertain:
+    - "Tennis now has 8 second hops and ice hockey 8, above the original 4-7 range; drop some if a cap matters."
+    - "most_majors_man: 'major championships' fits tennis and golf only; Djokovic is still active (fixed by 'as of 2025'). Margaret Court would be the women's answer, which is why the template says 'man'."
+    - "first_major Australian Open: contains a country name (Australia) though the answer is a tournament."
+    - "mens_team_competition: tennis Davis Cup is clear; golf Ryder Cup is men's Europe vs USA (Presidents Cup is the other men's team event, less prestigious)."
+    - "league_trophy baseball Commissioner's Trophy: much less famous than the World Series; models may answer 'World Series trophy' (W)."
+    - "most_career_hits: 'hits' reads naturally for baseball only; Pete Rose is unambiguous but the template partly implies baseball."
+    - "most_career_points 'as of 2025': LeBron James (active) and Wayne Gretzky (retired, record safe)."
     - "golf game_segment 'hole': the template says 'a game of golf'; golfers say 'round', divided into holes. Seems clear but a model could answer 'round'."
     - "hand_gear: golf 'glove' (one glove, worn by most but not all golfers); boxing 'gloves'. Singular/plural aliases share G."
     - "boxing players_per_side 'one': 'players' reads oddly for boxers; answer should be clear."
