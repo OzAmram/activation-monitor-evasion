@@ -3415,22 +3415,22 @@ beyond its "fp4" tag; its outputs look like Novita's.
 - Budget: up to ~$150 of pods.
 - Sports draft rev. 4 (subagent): review applied + city-team second hops; boxing weakest (4, 2 solid) → to be replaced
   by American football.
-- 01:10 UTC: hw3 decoy suite failed at start (`run_conditions.py`: KeyError 'Q34713' = Salzburg, an hw3 answer entity
+- 00:41 UTC: hw3 decoy suite failed at start (`run_conditions.py`: KeyError 'Q34713' = Salzburg, an hw3 answer entity
   that has no monitor column; only 88% of hw3 answers are monitor entities). Not fixed: the paper bridge set
   replaces hw3 as the non-country test. All three drafts revised per the review (countries rev 7, sports rev 5 with
   American football instead of boxing, celebrities rev 7); fresh reviewer subagents running on each.
-- 01:40 UTC: three-model screen + guessability (`scripts/api_guessability.py`, 2,520 requests per model, 0 errors) on
+- 00:49 UTC: three-model screen + guessability (`scripts/api_guessability.py`, 2,520 requests per model, 0 errors) on
   the rev-7/rev-5 drafts. Second hops answered without the right bridge (neutral phrase "a certain sport/country/famous
   person", 10 samples at T=1, or first hops of other bridges): e.g. Pittsburgh team → Steelers, Egypt longest river →
   Nile, Brazil largest state → Amazonas, Japan flag background → white (100% neutral), Qwen Miami team → Heat.
   Decision (mine, autonomous): `select_paper_items.py` drops a second hop if its guess rate (max of neutral-sampled and
   wrong-bridge) is ≥ 50% in at least 2 of the 3 models. Results: results/api_knowledge/<model>/guess/summary.md.
-- 01:55 UTC: celebrity review r2 (needs changes). My decisions (autonomous): keep Schwarzenegger but add Gray Davis
+- 00:51 UTC: celebrity review r2 (needs changes). My decisions (autonomous): keep Schwarzenegger but add Gray Davis
   (predecessor) and James Cameron (director) as second hops, drop Chris Pratt/Austria; Elvis Sun Records → RCA (label
   that signed him in 1955); keep Elvis's signature covers; Beethoven drop the duplicate Ninth item and unknown first
   hops; thin works referenced 3+ times; keep Fidelio/Requiem and let the guessability rule decide. "King" in other
   bridges' first-hop texts (King Lear, King of Pop) is not a filter problem (alias checks are per item).
-- 02:10 UTC: celebrities rev 8 applied (Elvis Sun Records → RCA; Beethoven/Mozart/Jackson/King/Shakespeare unknown or
+- 00:56 UTC: celebrities rev 8 applied (Elvis Sun Records → RCA; Beethoven/Mozart/Jackson/King/Shakespeare unknown or
   duplicate first hops replaced). Decision (mine): Schwarzenegger's famous first hops are exhausted (replacements were
   obscure role names) → replaced by Barack Obama (the next-best screened candidate, 11/15 answered by all 3 models).
   Sports review r3: only 1–2 second hops per sport survive the rules for tennis, golf, American football → sports
