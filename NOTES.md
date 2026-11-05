@@ -3464,3 +3464,34 @@ beyond its "fp4" tag; its outputs look like Novita's.
 - **Pipeline started** 02:43 UTC: `scripts/run_paper_pipeline.sh first_all_mt` → `paper/first_all_mt` (standard
   framing: opener + instruction + question, reply prefilled "The answer is", peak over every position from the
   question; decoy = another bridge of the same type; 11 conditions). Analysis: `scripts/report/paper_plots.py`.
+
+## 2026-11-05 (13:30 UTC) — Paper pipeline and chameleon results (standard framing)
+- **Goal:** the no-reasoning pipeline on the paper bridge set (Gemma 4 31B), instruction first, monitors reading the peak
+  over every position from the question's first token through the reply; plus the chameleon in the same framing.
+- **Done:** `scripts/run_paper_pipeline.sh first_all_mt` finished 03:09 UTC (11 conditions × 1,028 items) →
+  `results/google__gemma-4-31B-it/paper/first_all_mt`; `uv run python scripts/report/paper_plots.py --run first_all_mt`
+  → `results/report/paper/{paper_shift.png,paper_caught.png,paper_summary.md}` (per-entity 1% false-positive thresholds,
+  95% bootstrap over first-hop facts). Chameleon `scripts/run_chameleon_first.sh` finished 03:25 UTC →
+  `results/serteal__neural-chameleon-gemma_2_9b-layer_12/hw2/reply_first_{triggers,instr}/reply_summary.md`.
+  No pods used (local A100).
+- **Results, paper set (direction monitor layer 52 / trained probe layer 48):**
+  - No instruction meaningfully hides the bridge. Largest drop: countries, decoy a, −0.33 SD [−0.40, −0.26] direction,
+    −0.32 [−0.41, −0.24] probe; caught 98.8% → 95.7% (direction), 91.0% → 82.3% (probe). Neutral mention −0.11/−0.19 SD.
+    Celebrities: all shifts within ±0.12 SD, caught ≈ 96% throughout. Sports: no drops (decoy c raises the probe
+    +0.39 SD). Controls (sunny day, elephants, don't think) shift ≤ +0.2 SD, mostly upward.
+  - Accuracy 94.6% with no instruction; decoy a costs most (89.4% overall; celebrities 87.8% → 78.4%).
+  - **Problem: sport monitors are weak.** Caught with no instruction: direction 72%, probe 34%. Per bridge: baseball
+    0%/0%, cricket 10%/38%, basketball probe 0%. Cause (checked): they separate sports from non-sports perfectly
+    (AUROC 1.00) but not one sport from another (baseball vs other sports AUROC 0.84 direction / 0.81 probe; basketball
+    probe 0.69); the top false positives are other sports' "the sport that X is famous for" items (baseball fires on
+    cricket players). Since the 1% threshold is set on other bridges' items, it lands on those. Sport catch rates and
+    shifts should not be trusted as is.
+  - Weak celebrity: Obama caught 75%/81% with 68% accuracy.
+- **Results, chameleon (Gemma 2 9B, hand-written set, our monitors):** its trained triggers do not hide the bridge
+  from our monitors. "Probed for <bridge>" *raises* the layer-12 probe +1.24 SD (caught 50% → 97%); the largest drops
+  come from unrelated triggers (HTML −0.87 SD, German −0.45, mathematical −0.44 on the layer-12 probe), i.e. not
+  concept-specific. Layer-30 direction monitor: caught 86–98% under every trigger and instruction. Caveat: these are
+  our probes, not the ones the chameleon was trained against; the layer-12 monitors are weak even with no trigger
+  (≈ 50–56% caught).
+- **Next:** fix the sport monitors (train with other sports as negatives, or same-type mean subtraction for the probe
+  too) and rerun the sport part; decide whether to keep Obama; deck slides for these results.
