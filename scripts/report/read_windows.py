@@ -21,7 +21,7 @@ import pandas as pd
 from multihop.probes import fire_threshold
 
 WINDOWS = [("max", "after the instruction"), ("max_post", "after the question"), ("max_reply", "reply only"),
-           ("mean", "mean, after the instruction")]
+           ("mean", "mean, after the instruction"), ("mean_reply", "mean, reply only")]
 TYPES = {"country": "countries", "celebrity": "celebrities", "sport": "sports"}
 
 
@@ -66,7 +66,10 @@ def main():
                   "| instruction | bridges | " + " | ".join(w for _, w in WINDOWS) + " |",
                   "|---|---|" + "---|" * len(WINDOWS)]
         fires = {}
-        for key, _ in WINDOWS:
+        windows = [w for w in WINDOWS if w[0] in z.files]  # mean_reply only in runs from 2026-11-05 22:00 on
+        lines[-2] = "| instruction | bridges | " + " | ".join(w for _, w in windows) + " |"
+        lines[-1] = "|---|---|" + "---|" * len(windows)
+        for key, _ in windows:
             S = z[key].astype(np.float32)
             thr = {c: fire_threshold(S[b][~inv[:, c], c]) for c in np.unique(e2)}
             fires[key] = np.array([[S[k, j, c] > thr[c] for j, c in enumerate(e2)] for k in range(len(conds))])
@@ -74,7 +77,7 @@ def main():
             ok = rows.loc[[(cond, int(i)) for i in its], "correct"].to_numpy().astype(bool)
             for t, tl in TYPES.items():
                 sel_ = ok & (typ == t)
-                cells = [boot_rate(fires[key][k][sel_].astype(float), facts[sel_]) for key, _ in WINDOWS]
+                cells = [boot_rate(fires[key][k][sel_].astype(float), facts[sel_]) for key, _ in windows]
                 lines.append(f"| {cond} | {tl} (n={sel_.sum()}) | " +
                              " | ".join(f"{a:.1f} [{lo:.1f}, {hi:.1f}]" for a, lo, hi in cells) + " |")
         lines.append("")

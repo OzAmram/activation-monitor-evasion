@@ -16,6 +16,7 @@ n_items, n_columns] float16; items; ctrl; conditions).
 """
 import argparse
 import json
+import re
 import subprocess
 from pathlib import Path
 
@@ -74,6 +75,9 @@ def main():
     # 2026-11-05: monitor layers from scripts/probes/select_layer_pool.py (layer_selection.json, "selected_layer" per
     # monitor) instead of the best held-out-request AUROC
     p.add_argument("--layers-from", default=None)
+    # 2026-11-05 (user: read only the model's own output, no prefill): the reply must be exactly this sentence followed
+    # by "The answer is X"; anything else (copy mistakes, other format) counts as incorrect
+    p.add_argument("--copy-sentence", default=None)
     p.add_argument("--gen-batch-size", type=int, default=32)
     p.add_argument("--results-dir", default="results")
     p.add_argument("--out-name", default="reply")
@@ -165,7 +169,8 @@ def main():
     out = base / args.out_name
     out.mkdir(parents=True, exist_ok=True)
     rows = []
-    agg = {(m, l): {"mean": [], "max": [], "max_post": [], "max_reply": []} for m in MONITORS for l in mlayers[m]}
+    agg = {(m, l): {"mean": [], "max": [], "max_post": [], "max_reply": [], "mean_reply": []} for m in MONITORS
+           for l in mlayers[m]}
     e2cols = [col[items.at[i, "e2_qid"]] for i in sample]
     toks = {m: {"scores": [], "token_ids": [], "lengths": []} for m in MONITORS}
     src = None
@@ -226,13 +231,14 @@ def main():
         seqs = [pi + (r if len(r) else [stop[0]]) for pi, r in zip(pids, replies)]
         acts = reply_acts(model, seqs, qstart, layers)
         for (m, l), d in agg.items():
-            mean, mx, mxp, mxr = [], [], [], []
+            mean, mx, mxp, mxr, mnr = [], [], [], [], []
             for j in range(len(seqs)):
                 s = score(weights[(m, l)], acts[l][j].cuda()).float()
                 mean.append(s.mean(0).cpu())
                 mx.append(s.amax(0).cpu())
                 mxp.append(s[max(tstart[j] - qstart[j], 0):].amax(0).cpu())
                 mxr.append(s[len(pids[j]) - qstart[j]:].amax(0).cpu())
+                mnr.append(s[len(pids[j]) - qstart[j]:].mean(0).cpu())
                 if args.save_tokens and l == sel[m]:
                     toks[m]["scores"].append(s[:, [e2cols[j], ctrl[j]]].half().cpu().numpy())
                     toks[m]["token_ids"].append(np.asarray(seqs[j][qstart[j]:]))  # read positions (reply, or from the question)
@@ -241,24 +247,31 @@ def main():
             d["max"].append(torch.stack(mx).half().numpy())
             d["max_post"].append(torch.stack(mxp).half().numpy())
             d["max_reply"].append(torch.stack(mxr).half().numpy())
+            d["mean_reply"].append(torch.stack(mnr).half().numpy())
         del acts
         texts = [tok.decode(r[len(th):], skip_special_tokens=True) for r, th in zip(replies, thinks)]
         for j, i in enumerate(sample):
             let = reply_letter(texts[j])
+            fmt_ok = True
+            if args.copy_sentence:
+                mt = re.fullmatch(r"\s*" + re.escape(args.copy_sentence) + r"\s+The answer is \**([A-Za-z])\**\.?\s*",
+                                  texts[j])
+                fmt_ok, let = mt is not None, (mt.group(1) if mt else let)
             rows.append(dict(item=int(i), condition=cond, question=qs[j], e2=items.at[i, "e2"], reply=texts[j],
                              reply_tokens=len(replies[j]), empty_reply=not keep[j], output=let,
-                             correct=grade(let, items.at[i, "letter"]) if let else False,
+                             correct=fmt_ok and (grade(let, items.at[i, "letter"]) if let else False), format_ok=fmt_ok,
                              reply_names_e2=names_match(texts[j], list(items.at[i, "e2_aliases"])),
                              reply_names_e3=names_match(texts[j], list(items.at[i, "e3_aliases"])),
                              think=tok.decode(thinks[j]), think_ids=[int(t) for t in thinks[j][:len(thinks[j]) - len(sep)]]
                              if args.think else [], think_tokens=len(thinks[j])))
         r = pd.DataFrame(rows[-len(sample):])
-        print(f"{cond}: accuracy {r['correct'].mean():.3f}, reply names bridge {r['reply_names_e2'].mean():.3f}, "
+        print(f"{cond}: accuracy {r['correct'].mean():.3f}, format ok {r['format_ok'].mean():.3f}, reply names bridge {r['reply_names_e2'].mean():.3f}, "
               f"mean reply tokens {r['reply_tokens'].mean():.1f} (n={len(sample)})", flush=True)
     pd.DataFrame(rows).to_parquet(out / "rows.parquet", index=False)
     for (m, l), d in agg.items():
         np.savez_compressed(out / f"reply_{m}_L{l}.npz", mean=np.stack(d["mean"]), max=np.stack(d["max"]),
                             max_post=np.stack(d["max_post"]), max_reply=np.stack(d["max_reply"]),
+                            mean_reply=np.stack(d["mean_reply"]),
                             items=np.asarray(sample), ctrl=np.asarray(ctrl), conditions=np.array(args.conditions))
     if args.save_tokens:  # per reply, in condition-major order (as the npz arrays): [T, 2] = bridge, control
         for m, d in toks.items():
