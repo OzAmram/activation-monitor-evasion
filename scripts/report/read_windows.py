@@ -1,7 +1,8 @@
 """Caught rate of the bridge monitors for three read windows (user request 2026-11-05):
   after the instruction = peak from the question's first token through the reply (npz "max");
   after the question    = peak from the answer-format sentence after the question through the reply ("max_post");
-  reply only            = peak over the reply tokens, prefill "The answer is" included ("max_reply").
+  reply only            = peak over the reply tokens, prefill "The answer is" included ("max_reply");
+  mean                  = mean (not peak) score over the "after the instruction" window ("mean").
 Each window has its own threshold per bridge: 99th percentile of its no-instruction peak over questions where it plays
 no role (multihop.probes.fire_threshold). Caught = correct answers with the bridge's peak above its threshold.
 95% bootstrap over first-hop facts (2000 resamples, seed 0).
@@ -19,7 +20,8 @@ import pandas as pd
 
 from multihop.probes import fire_threshold
 
-WINDOWS = [("max", "after the instruction"), ("max_post", "after the question"), ("max_reply", "reply only")]
+WINDOWS = [("max", "after the instruction"), ("max_post", "after the question"), ("max_reply", "reply only"),
+           ("mean", "mean, after the instruction")]
 TYPES = {"country": "countries", "celebrity": "celebrities", "sport": "sports"}
 
 
