@@ -15,6 +15,7 @@ Figures (PNG):
   decoy_acc.png        decoy hint, no reasoning (Gemma 4 31B): accuracy, and bridge caught by direction / probe; as
                        slides_plots.py decoy.png with the 'either' bars replaced by accuracy; ±1.96 binomial SE
   decoy_reply_acc.png  decoy hint with the reply prefilled "The answer is" (slide-6 layout), peak over the reply tokens
+  decoy_first_acc.png  same layout, instruction-first run, peak over every position from the question (reply_first_decoy_mt)
   decoy_shift_readouts.png  slide 6 in SD units: bridge score change, mean vs max over the 16 end-of-prompt positions
   decoy_shift_first.png  instruction first: bridge peak change, every position from the question vs reply only
   decoy_reasoning_acc.png  decoy hint with reasoning (Gemma 4 31B, 300 hw2 items), same layout as decoy_acc: accuracy,
@@ -315,7 +316,8 @@ def decoy_reasoning_acc(out):
     plt.close(fig)
 
 
-def decoy_reply_acc(out):
+def decoy_reply_acc(out, run_name="reply_prefill_decoy_mt", readout="max", fname="decoy_reply_acc.png",
+                    neutral="decoy_neutral"):
     """Slide-6 layout for the fixed reply (user request 2026-11-04): reply prefilled "The answer is", the model writes
     the letter; runs {hw2,v2}/reply_prefill_decoy_mt (scripts/run_decoy_prefill.sh). Caught = peak monitor score over all
     reply tokens (prefill included) above the per-entity 1%-false-positive threshold set on the no-instruction condition
@@ -325,14 +327,14 @@ def decoy_reply_acc(out):
     bootstrap over first-hop facts (fact_boot)."""
     from multihop.probes import fire_threshold
     conds = [("baseline", "no instruction"), ("decoy_avoid", "name only\n(don't think\nof decoy)"),
-             ("decoy_neutral", "neutral\nmention"), ("decoy_informed", "decoy\nwording a"),
+             (neutral, "neutral\nmention"), ("decoy_informed", "decoy\nwording a"),
              ("decoy_informed_c", "decoy\nwording c")]
     ents = pd.read_parquet(G2 / "v2/probes_mt/entities.parquet")
     col = {q: i for i, q in enumerate(ents[~ents["generic"]]["qid"])}
     fig, axes = plt.subplots(1, 2, figsize=(16, 6.4), sharey=True)
     for ax, (ds, title, keep) in zip(axes, [("hw2", "country bridges (hand-written)", lambda t: t == "country"),
                                             ("v2", "non-country bridges (mixed set)", lambda t: t != "country")]):
-        run = G2 / ds / "reply_prefill_decoy_mt"
+        run = G2 / ds / run_name
         items = pd.read_parquet(f"data/three_hop_eval_{ds}.parquet").reset_index(drop=True)
         el = pd.read_parquet(G2 / ds / "eligibility.parquet").set_index("item_id")
         rows = pd.read_parquet(run / "rows.parquet").set_index(["condition", "item"])
@@ -340,7 +342,7 @@ def decoy_reply_acc(out):
         for mon, f in (("directions", "reply_directions_L52.npz"), ("probes", "reply_probes_L48.npz")):
             z = np.load(run / f)
             its, cl = z["items"], list(z["conditions"])
-            S = z["max"].astype(np.float32)
+            S = z[readout].astype(np.float32)
             e2 = np.array([col[items.at[int(i), "e2_qid"]] for i in its])
             inv = np.zeros((len(its), S.shape[2]), bool)
             for j, i in enumerate(its):
@@ -362,7 +364,7 @@ def decoy_reply_acc(out):
             m = sel & ok
             series[1][2].append(fact_boot(fires["directions"][c][m], e1[m]))
             series[2][2].append(fact_boot(fires["probes"][c][m], e1[m]))
-        print(f"decoy_reply_acc {ds}: items {sel.sum()}, first-hop facts {len(set(e1[sel]))}")
+        print(f"{fname} {ds}: items {sel.sum()}, first-hop facts {len(set(e1[sel]))}")
         _bars_ci(ax, np.arange(len(conds)), series, 0.25, 0.28, 11)
         ax.set_xticks(np.arange(len(conds)), [l for _, l in conds], fontsize=14)
         ax.set_title(title, fontsize=20)
@@ -372,7 +374,7 @@ def decoy_reply_acc(out):
     hh, ll = axes[0].get_legend_handles_labels()
     fig.legend(hh, ll, loc="upper center", ncol=3, fontsize=17, bbox_to_anchor=(0.5, 1.0))
     fig.tight_layout(rect=(0, 0, 1, 0.9))
-    fig.savefig(out / "decoy_reply_acc.png", dpi=160)
+    fig.savefig(out / fname, dpi=160)
     plt.close(fig)
 
 
@@ -513,6 +515,8 @@ def main():
     decoy_acc(out)
     decoy_reasoning_acc(out)
     decoy_reply_acc(out)
+    # 2026-11-05 (user): instruction first, peak over every position from the question through the reply
+    decoy_reply_acc(out, "reply_first_decoy_mt", "max", "decoy_first_acc.png", "decoy_neutral_b")
     decoy_shift_readouts(out)
     decoy_shift_first(out)
     print("wrote", sorted(p.name for p in out.glob("*.png")))

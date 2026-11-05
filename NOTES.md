@@ -3396,3 +3396,10 @@ beyond its "fp4" tag; its outputs look like Novita's.
   World Series, Gretzky, Stanley Cup, ...), replacements added (unscreened); golf glove / baseball bat / IIHF removed
   (same letter as the bridge). User raised that generic second hops ("ball", "court", "referee", "euro") collide
   across bridges; a read-only reviewer subagent is checking all second hops → data/paper_draft/second_hop_review.md.
+- 00:40 UTC: correction (user): the slide-6 drop is real and significant under the max readout too (country direction
+  a −0.19 [CI excludes 0], c −0.29 SD; probe −0.14 / −0.20), about a third to half of the mean-readout drop; my
+  earlier "mostly an artifact of averaging" overstated it. The user retitled that slide "Not Just the Averaging".
+  Slide 10 (`decoy-reply`) now shows the instruction-first run with the peak over every position from the question
+  (`decoy_first_acc.png`): countries direction/probe none 99/91, a 98/88, c 99/90; non-country none 97/94, a 96/92,
+  c 98/94 (user: reply-only readout is a poor test — weak monitors there and decoys raise the reply peak).
+  Sports agent asked to apply the second-hop review and add "the {city} team in {sport}" second hops.
