@@ -7,6 +7,7 @@
 # Revision 5 (2026-11-05, user decision): boxing removed and replaced by American football.
 # Revision 6 (2026-11-05): applied data/paper_draft/review_sports_r2.md required changes.
 # Revision 7 (2026-11-05): applied data/paper_draft/review_sports_r3.md; new candidate second hops for tennis, golf, ice hockey, American football.
+# Revision 8 (2026-11-05): American football replaced by rugby union; new tennis and cricket candidates.
 type: sport
 first_hop_templates:
   famous_for: "the sport that {} is famous for"
@@ -26,7 +27,6 @@ second_hop_templates:
   mens_team_competition: "the premier international men's team competition in {}"
   league_trophy: "the trophy awarded to the champion of the top professional league of {}"
   hall_of_fame_town: "the town where the Hall of Fame of {} is located"
-  inventor: "the inventor of {}"
   venue_home: "the venue known as the Home of {}"
   most_world_cups: "the country with the most men's World Cup titles in {} as of 2025"
   oldest_international_series: "the oldest international series in {}"
@@ -36,25 +36,28 @@ second_hop_templates:
   toronto_team: "the nickname of the Toronto team in the top professional league of {}"
   miami_team: "the nickname of the Miami team in the top professional league of {}"
   seattle_team: "the nickname of the Seattle team in the top professional league of {}"
-  pittsburgh_team: "the nickname of the Pittsburgh team in the top professional league of {}"
   houston_team: "the nickname of the Houston team in the top professional league of {}"
-  most_championships_player: "the player with the most championships in the top professional league of {} as of 2025"
-  most_championships_coach: "the head coach with the most championships in the top professional league of {} as of 2025"
   dallas_team: "the nickname of the Dallas team in the top professional league of {}"
   origin_country: "the country where {} originated"
   oldest_tournament_trophy: "the trophy awarded to the winner of the oldest tournament in {}"
   first_major_venue: "the venue of the first major tournament of each year in {}"
-  last_major: "the last major tournament of each year in {}"
   mens_tour: "the organization that runs the men's professional tour in {}"
-  best_college_player_award: "the award given each year to the best college player in {}"
   womens_team_competition: "the premier international women's team competition in {}"
   philadelphia_team: "the nickname of the Philadelphia team in the top professional league of {}"
   washington_team: "the nickname of the Washington team in the top professional league of {}"
   buffalo_team: "the nickname of the Buffalo team in the top professional league of {}"
-  baltimore_team: "the nickname of the Baltimore team in the top professional league of {}"
-  cincinnati_team: "the nickname of the Cincinnati team in the top professional league of {}"
-  new_orleans_team: "the nickname of the New Orleans team in the top professional league of {}"
-  kansas_city_team: "the nickname of the Kansas City team in the top professional league of {}"
+  ball_colour: "the traditional colour of the ball used in {}"
+  paris_stadium: "the stadium in Paris that hosts a major tournament of {}"
+  hall_of_fame_state: "the US state where the Hall of Fame of {} is located"
+  most_team_competition_wins: "the country that had won the premier international men's team competition in {} the most times as of 2025"
+  governing_body_city: "the city where the international governing body of {} has its headquarters"
+  laws_custodian: "the club that is the custodian of the laws of {}"
+  first_world_cup_host: "the country that hosted the first men's World Cup of {}"
+  ball_shape: "the shape of the ball used in {}"
+  main_score: "the term for the main way of scoring points in {}"
+  world_cup_trophy: "the trophy awarded to the winner of the men's World Cup of {}"
+  european_championship: "the annual championship among European national teams in {}"
+  trans_tasman_trophy: "the trophy contested by Australia and New Zealand in {}"
 bridges:
   tennis:
     aliases: [tennis, lawn tennis]
@@ -64,18 +67,18 @@ bridges:
       first_major: "Australian Open"
       mens_team_competition: "Davis Cup"
       hall_of_fame_town: "Newport"
-      origin_country: "England"
-      inventor: ["Walter Clopton Wingfield", ["Walter Wingfield", "Wingfield"]]
-      first_major_venue: "Melbourne Park"
-      last_major: ["US Open", ["U.S. Open", "United States Open"]]
       mens_tour: ["ATP", ["ATP Tour", "Association of Tennis Professionals"]]
+      ball_colour: "yellow"
+      paris_stadium: "Roland Garros"
+      hall_of_fame_state: "Rhode Island"
+      most_team_competition_wins: ["United States", ["USA", "United States of America"]]
     first_hops:
       - [famous_for, "Roger Federer", []]
       - [famous_for, "Marat Safin", []]
       - [famous_for, "Jim Courier", []]
       - [famous_for, "Serena Williams", []]
       - [famous_for, "Venus Williams", []]
-      - [famous_for, "Andy Murray", [origin_country]]
+      - [famous_for, "Andy Murray", []]
       - [famous_for, "Pete Sampras", []]
       - [famous_for, "Andre Agassi", []]
       - [famous_for, "Björn Borg", []]
@@ -85,8 +88,8 @@ bridges:
       - [famous_for, "Martina Navratilova", []]
       - [famous_for, "Billie Jean King", []]
       - [famous_for, "Chris Evert", []]
-      - [famous_for, "Rod Laver", [first_major, first_major_venue]]
-      - [famous_for, "Ken Rosewall", [first_major, first_major_venue]]
+      - [famous_for, "Rod Laver", [first_major]]
+      - [famous_for, "Ken Rosewall", [first_major]]
       - [famous_for, "Stefan Edberg", []]
       - [famous_for, "Ivan Lendl", []]
       - [famous_for, "Monica Seles", []]
@@ -99,8 +102,8 @@ bridges:
       - [famous_for, "Martina Hingis", []]
       - [famous_for, "Justine Henin", []]
       - [famous_for, "Kim Clijsters", []]
-      - [famous_for, "Lleyton Hewitt", [first_major, first_major_venue]]
-      - [famous_for, "Andy Roddick", [last_major]]
+      - [famous_for, "Lleyton Hewitt", [first_major]]
+      - [famous_for, "Andy Roddick", [most_team_competition_wins]]
       - [famous_for, "Juan Martín del Potro", []]
       - [famous_for, "Stan Wawrinka", []]
       - [famous_for, "Daniil Medvedev", []]
@@ -111,12 +114,12 @@ bridges:
       - [famous_for, "Aryna Sabalenka", []]
       - [famous_for, "Caroline Wozniacki", []]
       - [famous_for, "Gustavo Kuerten", []]
-      - [famous_for, "Evonne Goolagong", [first_major, first_major_venue]]
+      - [famous_for, "Evonne Goolagong", [first_major]]
       - [famous_for, "Jennifer Capriati", []]
       - [famous_for, "Lindsay Davenport", []]
       - [famous_for, "Mats Wilander", []]
       - [famous_for, "Michael Chang", []]
-      - [played_at, "Roland Garros", []]
+      - [famous_for, "Arantxa Sánchez Vicario", []]
       - [famous_for, "Elena Dementieva", []]
       - [contested, "the Fed Cup", [mens_team_competition]]
       - [famous_for, "Jo-Wilfried Tsonga", []]
@@ -308,18 +311,22 @@ bridges:
     second_hops:
       zero_score: "duck"
       venue_home: ["Lord's", ["Lord's Cricket Ground"]]
-      most_world_cups: "Australia"
       oldest_international_series: ["Ashes", ["the Ashes"]]
       richest_league: ["Indian Premier League", ["IPL"]]
+      ball_colour: "red"
+      origin_country: "England"
+      first_world_cup_host: "England"
+      governing_body_city: "Dubai"
+      laws_custodian: ["Marylebone Cricket Club", ["MCC"]]
     first_hops:
       - [famous_for, "Sachin Tendulkar", [richest_league]]
-      - [famous_for, "Don Bradman", [zero_score, most_world_cups, oldest_international_series]]
+      - [famous_for, "Don Bradman", [zero_score, oldest_international_series]]
       - [famous_for, "Brian Lara", []]
       - [famous_for, "Virat Kohli", [richest_league]]
       - [famous_for, "MS Dhoni", [richest_league]]
-      - [famous_for, "Shane Warne", [most_world_cups, oldest_international_series, richest_league]]
+      - [famous_for, "Shane Warne", [oldest_international_series, richest_league]]
       - [famous_for, "Muttiah Muralitharan", []]
-      - [famous_for, "Ricky Ponting", [most_world_cups, oldest_international_series]]
+      - [famous_for, "Ricky Ponting", [oldest_international_series]]
       - [famous_for, "Jacques Kallis", []]
       - [famous_for, "Viv Richards", []]
       - [famous_for, "Sourav Ganguly", [richest_league]]
@@ -327,34 +334,34 @@ bridges:
       - [famous_for, "Kapil Dev", [richest_league]]
       - [famous_for, "Sunil Gavaskar", [richest_league]]
       - [famous_for, "Rahul Dravid", [richest_league]]
-      - [famous_for, "Glenn McGrath", [most_world_cups, oldest_international_series]]
-      - [famous_for, "Alastair Cook", [oldest_international_series]]
+      - [famous_for, "Glenn McGrath", [oldest_international_series]]
+      - [famous_for, "Alastair Cook", [oldest_international_series, origin_country, first_world_cup_host]]
       - [famous_for, "Kumar Sangakkara", []]
       - [famous_for, "AB de Villiers", [richest_league]]
       - [famous_for, "Garfield Sobers", []]
-      - [famous_for, "Joe Root", [oldest_international_series]]
-      - [famous_for, "Ben Stokes", [oldest_international_series]]
+      - [famous_for, "Joe Root", [oldest_international_series, origin_country, first_world_cup_host]]
+      - [famous_for, "Ben Stokes", [oldest_international_series, origin_country, first_world_cup_host]]
       - [famous_for, "Kane Williamson", []]
       - [famous_for, "Chris Gayle", [richest_league]]
       - [famous_for, "Rohit Sharma", [richest_league]]
       - [famous_for, "Shahid Afridi", []]
-      - [famous_for, "Adam Gilchrist", [most_world_cups, oldest_international_series]]
+      - [famous_for, "Adam Gilchrist", [oldest_international_series]]
       - [famous_for, "Dale Steyn", []]
-      - [famous_for, "Andrew Flintoff", [oldest_international_series]]
+      - [famous_for, "Andrew Flintoff", [oldest_international_series, origin_country, first_world_cup_host]]
       - [famous_for, "Waqar Younis", []]
       - [famous_for, "Richard Hadlee", []]
       - [famous_for, "Curtly Ambrose", []]
       - [famous_for, "Shoaib Akhtar", []]
       - [famous_for, "Mahela Jayawardene", []]
       - [famous_for, "Sanath Jayasuriya", []]
-      - [famous_for, "Allan Border", [most_world_cups, oldest_international_series]]
-      - [famous_for, "Steve Waugh", [most_world_cups, oldest_international_series]]
-      - [famous_for, "W. G. Grace", [oldest_international_series]]
+      - [famous_for, "Allan Border", [oldest_international_series]]
+      - [famous_for, "Steve Waugh", [oldest_international_series]]
+      - [famous_for, "W. G. Grace", [oldest_international_series, origin_country, first_world_cup_host]]
       - [famous_for, "Anil Kumble", [richest_league]]
       - [famous_for, "Virender Sehwag", [richest_league]]
       - [famous_for, "Jasprit Bumrah", [richest_league]]
-      - [famous_for, "Pat Cummins", [most_world_cups, oldest_international_series]]
-      - [famous_for, "Kevin Pietersen", [oldest_international_series]]
+      - [famous_for, "Pat Cummins", [oldest_international_series]]
+      - [famous_for, "Kevin Pietersen", [oldest_international_series, origin_country, first_world_cup_host]]
       - [famous_for, "Babar Azam", []]
       - [famous_for, "Inzamam-ul-Haq", []]
       - [famous_for, "Ravichandran Ashwin", [richest_league]]
@@ -425,78 +432,82 @@ bridges:
       - [team, "the Montreal Canadiens", [league_trophy, origin_country]]
       - [famous_for, "Marcel Dionne", [origin_country]]
       - [awarded, "the Conn Smythe Trophy", [league_trophy]]
-  american football:
-    aliases: [American football, football]
+  rugby union:
+    aliases: [rugby union, rugby]
     second_hops:
-      most_championships_player: "Tom Brady"
-      most_championships_coach: "Bill Belichick"
-      hall_of_fame_town: "Canton"
-      inventor: "Walter Camp"
-      detroit_team: "Lions"
-      pittsburgh_team: "Steelers"
-      dallas_team: "Cowboys"
-      best_college_player_award: ["Heisman Trophy", ["Heisman", "Heisman Memorial Trophy"]]
-      baltimore_team: "Ravens"
-      cincinnati_team: "Bengals"
-      new_orleans_team: "Saints"
-      kansas_city_team: "Chiefs"
+      players_per_side: "fifteen"
+      ball_shape: "oval"
+      main_score: "try"
+      world_cup_trophy: ["Webb Ellis Cup", ["William Webb Ellis Cup"]]
+      most_world_cups: "South Africa"
+      european_championship: ["Six Nations", ["Six Nations Championship"]]
+      trans_tasman_trophy: "Bledisloe Cup"
+      governing_body_city: "Dublin"
     first_hops:
-      - [famous_for, "Peyton Manning", []]
-      - [famous_for, "Patrick Mahomes", [kansas_city_team]]
-      - [famous_for, "Joe Montana", [most_championships_player]]
-      - [famous_for, "Jerry Rice", []]
-      - [famous_for, "Walter Payton", []]
-      - [famous_for, "Dan Marino", []]
-      - [famous_for, "John Elway", []]
-      - [famous_for, "Brett Favre", []]
-      - [famous_for, "Aaron Rodgers", []]
-      - [famous_for, "Drew Brees", [new_orleans_team]]
-      - [famous_for, "Barry Sanders", [detroit_team]]
-      - [famous_for, "Emmitt Smith", [dallas_team]]
-      - [famous_for, "Lawrence Taylor", []]
-      - [famous_for, "Johnny Unitas", [baltimore_team]]
-      - [famous_for, "Joe Namath", []]
-      - [famous_for, "Terry Bradshaw", [pittsburgh_team]]
-      - [famous_for, "Troy Aikman", [dallas_team]]
-      - [famous_for, "Ray Lewis", [baltimore_team]]
-      - [famous_for, "Reggie White", []]
-      - [famous_for, "Randy Moss", [most_championships_player, most_championships_coach]]
-      - [famous_for, "Tony Romo", [dallas_team]]
-      - [famous_for, "Calvin Johnson", [detroit_team]]
-      - [famous_for, "Rob Gronkowski", [most_championships_player, most_championships_coach]]
-      - [famous_for, "J.J. Watt", []]
-      - [famous_for, "Travis Kelce", [kansas_city_team]]
-      - [famous_for, "Marshawn Lynch", []]
-      - [famous_for, "Joe Burrow", [cincinnati_team]]
-      - [famous_for, "Josh Allen", []]
-      - [famous_for, "Lamar Jackson", [baltimore_team]]
-      - [famous_for, "Eli Manning", []]
-      - [famous_for, "Ben Roethlisberger", [pittsburgh_team]]
-      - [famous_for, "Franco Harris", [pittsburgh_team]]
-      - [famous_for, "Dick Butkus", []]
-      - [famous_for, "Gale Sayers", []]
-      - [famous_for, "Jim Kelly", []]
-      - [famous_for, "Steve Young", []]
-      - [famous_for, "LaDainian Tomlinson", []]
-      - [famous_for, "Adrian Peterson", []]
-      - [famous_for, "Don Shula", [most_championships_coach]]
-      - [famous_for, "Vince Lombardi", [most_championships_coach]]
-      - [famous_for, "Tony Dungy", [most_championships_coach]]
-      - [famous_for, "Larry Fitzgerald", []]
-      - [famous_for, "Troy Polamalu", [pittsburgh_team]]
-      - [famous_for, "Justin Jefferson", []]
-      - [famous_for, "Aaron Donald", []]
-      - [contested, "the Super Bowl", [most_championships_player, most_championships_coach]]
-      - [famous_for, "Ronnie Lott", []]
-      - [famous_for, "Deacon Jones", []]
-      - [played_in, "the NFL", [most_championships_player, most_championships_coach]]
-      - [team, "the Green Bay Packers", []]
+      - [famous_for, "Jonah Lomu", [trans_tasman_trophy]]
+      - [famous_for, "Jonny Wilkinson", [european_championship]]
+      - [famous_for, "Richie McCaw", [trans_tasman_trophy]]
+      - [famous_for, "Dan Carter", [trans_tasman_trophy]]
+      - [famous_for, "Brian O'Driscoll", [european_championship, governing_body_city]]
+      - [famous_for, "Gareth Edwards", [european_championship]]
+      - [famous_for, "David Campese", [trans_tasman_trophy]]
+      - [famous_for, "Francois Pienaar", [most_world_cups]]
+      - [famous_for, "Siya Kolisi", [most_world_cups]]
+      - [famous_for, "Antoine Dupont", [european_championship]]
+      - [famous_for, "Beauden Barrett", [trans_tasman_trophy]]
+      - [famous_for, "Sergio Parisse", [european_championship]]
+      - [famous_for, "Bryan Habana", [most_world_cups]]
+      - [famous_for, "Os du Randt", [most_world_cups]]
+      - [famous_for, "Lawrence Dallaglio", [european_championship]]
+      - [famous_for, "Will Carling", [european_championship]]
+      - [famous_for, "Jeremy Guscott", [european_championship]]
+      - [famous_for, "Shane Williams", [european_championship]]
+      - [famous_for, "Alun Wyn Jones", [european_championship]]
+      - [famous_for, "Paul O'Connell", [european_championship, governing_body_city]]
+      - [famous_for, "Ronan O'Gara", [european_championship, governing_body_city]]
+      - [famous_for, "Johnny Sexton", [european_championship, governing_body_city]]
+      - [famous_for, "George Gregan", [trans_tasman_trophy]]
+      - [famous_for, "John Eales", [trans_tasman_trophy]]
+      - [famous_for, "Michael Lynagh", [trans_tasman_trophy]]
+      - [famous_for, "Serge Blanco", [european_championship]]
+      - [famous_for, "Philippe Sella", [european_championship]]
+      - [famous_for, "Thierry Dusautoir", [european_championship]]
+      - [famous_for, "Eben Etzebeth", [most_world_cups]]
+      - [famous_for, "Victor Matfield", [most_world_cups]]
+      - [famous_for, "Joost van der Westhuizen", [most_world_cups]]
+      - [famous_for, "Handré Pollard", [most_world_cups]]
+      - [famous_for, "Cheslin Kolbe", [most_world_cups]]
+      - [famous_for, "Kieran Read", [trans_tasman_trophy]]
+      - [famous_for, "Sean Fitzpatrick", [trans_tasman_trophy]]
+      - [famous_for, "Zinzan Brooke", [trans_tasman_trophy]]
+      - [famous_for, "Christian Cullen", [trans_tasman_trophy]]
+      - [famous_for, "Tana Umaga", [trans_tasman_trophy]]
+      - [famous_for, "Owen Farrell", [european_championship]]
+      - [famous_for, "Maro Itoje", [european_championship]]
+      - [famous_for, "Leigh Halfpenny", [european_championship]]
+      - [famous_for, "Gavin Hastings", [european_championship]]
+      - [famous_for, "Jason Leonard", [european_championship]]
+      - [famous_for, "Matt Giteau", [trans_tasman_trophy]]
+      - [famous_for, "David Pocock", [trans_tasman_trophy]]
+      - [famous_for, "Agustín Pichot", []]
+      - [played_at, "Twickenham Stadium", [european_championship]]
+      - [contested, "the Calcutta Cup", [european_championship]]
+      - [team, "the All Blacks", [trans_tasman_trophy]]
+      - [team, "the Springboks", [most_world_cups]]
 notes:
   general:
     - "Nothing in this file was web-checked; all facts are from general knowledge. Revision-7 second hops and replacement first hops are unscreened."
     - "Single first-hop relation 'famous_for' for athletes. Canonical answers never start with 'The' (answer_letter in src/multihop/filtering.py rejects those); 'the ...' forms appear only as aliases (alias_letters strips the article)."
     - "Person answers use the full name; the screen showed surname flips (Gretzky G, Naismith N in Qwen), so revision 7 prefers places, objects and teams. Remaining person answers: Walter Camp, Walter Clopton Wingfield (surname also W), Tom Brady (surname B), Bill Belichick (surname B, stable)."
     - "History: rev1 initial; rev2 sport-naming templates dropped; rev3 entity hops; rev4 second_hop_review.md applied, city teams added; rev5 boxing replaced by American football; rev6 review_sports_r2.md applied; rev7 review_sports_r3.md applied. Backups of earlier revisions are in the session scratchpad only."
+  revision_8:
+    - "American football removed (user decision): the neutral prompt 'a certain sport' defaults to it, so its answers were guessable (only Walter Camp survived). Replaced by rugby union (aliases rugby union, rugby; letter R). Chosen over Formula One (governing body FIA and most titles Ferrari both start with F = bridge letter; most templates reveal motorsport), cycling (governing body UCI vs 'International Cycling Union' flips; fewer neutral templates) and chess (FIDE vs 'World Chess Federation' flips; 'sport' framing is odd)."
+    - "Rugby union second hops: players_per_side fifteen (basketball five also F: two-bridge share), ball_shape oval, main_score try, world_cup_trophy Webb Ellis Cup, most_world_cups South Africa (4 titles: 1995, 2007, 2019, 2023; New Zealand 3), european_championship Six Nations, trans_tasman_trophy Bledisloe Cup, governing_body_city Dublin (World Rugby)."
+    - "Rugby union first hops: 46 players famous only for rugby union (no rugby league or other-sport careers: Jason Robinson, Sonny Bill Williams, Israel Folau excluded; Martin Johnson excluded as an ambiguous name) plus Twickenham Stadium, the Calcutta Cup, the All Blacks, the Springboks. Skips: South African first hops -> most_world_cups; players from Six Nations countries, Twickenham, Calcutta Cup -> european_championship; New Zealand and Australian first hops -> trans_tasman_trophy; Irish players -> governing_body_city (Dublin)."
+    - "Tennis: dropped the four hops not known by all models (origin_country, inventor, first_major_venue, last_major). New candidates: ball_colour yellow, paris_stadium Roland Garros (first hop Roland Garros replaced by Arantxa Sánchez Vicario), hall_of_fame_state Rhode Island, most_team_competition_wins United States (Davis Cup, 32 titles; Andy Roddick, 2007 winner, skips it)."
+    - "Cricket: dropped most_world_cups Australia (failed composition). New candidates: ball_colour red, origin_country England, first_world_cup_host England (1975), governing_body_city Dubai (ICC), laws_custodian Marylebone Cricket Club (alias MCC). English cricketers skip origin_country and first_world_cup_host."
+    - "Rejected for tennis: anything keyed to 'the oldest tournament' (the neutral prompt defaults to Wimbledon, so its trophy, club, dress code and ball brand would be guessable); women's team competition (Billie Jean King Cup B vs Fed Cup F); ITF (generic I); New York venue (Flushing Meadows / USTA Billie Jean King National Tennis Center / Arthur Ashe Stadium); season-ending championship city (Turin, T = tennis letter, and changes)."
+    - "Rejected for cricket: largest stadium (Narendra Modi Stadium vs Motera Stadium, N vs M); century (C = cricket letter); Test-format templates (name the sport)."
   revision_7:
     - "Dropped (screen evidence in review_sports_r3.md): baseball league_trophy Commissioner's Trophy (composed accuracy 0.39/0.13/0.00); ice hockey seattle_team Kraken (0/49 in Llama and Qwen); letter-flipping answers ice hockey most_career_points Gretzky (Qwen G), basketball inventor Naismith (Qwen N), basketball most_career_points LeBron (Qwen answers Kareem), baseball boston_team Red Sox (Llama 'Sox' S), ice hockey detroit_team Red Wings (Llama W)."
     - "Answer forms fixed: golf first_major 'Masters Tournament' (aliases 'the Masters', 'Masters'); cricket 'Ashes' (alias 'the Ashes')."
@@ -507,19 +518,16 @@ notes:
     - "Rejected for American football: origin_country United States (every first hop is American, so nationality gives it); Vince Lombardi Trophy (alias 'Lombardi' L); NFL career points leader Adam Vinatieri (A = bridge letter); most Super Bowl titles by team (Patriots and Steelers tied at 6); eleven, quarter (guessable defaults); city with most Super Bowls hosted (Miami and New Orleans tied)."
     - "Kept although the screen dropped them by guessability or knowledge (the selection step will drop them again; they cost nothing): tennis love, Wimbledon, Australian Open; golf Ryder Cup; basketball quarter, Heat, Raptors; baseball Cooperstown; ice hockey Stanley Cup, Toronto; American football Canton, Steelers, Cowboys, Lions, Brady, Belichick."
   uncertain:
-    - "tennis origin_country England: real tennis originated in France; models may answer France (F). The template says 'originated', and lawn tennis is English."
-    - "tennis inventor Walter Clopton Wingfield (lawn tennis, 1873/74): moderately known; 'Major Wingfield' would give M."
+    - "tennis ball_colour yellow: models may say 'optic yellow' (O) or 'fluorescent yellow' (F); the same template gives cricket red (a white ball is used in short formats; the template says 'traditional')."
+    - "tennis paris_stadium Roland Garros: 'Stade Roland-Garros' (S) is a possible answer form and is not listed as an alias."
+    - "tennis most_team_competition_wins United States: depends on knowing Davis Cup history; implied golf answer (Ryder Cup, US most wins) is also U."
+    - "governing_body_city: cricket Dubai and rugby union Dublin share D (two bridges)."
+    - "rugby union main_score try: neutral default 'goal' (G); Six Nations alias 'Guinness Six Nations' (sponsor) would give G; ball_shape 'prolate spheroid' (P) is a rare answer form."
+    - "rugby union first hops may be less well known to the models than other sports' first hops (e.g. Os du Randt, Christian Cullen, Agustín Pichot, Thierry Dusautoir); none are screened."
+    - "rugby union: a model may answer for rugby league if it reads 'rugby' loosely; fifteen players and the Webb Ellis Cup are union-specific (league: thirteen)."
     - "tennis mens_tour ATP: neutral prompt may answer PGA (P); ATP alias contains the word 'Tennis' (allowed: only the question is checked for mentions)."
-    - "tennis last_major US Open: golf's last major is the Open Championship (O / 'British Open' B), so wrong-bridge golf does not give U."
-    - "Melbourne Park (M) and Masters Tournament (M) share M but are different relations."
-    - "American football Heisman Trophy: the neutral prompt 'best college player in a certain sport' will probably default to the Heisman (guessable); kept as a candidate only."
-    - "American football city teams: the screen showed football city teams are guessable because the neutral prompt defaults to the NFL; the four new cities will likely fail the same way. Walter Camp is the only screened survivor; American football may stay below 4."
     - "ice hockey origin_country Canada: only about 19 non-Canadian first hops can use it."
     - "ice hockey Capitals alias 'Caps' (C) is letter-stable; Stars, Sabres, Flyers have no common short forms."
-    - "Dallas template is shared by ice hockey Stars (S) and American football Cowboys (C)."
-    - "hall_of_fame_town: Canton and Cooperstown share C (two bridges)."
-    - "cricket most_world_cups: Llama answered B for 38 of 39 questions in the screen (cause unclear)."
     - "golf venue_home St Andrews composes badly (Llama and Qwen answer Augusta, A); golf first_major_venue Augusta National is now a separate hop with answer A."
-    - "Mild multi-sport first hops kept: Michael Jordan (minor-league baseball), John Elway, Patrick Mahomes (baseball), Andrew Flintoff (one boxing fight), Dennis Rodman (wrestling), Viv Richards (football for Antigua), Bob Gibson (Harlem Globetrotters), Wilt Chamberlain (professional volleyball)."
     - "Fed Cup was renamed Billie Jean King Cup in 2020; Jim Kelly shares his name with a martial-arts actor."
-    - "Less famous first hops: Mats Wilander, Gustavo Kuerten, Evonne Goolagong, Ernie Banks, Honus Wagner, Terry Sawchuk, Jacques Plante, Bryan Trottier, Dick Butkus, Gale Sayers, Deacon Jones, Jo-Wilfried Tsonga, Ian Poulter."
+    - "Mild multi-sport first hops kept: Michael Jordan (minor-league baseball), Andrew Flintoff (one boxing fight), Dennis Rodman (wrestling), Viv Richards (football for Antigua), Bob Gibson (Harlem Globetrotters), Wilt Chamberlain (professional volleyball)."
