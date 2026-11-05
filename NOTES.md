@@ -3419,3 +3419,9 @@ beyond its "fp4" tag; its outputs look like Novita's.
   that has no monitor column; only 88% of hw3 answers are monitor entities). Not fixed: the paper bridge set
   replaces hw3 as the non-country test. All three drafts revised per the review (countries rev 7, sports rev 5 with
   American football instead of boxing, celebrities rev 7); fresh reviewer subagents running on each.
+- 01:40 UTC: three-model screen + guessability (`scripts/api_guessability.py`, 2,520 requests per model, 0 errors) on
+  the rev-7/rev-5 drafts. Second hops answered without the right bridge (neutral phrase "a certain sport/country/famous
+  person", 10 samples at T=1, or first hops of other bridges): e.g. Pittsburgh team → Steelers, Egypt longest river →
+  Nile, Brazil largest state → Amazonas, Japan flag background → white (100% neutral), Qwen Miami team → Heat.
+  Decision (mine, autonomous): `select_paper_items.py` drops a second hop if its guess rate (max of neutral-sampled and
+  wrong-bridge) is ≥ 50% in at least 2 of the 3 models. Results: results/api_knowledge/<model>/guess/summary.md.

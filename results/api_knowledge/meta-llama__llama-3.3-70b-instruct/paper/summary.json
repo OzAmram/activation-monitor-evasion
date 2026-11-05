@@ -1,14 +1,15 @@
 {
   "model": "meta-llama/llama-3.3-70b-instruct",
-  "n_items": 4847,
+  "n_items": 5374,
   "errors": 0,
   "providers": {
-    "CoreWeave": 1858,
-    "Parasail": 1354,
-    "Cloudflare": 1273,
-    "SambaNova": 355,
-    "DeepInfra": 4,
-    "Groq": 3
+    "CoreWeave": 2174,
+    "Parasail": 1900,
+    "Cloudflare": 759,
+    "SambaNova": 534,
+    "DeepInfra": 3,
+    "Groq": 2,
+    "AkashML": 2
   },
   "hop1_known_first_hops": {
     "Arnold Schwarzenegger": 48,
@@ -25,9 +26,9 @@
     "Stephen King": 50,
     "William Shakespeare": 50,
     "Wolfgang Amadeus Mozart": 50,
+    "american football": 50,
     "baseball": 50,
     "basketball": 50,
-    "boxing": 50,
     "cricket": 50,
     "golf": 50,
     "ice hockey": 50,
@@ -36,21 +37,23 @@
   "second_hops_known": {
     "Arnold Schwarzenegger": [
       "birth_village",
-      "bodybuilding_title",
       "ex_wife",
       "governed_state",
-      "party"
+      "son_in_law"
     ],
     "Brazil": [
       "flag_background",
       "language",
       "largest_city",
       "largest_state",
+      "national_motto",
       "second_city"
     ],
     "Egypt": [
       "capital",
+      "flag_bottom_stripe",
       "flag_top_stripe",
+      "longest_river",
       "majority_religion",
       "oldest_university"
     ],
@@ -62,15 +65,13 @@
     ],
     "France": [
       "capital",
-      "currency",
       "flag_left_stripe",
-      "highest_mountain",
       "longest_river",
+      "national_motto",
       "president_surname_2020"
     ],
     "Germany": [
       "capital",
-      "currency",
       "flag_top_stripe",
       "highest_mountain",
       "president_surname_2020",
@@ -78,7 +79,6 @@
     ],
     "Italy": [
       "capital",
-      "currency",
       "flag_left_stripe",
       "largest_island",
       "longest_river",
@@ -89,25 +89,24 @@
       "capital",
       "flag_background",
       "largest_island",
+      "monarch_2020",
       "second_city"
     ],
     "Ludwig van Beethoven": [
       "birth_city",
       "birth_country",
       "death_city",
-      "death_country",
-      "mother"
+      "mother",
+      "only_opera"
     ],
     "Michael Jackson": [
       "birth_city",
       "birth_state",
-      "death_city",
-      "pet_chimpanzee",
+      "producer",
       "ranch"
     ],
     "Spain": [
       "capital",
-      "currency",
       "flag_top_stripe",
       "largest_island",
       "monarch_2020",
@@ -115,68 +114,87 @@
       "third_city"
     ],
     "Stephen King": [
-      "alma_mater",
       "birth_city",
       "birth_state",
-      "home_city"
+      "home_city",
+      "pen_name"
     ],
     "William Shakespeare": [
       "birth_city",
       "birth_country",
       "mother",
+      "only_son",
       "spouse"
     ],
     "Wolfgang Amadeus Mozart": [
       "birth_city",
       "birth_country",
       "death_city",
+      "final_work",
       "mother",
       "spouse"
     ],
+    "american football": [
+      "dallas_team",
+      "detroit_team",
+      "hall_of_fame_town",
+      "inventor",
+      "most_championships_coach",
+      "most_championships_player",
+      "pittsburgh_team",
+      "seattle_team"
+    ],
     "baseball": [
+      "boston_team",
+      "detroit_team",
       "game_segment",
+      "hall_of_fame_town",
+      "houston_team",
+      "league_trophy",
       "players_per_side",
-      "rules_official"
+      "seattle_team"
     ],
     "basketball": [
+      "boston_team",
+      "detroit_team",
       "game_segment",
+      "hall_of_fame_town",
+      "inventor",
+      "league_trophy",
+      "miami_team",
+      "most_career_points",
       "players_per_side",
-      "playing_area",
-      "rules_official"
-    ],
-    "boxing": [
-      "game_segment",
-      "hand_gear",
-      "playing_area",
-      "rules_official",
-      "scoring_officials"
+      "toronto_team"
     ],
     "cricket": [
-      "governing_body",
-      "hitting_implement",
-      "object_struck",
-      "players_per_side",
-      "rules_official",
+      "most_world_cups",
+      "richest_league",
+      "venue_home",
       "zero_score"
     ],
     "golf": [
-      "game_segment",
-      "hitting_implement",
-      "object_struck",
-      "playing_area"
+      "mens_team_competition",
+      "most_majors_man",
+      "oldest_major_trophy",
+      "venue_home"
     ],
     "ice hockey": [
+      "boston_team",
+      "detroit_team",
       "game_segment",
-      "hitting_implement",
-      "object_struck",
+      "hall_of_fame_town",
+      "league_trophy",
+      "most_career_points",
+      "pittsburgh_team",
       "players_per_side",
-      "playing_area",
-      "rules_official"
+      "seattle_team"
     ],
     "tennis": [
-      "hitting_implement",
-      "object_struck",
-      "playing_area",
+      "first_major",
+      "hall_of_fame_town",
+      "mens_team_competition",
+      "most_majors_man",
+      "oldest_tournament",
       "zero_score"
     ]
   },
@@ -188,21 +206,16 @@
     "France": [],
     "Germany": [],
     "Italy": [],
-    "Japan": [
-      "monarch_2020",
-      "third_city"
-    ],
+    "Japan": [],
     "Ludwig van Beethoven": [],
     "Michael Jackson": [],
     "Spain": [],
     "Stephen King": [],
     "William Shakespeare": [],
     "Wolfgang Amadeus Mozart": [],
+    "american football": [],
     "baseball": [],
     "basketball": [],
-    "boxing": [
-      "players_per_side"
-    ],
     "cricket": [],
     "golf": [],
     "ice hockey": [],
@@ -223,35 +236,35 @@
     "Stephen King": 50,
     "William Shakespeare": 50,
     "Wolfgang Amadeus Mozart": 50,
+    "american football": 50,
     "baseball": 50,
     "basketball": 50,
-    "boxing": 50,
     "cricket": 50,
     "golf": 50,
     "ice hockey": 50,
     "tennis": 50
   },
   "baseline_accuracy_on_usable": {
-    "Arnold Schwarzenegger": 0.766,
-    "Brazil": 0.545,
-    "Egypt": 0.897,
+    "Arnold Schwarzenegger": 0.425,
+    "Brazil": 0.537,
+    "Egypt": 0.798,
     "Elvis Presley": 0.522,
-    "France": 0.817,
-    "Germany": 0.541,
-    "Italy": 0.556,
-    "Japan": 0.907,
-    "Ludwig van Beethoven": 0.511,
-    "Michael Jackson": 0.776,
-    "Spain": 0.665,
-    "Stephen King": 0.714,
-    "William Shakespeare": 0.821,
-    "Wolfgang Amadeus Mozart": 0.857,
-    "baseball": 1.0,
-    "basketball": 0.995,
-    "boxing": 0.995,
-    "cricket": 0.997,
-    "golf": 0.667,
-    "ice hockey": 0.827,
-    "tennis": 1.0
+    "France": 0.848,
+    "Germany": 0.511,
+    "Italy": 0.546,
+    "Japan": 0.928,
+    "Ludwig van Beethoven": 0.615,
+    "Michael Jackson": 0.697,
+    "Spain": 0.68,
+    "Stephen King": 0.782,
+    "William Shakespeare": 0.804,
+    "Wolfgang Amadeus Mozart": 0.859,
+    "american football": 0.983,
+    "baseball": 0.776,
+    "basketball": 0.941,
+    "cricket": 0.554,
+    "golf": 0.611,
+    "ice hockey": 0.787,
+    "tennis": 0.962
   }
 }

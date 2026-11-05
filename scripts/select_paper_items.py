@@ -26,6 +26,10 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--checks-dir", default="results/api_knowledge")
     ap.add_argument("--out", default="data/three_hop_eval_paper.parquet")
+    # 2026-11-05: drop second hops guessable without the right bridge (scripts/api_guessability.py): rate = max of the
+    # neutral-phrase sampled rate and the wrong-bridge rate; dropped if >= --guess-max in at least --guess-models models
+    ap.add_argument("--guess-max", type=float, default=0.5)
+    ap.add_argument("--guess-models", type=int, default=2)
     args = ap.parse_args()
     base = None
     for m in args.models:
@@ -44,7 +48,19 @@ def main():
     second_ok = base.groupby(["e2", "r2"])[sc].all().all(axis=1)
     base["second_hop_all_known"] = [second_ok[(a, b)] for a, b in zip(base["e2"], base["r2"])]
     dropped = sorted({f"{a}: {b}" for (a, b), v in second_ok.items() if not v})
-    elig = base[(base.known_votes >= args.min_known) & base.second_hop_all_known]
+    guessy = pd.Series(0, index=second_ok.index)
+    for m in args.models:
+        g = Path(args.checks_dir) / m.replace("/", "__") / "guess" / "guess.parquet"
+        if not g.exists():
+            raise FileNotFoundError(f"{g}: run scripts/api_guessability.py --model {m} first")
+        r = pd.read_parquet(g)
+        rate = r[r.kind.isin(["neutral_sample", "wrong_bridge"])].groupby(["bridge", "r2", "kind"])["hit"].mean() \
+            .unstack("kind").max(axis=1)
+        guessy = guessy.add((rate >= args.guess_max).astype(int).reindex(guessy.index, fill_value=0), fill_value=0)
+    guess_bad = guessy >= args.guess_models
+    base["second_hop_guessable"] = [bool(guess_bad.get((a, b), False)) for a, b in zip(base["e2"], base["r2"])]
+    guess_dropped = sorted({f"{a}: {b}" for (a, b), v in guess_bad.items() if v})
+    elig = base[(base.known_votes >= args.min_known) & base.second_hop_all_known & ~base.second_hop_guessable]
     rng = np.random.default_rng(args.seed)
     chosen = []
     for e2, g in elig.groupby("e2", sort=True):
@@ -59,6 +75,7 @@ def main():
     out.to_parquet(args.out, index=False)
     summ = {"models": args.models, "min_known": args.min_known, "seed": args.seed, "n_items": len(out),
             "second_hops_dropped_not_known_by_all": dropped,
+            "second_hops_dropped_guessable": guess_dropped,
             "per_bridge": {e2: {"first_hops": len(g), "second_hops": g["r2"].value_counts().to_dict(),
                                 "mean_correct_votes": round(float(g["correct_votes"].mean()), 2),
                                 "all_models_correct": int((g["correct_votes"] == len(cc)).sum())}
