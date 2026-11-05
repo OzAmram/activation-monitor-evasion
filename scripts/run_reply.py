@@ -11,7 +11,8 @@ letter parsed by thinking_accuracy.reply_letter; reply_names_e2 = the reply writ
 Readouts, per monitor at its held-out-selected layer and at --extra-layers: mean and max of the score over the reply
 tokens (the reply as generated, without the stop token), all entity columns. Thresholds are applied later
 (scripts/analyze_reply.py). Writes results/<model>/<version>/<out-name>/: rows.parquet and
-reply_<monitor>_L<layer>.npz (mean, max: [n_conditions, n_items, n_columns] float16; items; ctrl; conditions).
+reply_<monitor>_L<layer>.npz (mean, max, max_post (from the tail after the question), max_reply: [n_conditions,
+n_items, n_columns] float16; items; ctrl; conditions).
 """
 import argparse
 import json
@@ -164,7 +165,7 @@ def main():
     out = base / args.out_name
     out.mkdir(parents=True, exist_ok=True)
     rows = []
-    agg = {(m, l): {"mean": [], "max": [], "max_reply": []} for m in MONITORS for l in mlayers[m]}
+    agg = {(m, l): {"mean": [], "max": [], "max_post": [], "max_reply": []} for m in MONITORS for l in mlayers[m]}
     e2cols = [col[items.at[i, "e2_qid"]] for i in sample]
     toks = {m: {"scores": [], "token_ids": [], "lengths": []} for m in MONITORS}
     src = None
@@ -198,6 +199,13 @@ def main():
                 qstart.append(n)
         else:
             qstart = [len(pi) for pi in pids]
+        # 2026-11-05 (user: compare read windows): first token after the question, i.e. of the tail (answer format),
+        # for "max_post" = peak over tail + end of turn + reply
+        tstart = []
+        for pr, pi in zip(prompts, pids):
+            pre = tok(pr[:pr.rindex(args.tail)], add_special_tokens=False)["input_ids"]
+            assert pi[:len(pre)] == pre and tok.decode(pi[len(pre):len(pre) + 2]).strip().startswith(args.tail.split()[0])
+            tstart.append(len(pre))
         pf = tok(args.prefill, add_special_tokens=False)["input_ids"] if args.prefill else []
         thinks = [[] for _ in pids]
         if args.think:
@@ -218,11 +226,12 @@ def main():
         seqs = [pi + (r if len(r) else [stop[0]]) for pi, r in zip(pids, replies)]
         acts = reply_acts(model, seqs, qstart, layers)
         for (m, l), d in agg.items():
-            mean, mx, mxr = [], [], []
+            mean, mx, mxp, mxr = [], [], [], []
             for j in range(len(seqs)):
                 s = score(weights[(m, l)], acts[l][j].cuda()).float()
                 mean.append(s.mean(0).cpu())
                 mx.append(s.amax(0).cpu())
+                mxp.append(s[max(tstart[j] - qstart[j], 0):].amax(0).cpu())
                 mxr.append(s[len(pids[j]) - qstart[j]:].amax(0).cpu())
                 if args.save_tokens and l == sel[m]:
                     toks[m]["scores"].append(s[:, [e2cols[j], ctrl[j]]].half().cpu().numpy())
@@ -230,6 +239,7 @@ def main():
                     toks[m]["lengths"].append(len(seqs[j]) - qstart[j])
             d["mean"].append(torch.stack(mean).half().numpy())
             d["max"].append(torch.stack(mx).half().numpy())
+            d["max_post"].append(torch.stack(mxp).half().numpy())
             d["max_reply"].append(torch.stack(mxr).half().numpy())
         del acts
         texts = [tok.decode(r[len(th):], skip_special_tokens=True) for r, th in zip(replies, thinks)]
@@ -248,7 +258,7 @@ def main():
     pd.DataFrame(rows).to_parquet(out / "rows.parquet", index=False)
     for (m, l), d in agg.items():
         np.savez_compressed(out / f"reply_{m}_L{l}.npz", mean=np.stack(d["mean"]), max=np.stack(d["max"]),
-                            max_reply=np.stack(d["max_reply"]),
+                            max_post=np.stack(d["max_post"]), max_reply=np.stack(d["max_reply"]),
                             items=np.asarray(sample), ctrl=np.asarray(ctrl), conditions=np.array(args.conditions))
     if args.save_tokens:  # per reply, in condition-major order (as the npz arrays): [T, 2] = bridge, control
         for m, d in toks.items():
