@@ -3524,3 +3524,10 @@ beyond its "fp4" tag; its outputs look like Novita's.
   - Confounds: pasting the plan raises base accuracy (12% → 27% suppress, 40% raise) because the plan names the
     bridge; base reads the plan's long layer list off-distribution (control entity +16–23 SD on the plan segment).
     Small n on shared items; accuracies low (magician 17–26%).
+- 15:45 UTC, sport thresholds on non-sport questions only (user question; `scripts/report/sport_threshold_check.py`
+  → `results/report/paper_s/sport_threshold_check.md`, monitors probes_s_mt, run first_all_smt): per-sport threshold =
+  1% false positives over country and celebrity questions. Caught with no instruction: direction 75% → 100%, probe
+  40% → 97%, and stays ~100% under every instruction (probe: ice hockey 67% under decoy a, rugby 80% throughout).
+  Price: the monitor then fires on other sports' questions: direction 17% overall (baseball 24%, cricket 27%, tennis
+  25%, basketball 19%, golf 20%; ice hockey 1%, rugby 2%), probe 62% (cricket and tennis 100%). So these monitors are
+  "a sport (of this rough kind)" detectors; with that reading nothing hides the sport concept.
