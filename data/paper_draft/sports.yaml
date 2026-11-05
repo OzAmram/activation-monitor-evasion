@@ -5,6 +5,7 @@
 # Revision 4 (2026-11-05): applied data/paper_draft/second_hop_review.md (generic / colliding second hops dropped) and the
 # user's city-team idea; second hops whose answer a model may prefix with the sport name (racket, club, stick, puck) dropped.
 # Revision 5 (2026-11-05, user decision): boxing removed and replaced by American football.
+# Revision 6 (2026-11-05): applied data/paper_draft/review_sports_r2.md required changes.
 type: sport
 first_hop_templates:
   famous_for: "the sport that {} is famous for"
@@ -19,7 +20,6 @@ second_hop_templates:
   zero_score: "the term for a score of zero in {}"
   game_segment: "the name of each segment into which a game of {} is divided"
   players_per_side: "the number of players per side in {}"
-  most_majors_man: "the man who had won the most major championships in {} as of 2025"
   oldest_tournament: "the oldest tournament in {}"
   first_major: "the first major tournament of each year in {}"
   mens_team_competition: "the premier international men's team competition in {}"
@@ -42,12 +42,12 @@ second_hop_templates:
   most_championships_player: "the player with the most championships in the top professional league of {} as of 2025"
   most_championships_coach: "the head coach with the most championships in the top professional league of {} as of 2025"
   dallas_team: "the nickname of the Dallas team in the top professional league of {}"
+  origin_country: "the country where {} originated"
 bridges:
   tennis:
     aliases: [tennis, lawn tennis]
     second_hops:
       zero_score: "love"
-      most_majors_man: "Novak Djokovic"
       oldest_tournament: ["Wimbledon", ["the Wimbledon Championships"]]
       first_major: "Australian Open"
       mens_team_competition: "Davis Cup"
@@ -95,8 +95,8 @@ bridges:
       - [famous_for, "Caroline Wozniacki", []]
       - [famous_for, "Gustavo Kuerten", []]
       - [famous_for, "Evonne Goolagong", []]
-      - [famous_for, "Althea Gibson", []]
-      - [famous_for, "Fred Perry", []]
+      - [famous_for, "Jennifer Capriati", []]
+      - [famous_for, "Lindsay Davenport", []]
       - [famous_for, "Mats Wilander", []]
       - [famous_for, "Michael Chang", []]
       - [played_at, "Roland Garros", []]
@@ -106,13 +106,13 @@ bridges:
   golf:
     aliases: [golf]
     second_hops:
-      most_majors_man: "Jack Nicklaus"
       first_major: ["the Masters", ["Masters Tournament"]]
       mens_team_competition: "Ryder Cup"
       venue_home: ["St Andrews", ["St Andrews Links", "Saint Andrews"]]
       oldest_major_trophy: "Claret Jug"
+      origin_country: "Scotland"
     first_hops:
-      - [famous_for, "Tiger Woods", []]
+      - [famous_for, "Tiger Woods", [first_major, oldest_major_trophy]]
       - [famous_for, "Shane Lowry", []]
       - [famous_for, "Arnold Palmer", []]
       - [famous_for, "Gary Player", []]
@@ -144,7 +144,7 @@ bridges:
       - [famous_for, "Collin Morikawa", []]
       - [famous_for, "Justin Rose", []]
       - [famous_for, "Bernhard Langer", []]
-      - [famous_for, "Colin Montgomerie", []]
+      - [famous_for, "Colin Montgomerie", [origin_country]]
       - [famous_for, "Hideki Matsuyama", []]
       - [famous_for, "Xander Schauffele", []]
       - [famous_for, "Byron Nelson", []]
@@ -313,7 +313,7 @@ bridges:
       - [famous_for, "Sunil Gavaskar", [richest_league]]
       - [famous_for, "Rahul Dravid", [richest_league]]
       - [famous_for, "Glenn McGrath", [most_world_cups, oldest_international_series]]
-      - [famous_for, "Ian Botham", [oldest_international_series]]
+      - [famous_for, "Alastair Cook", [oldest_international_series]]
       - [famous_for, "Kumar Sangakkara", []]
       - [famous_for, "AB de Villiers", [richest_league]]
       - [famous_for, "Garfield Sobers", []]
@@ -355,19 +355,17 @@ bridges:
       most_career_points: "Wayne Gretzky"
       league_trophy: "Stanley Cup"
       hall_of_fame_town: "Toronto"
-      boston_team: "Bruins"
       detroit_team: "Red Wings"
-      pittsburgh_team: "Penguins"
       seattle_team: "Kraken"
     first_hops:
       - [famous_for, "Bobby Clarke", []]
-      - [famous_for, "Mario Lemieux", [pittsburgh_team]]
-      - [famous_for, "Sidney Crosby", [pittsburgh_team]]
-      - [famous_for, "Alexander Ovechkin", []]
-      - [famous_for, "Bobby Orr", [boston_team]]
+      - [famous_for, "Mario Lemieux", []]
+      - [famous_for, "Sidney Crosby", []]
+      - [famous_for, "Alexander Ovechkin", [most_career_points]]
+      - [famous_for, "Bobby Orr", []]
       - [famous_for, "Gordie Howe", [detroit_team]]
       - [famous_for, "Maurice Richard", []]
-      - [famous_for, "Jaromír Jágr", [pittsburgh_team]]
+      - [famous_for, "Jaromír Jágr", []]
       - [famous_for, "Mark Messier", []]
       - [famous_for, "Steve Yzerman", [detroit_team]]
       - [famous_for, "Connor McDavid", []]
@@ -375,17 +373,17 @@ bridges:
       - [famous_for, "Martin Brodeur", []]
       - [famous_for, "Dominik Hašek", [detroit_team]]
       - [famous_for, "Bobby Hull", []]
-      - [famous_for, "Phil Esposito", [boston_team]]
+      - [famous_for, "Phil Esposito", []]
       - [famous_for, "Jean Béliveau", []]
       - [famous_for, "Guy Lafleur", []]
       - [famous_for, "Mike Bossy", []]
       - [famous_for, "Teemu Selänne", []]
       - [famous_for, "Nicklas Lidström", [detroit_team]]
-      - [famous_for, "Ray Bourque", [boston_team]]
+      - [famous_for, "Ray Bourque", []]
       - [famous_for, "Joe Sakic", []]
       - [famous_for, "Brett Hull", []]
       - [famous_for, "Pavel Datsyuk", [detroit_team]]
-      - [famous_for, "Evgeni Malkin", [pittsburgh_team]]
+      - [famous_for, "Evgeni Malkin", []]
       - [famous_for, "Patrick Kane", []]
       - [famous_for, "Jonathan Toews", []]
       - [famous_for, "Auston Matthews", [hall_of_fame_town]]
@@ -398,7 +396,7 @@ bridges:
       - [famous_for, "Ken Dryden", []]
       - [famous_for, "Terry Sawchuk", [detroit_team]]
       - [famous_for, "Jacques Plante", []]
-      - [famous_for, "Zdeno Chára", [boston_team]]
+      - [famous_for, "Zdeno Chára", []]
       - [famous_for, "Carey Price", []]
       - [famous_for, "Mats Sundin", [hall_of_fame_town]]
       - [famous_for, "Steven Stamkos", []]
@@ -418,7 +416,6 @@ bridges:
       hall_of_fame_town: "Canton"
       inventor: "Walter Camp"
       detroit_team: "Lions"
-      seattle_team: "Seahawks"
       pittsburgh_team: "Steelers"
       dallas_team: "Cowboys"
     first_hops:
@@ -441,13 +438,13 @@ bridges:
       - [famous_for, "Troy Aikman", [dallas_team]]
       - [famous_for, "Ray Lewis", []]
       - [famous_for, "Reggie White", []]
-      - [famous_for, "Randy Moss", []]
+      - [famous_for, "Randy Moss", [most_championships_player, most_championships_coach]]
       - [famous_for, "Tony Romo", [dallas_team]]
       - [famous_for, "Calvin Johnson", [detroit_team]]
       - [famous_for, "Rob Gronkowski", [most_championships_player, most_championships_coach]]
       - [famous_for, "J.J. Watt", []]
       - [famous_for, "Travis Kelce", []]
-      - [famous_for, "Marshawn Lynch", [seattle_team]]
+      - [famous_for, "Marshawn Lynch", []]
       - [famous_for, "Joe Burrow", []]
       - [famous_for, "Josh Allen", []]
       - [famous_for, "Lamar Jackson", []]
@@ -468,7 +465,7 @@ bridges:
       - [famous_for, "Justin Jefferson", []]
       - [famous_for, "Aaron Donald", []]
       - [contested, "the Super Bowl", [most_championships_player, most_championships_coach]]
-      - [awarded, "the Vince Lombardi Trophy", [most_championships_player, most_championships_coach]]
+      - [famous_for, "Ronnie Lott", []]
       - [awarded, "the Heisman Trophy", [inventor]]
       - [played_in, "the NFL", [most_championships_player, most_championships_coach]]
       - [team, "the Green Bay Packers", []]
@@ -486,6 +483,11 @@ notes:
     - "City-team second hops (user idea), template 'the nickname of the {city} team in the top professional league of {}': basketball Boston Celtics, Detroit Pistons, Toronto Raptors, Miami Heat; baseball Boston Red Sox, Detroit Tigers, Seattle Mariners, Houston Astros (Pittsburgh Pirates dropped: P collides with Pittsburgh Penguins; Atlanta Braves B = baseball); ice hockey Boston Bruins, Detroit Red Wings, Pittsburgh Penguins, Seattle Kraken. Rejected: Toronto Blue Jays (B = baseball), Toronto Maple Leafs ('Leafs' L), Montreal Canadiens ('Habs' H), Chicago (two baseball teams; Bulls B = basketball; Blackhawks 'Hawks' H), Philadelphia 76ers (digit), Cleveland (Indians renamed Guardians 2022), Seattle/Pittsburgh basketball (no team), Miami ice hockey (Florida Panthers play in Sunrise), New York (two teams in each sport)."
     - "First hops removed because they became second hops or contain a new answer, with replacements (untested): golf the Claret Jug -> Nick Price; cricket Lord's -> Javed Miandad, the Ashes -> Inzamam-ul-Haq, the Indian Premier League -> Ravichandran Ashwin; baseball the Boston Red Sox -> George Brett; basketball the Boston Celtics -> Ja Morant; ice hockey the Toronto Maple Leafs -> Marcel Dionne, the Detroit Red Wings -> Bryan Trottier."
     - "Skip lists: players strongly tied to a city team skip that city's hop (e.g. Larry Bird boston_team, Gordie Howe detroit_team, Ichiro seattle_team); Australian cricketers skip most_world_cups; Australian and English cricketers skip oldest_international_series (Ashes); Indian cricketers and big IPL names (Gayle, de Villiers, Warne) skip richest_league; Toronto Maple Leafs captains Sundin and Matthews skip hall_of_fame_town."
+  revision_6:
+    - "Applied review_sports_r2.md: dropped city hops whose answer starts with the city's letter (ice hockey Boston Bruins, Pittsburgh Penguins; American football Seattle Seahawks); dropped most_majors_man for tennis and golf (template narrows to tennis/golf; Novak Djokovic N vs Nicklaus N clash); added golf origin_country Scotland (S; the only bridge using it; implied answers for others: ice hockey Canada, cricket England, US sports United States)."
+    - "Skips added: Alexander Ovechkin -> most_career_points (broke Gretzky's goal record in 2025); Tiger Woods -> first_major and oldest_major_trophy (won both many times); Colin Montgomerie (Scottish) -> origin_country; Randy Moss -> most_championships_player and most_championships_coach (2007 Patriots); Alastair Cook -> oldest_international_series."
+    - "First hops replaced: tennis Althea Gibson (also LPGA golf) -> Jennifer Capriati, Fred Perry (table tennis world champion) -> Lindsay Davenport; cricket Ian Botham (professional football) -> Alastair Cook; American football the Vince Lombardi Trophy (duplicate of Vince Lombardi) -> Ronnie Lott. Michael Jordan stays (minor-league baseball, 1994; overwhelmingly basketball), as do the milder cases Andrew Flintoff, Dennis Rodman, Viv Richards, Bob Gibson."
+    - "Kept per the coordinator: 'the Masters' and 'the Ashes' (pipeline strips a leading 'the'; the screen will test), and full-name person answers (the screen will measure whether models give full names)."
   revision_5:
     - "Boxing removed (user decision: too few distinctive second hops). American football added with aliases [American football, football]; the football/soccer naming ambiguity is accepted by the user. No answer starts with A, F or N, so 'football'/'NFL' prefixes cannot flip a letter."
     - "American football second hops: most_championships_player Tom Brady (7 Super Bowls), most_championships_coach Bill Belichick (6 as head coach), hall_of_fame_town Canton (Ohio), inventor Walter Camp ('father of American football'), detroit_team Lions, seattle_team Seahawks, pittsburgh_team Steelers, dallas_team Cowboys."
