@@ -3403,3 +3403,15 @@ beyond its "fp4" tag; its outputs look like Novita's.
   (`decoy_first_acc.png`): countries direction/probe none 99/91, a 98/88, c 99/90; non-country none 97/94, a 96/92,
   c 98/94 (user: reply-only readout is a poor test — weak monitors there and decoys raise the reply peak).
   Sports agent asked to apply the second-hop review and add "the {city} team in {sport}" second hops.
+
+## 2026-11-05 (00:50 UTC) — Autonomous overnight run: decisions from the user before signing off
+- Second hops: collisions shared by just two bridges are fine (e.g. Vienna for Beethoven and Mozart); widespread
+  ones (ball, court, referee, euro…) are not. Convert more first hops into second hops. At least 4 second hops per
+  bridge. Every proposed change gets a fresh reviewer subagent. American football may replace the weaker of
+  boxing / cricket (letter ambiguity of "football" accepted).
+- Then: train monitors for the 21 bridges and run the no-reasoning pipeline on Gemma 4 31B only, with the new
+  standard framing: instruction first ("You will be asked a question." + instruction + question), read every position
+  after the instruction; slide-6 conditions plus controls (sunny-day neutral text, don't think of elephants, etc.).
+- Budget: up to ~$150 of pods.
+- Sports draft rev. 4 (subagent): review applied + city-team second hops; boxing weakest (4, 2 solid) → to be replaced
+  by American football.

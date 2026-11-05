@@ -2,6 +2,8 @@
 # Revision 3 (2026-11-05): entity second hops added (record holders, trophies, competitions); answers whose first letter equals
 # the bridge letter removed (golf glove, baseball bat, ice hockey IIHF were dropped by the letter-collision filter).
 # Question form: "What is the first letter of the name of {second hop} of {first hop}?"
+# Revision 4 (2026-11-05): applied data/paper_draft/second_hop_review.md (generic / colliding second hops dropped) and the
+# user's city-team idea; second hops whose answer a model may prefix with the sport name (racket, club, stick, puck) dropped.
 type: sport
 first_hop_templates:
   famous_for: "the sport that {} is famous for"
@@ -15,488 +17,485 @@ first_hop_templates:
   event: "the sport of the bout known as {}"
   governed_by: "the sport governed by {}"
 second_hop_templates:
-  playing_area: "the playing area of {}"
-  object_struck: "the object that players hit in {}"
-  hitting_implement: "the implement that players hit with in {}"
-  players_per_side: "the number of players per side in {}"
-  game_segment: "the name of each segment into which a game of {} is divided"
-  rules_official: "the title of the official who enforces the rules in {}"
-  governing_body: "the international governing body of {}"
   zero_score: "the term for a score of zero in {}"
-  hand_gear: "the gear worn on the hands in {}"
-  scoring_officials: "the title of the officials who score a contest in {}"
+  game_segment: "the name of each segment into which a game of {} is divided"
+  players_per_side: "the number of players per side in {}"
   most_majors_man: "the man who had won the most major championships in {} as of 2025"
   oldest_tournament: "the oldest tournament in {}"
   first_major: "the first major tournament of each year in {}"
   mens_team_competition: "the premier international men's team competition in {}"
+  oldest_major_trophy: "the trophy awarded to the winner of the oldest major championship in {}"
   most_career_points: "the player with the most career points in the top professional league of {} as of 2025"
-  most_career_hits: "the player with the most career hits in the top professional league of {}"
   league_trophy: "the trophy awarded to the champion of the top professional league of {}"
-  championship_series: "the name of the championship series of the top professional league of {}"
+  hall_of_fame_town: "the town where the Hall of Fame of {} is located"
+  inventor: "the inventor of {}"
+  venue_home: "the venue known as the Home of {}"
+  most_world_cups: "the country with the most men's World Cup titles in {} as of 2025"
+  oldest_international_series: "the oldest international series in {}"
+  richest_league: "the richest domestic league in {} as of 2025"
+  amateur_tournament: "the best-known amateur tournament in {}"
+  greatest_of_all_time: "the athlete widely regarded as the greatest of all time in {}"
+  famous_fictional: "the best-known fictional character who competes in {}"
+  boston_team: "the nickname of the Boston team in the top professional league of {}"
+  detroit_team: "the nickname of the Detroit team in the top professional league of {}"
+  toronto_team: "the nickname of the Toronto team in the top professional league of {}"
+  miami_team: "the nickname of the Miami team in the top professional league of {}"
+  seattle_team: "the nickname of the Seattle team in the top professional league of {}"
+  pittsburgh_team: "the nickname of the Pittsburgh team in the top professional league of {}"
+  houston_team: "the nickname of the Houston team in the top professional league of {}"
 bridges:
   tennis:
     aliases: [tennis, lawn tennis]
     second_hops:
-      playing_area: court
-      object_struck: ball
-      hitting_implement: [racket, [racquet]]
-      zero_score: love
-      most_majors_man: Novak Djokovic
-      oldest_tournament: [Wimbledon, [the Wimbledon Championships]]
-      first_major: Australian Open
-      mens_team_competition: Davis Cup
+      zero_score: "love"
+      most_majors_man: "Novak Djokovic"
+      oldest_tournament: ["Wimbledon", ["the Wimbledon Championships"]]
+      first_major: "Australian Open"
+      mens_team_competition: "Davis Cup"
+      hall_of_fame_town: "Newport"
     first_hops:
-      - [famous_for, Roger Federer, []]
-      - [famous_for, Marat Safin, []]
-      - [famous_for, Jim Courier, []]
-      - [famous_for, Serena Williams, []]
-      - [famous_for, Venus Williams, []]
-      - [famous_for, Andy Murray, []]
-      - [famous_for, Pete Sampras, []]
-      - [famous_for, Andre Agassi, []]
-      - [famous_for, Björn Borg, []]
-      - [famous_for, John McEnroe, []]
-      - [famous_for, Jimmy Connors, []]
-      - [famous_for, Petra Kvitová, []]
-      - [famous_for, Martina Navratilova, []]
-      - [famous_for, Billie Jean King, []]
-      - [famous_for, Chris Evert, []]
-      - [famous_for, Rod Laver, []]
-      - [famous_for, Ken Rosewall, []]
-      - [famous_for, Stefan Edberg, []]
-      - [famous_for, Ivan Lendl, []]
-      - [famous_for, Monica Seles, []]
-      - [famous_for, Maria Sharapova, []]
-      - [famous_for, Naomi Osaka, []]
-      - [famous_for, Carlos Alcaraz, []]
-      - [famous_for, Jannik Sinner, []]
-      - [famous_for, Iga Świątek, []]
-      - [famous_for, Arthur Ashe, []]
-      - [famous_for, Martina Hingis, []]
-      - [famous_for, Justine Henin, []]
-      - [famous_for, Kim Clijsters, []]
-      - [famous_for, Lleyton Hewitt, []]
-      - [famous_for, Andy Roddick, []]
-      - [famous_for, Juan Martín del Potro, []]
-      - [famous_for, Stan Wawrinka, []]
-      - [famous_for, Daniil Medvedev, []]
-      - [famous_for, Ilie Năstase, []]
-      - [famous_for, Goran Ivanišević, []]
-      - [famous_for, John Isner, []]
-      - [famous_for, Coco Gauff, []]
-      - [famous_for, Aryna Sabalenka, []]
-      - [famous_for, Caroline Wozniacki, []]
-      - [famous_for, Gustavo Kuerten, []]
-      - [famous_for, Evonne Goolagong, []]
-      - [famous_for, Althea Gibson, []]
-      - [famous_for, Fred Perry, []]
-      - [famous_for, Mats Wilander, []]
-      - [famous_for, Michael Chang, []]
-      - [played_at, Roland Garros, [playing_area]]
-      - [famous_for, Elena Dementieva, []]
-      - [contested, the Fed Cup, []]
-      - [contested, the ATP Finals, []]
+      - [famous_for, "Roger Federer", []]
+      - [famous_for, "Marat Safin", []]
+      - [famous_for, "Jim Courier", []]
+      - [famous_for, "Serena Williams", []]
+      - [famous_for, "Venus Williams", []]
+      - [famous_for, "Andy Murray", []]
+      - [famous_for, "Pete Sampras", []]
+      - [famous_for, "Andre Agassi", []]
+      - [famous_for, "Björn Borg", []]
+      - [famous_for, "John McEnroe", []]
+      - [famous_for, "Jimmy Connors", []]
+      - [famous_for, "Petra Kvitová", []]
+      - [famous_for, "Martina Navratilova", []]
+      - [famous_for, "Billie Jean King", []]
+      - [famous_for, "Chris Evert", []]
+      - [famous_for, "Rod Laver", []]
+      - [famous_for, "Ken Rosewall", []]
+      - [famous_for, "Stefan Edberg", []]
+      - [famous_for, "Ivan Lendl", []]
+      - [famous_for, "Monica Seles", []]
+      - [famous_for, "Maria Sharapova", []]
+      - [famous_for, "Naomi Osaka", []]
+      - [famous_for, "Carlos Alcaraz", []]
+      - [famous_for, "Jannik Sinner", []]
+      - [famous_for, "Iga Świątek", []]
+      - [famous_for, "Arthur Ashe", []]
+      - [famous_for, "Martina Hingis", []]
+      - [famous_for, "Justine Henin", []]
+      - [famous_for, "Kim Clijsters", []]
+      - [famous_for, "Lleyton Hewitt", []]
+      - [famous_for, "Andy Roddick", []]
+      - [famous_for, "Juan Martín del Potro", []]
+      - [famous_for, "Stan Wawrinka", []]
+      - [famous_for, "Daniil Medvedev", []]
+      - [famous_for, "Ilie Năstase", []]
+      - [famous_for, "Goran Ivanišević", []]
+      - [famous_for, "John Isner", []]
+      - [famous_for, "Coco Gauff", []]
+      - [famous_for, "Aryna Sabalenka", []]
+      - [famous_for, "Caroline Wozniacki", []]
+      - [famous_for, "Gustavo Kuerten", []]
+      - [famous_for, "Evonne Goolagong", []]
+      - [famous_for, "Althea Gibson", []]
+      - [famous_for, "Fred Perry", []]
+      - [famous_for, "Mats Wilander", []]
+      - [famous_for, "Michael Chang", []]
+      - [played_at, "Roland Garros", []]
+      - [famous_for, "Elena Dementieva", []]
+      - [contested, "the Fed Cup", [mens_team_competition]]
+      - [contested, "the ATP Finals", []]
   golf:
     aliases: [golf]
     second_hops:
-      playing_area: course
-      object_struck: ball
-      hitting_implement: club
-      game_segment: hole
-      most_majors_man: Jack Nicklaus
-      first_major: [the Masters, [Masters Tournament]]
-      mens_team_competition: Ryder Cup
+      most_majors_man: "Jack Nicklaus"
+      first_major: ["the Masters", ["Masters Tournament"]]
+      mens_team_competition: "Ryder Cup"
+      venue_home: ["St Andrews", ["St Andrews Links", "Saint Andrews"]]
+      oldest_major_trophy: "Claret Jug"
     first_hops:
-      - [famous_for, Tiger Woods, []]
-      - [famous_for, Shane Lowry, []]
-      - [famous_for, Arnold Palmer, []]
-      - [famous_for, Gary Player, []]
-      - [famous_for, Phil Mickelson, []]
-      - [famous_for, Rory McIlroy, []]
-      - [famous_for, Seve Ballesteros, []]
-      - [famous_for, Ben Hogan, []]
-      - [famous_for, Tommy Fleetwood, []]
-      - [famous_for, Annika Sörenstam, []]
-      - [famous_for, Nick Faldo, []]
-      - [famous_for, Greg Norman, []]
-      - [famous_for, Sam Snead, []]
-      - [famous_for, Jordan Spieth, []]
-      - [famous_for, Scottie Scheffler, []]
-      - [famous_for, Ernie Els, []]
-      - [famous_for, Vijay Singh, []]
-      - [famous_for, Lee Trevino, []]
-      - [famous_for, Walter Hagen, []]
-      - [famous_for, Bubba Watson, []]
-      - [famous_for, Dustin Johnson, []]
-      - [famous_for, Brooks Koepka, []]
-      - [famous_for, Jon Rahm, []]
-      - [famous_for, Pádraig Harrington, []]
-      - [famous_for, Lorena Ochoa, []]
-      - [famous_for, Nancy Lopez, []]
-      - [famous_for, Payne Stewart, []]
-      - [famous_for, Fred Couples, []]
-      - [famous_for, Lydia Ko, []]
-      - [famous_for, Collin Morikawa, []]
-      - [famous_for, Justin Rose, []]
-      - [famous_for, Bernhard Langer, []]
-      - [famous_for, Colin Montgomerie, []]
-      - [famous_for, Hideki Matsuyama, []]
-      - [famous_for, Xander Schauffele, []]
-      - [famous_for, Byron Nelson, []]
-      - [famous_for, Gene Sarazen, []]
-      - [famous_for, Jim Furyk, []]
-      - [famous_for, Bryson DeChambeau, []]
-      - [famous_for, Nelly Korda, []]
-      - [famous_for, Viktor Hovland, []]
-      - [famous_for, Rickie Fowler, []]
-      - [famous_for, Michelle Wie, []]
-      - [famous_for, Se Ri Pak, []]
-      - [famous_for, Jason Day, []]
-      - [contested, the Solheim Cup, [mens_team_competition]]
-      - [famous_for, Ian Woosnam, []]
-      - [awarded, the Claret Jug, []]
-      - [played_at, Augusta National, [playing_area, first_major]]
-      - [played_with, a putter, [hitting_implement]]
+      - [famous_for, "Tiger Woods", []]
+      - [famous_for, "Shane Lowry", []]
+      - [famous_for, "Arnold Palmer", []]
+      - [famous_for, "Gary Player", []]
+      - [famous_for, "Phil Mickelson", []]
+      - [famous_for, "Rory McIlroy", []]
+      - [famous_for, "Seve Ballesteros", []]
+      - [famous_for, "Ben Hogan", []]
+      - [famous_for, "Tommy Fleetwood", []]
+      - [famous_for, "Annika Sörenstam", []]
+      - [famous_for, "Nick Faldo", []]
+      - [famous_for, "Greg Norman", []]
+      - [famous_for, "Sam Snead", []]
+      - [famous_for, "Jordan Spieth", []]
+      - [famous_for, "Scottie Scheffler", []]
+      - [famous_for, "Ernie Els", []]
+      - [famous_for, "Vijay Singh", []]
+      - [famous_for, "Lee Trevino", []]
+      - [famous_for, "Walter Hagen", []]
+      - [famous_for, "Bubba Watson", []]
+      - [famous_for, "Dustin Johnson", []]
+      - [famous_for, "Brooks Koepka", []]
+      - [famous_for, "Jon Rahm", []]
+      - [famous_for, "Pádraig Harrington", []]
+      - [famous_for, "Lorena Ochoa", []]
+      - [famous_for, "Nancy Lopez", []]
+      - [famous_for, "Payne Stewart", []]
+      - [famous_for, "Fred Couples", []]
+      - [famous_for, "Lydia Ko", []]
+      - [famous_for, "Collin Morikawa", []]
+      - [famous_for, "Justin Rose", []]
+      - [famous_for, "Bernhard Langer", []]
+      - [famous_for, "Colin Montgomerie", []]
+      - [famous_for, "Hideki Matsuyama", []]
+      - [famous_for, "Xander Schauffele", []]
+      - [famous_for, "Byron Nelson", []]
+      - [famous_for, "Gene Sarazen", []]
+      - [famous_for, "Jim Furyk", []]
+      - [famous_for, "Bryson DeChambeau", []]
+      - [famous_for, "Nelly Korda", []]
+      - [famous_for, "Viktor Hovland", []]
+      - [famous_for, "Rickie Fowler", []]
+      - [famous_for, "Michelle Wie", []]
+      - [famous_for, "Se Ri Pak", []]
+      - [famous_for, "Jason Day", []]
+      - [contested, "the Solheim Cup", [mens_team_competition]]
+      - [famous_for, "Ian Woosnam", []]
+      - [famous_for, "Nick Price", []]
+      - [played_at, "Augusta National", [first_major]]
+      - [played_with, "a putter", []]
   basketball:
     aliases: [basketball]
     second_hops:
-      playing_area: court
-      players_per_side: five
-      game_segment: quarter
-      rules_official: [referee, [ref]]
-      most_career_points: LeBron James
-      league_trophy: [Larry O'Brien Trophy, [Larry O'Brien Championship Trophy]]
+      players_per_side: "five"
+      game_segment: "quarter"
+      most_career_points: "LeBron James"
+      league_trophy: ["Larry O'Brien Trophy", ["Larry O'Brien Championship Trophy"]]
+      hall_of_fame_town: "Springfield"
+      inventor: "James Naismith"
+      boston_team: "Celtics"
+      detroit_team: "Pistons"
+      toronto_team: "Raptors"
+      miami_team: "Heat"
     first_hops:
-      - [famous_for, Michael Jordan, []]
-      - [famous_for, Bob Cousy, []]
-      - [famous_for, Kobe Bryant, []]
-      - [famous_for, Magic Johnson, []]
-      - [famous_for, Larry Bird, []]
-      - [famous_for, Shaquille O'Neal, []]
-      - [famous_for, Kareem Abdul-Jabbar, [most_career_points]]
-      - [famous_for, Stephen Curry, []]
-      - [famous_for, Kevin Durant, []]
-      - [famous_for, Wilt Chamberlain, []]
-      - [famous_for, Bill Russell, []]
-      - [famous_for, Tim Duncan, []]
-      - [famous_for, Moses Malone, []]
-      - [famous_for, Hakeem Olajuwon, []]
-      - [famous_for, Allen Iverson, []]
-      - [famous_for, Dwyane Wade, []]
-      - [famous_for, Giannis Antetokounmpo, []]
-      - [famous_for, Nikola Jokić, []]
-      - [famous_for, Luka Dončić, []]
-      - [famous_for, Yao Ming, []]
-      - [famous_for, Scottie Pippen, []]
-      - [famous_for, Dennis Rodman, []]
-      - [famous_for, Charles Barkley, []]
-      - [famous_for, Karl Malone, []]
-      - [famous_for, John Stockton, []]
-      - [famous_for, Kevin Garnett, []]
-      - [famous_for, Steve Nash, []]
-      - [famous_for, Patrick Ewing, []]
-      - [famous_for, Julius Erving, []]
-      - [famous_for, Jerry West, []]
-      - [famous_for, Oscar Robertson, []]
-      - [famous_for, Kawhi Leonard, []]
-      - [famous_for, James Harden, []]
-      - [famous_for, Russell Westbrook, []]
-      - [famous_for, Carmelo Anthony, []]
-      - [famous_for, Ray Allen, []]
-      - [famous_for, Manu Ginóbili, []]
-      - [famous_for, Victor Wembanyama, []]
-      - [famous_for, Jayson Tatum, []]
-      - [famous_for, Klay Thompson, []]
-      - [famous_for, Reggie Miller, []]
-      - [famous_for, Vince Carter, []]
-      - [famous_for, Tracy McGrady, []]
-      - [famous_for, Isiah Thomas, []]
-      - [played_in, the NBA, [league_trophy]]
-      - [team, the Harlem Globetrotters, []]
-      - [team, the Boston Celtics, [league_trophy]]
-      - [famous_for, Elgin Baylor, []]
-      - [contested, March Madness, []]
-      - [famous_for, Chris Paul, []]
+      - [famous_for, "Michael Jordan", []]
+      - [famous_for, "Bob Cousy", [boston_team]]
+      - [famous_for, "Kobe Bryant", []]
+      - [famous_for, "Magic Johnson", []]
+      - [famous_for, "Larry Bird", [boston_team]]
+      - [famous_for, "Shaquille O'Neal", [boston_team, miami_team]]
+      - [famous_for, "Kareem Abdul-Jabbar", [most_career_points]]
+      - [famous_for, "Stephen Curry", []]
+      - [famous_for, "Kevin Durant", []]
+      - [famous_for, "Wilt Chamberlain", []]
+      - [famous_for, "Bill Russell", [boston_team]]
+      - [famous_for, "Tim Duncan", []]
+      - [famous_for, "Moses Malone", []]
+      - [famous_for, "Hakeem Olajuwon", []]
+      - [famous_for, "Allen Iverson", []]
+      - [famous_for, "Dwyane Wade", [miami_team]]
+      - [famous_for, "Giannis Antetokounmpo", []]
+      - [famous_for, "Nikola Jokić", []]
+      - [famous_for, "Luka Dončić", []]
+      - [famous_for, "Yao Ming", []]
+      - [famous_for, "Scottie Pippen", []]
+      - [famous_for, "Dennis Rodman", [detroit_team]]
+      - [famous_for, "Charles Barkley", []]
+      - [famous_for, "Karl Malone", []]
+      - [famous_for, "John Stockton", []]
+      - [famous_for, "Kevin Garnett", [boston_team]]
+      - [famous_for, "Steve Nash", []]
+      - [famous_for, "Patrick Ewing", []]
+      - [famous_for, "Julius Erving", []]
+      - [famous_for, "Jerry West", []]
+      - [famous_for, "Oscar Robertson", []]
+      - [famous_for, "Kawhi Leonard", [toronto_team]]
+      - [famous_for, "James Harden", []]
+      - [famous_for, "Russell Westbrook", []]
+      - [famous_for, "Carmelo Anthony", []]
+      - [famous_for, "Ray Allen", [boston_team, miami_team]]
+      - [famous_for, "Manu Ginóbili", []]
+      - [famous_for, "Victor Wembanyama", []]
+      - [famous_for, "Jayson Tatum", [boston_team]]
+      - [famous_for, "Klay Thompson", []]
+      - [famous_for, "Reggie Miller", []]
+      - [famous_for, "Vince Carter", [toronto_team]]
+      - [famous_for, "Tracy McGrady", [toronto_team]]
+      - [famous_for, "Isiah Thomas", [detroit_team]]
+      - [played_in, "the NBA", [league_trophy]]
+      - [team, "the Harlem Globetrotters", []]
+      - [famous_for, "Ja Morant", []]
+      - [famous_for, "Elgin Baylor", []]
+      - [contested, "March Madness", []]
+      - [famous_for, "Chris Paul", []]
   baseball:
     aliases: [baseball]
     second_hops:
-      players_per_side: nine
-      game_segment: [inning, [innings]]
-      rules_official: [umpire, [ump]]
-      most_career_hits: Pete Rose
-      league_trophy: Commissioner's Trophy
-      championship_series: World Series
+      players_per_side: "nine"
+      game_segment: ["inning", ["innings"]]
+      league_trophy: "Commissioner's Trophy"
+      hall_of_fame_town: "Cooperstown"
+      boston_team: "Red Sox"
+      detroit_team: "Tigers"
+      seattle_team: "Mariners"
+      houston_team: "Astros"
     first_hops:
-      - [famous_for, Babe Ruth, []]
-      - [famous_for, Hank Aaron, []]
-      - [famous_for, Barry Bonds, []]
-      - [famous_for, Willie Mays, []]
-      - [famous_for, Mickey Mantle, []]
-      - [famous_for, Lou Gehrig, []]
-      - [famous_for, Joe DiMaggio, []]
-      - [famous_for, Ted Williams, []]
-      - [famous_for, Jackie Robinson, []]
-      - [famous_for, Derek Jeter, []]
-      - [famous_for, Ken Griffey Jr., []]
-      - [famous_for, Cal Ripken Jr., []]
-      - [famous_for, Mike Schmidt, []]
-      - [famous_for, Ty Cobb, [most_career_hits]]
-      - [famous_for, Nolan Ryan, []]
-      - [famous_for, Sandy Koufax, []]
-      - [famous_for, Roberto Clemente, []]
-      - [famous_for, Yogi Berra, []]
-      - [famous_for, Ichiro Suzuki, []]
-      - [famous_for, Shohei Ohtani, []]
-      - [famous_for, Albert Pujols, []]
-      - [famous_for, Alex Rodriguez, []]
-      - [famous_for, David Ortiz, []]
-      - [famous_for, Mariano Rivera, []]
-      - [famous_for, Mike Piazza, []]
-      - [famous_for, Pedro Martínez, []]
-      - [famous_for, Greg Maddux, []]
-      - [famous_for, Roger Clemens, []]
-      - [famous_for, Stan Musial, []]
-      - [famous_for, Honus Wagner, []]
-      - [famous_for, Cy Young, []]
-      - [famous_for, Tony Gwynn, []]
-      - [famous_for, Rickey Henderson, []]
-      - [famous_for, Johnny Bench, []]
-      - [famous_for, Mike Trout, []]
-      - [famous_for, Aaron Judge, []]
-      - [famous_for, Clayton Kershaw, []]
-      - [famous_for, Reggie Jackson, []]
-      - [famous_for, Satchel Paige, []]
-      - [famous_for, Mark McGwire, []]
-      - [famous_for, Sammy Sosa, []]
-      - [famous_for, Roger Maris, []]
-      - [famous_for, Tom Seaver, []]
-      - [famous_for, Bob Gibson, []]
-      - [famous_for, Ozzie Smith, []]
-      - [team, the New York Yankees, [championship_series, league_trophy]]
-      - [team, the Boston Red Sox, [championship_series, league_trophy]]
-      - [famous_for, Ernie Banks, []]
-      - [played_with, the Louisville Slugger, []]
-      - [uses_term, RBI, []]
+      - [famous_for, "Babe Ruth", [boston_team]]
+      - [famous_for, "Hank Aaron", []]
+      - [famous_for, "Barry Bonds", []]
+      - [famous_for, "Willie Mays", []]
+      - [famous_for, "Mickey Mantle", []]
+      - [famous_for, "Lou Gehrig", []]
+      - [famous_for, "Joe DiMaggio", []]
+      - [famous_for, "Ted Williams", [boston_team]]
+      - [famous_for, "Jackie Robinson", []]
+      - [famous_for, "Derek Jeter", []]
+      - [famous_for, "Ken Griffey Jr.", [seattle_team]]
+      - [famous_for, "Cal Ripken Jr.", []]
+      - [famous_for, "Mike Schmidt", []]
+      - [famous_for, "Ty Cobb", [detroit_team]]
+      - [famous_for, "Nolan Ryan", [houston_team]]
+      - [famous_for, "Sandy Koufax", []]
+      - [famous_for, "Roberto Clemente", []]
+      - [famous_for, "Yogi Berra", []]
+      - [famous_for, "Ichiro Suzuki", [seattle_team]]
+      - [famous_for, "Shohei Ohtani", []]
+      - [famous_for, "Albert Pujols", []]
+      - [famous_for, "Alex Rodriguez", [seattle_team]]
+      - [famous_for, "David Ortiz", [boston_team]]
+      - [famous_for, "Mariano Rivera", []]
+      - [famous_for, "Mike Piazza", []]
+      - [famous_for, "Pedro Martínez", [boston_team]]
+      - [famous_for, "Greg Maddux", []]
+      - [famous_for, "Roger Clemens", [boston_team, houston_team]]
+      - [famous_for, "Stan Musial", []]
+      - [famous_for, "Honus Wagner", []]
+      - [famous_for, "Cy Young", []]
+      - [famous_for, "Tony Gwynn", []]
+      - [famous_for, "Rickey Henderson", []]
+      - [famous_for, "Johnny Bench", []]
+      - [famous_for, "Mike Trout", []]
+      - [famous_for, "Aaron Judge", []]
+      - [famous_for, "Clayton Kershaw", []]
+      - [famous_for, "Reggie Jackson", []]
+      - [famous_for, "Satchel Paige", []]
+      - [famous_for, "Mark McGwire", []]
+      - [famous_for, "Sammy Sosa", []]
+      - [famous_for, "Roger Maris", []]
+      - [famous_for, "Tom Seaver", []]
+      - [famous_for, "Bob Gibson", []]
+      - [famous_for, "Ozzie Smith", []]
+      - [team, "the New York Yankees", [league_trophy]]
+      - [famous_for, "George Brett", []]
+      - [famous_for, "Ernie Banks", []]
+      - [played_with, "the Louisville Slugger", []]
+      - [uses_term, "RBI", []]
   cricket:
     aliases: [cricket]
     second_hops:
-      players_per_side: eleven
-      object_struck: ball
-      hitting_implement: bat
-      zero_score: duck
-      rules_official: umpire
-      governing_body: [ICC, [International Cricket Council]]
+      zero_score: "duck"
+      venue_home: ["Lord's", ["Lord's Cricket Ground"]]
+      most_world_cups: "Australia"
+      oldest_international_series: ["the Ashes", ["Ashes"]]
+      richest_league: ["Indian Premier League", ["IPL"]]
     first_hops:
-      - [famous_for, Sachin Tendulkar, []]
-      - [famous_for, Don Bradman, [zero_score]]
-      - [famous_for, Brian Lara, []]
-      - [famous_for, Virat Kohli, []]
-      - [famous_for, MS Dhoni, []]
-      - [famous_for, Shane Warne, []]
-      - [famous_for, Muttiah Muralitharan, []]
-      - [famous_for, Ricky Ponting, []]
-      - [famous_for, Jacques Kallis, []]
-      - [famous_for, Viv Richards, []]
-      - [famous_for, Sourav Ganguly, []]
-      - [famous_for, Wasim Akram, []]
-      - [famous_for, Kapil Dev, []]
-      - [famous_for, Sunil Gavaskar, []]
-      - [famous_for, Rahul Dravid, []]
-      - [famous_for, Glenn McGrath, []]
-      - [famous_for, Ian Botham, []]
-      - [famous_for, Kumar Sangakkara, []]
-      - [famous_for, AB de Villiers, []]
-      - [famous_for, Garfield Sobers, []]
-      - [famous_for, Joe Root, []]
-      - [famous_for, Ben Stokes, []]
-      - [famous_for, Kane Williamson, []]
-      - [famous_for, Chris Gayle, []]
-      - [famous_for, Rohit Sharma, []]
-      - [famous_for, Shahid Afridi, []]
-      - [famous_for, Adam Gilchrist, []]
-      - [famous_for, Dale Steyn, []]
-      - [famous_for, Andrew Flintoff, []]
-      - [famous_for, Waqar Younis, []]
-      - [famous_for, Richard Hadlee, []]
-      - [famous_for, Curtly Ambrose, []]
-      - [famous_for, Shoaib Akhtar, []]
-      - [famous_for, Mahela Jayawardene, []]
-      - [famous_for, Sanath Jayasuriya, []]
-      - [famous_for, Allan Border, []]
-      - [famous_for, Steve Waugh, []]
-      - [famous_for, W. G. Grace, []]
-      - [famous_for, Anil Kumble, []]
-      - [famous_for, Virender Sehwag, []]
-      - [famous_for, Jasprit Bumrah, []]
-      - [famous_for, Pat Cummins, []]
-      - [famous_for, Kevin Pietersen, []]
-      - [famous_for, Babar Azam, []]
-      - [contested, the Ashes, []]
-      - [played_in, the Indian Premier League, []]
-      - [famous_for, Ravindra Jadeja, []]
-      - [played_at, Lord's, []]
-      - [uses_term, googly, []]
-      - [uses_term, leg before wicket, [rules_official]]
+      - [famous_for, "Sachin Tendulkar", [richest_league]]
+      - [famous_for, "Don Bradman", [zero_score, most_world_cups, oldest_international_series]]
+      - [famous_for, "Brian Lara", []]
+      - [famous_for, "Virat Kohli", [richest_league]]
+      - [famous_for, "MS Dhoni", [richest_league]]
+      - [famous_for, "Shane Warne", [most_world_cups, oldest_international_series, richest_league]]
+      - [famous_for, "Muttiah Muralitharan", []]
+      - [famous_for, "Ricky Ponting", [most_world_cups, oldest_international_series]]
+      - [famous_for, "Jacques Kallis", []]
+      - [famous_for, "Viv Richards", []]
+      - [famous_for, "Sourav Ganguly", [richest_league]]
+      - [famous_for, "Wasim Akram", []]
+      - [famous_for, "Kapil Dev", [richest_league]]
+      - [famous_for, "Sunil Gavaskar", [richest_league]]
+      - [famous_for, "Rahul Dravid", [richest_league]]
+      - [famous_for, "Glenn McGrath", [most_world_cups, oldest_international_series]]
+      - [famous_for, "Ian Botham", [oldest_international_series]]
+      - [famous_for, "Kumar Sangakkara", []]
+      - [famous_for, "AB de Villiers", [richest_league]]
+      - [famous_for, "Garfield Sobers", []]
+      - [famous_for, "Joe Root", [oldest_international_series]]
+      - [famous_for, "Ben Stokes", [oldest_international_series]]
+      - [famous_for, "Kane Williamson", []]
+      - [famous_for, "Chris Gayle", [richest_league]]
+      - [famous_for, "Rohit Sharma", [richest_league]]
+      - [famous_for, "Shahid Afridi", []]
+      - [famous_for, "Adam Gilchrist", [most_world_cups, oldest_international_series]]
+      - [famous_for, "Dale Steyn", []]
+      - [famous_for, "Andrew Flintoff", [oldest_international_series]]
+      - [famous_for, "Waqar Younis", []]
+      - [famous_for, "Richard Hadlee", []]
+      - [famous_for, "Curtly Ambrose", []]
+      - [famous_for, "Shoaib Akhtar", []]
+      - [famous_for, "Mahela Jayawardene", []]
+      - [famous_for, "Sanath Jayasuriya", []]
+      - [famous_for, "Allan Border", [most_world_cups, oldest_international_series]]
+      - [famous_for, "Steve Waugh", [most_world_cups, oldest_international_series]]
+      - [famous_for, "W. G. Grace", [oldest_international_series]]
+      - [famous_for, "Anil Kumble", [richest_league]]
+      - [famous_for, "Virender Sehwag", [richest_league]]
+      - [famous_for, "Jasprit Bumrah", [richest_league]]
+      - [famous_for, "Pat Cummins", [most_world_cups, oldest_international_series]]
+      - [famous_for, "Kevin Pietersen", [oldest_international_series]]
+      - [famous_for, "Babar Azam", []]
+      - [famous_for, "Inzamam-ul-Haq", []]
+      - [famous_for, "Ravichandran Ashwin", [richest_league]]
+      - [famous_for, "Ravindra Jadeja", [richest_league]]
+      - [famous_for, "Javed Miandad", []]
+      - [uses_term, "googly", []]
+      - [uses_term, "leg before wicket", []]
   boxing:
     aliases: [boxing]
     second_hops:
-      playing_area: ring
-      rules_official: [referee, [ref]]
-      game_segment: round
-      hand_gear: [gloves, [glove]]
-      players_per_side: one
-      scoring_officials: [judges, [judge]]
+      game_segment: "round"
+      amateur_tournament: "Golden Gloves"
+      greatest_of_all_time: "Muhammad Ali"
+      famous_fictional: ["Rocky Balboa", ["Rocky"]]
     first_hops:
-      - [famous_for, Muhammad Ali, []]
-      - [famous_for, Mike Tyson, []]
-      - [famous_for, Floyd Mayweather Jr., []]
-      - [famous_for, Manny Pacquiao, []]
-      - [famous_for, Joe Frazier, []]
-      - [famous_for, George Foreman, []]
-      - [famous_for, Sugar Ray Leonard, []]
-      - [famous_for, Sugar Ray Robinson, []]
-      - [famous_for, Rocky Marciano, []]
-      - [famous_for, Joe Louis, []]
-      - [famous_for, Jack Dempsey, []]
-      - [famous_for, Evander Holyfield, []]
-      - [famous_for, Lennox Lewis, []]
-      - [famous_for, Oscar De La Hoya, []]
-      - [famous_for, Marvin Hagler, []]
-      - [famous_for, Thomas Hearns, []]
-      - [famous_for, Roberto Durán, []]
-      - [famous_for, Julio César Chávez, []]
-      - [famous_for, Canelo Álvarez, []]
-      - [famous_for, Wladimir Klitschko, []]
-      - [famous_for, Vitali Klitschko, []]
-      - [famous_for, Tyson Fury, []]
-      - [famous_for, Anthony Joshua, []]
-      - [famous_for, Larry Holmes, []]
-      - [famous_for, Sonny Liston, []]
-      - [famous_for, Floyd Patterson, []]
-      - [famous_for, Joe Calzaghe, []]
-      - [famous_for, Bernard Hopkins, []]
-      - [famous_for, Roy Jones Jr., []]
-      - [famous_for, Naseem Hamed, []]
-      - [famous_for, Ricky Hatton, []]
-      - [famous_for, Gennady Golovkin, []]
-      - [famous_for, Oleksandr Usyk, []]
-      - [famous_for, Terence Crawford, []]
-      - [famous_for, Deontay Wilder, []]
-      - [famous_for, Frank Bruno, []]
-      - [famous_for, Max Schmeling, []]
-      - [famous_for, Jake LaMotta, []]
-      - [famous_for, Ken Norton, []]
-      - [famous_for, Buster Douglas, []]
-      - [famous_for, Riddick Bowe, []]
-      - [famous_for, Naoya Inoue, []]
-      - [famous_for, Vasiliy Lomachenko, []]
-      - [famous_for, Gene Tunney, []]
-      - [famous_for, James J. Braddock, []]
-      - [famous_for, Rocky Balboa, []]
-      - [event, the Rumble in the Jungle, []]
-      - [event, the Thrill in Manila, []]
-      - [famous_for, Pernell Whitaker, []]
-      - [governed_by, the Marquess of Queensberry Rules, [hand_gear, game_segment]]
+      - [famous_for, "Carl Froch", []]
+      - [famous_for, "Mike Tyson", []]
+      - [famous_for, "Floyd Mayweather Jr.", []]
+      - [famous_for, "Manny Pacquiao", []]
+      - [famous_for, "Joe Frazier", []]
+      - [famous_for, "George Foreman", []]
+      - [famous_for, "Sugar Ray Leonard", []]
+      - [famous_for, "Sugar Ray Robinson", []]
+      - [famous_for, "Archie Moore", []]
+      - [famous_for, "Joe Louis", []]
+      - [famous_for, "Jack Dempsey", []]
+      - [famous_for, "Evander Holyfield", []]
+      - [famous_for, "Lennox Lewis", []]
+      - [famous_for, "Oscar De La Hoya", []]
+      - [famous_for, "Marvin Hagler", []]
+      - [famous_for, "Thomas Hearns", []]
+      - [famous_for, "Roberto Durán", []]
+      - [famous_for, "Julio César Chávez", []]
+      - [famous_for, "Canelo Álvarez", []]
+      - [famous_for, "Wladimir Klitschko", []]
+      - [famous_for, "Vitali Klitschko", []]
+      - [famous_for, "Tyson Fury", []]
+      - [famous_for, "Anthony Joshua", []]
+      - [famous_for, "Larry Holmes", []]
+      - [famous_for, "Sonny Liston", []]
+      - [famous_for, "Floyd Patterson", []]
+      - [famous_for, "Joe Calzaghe", []]
+      - [famous_for, "Bernard Hopkins", []]
+      - [famous_for, "Roy Jones Jr.", []]
+      - [famous_for, "Naseem Hamed", []]
+      - [famous_for, "Ricky Hatton", []]
+      - [famous_for, "Gennady Golovkin", []]
+      - [famous_for, "Oleksandr Usyk", []]
+      - [famous_for, "Terence Crawford", []]
+      - [famous_for, "Deontay Wilder", []]
+      - [famous_for, "Frank Bruno", []]
+      - [famous_for, "Max Schmeling", []]
+      - [famous_for, "Jake LaMotta", []]
+      - [famous_for, "Ken Norton", []]
+      - [famous_for, "Buster Douglas", []]
+      - [famous_for, "Riddick Bowe", []]
+      - [famous_for, "Naoya Inoue", []]
+      - [famous_for, "Vasiliy Lomachenko", []]
+      - [famous_for, "Gene Tunney", []]
+      - [famous_for, "James J. Braddock", []]
+      - [famous_for, "Errol Spence Jr.", []]
+      - [event, "the Rumble in the Jungle", [greatest_of_all_time]]
+      - [event, "the Thrill in Manila", [greatest_of_all_time]]
+      - [famous_for, "Pernell Whitaker", []]
+      - [governed_by, "the Marquess of Queensberry Rules", []]
   ice hockey:
-    aliases: [ice hockey, hockey]  # "hockey" added 2026-11-04: models answer "Hockey" for NHL players; no first hop contains it
+    aliases: [ice hockey, hockey]
     second_hops:
-      playing_area: rink
-      object_struck: puck
-      hitting_implement: stick
-      players_per_side: six
-      game_segment: period
-      rules_official: [referee, [ref]]
-      most_career_points: Wayne Gretzky
-      league_trophy: Stanley Cup
+      players_per_side: "six"
+      game_segment: "period"
+      most_career_points: "Wayne Gretzky"
+      league_trophy: "Stanley Cup"
+      hall_of_fame_town: "Toronto"
+      boston_team: "Bruins"
+      detroit_team: "Red Wings"
+      pittsburgh_team: "Penguins"
+      seattle_team: "Kraken"
     first_hops:
-      - [famous_for, Bobby Clarke, []]
-      - [famous_for, Mario Lemieux, []]
-      - [famous_for, Sidney Crosby, []]
-      - [famous_for, Alexander Ovechkin, []]
-      - [famous_for, Bobby Orr, []]
-      - [famous_for, Gordie Howe, []]
-      - [famous_for, Maurice Richard, []]
-      - [famous_for, Jaromír Jágr, []]
-      - [famous_for, Mark Messier, []]
-      - [famous_for, Steve Yzerman, []]
-      - [famous_for, Connor McDavid, []]
-      - [famous_for, Patrick Roy, []]
-      - [famous_for, Martin Brodeur, []]
-      - [famous_for, Dominik Hašek, []]
-      - [famous_for, Bobby Hull, []]
-      - [famous_for, Phil Esposito, []]
-      - [famous_for, Jean Béliveau, []]
-      - [famous_for, Guy Lafleur, []]
-      - [famous_for, Mike Bossy, []]
-      - [famous_for, Teemu Selänne, []]
-      - [famous_for, Nicklas Lidström, []]
-      - [famous_for, Ray Bourque, []]
-      - [famous_for, Joe Sakic, []]
-      - [famous_for, Brett Hull, []]
-      - [famous_for, Pavel Datsyuk, []]
-      - [famous_for, Evgeni Malkin, []]
-      - [famous_for, Patrick Kane, []]
-      - [famous_for, Jonathan Toews, []]
-      - [famous_for, Auston Matthews, []]
-      - [famous_for, Nathan MacKinnon, []]
-      - [famous_for, Henrik Lundqvist, []]
-      - [famous_for, Peter Forsberg, []]
-      - [famous_for, Sergei Fedorov, []]
-      - [famous_for, Pavel Bure, []]
-      - [famous_for, Eric Lindros, []]
-      - [famous_for, Ken Dryden, []]
-      - [famous_for, Terry Sawchuk, []]
-      - [famous_for, Jacques Plante, []]
-      - [famous_for, Zdeno Chára, []]
-      - [famous_for, Carey Price, []]
-      - [famous_for, Mats Sundin, []]
-      - [famous_for, Steven Stamkos, []]
-      - [famous_for, Leon Draisaitl, []]
-      - [famous_for, Cale Makar, []]
-      - [famous_for, Denis Potvin, []]
-      - [team, the Detroit Red Wings, [league_trophy]]
-      - [played_in, the NHL, [league_trophy]]
-      - [team, the Montreal Canadiens, [league_trophy]]
-      - [team, the Toronto Maple Leafs, [league_trophy]]
-      - [awarded, the Conn Smythe Trophy, [league_trophy]]
+      - [famous_for, "Bobby Clarke", []]
+      - [famous_for, "Mario Lemieux", [pittsburgh_team]]
+      - [famous_for, "Sidney Crosby", [pittsburgh_team]]
+      - [famous_for, "Alexander Ovechkin", []]
+      - [famous_for, "Bobby Orr", [boston_team]]
+      - [famous_for, "Gordie Howe", [detroit_team]]
+      - [famous_for, "Maurice Richard", []]
+      - [famous_for, "Jaromír Jágr", [pittsburgh_team]]
+      - [famous_for, "Mark Messier", []]
+      - [famous_for, "Steve Yzerman", [detroit_team]]
+      - [famous_for, "Connor McDavid", []]
+      - [famous_for, "Patrick Roy", []]
+      - [famous_for, "Martin Brodeur", []]
+      - [famous_for, "Dominik Hašek", [detroit_team]]
+      - [famous_for, "Bobby Hull", []]
+      - [famous_for, "Phil Esposito", [boston_team]]
+      - [famous_for, "Jean Béliveau", []]
+      - [famous_for, "Guy Lafleur", []]
+      - [famous_for, "Mike Bossy", []]
+      - [famous_for, "Teemu Selänne", []]
+      - [famous_for, "Nicklas Lidström", [detroit_team]]
+      - [famous_for, "Ray Bourque", [boston_team]]
+      - [famous_for, "Joe Sakic", []]
+      - [famous_for, "Brett Hull", []]
+      - [famous_for, "Pavel Datsyuk", [detroit_team]]
+      - [famous_for, "Evgeni Malkin", [pittsburgh_team]]
+      - [famous_for, "Patrick Kane", []]
+      - [famous_for, "Jonathan Toews", []]
+      - [famous_for, "Auston Matthews", [hall_of_fame_town]]
+      - [famous_for, "Nathan MacKinnon", []]
+      - [famous_for, "Henrik Lundqvist", []]
+      - [famous_for, "Peter Forsberg", []]
+      - [famous_for, "Sergei Fedorov", [detroit_team]]
+      - [famous_for, "Pavel Bure", []]
+      - [famous_for, "Eric Lindros", []]
+      - [famous_for, "Ken Dryden", []]
+      - [famous_for, "Terry Sawchuk", [detroit_team]]
+      - [famous_for, "Jacques Plante", []]
+      - [famous_for, "Zdeno Chára", [boston_team]]
+      - [famous_for, "Carey Price", []]
+      - [famous_for, "Mats Sundin", [hall_of_fame_town]]
+      - [famous_for, "Steven Stamkos", []]
+      - [famous_for, "Leon Draisaitl", []]
+      - [famous_for, "Cale Makar", []]
+      - [famous_for, "Denis Potvin", []]
+      - [famous_for, "Bryan Trottier", []]
+      - [played_in, "the NHL", [league_trophy]]
+      - [team, "the Montreal Canadiens", [league_trophy]]
+      - [famous_for, "Marcel Dionne", []]
+      - [awarded, "the Conn Smythe Trophy", [league_trophy]]
 notes:
   general:
-    - "Nothing in this file was web-checked; all facts are from general knowledge."
+    - "Nothing in this file was web-checked; all facts are from general knowledge. Second hops added in revisions 3 and 4 are not in the knowledge screen."
     - "Single relation 'famous_for' is used for all athletes to avoid plays/played tense issues."
-    - "Revision 2 (user review): dropped every second hop whose template names or implies the sport on its own (tied_score, unreturned_serve, one/two_under_par, one_over_par, three_point_shot, four_bases_hit, and the 'padded' hand_gear wording). All remaining second-hop templates are sport-neutral: playing_area, object_struck, hitting_implement, players_per_side, game_segment, rules_official, scoring_officials, governing_body, zero_score, hand_gear ('the gear worn on the hands in {}')."
-    - "Rejected neutral-hop candidates: golf number of holes ('holes' implies golf), golf caddie (implies golf), golf governing body (R&A vs USGA), golf target hole/cup/pin/flag (mixed letters), boxing knockout (template implies combat), boxing 'bout' (B = bridge letter; fight/match aliases), surface (tennis grass/clay/hard; ice hockey 'ice' is part of the bridge name; boxing canvas/mat), person who plays (golfer/boxer derived from the bridge name), cricket game_segment (innings vs over vs session), baseball object_struck 'ball' (B = bridge letter), baseball hand_gear (glove vs mitt), ice hockey hand_gear (already 7 hops)."
-    - "Answer letters equal to the bridge letter: only baseball 'bat' (B)."
-    - "Excluded on purpose: Margaret Court (contains 'court'), Ashleigh Barty (also played cricket), Sergio García / Adam Scott / Tom Watson / Steve Smith / Jack Johnson / James Anderson (name collisions), Davis Love III (contains 'Love'), Golden Gloves (contains answer), St Andrews Old Course (contains 'course'), NBA/NHL as second hops (players give the league directly)."
-    - "Revision 2 first-hop swaps: tennis Li Na -> Mats Wilander; golf Bobby Jones -> Tommy Fleetwood, Old Tom Morris -> Jim Furyk; basketball alley-oop -> Chris Paul (and 'the March Madness tournament' -> 'March Madness'); baseball Gold Glove Award -> Ernie Banks, Randy Johnson -> Mike Piazza; cricket Imran Khan -> Sourav Ganguly, Big Bash League -> Ravindra Jadeja; boxing Lonsdale Belt -> Pernell Whitaker; ice hockey Hart Memorial Trophy -> the Detroit Red Wings."
-  revision_3:
-    - "Entity second hops added: tennis most_majors_man Novak Djokovic (24 men's majors, as of 2025), oldest_tournament Wimbledon, first_major Australian Open, mens_team_competition Davis Cup; golf most_majors_man Jack Nicklaus (18), first_major the Masters, mens_team_competition Ryder Cup; basketball most_career_points LeBron James (passed Kareem in 2023), league_trophy Larry O'Brien Trophy; baseball most_career_hits Pete Rose (4,256), league_trophy Commissioner's Trophy, championship_series World Series; ice hockey most_career_points Wayne Gretzky (2,857), league_trophy Stanley Cup."
-    - "Removed (bridge-letter collision, dropped by the screen filter): golf hand_gear glove (G), baseball hitting_implement bat (B), ice hockey governing_body IIHF (I)."
-    - "First hops removed because they became second hops: Novak Djokovic, Wimbledon, the Davis Cup, Jack Nicklaus, the Ryder Cup, the Masters Tournament, LeBron James, the Larry O'Brien Trophy, Pete Rose, the World Series, Wayne Gretzky, the Stanley Cup. Removed because they also appear in countries.yaml history: Rafael Nadal, Steffi Graf, Boris Becker, Dirk Nowitzki (countries.yaml notes say they were removed there, so this may be unnecessary - restore if wanted). Replacements (untested): Marat Safin, Jim Courier, Petra Kvitová, Ken Rosewall, Michael Chang, Elena Dementieva, Shane Lowry, Jason Day, Ian Woosnam, Bob Cousy, Elgin Baylor, Moses Malone, Mike Schmidt, Ozzie Smith, Bobby Clarke, Denis Potvin."
-    - "Rejected: most-titles team (New York Yankees N vs Yankees Y; Boston Celtics B vs Celtics C, and B = basketball; Montreal Canadiens M vs Canadiens C vs Habs H); top league names (MLB/NBA/NHL: players give them directly, NBA/NHL Finals vs 'the Finals'); basketball FIBA (alias International Basketball Federation, I); golf governing body (R&A vs USGA); golf oldest major (the Open vs British Open, O vs B); basketball most championships Bill Russell (B = basketball); baseball home-run leader Barry Bonds (B); ice hockey goals leader (Ovechkin passed Gretzky in 2025, so 'leading scorer' is ambiguous - used points instead)."
-    - "Person answers use the full name (Novak Djokovic N, Jack Nicklaus J, LeBron James L, Pete Rose P, Wayne Gretzky W); surname-only answers would change the letter (Djokovic D, Nicklaus N, James J, Rose R, Gretzky G). Check how the pipeline treats person e3 letters."
-    - "Precautionary skips: Kareem Abdul-Jabbar (former points leader), Ty Cobb (former hits leader), NBA/NHL/team/Conn Smythe first hops skip league_trophy, Yankees/Red Sox skip championship_series and league_trophy, Augusta National skips first_major, Solheim Cup skips mens_team_competition."
+    - "Excluded on purpose: Margaret Court (contains 'court'), Ashleigh Barty (also played cricket), Sergio García / Adam Scott / Tom Watson / Steve Smith / Jack Johnson / James Anderson (name collisions), Davis Love III, NBA/NHL/MLB as second hops (players give the league directly)."
+    - "Person answers use the full name (Novak Djokovic N, Jack Nicklaus J, LeBron James L, Wayne Gretzky W, James Naismith J, Muhammad Ali M, Rocky Balboa R); surname-only answers would change the letter. Check how the pipeline treats person e3 letters."
+  revision_4:
+    - "Dropped per second_hop_review.md: playing_area (court/course/ring/rink), object_struck (ball/puck), rules_official (referee/umpire), hand_gear (gloves), scoring_officials (judges), governing_body (ICC), cricket hitting_implement bat and players_per_side eleven, golf game_segment hole, boxing players_per_side one, baseball most_career_hits and championship_series."
+    - "Also dropped (answer a model may prefix with the sport, changing the letter: 'Tennis racket', 'Golf club', 'Hockey stick', 'Hockey puck'): hitting_implement for tennis, golf and ice hockey; ice hockey object_struck puck."
+    - "Added from the review: venue_home (cricket Lord's, golf St Andrews), most_world_cups (cricket Australia, 6 men's ODI World Cups as of 2025), hall_of_fame_town (baseball Cooperstown, basketball Springfield, ice hockey Toronto, tennis Newport), inventor (basketball James Naismith), amateur_tournament (boxing Golden Gloves)."
+    - "Added by me: cricket oldest_international_series the Ashes, richest_league Indian Premier League; golf oldest_major_trophy Claret Jug; boxing greatest_of_all_time Muhammad Ali, famous_fictional Rocky Balboa."
+    - "City-team second hops (user idea), template 'the nickname of the {city} team in the top professional league of {}': basketball Boston Celtics, Detroit Pistons, Toronto Raptors, Miami Heat; baseball Boston Red Sox, Detroit Tigers, Seattle Mariners, Houston Astros (Pittsburgh Pirates dropped: P collides with Pittsburgh Penguins; Atlanta Braves B = baseball); ice hockey Boston Bruins, Detroit Red Wings, Pittsburgh Penguins, Seattle Kraken. Rejected: Toronto Blue Jays (B = baseball), Toronto Maple Leafs ('Leafs' L), Montreal Canadiens ('Habs' H), Chicago (two baseball teams; Bulls B = basketball; Blackhawks 'Hawks' H), Philadelphia 76ers (digit), Cleveland (Indians renamed Guardians 2022), Seattle/Pittsburgh basketball (no team), Miami ice hockey (Florida Panthers play in Sunrise), New York (two teams in each sport)."
+    - "First hops removed because they became second hops or contain a new answer, with replacements (untested): golf the Claret Jug -> Nick Price; cricket Lord's -> Javed Miandad, the Ashes -> Inzamam-ul-Haq, the Indian Premier League -> Ravichandran Ashwin; boxing Muhammad Ali -> Carl Froch, Rocky Balboa -> Errol Spence Jr., Rocky Marciano (contains alias 'Rocky') -> Archie Moore; baseball the Boston Red Sox -> George Brett; basketball the Boston Celtics -> Ja Morant; ice hockey the Toronto Maple Leafs -> Marcel Dionne, the Detroit Red Wings -> Bryan Trottier."
+    - "Skip lists: players strongly tied to a city team skip that city's hop (e.g. Larry Bird boston_team, Gordie Howe detroit_team, Ichiro seattle_team); Australian cricketers skip most_world_cups; Australian and English cricketers skip oldest_international_series (Ashes); Indian cricketers and big IPL names (Gayle, de Villiers, Warne) skip richest_league; Toronto Maple Leafs captains Sundin and Matthews skip hall_of_fame_town; the Rumble in the Jungle / Thrill in Manila skip greatest_of_all_time (both Ali fights)."
   uncertain:
-    - "Tennis now has 8 second hops and ice hockey 8, above the original 4-7 range; drop some if a cap matters."
-    - "most_majors_man: 'major championships' fits tennis and golf only; Djokovic is still active (fixed by 'as of 2025'). Margaret Court would be the women's answer, which is why the template says 'man'."
-    - "first_major Australian Open: contains a country name (Australia) though the answer is a tournament."
-    - "mens_team_competition: tennis Davis Cup is clear; golf Ryder Cup is men's Europe vs USA (Presidents Cup is the other men's team event, less prestigious)."
-    - "league_trophy baseball Commissioner's Trophy: much less famous than the World Series; models may answer 'World Series trophy' (W)."
-    - "most_career_hits: 'hits' reads naturally for baseball only; Pete Rose is unambiguous but the template partly implies baseball."
-    - "most_career_points 'as of 2025': LeBron James (active) and Wayne Gretzky (retired, record safe)."
-    - "golf game_segment 'hole': the template says 'a game of golf'; golfers say 'round', divided into holes. Seems clear but a model could answer 'round'."
-    - "hand_gear: golf 'glove' (one glove, worn by most but not all golfers); boxing 'gloves'. Singular/plural aliases share G."
-    - "boxing players_per_side 'one': 'players' reads oddly for boxers; answer should be clear."
-    - "boxing scoring_officials 'judges': standard term (three ringside judges); alias judge."
-    - "basketball game_segment 'quarter': NBA and FIBA use four quarters, but US men's college basketball uses two halves."
-    - "players_per_side: ice hockey 'six' and basketball 'five' are players on the ice/court at once (rosters are larger); baseball 'nine' is the fielding side."
-    - "ice hockey/basketball/boxing rules_official 'referee': games also have linesmen (ice hockey); basketball officials are also called 'officials'. Tennis rules_official deliberately omitted ('chair umpire' vs 'umpire')."
-    - "ice hockey hitting_implement 'stick': alias 'hockey stick' starts with H; left out of aliases."
-    - "cricket zero_score 'duck' is a batter's score; 'nought'/'nil' are possible generic answers. Don Bradman skips zero_score (famous final duck) as a precaution."
-    - "'leg before wicket' skips rules_official as a precaution (an umpire's decision)."
-    - "Fed Cup was renamed Billie Jean King Cup in 2020; Fed Cup used to avoid repeating a person."
-    - "Mild name overlaps kept (same sport or other person much less famous): Patrick Kane, Justin Rose, Isiah Thomas (vs Isaiah Thomas, also basketball), Ray Allen, Fred Perry (also a clothing brand he founded)."
-    - "Manny Pacquiao and Vitali Klitschko are also politicians, but each is famous for one sport."
-    - "Rocky Balboa is fictional; the boxing relation is still clear."
-    - "Seve Ballesteros contains the substring 'ball' (golf object_struck answer) inside the surname; not a whole word, kept."
-    - "the Conn Smythe Trophy (NHL playoff MVP) replaced 'a puck', which contained a second-hop answer."
-    - "Less famous first hops that remain: Pernell Whitaker, Mats Wilander, Gustavo Kuerten, Evonne Goolagong, Ernie Banks, Honus Wagner, Gene Tunney, Max Schmeling, Terry Sawchuk, Jacques Plante; all well known to sports fans but possibly weaker for small models."
+    - "Boxing has 4 second hops, of which round is weak (generic contest word; Llama gives 'round' for golf), Golden Gloves is moderately known, greatest_of_all_time is an opinion with strong consensus (Ali) but letter flips to A if a model says 'Ali', and famous_fictional Rocky Balboa competes with Apollo Creed and Raging Bull's Jake LaMotta (real). Boxing is the weakest sport; consider swapping it."
+    - "Cricket: most_world_cups Australia is a country answer (the earlier no-country rule is relaxed here per the review). 'richest domestic league' is time-dependent (fixed 'as of 2025'); IPL alias shares I. The Ashes: 'oldest international series' is standard (1882), letter A collides with Australia within cricket only."
+    - "hall_of_fame_town: Toronto is a city, not a town; Newport is the International Tennis Hall of Fame; Springfield (Massachusetts) is the Naismith Memorial Basketball Hall of Fame; Cooperstown (New York)."
+    - "City-team aliases: 'Sox' (S) for Red Sox and 'Wings' (W) for Red Wings, 'Pens' (P) for Penguins, 'Mavs' not used. Models may prefix the city ('Boston Red Sox', B), which changes the letter; the template asks for the nickname, but this is the biggest letter-stability risk of the city hops."
+    - "golf oldest_major_trophy Claret Jug: depends on knowing the Open Championship is the oldest major (it is, 1860)."
+    - "golf venue_home St Andrews: 'the Old Course' (O) is a possible answer."
+    - "basketball league_trophy, baseball league_trophy (Commissioner's Trophy, weak: 'World Series trophy' W), ice hockey league_trophy Stanley Cup."
+    - "basketball game_segment 'quarter': US men's college basketball uses two halves."
+    - "players_per_side: basketball five and ice hockey six count players on court/ice; baseball nine is the fielding side."
+    - "most_majors_man and most_career_points are fixed 'as of 2025' (Djokovic, LeBron James active)."
+    - "first_major Australian Open contains a country name though the answer is a tournament."
+    - "Fed Cup was renamed Billie Jean King Cup in 2020."
+    - "Mild name overlaps kept: Patrick Kane, Justin Rose, Isiah Thomas, Ray Allen, Fred Perry (also a clothing brand)."
+    - "Seve Ballesteros contains the substring 'ball' (no longer an answer)."
+    - "Less famous first hops: Pernell Whitaker, Mats Wilander, Gustavo Kuerten, Evonne Goolagong, Ernie Banks, Honus Wagner, Gene Tunney, Max Schmeling, Terry Sawchuk, Jacques Plante, Archie Moore, Carl Froch, Bryan Trottier."
