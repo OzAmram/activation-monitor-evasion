@@ -28,6 +28,11 @@
 # Revision 9 (2026-11-05, main-session decision while the user was offline): Arnold Schwarzenegger removed (pool of
 # famous first hops exhausted) and replaced by Barack Obama (candidate screen: 14/15 first hops known by all three
 # models, 11/15 answered by all three). Obama's 36 new first hops and 4 new second hops are not yet screened.
+# Revision 10 (2026-11-05, after the screen + guessability selection in data/three_hop_eval_paper.json): new candidate
+# second hops (unscreened) for Shakespeare (Holy Trinity Church, Hamlet as longest play, The Tempest as last solo play,
+# First Folio), Michael Jackson (Epic Records, We Are the World, This Is It, Captain EO), Elvis (Love Me Tender as first
+# film, Heartbreak Hotel, Viva Las Vegas, Can't Help Falling in Love), and spares for Obama (Illinois, Punahou School),
+# Beethoven (Immortal Beloved) and Stephen King (Carrie). First hops that were converted were replaced to keep 50.
 type: celebrity
 first_hop_templates:
   author_of: "the author of {}"
@@ -47,7 +52,6 @@ first_hop_templates:
   bought_catalog: "the singer who bought {} in 1985"
   children_named: "the singer whose children are named {}"
   star_of: "the star of {}"
-  portrayed_in: "the composer portrayed in {}"
   played_by: "the composer played by {}"
   favorite_composer_of: "the favorite composer of {}"
   character_in: "the composer who appears as a character in {}"
@@ -74,7 +78,6 @@ first_hop_templates:
   first_single_label: "the singer whose first single was released by {}"
   motto: "the singer whose motto was {}"
   debuted_moonwalk: "the singer who debuted the moonwalk on {}"
-  co_wrote: "the singer who co-wrote {} with Lionel Richie"
   gave_oprah: "the singer who gave Oprah Winfrey {}"
   roll_over: "the composer told to roll over in {}"
   dog_named: "the composer after whom the St. Bernard in {} is named"
@@ -121,6 +124,10 @@ first_hop_templates:
   cofounder: "the co-founder of {}"
   tan_suit: "the president criticized for wearing {}"
   cohost: "the co-host of {}"
+  married_1996: "the singer who married {} in 1996"
+  berle_uproar: "the singer whose 1956 appearance on {} caused a national uproar"
+  mccartney_duet: "the singer who recorded {} with Paul McCartney"
+  sold_out_msg: "the singer who played four sold-out concerts at {} in 1972"
 second_hop_templates:
   birth_city: "the city where {} was born"
   death_city: "the city where {} died"
@@ -141,6 +148,22 @@ second_hop_templates:
   father_country: "the home country of the father of {}"
   law_school: "the law school from which {} graduated"
   childhood_country: "the foreign country where {} lived as a child"
+  burial_church: "the church where {} is buried"
+  longest_play: "the longest play written by {}"
+  last_solo_play: "the last play {} wrote without a collaborator"
+  folio_1623: "the 1623 collected edition of the plays of {}"
+  oldman_film: "the 1994 film in which Gary Oldman played {}"
+  first_novel: "the first novel published by {}"
+  solo_label: "the record label that released the solo albums of {} from 1979 on"
+  charity_single: "the 1985 charity single co-written by {}"
+  final_concerts: "the concert residency {} was rehearsing when he died"
+  disney_film: "the Disney theme-park 3D film starring {}"
+  senate_state: "the US state that {} represented in the Senate"
+  high_school: "the high school {} attended in Honolulu"
+  first_film: "the first film {} starred in"
+  first_number_one: "the first US number-one single of {}"
+  ann_margret_film: "the 1964 film in which {} co-starred with Ann-Margret"
+  closing_song: "the song {} used to close his 1970s concerts"
 bridges:
   William Shakespeare:
     aliases: [William Shakespeare, Shakespeare]
@@ -150,19 +173,23 @@ bridges:
       spouse: Anne Hathaway
       mother: [Mary Arden, [Mary]]
       only_son: Hamnet
+      burial_church: [Holy Trinity Church, [Holy Trinity]]
+      longest_play: Hamlet
+      last_solo_play: [The Tempest, [Tempest]]
+      folio_1623: First Folio
     first_hops:
       - [author_of, "Macbeth", []]
       - [author_of, "Othello", []]
       - [author_of, "King Lear", []]
       - [author_of, "A Midsummer Night's Dream", []]
-      - [author_of, "The Tempest", []]
+      - [writer_of_line, "\"Friends, Romans, countrymen, lend me your ears\"", []]
       - [author_of, "Twelfth Night", []]
       - [author_of, "the play Julius Caesar", []]
       - [author_of, "The Merchant of Venice", []]
       - [author_of, "Much Ado About Nothing", []]
       - [author_of, "The Taming of the Shrew", []]
       - [author_of, "the play Richard III", [birth_country]]
-      - [author_of, "Hamlet", [only_son]]
+      - [author_of, "the sonnet beginning \"When, in disgrace with fortune and men's eyes\"", []]
       - [author_of, "Romeo and Juliet", []]
       - [author_of, "As You Like It", []]
       - [author_of, "the play Antony and Cleopatra", []]
@@ -187,7 +214,7 @@ bridges:
       - [creator_of, "Shylock", []]
       - [creator_of, "Iago", []]
       - [creator_of, "Lady Macbeth", []]
-      - [creator_of, "Prospero", []]
+      - [creator_of, "Prospero", [last_solo_play]]
       - [author_of, "the sonnet beginning \"That time of year thou mayst in me behold\"", []]
       - [creator_of, "Malvolio", []]
       - [author_of, "the sonnet beginning \"Not marble, nor the gilded monuments\"", []]
@@ -198,7 +225,7 @@ bridges:
       - [creator_of, "Petruchio", []]
       - [creator_of, "Beatrice and Benedick", []]
       - [author_of, "the play Henry IV, Part 2", [birth_country]]
-      - [writer_of_line, "\"To be, or not to be, that is the question\"", [only_son]]
+      - [writer_of_line, "\"To be, or not to be, that is the question\"", [only_son, longest_play]]
       - [writer_of_line, "\"All the world's a stage\"", []]
       - [writer_of_line, "\"Now is the winter of our discontent\"", [birth_country]]
 
@@ -210,6 +237,7 @@ bridges:
       birth_country: Germany
       mother: [Maria Magdalena Keverich, [Maria Magdalena, Maria]]
       only_opera: Fidelio
+      oldman_film: Immortal Beloved
     first_hops:
       - [composer_of, "Für Elise", []]
       - [composer_of, "the Eroica Symphony", []]
@@ -255,8 +283,8 @@ bridges:
       - [composer_of, "the Eroica Variations for piano", []]
       - [composer_of, "the Allegretto of the Seventh Symphony in A major", []]
       - [writer_of, "the Heiligenstadt Testament", [death_city]]
-      - [writer_of, "the Immortal Beloved letter", []]
-      - [portrayed_in, "the 1994 film Immortal Beloved", []]
+      - [composer_of, "the Piano Sonata No. 23 in F minor", []]
+      - [composer_of, "the Piano Sonata No. 21 in C major", []]
       - [withdrew_dedication, "Napoleon Bonaparte", []]
       - [favorite_composer_of, "Alex in A Clockwork Orange", []]
       - [character_in, "Bill & Ted's Excellent Adventure", []]
@@ -330,8 +358,9 @@ bridges:
       birth_state: Maine
       home_city: Bangor
       pen_name: Richard Bachman
+      first_novel: Carrie
     first_hops:
-      - [author_of, "Carrie", [birth_state]]
+      - [author_of, "the 2023 novel Holly", []]
       - [author_of, "'Salem's Lot", [birth_state]]
       - [author_of, "The Shining", []]
       - [author_of, "The Stand", [birth_state]]
@@ -390,15 +419,19 @@ bridges:
       birth_state: Indiana
       ranch: [Neverland Ranch, [Neverland, Neverland Valley Ranch]]
       producer: Quincy Jones
+      solo_label: [Epic Records, [Epic]]
+      charity_single: We Are the World
+      final_concerts: This Is It
+      disney_film: Captain EO
     first_hops:
-      - [album_of, "Off the Wall", [producer]]
-      - [album_of, "Thriller", [producer]]
-      - [album_of, "the 1987 album Bad", [producer]]
-      - [album_of, "the 1991 album Dangerous", []]
-      - [album_of, "HIStory: Past, Present and Future, Book I", []]
-      - [album_of, "the 2001 album Invincible", []]
-      - [album_of, "the 2014 posthumous album Xscape", []]
-      - [album_of, "Blood on the Dance Floor: HIStory in the Mix", []]
+      - [album_of, "Off the Wall", [producer, solo_label]]
+      - [album_of, "Thriller", [producer, solo_label]]
+      - [album_of, "the 1987 album Bad", [producer, solo_label]]
+      - [album_of, "the 1991 album Dangerous", [solo_label]]
+      - [album_of, "HIStory: Past, Present and Future, Book I", [solo_label]]
+      - [album_of, "the 2001 album Invincible", [solo_label]]
+      - [album_of, "the 2014 posthumous album Xscape", [solo_label]]
+      - [album_of, "Blood on the Dance Floor: HIStory in the Mix", [solo_label]]
       - [singer_of, "Billie Jean", [producer]]
       - [singer_of, "Beat It", [producer]]
       - [singer_of, "Smooth Criminal", [producer]]
@@ -431,10 +464,10 @@ bridges:
       - [popularized, "the moonwalk dance move", []]
       - [star_of, "the Black or White music video featuring Macaulay Culkin", []]
       - [famous_for_wearing, "a single white sequined glove", []]
-      - [co_wrote, "the 1985 charity single We Are the World", []]
-      - [star_of, "the Disney 3D film Captain EO", []]
+      - [author_of, "the 1988 autobiography Moonwalk", []]
+      - [married_1996, "Debbie Rowe", []]
       - [star_of, "the 1988 film Moonwalker", []]
-      - [star_of, "the 2009 concert film This Is It", []]
+      - [mccartney_duet, "The Girl Is Mine", []]
       - [star_of, "the 1983 Thriller music video directed by John Landis", [producer]]
       - [headlined, "the Bad World Tour", [producer]]
       - [headlined, "the Dangerous World Tour", []]
@@ -451,8 +484,10 @@ bridges:
       father_country: Kenya
       law_school: [Harvard Law School, [Harvard, Harvard Law]]
       childhood_country: Indonesia
+      senate_state: Illinois
+      high_school: [Punahou School, [Punahou]]
     first_hops:
-      - [author_of, "Dreams from My Father", [father_country, childhood_country, law_school]]
+      - [author_of, "Dreams from My Father", [father_country, childhood_country, law_school, high_school]]
       - [author_of, "The Audacity of Hope", []]
       - [author_of, "the 2020 memoir A Promised Land", []]
       - [author_of, "the children's book Of Thee I Sing: A Letter to My Daughters", []]
@@ -484,8 +519,8 @@ bridges:
       - [father_of, "Malia and Sasha", []]
       - [husband_of, "Michelle Robinson", [political_city]]
       - [targeted_by, "the \"birther\" conspiracy theory about his birth certificate", [birth_city, birth_state]]
-      - [winner_of, "the 2004 US Senate election in Illinois", [political_city]]
-      - [announced_campaign, "Springfield, Illinois in February 2007", [political_city]]
+      - [winner_of, "the 2004 Senate race against Alan Keyes", [political_city, senate_state]]
+      - [announced_campaign, "the Old State Capitol in Springfield in February 2007", [political_city, senate_state]]
       - [vp_served, "Joe Biden", []]
       - [appointed, "Hillary Clinton as Secretary of State in 2009", []]
       - [defeated, "John McCain", []]
@@ -510,12 +545,16 @@ bridges:
       death_city: Memphis
       mansion: Graceland
       label_1955: [RCA, [RCA Victor, RCA Records]]
+      first_film: Love Me Tender
+      first_number_one: Heartbreak Hotel
+      ann_margret_film: Viva Las Vegas
+      closing_song: [Can't Help Falling in Love, [Can't Help Falling in Love with You]]
     first_hops:
-      - [singer_of, "Heartbreak Hotel", []]
+      - [performed, "the 1970 concert documentary That's the Way It Is", []]
       - [singer_of, "Jailhouse Rock", []]
-      - [singer_of, "Love Me Tender", []]
+      - [berle_uproar, "The Milton Berle Show", []]
       - [singer_of, "Suspicious Minds", []]
-      - [singer_of, "Can't Help Falling in Love", []]
+      - [sold_out_msg, "Madison Square Garden", []]
       - [singer_of, "All Shook Up", []]
       - [singer_of, "Return to Sender", []]
       - [singer_of, "Burning Love", []]
@@ -523,11 +562,11 @@ bridges:
       - [singer_of, "It's Now or Never", []]
       - [singer_of, "In the Ghetto", []]
       - [singer_of, "A Little Less Conversation", []]
-      - [star_of, "the 1964 film Viva Las Vegas", []]
+      - [album_of, "the 1967 gospel album How Great Thou Art", []]
       - [performed, "the 1968 Comeback Special", []]
       - [performed, "the 1973 satellite concert Aloha from Hawaii", []]
       - [singer_of, "(Let Me Be Your) Teddy Bear", []]
-      - [star_of, "the 1956 film Love Me Tender, his screen debut", []]
+      - [singer_of, "the 1961 song Wooden Heart", []]
       - [singer_of, "Hard Headed Woman", []]
       - [drafted, "1958, at the height of his fame", []]
       - [grandfather_of, "the actress Riley Keough", []]
@@ -580,6 +619,9 @@ notes:
     - "Schwarzenegger (16: 8 unknown + Gray Davis, The Running Man film, and Terminator 3, Dark Fate, the Terminator title role, 'I'll be back', 'Hasta la vista, baby', Douglas Quaid to cut Terminator and Total Recall to 2): the 1970 and 1980 Mr. Olympia titles, the 2003 gubernatorial recall election, Joe Weider, and role names (Julius Benedict, Dutch Schaefer, Ivan Danko, John Kimble, Howard Langston, Jericho Cane, Conan, Kalidor in Red Sonja, Trench in The Expendables, Alex Hesse in Junior, Adam Gibson in The 6th Day, John Kruger in Eraser). His pool of famous stand-alone items is exhausted; most replacements are role names of films already listed (2 per film) and some are weak (Kalidor, Trench, Adam Gibson, John Kruger, Joe Weider). 'Dutch in the 1987 film Predator' failed for Gemma earlier; the fuller 'Dutch Schaefer' is a retry. If these fail the screen, replacing the bridge may be better."
     - "Elvis (8): swiveling his hips on TV in 1956, being 'sighted' after his death, 'Thank you. Thank you very much.', first single on Sun Records in 1954, drafted in 1958 (reworded retry of the failed 'March 1958'), sideburns and pompadour, the TCB motto, The Wonder of You (a cover; Elvis's 1970 version is the famous one). Famous covers (Hound Dog etc.) kept as signature hits per the user."
     - "Not changed (reviewer's open decisions): the generic alias 'King' (Stephen King) still matches King Lear, King John, 'the King of Pop' and King Creole (The King's Speech was removed in this revision); female names starting with M appear in three bridges under different relations (Mary Arden, Maria Magdalena Keverich, Maria Shriver); Fidelio and Requiem kept for the guessability control."
+    - "Revision 10 (2026-11-05): after the guessability screen, only Graceland and Tupelo survive for Elvis, Quincy Jones, Gary and Neverland for Michael Jackson, and Anne Hathaway, England and Stratford for Shakespeare. New candidate second hops (unscreened; guessability not yet measured): Shakespeare burial_church Holy Trinity Church (alias Holy Trinity; 'Holy Trinity' is a common church name, so it may be partly guessable), longest_play Hamlet (the 'To be, or not to be' line skips it), last_solo_play The Tempest (Prospero skips it), folio_1623 First Folio (the template '1623 collected edition of the plays of {}' may itself point to Shakespeare: check guessability). Michael Jackson solo_label Epic Records (all 8 album first hops skip it), charity_single We Are the World, final_concerts This Is It, disney_film Captain EO. Elvis first_film Love Me Tender, first_number_one Heartbreak Hotel, ann_margret_film Viva Las Vegas, closing_song Can't Help Falling in Love. Obama senate_state Illinois (the Alan Keyes race and the Springfield announcement skip it; both e1s reworded to drop the word Illinois) and high_school Punahou School (Dreams from My Father skips it). Beethoven oldman_film Immortal Beloved ('the 1994 film in which Gary Oldman played {}'; Léon: The Professional is also a 1994 Oldman film, so the template alone is not a giveaway). Stephen King first_novel Carrie."
+    - "Revision 10 first-hop replacements (unscreened): Shakespeare Hamlet and The Tempest -> Sonnet 29 ('When, in disgrace with fortune and men's eyes') and 'Friends, Romans, countrymen, lend me your ears' (Julius Caesar now 2 references). Beethoven 'the 1994 film Immortal Beloved' and 'the Immortal Beloved letter' -> Piano Sonata No. 21 in C major (Waldstein) and No. 23 in F minor (Appassionata), each now 2 references. Stephen King Carrie -> the 2023 novel Holly. Michael Jackson We Are the World, Captain EO, This Is It -> the 1988 autobiography Moonwalk, marrying Debbie Rowe in 1996, recording The Girl Is Mine with Paul McCartney. Elvis Heartbreak Hotel, Can't Help Falling in Love, the films Viva Las Vegas and Love Me Tender, and the song Love Me Tender (its title is now an answer) -> That's the Way It Is (1970 documentary), four sold-out 1972 Madison Square Garden concerts, How Great Thou Art (1967 gospel album), Wooden Heart (1961), the 1956 Milton Berle Show uproar."
+    - "Letters: several bridges now have answers starting with H (Hamnet, Holy Trinity, Hamlet for Shakespeare; Honolulu, Hawaii, Harvard for Obama; Heartbreak Hotel for Elvis) and C (Constanze; Chicago; Carrie; Captain EO; Can't Help Falling in Love) under different relations. Only Vienna is an identical answer for two bridges."
   William Shakespeare:
     - "Measure for Measure and All's Well That Ends Well: some scholars argue Middleton revised them; authorship is still conventionally Shakespeare's. Co-authored plays left out."
     - "death_city and birth_city are the same answer (Stratford-upon-Avon)."
