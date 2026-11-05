@@ -16,10 +16,13 @@
     "Germany: largest_state",
     "Germany: second_city",
     "Italy: president_surname_2020",
+    "Ludwig van Beethoven: court_instrument",
     "Ludwig van Beethoven: famous_pupil",
     "Spain: largest_island",
     "Stephen King: hometown",
+    "William Shakespeare: grammar_school",
     "William Shakespeare: only_son",
+    "William Shakespeare: wife_village",
     "cricket: governing_body_city",
     "golf: mens_team_competition",
     "ice hockey: hall_of_fame_town",
@@ -32,28 +35,32 @@
     "Barack Obama: high_school",
     "Barack Obama: law_school",
     "Brazil: largest_state",
-    "Egypt: flag_bottom_stripe",
     "Egypt: longest_river",
     "Elvis Presley: label_1955",
     "France: flag_left_stripe",
+    "Ludwig van Beethoven: court_instrument",
     "Ludwig van Beethoven: mother",
+    "Ludwig van Beethoven: peanuts_fan",
+    "Ludwig van Beethoven: summer_1802",
     "Michael Jackson: charity_single",
     "Stephen King: writer_son",
     "William Shakespeare: acting_company",
-    "William Shakespeare: birth_city",
     "William Shakespeare: folio_1623",
     "William Shakespeare: longest_play",
     "William Shakespeare: mother",
+    "William Shakespeare: wife_village",
     "baseball: hall_of_fame_town",
     "baseball: houston_team",
     "basketball: game_segment",
     "basketball: miami_team",
     "basketball: toronto_team",
+    "cricket: ball_colour",
     "cricket: oldest_international_series",
     "ice hockey: league_trophy",
     "rugby union: trans_tasman_trophy",
     "tennis: first_major",
     "tennis: mens_tour",
+    "tennis: most_team_competition_wins",
     "tennis: oldest_tournament",
     "tennis: zero_score"
   ],
@@ -65,6 +72,7 @@
     "Elvis Presley: death_city",
     "Elvis Presley: first_film",
     "Germany: president_surname_2020",
+    "Ludwig van Beethoven: birth_river",
     "Ludwig van Beethoven: famous_pupil",
     "Ludwig van Beethoven: nephew",
     "Ludwig van Beethoven: oldman_film",
@@ -140,8 +148,7 @@
     ],
     "Ludwig van Beethoven": [
       "birth_city",
-      "death_city",
-      "peanuts_fan"
+      "death_city"
     ],
     "Michael Jackson": [
       "birth_city",
@@ -163,8 +170,10 @@
       "spouse"
     ],
     "William Shakespeare": [
+      "birth_city",
       "birth_country",
       "elder_daughter",
+      "father_trade",
       "spouse"
     ],
     "Wolfgang Amadeus Mozart": [
@@ -188,7 +197,6 @@
       "players_per_side"
     ],
     "cricket": [
-      "ball_colour",
       "laws_custodian",
       "origin_country",
       "richest_league",
@@ -327,12 +335,11 @@
     "Ludwig van Beethoven": {
       "first_hops": 48,
       "second_hops": {
-        "peanuts_fan": 18,
-        "birth_city": 17,
-        "death_city": 13
+        "birth_city": 26,
+        "death_city": 22
       },
-      "mean_correct_votes": 2.85,
-      "all_models_correct": 41
+      "mean_correct_votes": 2.48,
+      "all_models_correct": 26
     },
     "Michael Jackson": {
       "first_hops": 50,
@@ -371,9 +378,11 @@
     "William Shakespeare": {
       "first_hops": 50,
       "second_hops": {
-        "birth_country": 20,
-        "spouse": 18,
-        "elder_daughter": 12
+        "birth_country": 14,
+        "spouse": 12,
+        "elder_daughter": 9,
+        "father_trade": 8,
+        "birth_city": 7
       },
       "mean_correct_votes": 2.9,
       "all_models_correct": 45
@@ -416,12 +425,11 @@
     "cricket": {
       "first_hops": 50,
       "second_hops": {
-        "ball_colour": 10,
-        "laws_custodian": 9,
-        "origin_country": 9,
-        "zero_score": 9,
-        "venue_home": 7,
-        "richest_league": 6
+        "laws_custodian": 12,
+        "origin_country": 11,
+        "zero_score": 11,
+        "venue_home": 9,
+        "richest_league": 7
       },
       "mean_correct_votes": 3.0,
       "all_models_correct": 50

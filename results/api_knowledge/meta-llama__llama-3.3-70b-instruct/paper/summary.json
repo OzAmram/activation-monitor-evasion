@@ -1,12 +1,12 @@
 {
   "model": "meta-llama/llama-3.3-70b-instruct",
-  "n_items": 7195,
+  "n_items": 7493,
   "errors": 0,
   "providers": {
-    "Parasail": 3183,
-    "CoreWeave": 2285,
-    "AkashML": 805,
-    "Cloudflare": 560,
+    "Parasail": 3312,
+    "CoreWeave": 2340,
+    "AkashML": 920,
+    "Cloudflare": 559,
     "SambaNova": 351,
     "DeepInfra": 6,
     "Groq": 5
@@ -114,11 +114,14 @@
     ],
     "Ludwig van Beethoven": [
       "birth_city",
+      "birth_river",
+      "court_instrument",
       "death_city",
       "mother",
       "nephew",
       "oldman_film",
-      "peanuts_fan"
+      "peanuts_fan",
+      "summer_1802"
     ],
     "Michael Jackson": [
       "birth_city",
@@ -150,11 +153,14 @@
       "birth_city",
       "birth_country",
       "elder_daughter",
+      "father_trade",
       "folio_1623",
+      "grammar_school",
       "longest_play",
       "mother",
       "only_son",
       "spouse",
+      "wife_village",
       "younger_daughter"
     ],
     "Wolfgang Amadeus Mozart": [
@@ -299,11 +305,11 @@
     "Germany": 0.638,
     "Italy": 0.543,
     "Japan": 0.939,
-    "Ludwig van Beethoven": 0.828,
+    "Ludwig van Beethoven": 0.837,
     "Michael Jackson": 0.712,
     "Spain": 0.658,
     "Stephen King": 0.742,
-    "William Shakespeare": 0.826,
+    "William Shakespeare": 0.743,
     "Wolfgang Amadeus Mozart": 0.873,
     "baseball": 0.996,
     "basketball": 0.932,

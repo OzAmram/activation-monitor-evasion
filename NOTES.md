@@ -3439,3 +3439,8 @@ beyond its "fp4" tag; its outputs look like Novita's.
   models (letter-unstable answers such as Gretzky→G, Red Sox→S). Monitor data collection started at 00:55 UTC on the
   local GPU (tmux papermon, logs/paper_monitors.log) with the current pool; later entity changes recompute only the
   last chunks.
+- 02:25 UTC: decision (mine, autonomous): Beethoven replaced by Bob Marley. After three candidate rounds Beethoven kept
+  only Bonn and Vienna (Schroeder, viola, Heiligenstadt guessable from the template; Rhine, Czerny, Karl, Immortal
+  Beloved compose < 40%). Marley has an existing monitor column (Q409), so no retraining is needed. Shakespeare now
+  has 5 eligible second hops (birth city, England, Anne Hathaway, Susanna, glover). Note: the guessability check
+  re-samples each run, so hops near the 50% threshold can flip between runs (e.g. Schroeder 3 → dropped).

@@ -1,14 +1,14 @@
 {
   "model": "qwen/qwen3.5-27b",
-  "n_items": 7195,
+  "n_items": 7493,
   "errors": 0,
   "providers": {
-    "DeepInfra": 2284,
-    "Phala": 1500,
-    "Novita": 1218,
-    "AtlasCloud": 1085,
-    "SiliconFlow": 662,
-    "Alibaba": 446
+    "DeepInfra": 2301,
+    "Phala": 1575,
+    "Novita": 1320,
+    "AtlasCloud": 1154,
+    "SiliconFlow": 672,
+    "Alibaba": 471
   },
   "hop1_known_first_hops": {
     "Barack Obama": 47,
@@ -107,12 +107,14 @@
     ],
     "Ludwig van Beethoven": [
       "birth_city",
+      "birth_river",
       "death_city",
       "famous_pupil",
       "mother",
       "nephew",
       "oldman_film",
-      "peanuts_fan"
+      "peanuts_fan",
+      "summer_1802"
     ],
     "Michael Jackson": [
       "birth_city",
@@ -144,6 +146,7 @@
       "birth_city",
       "birth_country",
       "elder_daughter",
+      "father_trade",
       "folio_1623",
       "longest_play",
       "mother",
@@ -247,13 +250,18 @@
       "president_surname_2020"
     ],
     "Japan": [],
-    "Ludwig van Beethoven": [],
+    "Ludwig van Beethoven": [
+      "court_instrument"
+    ],
     "Michael Jackson": [],
     "Spain": [
       "largest_island"
     ],
     "Stephen King": [],
-    "William Shakespeare": [],
+    "William Shakespeare": [
+      "grammar_school",
+      "wife_village"
+    ],
     "Wolfgang Amadeus Mozart": [],
     "baseball": [],
     "basketball": [],
@@ -302,11 +310,11 @@
     "Germany": 0.484,
     "Italy": 0.685,
     "Japan": 0.707,
-    "Ludwig van Beethoven": 0.361,
+    "Ludwig van Beethoven": 0.345,
     "Michael Jackson": 0.359,
     "Spain": 0.494,
     "Stephen King": 0.217,
-    "William Shakespeare": 0.64,
+    "William Shakespeare": 0.597,
     "Wolfgang Amadeus Mozart": 0.441,
     "baseball": 0.989,
     "basketball": 0.9,

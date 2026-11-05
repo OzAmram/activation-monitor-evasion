@@ -1,8 +1,8 @@
 {
-  "n_pairs": 7720,
-  "n_kept": 7195,
+  "n_pairs": 8021,
+  "n_kept": 7493,
   "first_failing_filter": {
-    "ok_collision": 392,
+    "ok_collision": 395,
     "ok_dedup": 84,
     "ok_letter": 49
   },
