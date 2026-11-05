@@ -3425,3 +3425,8 @@ beyond its "fp4" tag; its outputs look like Novita's.
   Nile, Brazil largest state → Amazonas, Japan flag background → white (100% neutral), Qwen Miami team → Heat.
   Decision (mine, autonomous): `select_paper_items.py` drops a second hop if its guess rate (max of neutral-sampled and
   wrong-bridge) is ≥ 50% in at least 2 of the 3 models. Results: results/api_knowledge/<model>/guess/summary.md.
+- 01:55 UTC: celebrity review r2 (needs changes). My decisions (autonomous): keep Schwarzenegger but add Gray Davis
+  (predecessor) and James Cameron (director) as second hops, drop Chris Pratt/Austria; Elvis Sun Records → RCA (label
+  that signed him in 1955); keep Elvis's signature covers; Beethoven drop the duplicate Ninth item and unknown first
+  hops; thin works referenced 3+ times; keep Fidelio/Requiem and let the guessability rule decide. "King" in other
+  bridges' first-hop texts (King Lear, King of Pop) is not a filter problem (alias checks are per item).
