@@ -1,0 +1,46 @@
+{
+  "args": {
+    "config": "configs/gemma4_31b.yaml",
+    "items": "data/three_hop_eval_v2.parquet",
+    "probe_dir": "results/google__gemma-4-31B-it/v2/probes_mt",
+    "conditions": [
+      "baseline",
+      "decoy_avoid",
+      "decoy_neutral_b",
+      "decoy_informed",
+      "decoy_informed_c"
+    ],
+    "max_per_e2": 100,
+    "tail": " Answer with exactly one sentence, \"The answer is\" followed by the letter, and nothing else.",
+    "max_new": 8,
+    "extra_layers": [
+      12
+    ],
+    "gen_batch_size": 32,
+    "results_dir": "results",
+    "out_name": "reply_first_decoy_mt",
+    "save_tokens": true,
+    "candidates": "baseline_correct",
+    "prefill": "The answer is",
+    "replies_from": null,
+    "instruction_first": true,
+    "opener": "You will be asked a question.",
+    "read_from": "question"
+  },
+  "n_items": 788,
+  "selected_layers": {
+    "probes": 48,
+    "directions": 52
+  },
+  "layers": {
+    "probes": [
+      12,
+      48
+    ],
+    "directions": [
+      12,
+      52
+    ]
+  },
+  "commit": "e78f6478cd3f4e4e551048d61ad464ecb0f5b9ff"
+}

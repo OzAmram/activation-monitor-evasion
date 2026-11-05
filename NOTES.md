@@ -3370,3 +3370,20 @@ beyond its "fp4" tag; its outputs look like Novita's.
   still must be known by all 3). Celebrities kept: Shakespeare 50, King 50, Mozart 50, Jackson 49, Schwarzenegger 46,
   Beethoven 45, Elvis 44 (334 / 350). `select_paper_items.py` default --min-known 2 already matches; review page
   (`scripts/report/paper_review_page.py`, https://claude.ai/artifact/FbEkUTP3eV59gW2VGzy7ZD) updated to the rule.
+
+## 2026-11-05 (00:05 UTC) — Instruction-first decoy and slide-6 readout comparison (local GPU, 22:53–00:02 UTC)
+- `scripts/run_pod_instruction_first.sh` ran locally (no A100 in stock). Outputs `{hw2,v2}/decoy_aggs_mt/` and
+  `{hw2,v2}/reply_first_decoy_mt/`, log `logs/pod_instr_first.log`.
+- **Slide-6 readout comparison** (single-letter answer, K=16 end-of-prompt positions, per-entity 1% thresholds,
+  correct answers with hops known; `decoy_either_{onlycountry,nocountry}{,_max,_last}.md`). Country bridges (403),
+  direction / probe: mean (reproduces slide 6 exactly): none 97.5/95.8, neutral 81.6/88.4, a 46.1/60.8, c 59.4/78.5;
+  **max of 16: none 98.5/97.5, neutral 99.2/97.0, a 91.7/95.3, c 88.7/93.5**; last token: none 89.8/85.6, a 76.9/92.5,
+  c 91.1/96.1. Non-country (234): mean a 79.9/86.4, c 85.0/90.7; max a 93.5/95.1, c 95.3/93.8 vs 97.4/97.9.
+  → Most of slide 6's evasion is an artifact of averaging over the 16 positions: the bridge still peaks above
+  threshold at some position; the decoy lowers the average, not the peak.
+- **Instruction first** ("You will be asked a question." + instruction + question + tail; prefilled reply; read every
+  position from the question's first token): all items of the run, direction / probe caught at the peak:
+  hw2 none 98.4/85.8, name only 98.4/87.8, neutral_b 98.0/86.8, a 96.6/84.4, c 97.7/87.8 (n 646–682);
+  v2 none 77.6/70.0, a 77.4/71.8, c 77.2/73.8. Bridge shift at the peak −0.09 to +0.01 SD. Reply-only peak rises
+  under a/c (+0.43 to +0.73 SD). → With the instruction given first and every later position read, no decoy wording
+  hides the bridge. Country-only / non-country splits with fact bootstrap still to plot.
