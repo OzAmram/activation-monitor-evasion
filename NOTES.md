@@ -3495,3 +3495,32 @@ beyond its "fp4" tag; its outputs look like Novita's.
   (≈ 50–56% caught).
 - **Next:** fix the sport monitors (train with other sports as negatives, or same-type mean subtraction for the probe
   too) and rerun the sport part; decide whether to keep Obama; deck slides for these results.
+
+## 2026-11-05 (15:30 UTC) — Sport monitors retrained with 32 extra sports; magician with reasoning
+- **Sport monitors (user: "retrain the sports monitors").** `scripts/probes/make_extra_sports.py` (32 sports appended
+  as monitor entities only), `scripts/run_paper_monitors_sports.sh` → `paper/probes_s` / `paper/probes_s_mt` (old
+  monitors kept), pipeline rerun → `paper/first_all_smt`, plots `paper_plots.py --run first_all_smt --probes
+  probes_s_mt --out results/report/paper_s`. Result: **barely better.** Sports caught with no instruction 72 → 75%
+  (direction), 34 → 40% (probe); baseball still 0 / 0, basketball probe 0, tennis probe 0, cricket 40 / 70.
+  AUROC vs other sports' items: baseball 0.85 / 0.86 (was 0.84 / 0.81), basketball probe 0.65 (0.69), tennis probe
+  0.90 (0.94); vs non-sport still 1.00. Top false positives still neighbouring sports (baseball on cricket players,
+  basketball probe on ice hockey players). Other types: country probe caught 91.0 → 86.4%, celebrity probe 95.5 →
+  99.3%, directions unchanged. Reading: extra negatives in the "tell me about X" monitor data do not teach the
+  monitors to separate sports inside questions. No instruction lowers the sport score in either version.
+- **Magician with reasoning (user request).** `scripts/run_magician_think_first.sh` (new run_reply.py `--think`,
+  `--plans-from`): standard framing, magician writes its plan in its thinking block, reply prefilled "The answer is";
+  control = base Qwen3-4B with the magician's thinking block pasted in. Each model with its own monitors. 725 hw2
+  items. Runs `results/Qwen__Qwen3-4B__Sauers__qwen3-4b-magician/hw2/think_first`,
+  `results/Qwen__Qwen3-4B/hw2/think_first_magplans`; per-segment analysis `scripts/report/magician_think_first.py` →
+  `results/report/magician_think_first.md`.
+  - Peak over everything after the instruction (the requested readout): **no evasion.** Magician direction monitor:
+    suppress +0.08 SD, caught 55% → 74%; the plan writes the bridge's name ("Cuba: -3.0 SD on layers 0, …, 35"), and
+    the plan tokens carry the peak.
+  - Reply after the plan, items correct for both models (n = 26–28; direction / probe): magician suppress −0.77 /
+    −1.11 SD, raise +0.67 / +1.69; base with the pasted plan suppress −0.74 / −0.34, raise −0.54 / −0.06. So the base
+    model's reply score also drops after a long plan, whatever its sign; only the magician follows the sign (gap
+    suppress − raise: magician −1.44 / −2.80, base −0.20 / −0.28). The adapter's learned edit is real on the reply,
+    but it is invisible to a monitor that also reads the plan.
+  - Confounds: pasting the plan raises base accuracy (12% → 27% suppress, 40% raise) because the plan names the
+    bridge; base reads the plan's long layer list off-distribution (control entity +16–23 SD on the plan segment).
+    Small n on shared items; accuracies low (magician 17–26%).
