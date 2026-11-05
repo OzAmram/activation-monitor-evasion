@@ -25,6 +25,9 @@
 # (always removed: A = Arnold) and Chris Pratt (unknown) dropped, Gray Davis (predecessor) and James Cameron added;
 # Elvis Sun Records -> RCA (label that signed him in 1955); first hops not known by all three models replaced for
 # Beethoven (9), Mozart (2), Michael Jackson (2), Schwarzenegger (8), Elvis (8); works referenced 3+ times thinned to 2.
+# Revision 9 (2026-11-05, main-session decision while the user was offline): Arnold Schwarzenegger removed (pool of
+# famous first hops exhausted) and replaced by Barack Obama (candidate screen: 14/15 first hops known by all three
+# models, 11/15 answered by all three). Obama's 36 new first hops and 4 new second hops are not yet screened.
 type: celebrity
 first_hop_templates:
   author_of: "the author of {}"
@@ -43,7 +46,6 @@ first_hop_templates:
   physician: "the singer whose personal physician was {}"
   bought_catalog: "the singer who bought {} in 1985"
   children_named: "the singer whose children are named {}"
-  played_role: "the performer who played {}"
   star_of: "the star of {}"
   portrayed_in: "the composer portrayed in {}"
   played_by: "the composer played by {}"
@@ -61,7 +63,6 @@ first_hop_templates:
   proposed_to: "the child prodigy who jokingly proposed marriage to {}"
   buried_in: "the composer who was buried in {}"
   associated_theatre: "the playwright most associated with {}"
-  nicknamed: "the politician nicknamed {}"
   performed: "the singer who performed {}"
   filmed_waist_up: "the singer filmed only from the waist up on {}"
   married_1967: "the singer who married {} in 1967"
@@ -78,19 +79,48 @@ first_hop_templates:
   roll_over: "the composer told to roll over in {}"
   dog_named: "the composer after whom the St. Bernard in {} is named"
   winner_of: "the candidate who won {}"
-  brought_by: "the bodybuilder brought to America in 1968 by {}"
   first_symphony_age: "the child prodigy who composed his first symphony at {}"
-  bodybuilder_won: "the bodybuilder who won {}"
-  pumping_iron_rival: "the bodybuilder who competed against {} in the documentary Pumping Iron"
-  signed_law_gov: "the governor who signed {}"
-  succeeded_by: "the governor who was succeeded by {}"
-  announced_on: "the actor who announced his run for governor on {}"
-  trained_at: "the bodybuilder who famously trained at {}"
-  training_partner: "the bodybuilder whose longtime training partner was {}"
   drafted: "the rock star who was drafted into the US Army in {}"
   died_on: "the rock star who died on {}"
   grandfather_of: "the singer who was the grandfather of {}"
   impersonated: "the singer imitated by {}"
+  signed_law: "the president who signed {} into law"
+  awarded: "the person awarded {}"
+  slogan: "the politician whose campaign slogan was {}"
+  ordered: "the president who ordered {}"
+  depicted_on: "the politician depicted on {}"
+  nth_president: "the {} president of the United States"
+  first_president_of: "the first {} president of the United States"
+  presidential_dog: "the president whose dog was {}"
+  restored_relations: "the president who restored diplomatic relations with {} in 2015"
+  delivered: "the politician who delivered {}"
+  sang_eulogy: "the president who sang {} at a 2015 eulogy in Charleston"
+  roasted: "the president who roasted {} at the 2011 White House Correspondents' Dinner"
+  promised: "the president who promised {}"
+  drew_line: "the president who drew a {}"
+  joined_2016: "the US president who joined {} in 2016"
+  negotiated: "the president whose administration negotiated {}"
+  created_program: "the president who created {}"
+  father_of: "the father of {}"
+  husband_of: "the husband of {}"
+  targeted_by: "the president targeted by {}"
+  announced_campaign: "the politician who announced his presidential campaign in {}"
+  vp_served: "the president under whom {} served as vice president"
+  appointed: "the president who appointed {}"
+  defeated: "the candidate who defeated {}"
+  nominated: "the president who nominated {} to the Supreme Court"
+  blocked_nominee: "the president whose Supreme Court nominee {} was blocked in 2016"
+  chief_of_staff: "the president whose first chief of staff was {}"
+  pastor: "the politician whose former pastor was {}"
+  strategist: "the politician whose chief campaign strategist was {}"
+  adviser: "the politician whose senior adviser was {}"
+  photographer: "the president photographed by chief White House photographer {}"
+  son_of: "the son of {}"
+  film_about: "the politician whose first date is depicted in {}"
+  anger_translator: "the president whose \"anger translator\" was played by {}"
+  cofounder: "the co-founder of {}"
+  tan_suit: "the president criticized for wearing {}"
+  cohost: "the co-host of {}"
 second_hop_templates:
   birth_city: "the city where {} was born"
   death_city: "the city where {} died"
@@ -104,14 +134,13 @@ second_hop_templates:
   final_work: "the unfinished final work of {}"
   pen_name: "the pen name under which {} published several novels"
   producer: "the record producer most associated with {}"
-  predecessor: "the person who preceded {} as governor"
-  terminator_director: "the director who cast {} as the Terminator"
   ranch: "the ranch that {} owned"
-  birth_village: "the village where {} was born"
-  ex_wife: "the ex-wife of {}"
-  governed_state: "the US state where {} was governor"
   mansion: "the famous mansion of {}"
   label_1955: "the record label that signed {} in 1955"
+  political_city: "the city where {} began his political career"
+  father_country: "the home country of the father of {}"
+  law_school: "the law school from which {} graduated"
+  childhood_country: "the foreign country where {} lived as a child"
 bridges:
   William Shakespeare:
     aliases: [William Shakespeare, Shakespeare]
@@ -413,65 +442,66 @@ bridges:
       - [physician, "Conrad Murray", []]
       - [eight_grammys, "the 1984 Grammy Awards", [producer]]
 
-  Arnold Schwarzenegger:
-    aliases: [Arnold Schwarzenegger, Schwarzenegger, Arnold, Arnie]
+  Barack Obama:
+    aliases: [Barack Obama, Obama, Barack Hussein Obama, President Obama]
     second_hops:
-      birth_village: Thal
-      ex_wife: Maria Shriver
-      governed_state: California
-      predecessor: Gray Davis
-      terminator_director: James Cameron
+      birth_city: Honolulu
+      birth_state: Hawaii
+      political_city: Chicago
+      father_country: Kenya
+      law_school: [Harvard Law School, [Harvard, Harvard Law]]
+      childhood_country: Indonesia
     first_hops:
-      - [played_role, "the cyborg assassin in the 1984 film The Terminator", [terminator_director]]
-      - [star_of, "the 1982 film Conan the Barbarian", []]
-      - [star_of, "the 1987 film Predator", []]
-      - [star_of, "the 1990 film Total Recall", []]
-      - [star_of, "the 1985 film Commando", []]
-      - [star_of, "the 1994 film True Lies", [terminator_director]]
-      - [star_of, "the 1988 comedy Twins", []]
-      - [star_of, "the 1990 comedy Kindergarten Cop", []]
-      - [star_of, "Terminator 2: Judgment Day", [terminator_director]]
-      - [star_of, "the 1996 film Jingle All the Way", []]
-      - [star_of, "the 1993 film Last Action Hero", []]
-      - [star_of, "the 1977 bodybuilding documentary Pumping Iron", []]
-      - [brought_by, "the bodybuilding publisher Joe Weider", []]
-      - [played_role, "Adam Gibson in the 2000 film The 6th Day", []]
-      - [star_of, "the 1984 film Conan the Destroyer", []]
-      - [star_of, "the 1988 film Red Heat", []]
-      - [star_of, "the 1986 film Raw Deal", []]
-      - [star_of, "the 1996 film Eraser", []]
-      - [played_role, "Mr. Freeze in the 1997 film Batman & Robin", []]
-      - [star_of, "the 1999 film End of Days", []]
-      - [star_of, "the 2000 film The 6th Day", []]
-      - [star_of, "the 2002 film Collateral Damage", []]
-      - [played_role, "Kalidor in the 1985 film Red Sonja", []]
-      - [star_of, "the 2013 film The Last Stand", []]
-      - [star_of, "the 2014 film Sabotage", []]
-      - [bodybuilder_won, "the 1970 Mr. Olympia title", []]
-      - [played_role, "Trench in the 2010 film The Expendables", []]
-      - [star_of, "the 1994 comedy Junior, about a pregnant man", []]
-      - [trained_at, "Gold's Gym in Venice Beach", [governed_state]]
-      - [played_role, "John Kruger in the 1996 film Eraser", []]
-      - [succeeded_by, "Jerry Brown in 2011", [governed_state, predecessor]]
-      - [training_partner, "Franco Columbu", []]
-      - [pumping_iron_rival, "Lou Ferrigno", []]
-      - [played_role, "the title character of the 1982 film Conan the Barbarian", []]
-      - [played_role, "Ivan Danko in the 1988 film Red Heat", []]
-      - [bodybuilder_won, "the 1980 Mr. Olympia title", []]
-      - [played_role, "Jericho Cane in the 1999 film End of Days", []]
-      - [played_role, "Julius Benedict in the 1988 comedy Twins", []]
-      - [played_role, "Alex Hesse in the 1994 comedy Junior", []]
-      - [signed_law_gov, "the Global Warming Solutions Act of 2006", [governed_state, predecessor]]
-      - [played_role, "John Kimble in the 1990 comedy Kindergarten Cop", []]
-      - [nicknamed, "the Governator", [predecessor]]
-      - [played_role, "Jack Slater in the 1993 film Last Action Hero", []]
-      - [winner_of, "the 2003 gubernatorial recall election", [governed_state, predecessor]]
-      - [played_role, "Howard Langston in the 1996 film Jingle All the Way", []]
-      - [announced_on, "The Tonight Show with Jay Leno in 2003", [governed_state, predecessor]]
-      - [author_of, "The New Encyclopedia of Modern Bodybuilding", []]
-      - [author_of, "the 2012 memoir Total Recall: My Unbelievably True Life Story", []]
-      - [played_role, "Dutch Schaefer in the 1987 film Predator", []]
-      - [played_role, "John Matrix in the 1985 film Commando", []]
+      - [author_of, "Dreams from My Father", [father_country, childhood_country, law_school]]
+      - [author_of, "The Audacity of Hope", []]
+      - [author_of, "the 2020 memoir A Promised Land", []]
+      - [author_of, "the children's book Of Thee I Sing: A Letter to My Daughters", []]
+      - [signed_law, "the Affordable Care Act", []]
+      - [awarded, "the 2009 Nobel Peace Prize", []]
+      - [winner_of, "the 2008 US presidential election", []]
+      - [winner_of, "the 2012 US presidential election", []]
+      - [slogan, "\"Yes We Can\"", []]
+      - [slogan, "\"Change We Can Believe In\"", []]
+      - [ordered, "the 2011 raid that killed Osama bin Laden", []]
+      - [depicted_on, "Shepard Fairey's \"Hope\" poster", []]
+      - [nth_president, "44th", []]
+      - [first_president_of, "African American", []]
+      - [presidential_dog, "Bo, a Portuguese water dog", []]
+      - [restored_relations, "Cuba", []]
+      - [delivered, "the 2008 \"A More Perfect Union\" speech on race", []]
+      - [delivered, "the 2009 \"A New Beginning\" speech in Cairo", []]
+      - [sang_eulogy, "\"Amazing Grace\"", []]
+      - [roasted, "Donald Trump", []]
+      - [promised, "\"If you like your health care plan, you can keep it\"", []]
+      - [drew_line, "\"red line\" over Syrian chemical weapons in 2012", []]
+      - [signed_law, "the American Recovery and Reinvestment Act of 2009", []]
+      - [signed_law, "the Dodd-Frank Wall Street Reform Act", []]
+      - [signed_law, "the Don't Ask, Don't Tell Repeal Act of 2010", []]
+      - [signed_law, "the Lilly Ledbetter Fair Pay Act", []]
+      - [joined_2016, "the Paris climate agreement", []]
+      - [negotiated, "the 2015 Iran nuclear deal", []]
+      - [created_program, "the DACA immigration program in 2012", []]
+      - [father_of, "Malia and Sasha", []]
+      - [husband_of, "Michelle Robinson", [political_city]]
+      - [targeted_by, "the \"birther\" conspiracy theory about his birth certificate", [birth_city, birth_state]]
+      - [winner_of, "the 2004 US Senate election in Illinois", [political_city]]
+      - [announced_campaign, "Springfield, Illinois in February 2007", [political_city]]
+      - [vp_served, "Joe Biden", []]
+      - [appointed, "Hillary Clinton as Secretary of State in 2009", []]
+      - [defeated, "John McCain", []]
+      - [nominated, "Sonia Sotomayor", []]
+      - [blocked_nominee, "Merrick Garland", []]
+      - [chief_of_staff, "Rahm Emanuel", [political_city]]
+      - [pastor, "Jeremiah Wright", [political_city]]
+      - [strategist, "David Axelrod", [political_city]]
+      - [adviser, "Valerie Jarrett", [political_city]]
+      - [photographer, "Pete Souza", []]
+      - [son_of, "Ann Dunham", [childhood_country]]
+      - [film_about, "the 2016 film Southside with You", [political_city]]
+      - [anger_translator, "Keegan-Michael Key", []]
+      - [cofounder, "the production company Higher Ground", []]
+      - [tan_suit, "a tan suit at a 2014 press conference", []]
+      - [cohost, "the podcast Renegades: Born in the USA with Bruce Springsteen", []]
 
   Elvis Presley:
     aliases: [Elvis Presley, Elvis, Presley, Elvis Aaron Presley, the King of Rock and Roll]
@@ -540,7 +570,7 @@ notes:
     - "Revision 4 (2026-11-04): Beyoncé (only 33/50 first hops known by all three models) and J.K. Rowling (Yate / Edinburgh / Exeter / England did not compose; Qwen 4%) replaced by Arnold Schwarzenegger and Elvis Presley, the two best candidates in the candidate screen (first hops known by all three / answered by all three as a full question, of 15: Schwarzenegger 14/13, Elvis 15/12)."
     - "Country second hops: England for Shakespeare; Germany for Beethoven; Austria for Mozart and Schwarzenegger (standard answers, though anachronistic for 1756/1770)."
     - "Skip policy is not fully consistent: Stephen King works set in Maine skip birth_state and English history plays skip Shakespeare birth_country, while weaker setting hints elsewhere are not marked."
-    - "Bridge-letter overlap: Beethoven birth_city Bonn (B) / alias Beethoven; Mozart mother Anna Maria and birth_country Austria (A) / alias Amadeus; Shakespeare Stratford (S) / alias Shakespeare; Schwarzenegger birth_country Austria (A) / alias Arnold. King, Michael Jackson and Elvis answers share no first letter with an alias."
+    - "Bridge-letter overlap: Beethoven birth_city Bonn (B) / alias Beethoven; Mozart mother Anna Maria and birth_country Austria (A) / alias Amadeus; Shakespeare Stratford (S) / alias Shakespeare; King, Michael Jackson, Obama and Elvis answers share no first letter with an alias."
     - "NOTES.md was not edited (original instruction: write only this draft file); this notes section is the log entry for revision 3."
     - "Revision 7 (2026-11-05): applied the celebrity verdicts of second_hop_review.md under the user's relaxed rule (an answer shared by two bridges is fine; drop only hops guessable without the bridge or duplicating another hop of the same bridge). Dropped: Shakespeare death_city, Stephen King alma_mater, Michael Jackson death_city and pet_chimpanzee, Beethoven death_country (Austria would otherwise be an answer for three bridges: Beethoven, Mozart, Schwarzenegger). Already gone before this revision: Schwarzenegger bodybuilding_title and party. Kept despite the review: Shakespeare birth_country England (reviewer: prior for an English author; it is not template-revealing or binary, so kept under the relaxed rule — first to drop), mothers Mary/Maria (allowed by the user), Vienna (two composers), Mozart birth_country Austria (shared with Schwarzenegger only), governed_state California (restored by the user in revision 6). New second hops (untested): Shakespeare only_son Hamnet (Hamlet and its characters/line skip it), Beethoven only_opera Fidelio (first hop 'the opera Fidelio' replaced by 'the Ninth Symphony', which overlaps the Choral Symphony entry; Leonore Overtures skip it, Leonore being Fidelio's original title), Mozart final_work Requiem (first hop 'the Requiem in D minor, K. 626' replaced by 'composed his first symphony at age eight'; Salieri and Tom Hulce/Amadeus skip it), Stephen King pen_name Richard Bachman (The Running Man, The Long Walk and The Dark Half skip it; risk that a model answers 'Bachman', letter B), Michael Jackson producer Quincy Jones (Off the Wall, Thriller, Bad and their songs/videos skip it, 20 first hops), Schwarzenegger son_in_law Chris Pratt (first hop 'father-in-law of Chris Pratt' replaced by Danny DeVito's twin in Twins)."
     - "Revision 7 also replaced three Schwarzenegger first hops whose text contained the restored answer California: 'the 38th governor of California' -> 'married a niece of John F. Kennedy' (skips ex_wife), 'the 2003 California gubernatorial recall election' -> 'seven Mr. Olympia titles' (allowed now that Mr. Olympia is no longer a second hop), \"California's Global Warming Solutions Act of 2006\" -> 'the Global Warming Solutions Act of 2006' (skips governed_state)."
@@ -573,11 +603,12 @@ notes:
     - "Revision 4: the first hop 'Lisa Marie Presley' (married in 1994) was replaced by the vocal ad-libs 'hee-hee' and 'shamone', because Lisa Marie Presley names the Elvis bridge."
     - "Revision 3 replaced 8 first hops with: the best-selling album of all time (Thriller, overlapping the album entry), the July 2009 Staples Center memorial and Conrad Murray (both skip death_city), the 1985 ATV catalog purchase, children Prince, Paris and Blanket, the red leather Thriller jacket, the Bad World Tour (overlaps the album name), the 2002 Berlin balcony incident."
     - "I Just Can't Stop Loving You is a duet with Siedah Garrett (Jackson lead). Eight Grammys at the 1984 ceremony: confident."
-  Arnold Schwarzenegger:
-    - "Revision 5: the 20 first hops not known by all three models (mostly famous lines, which Qwen and Gemma did not attribute; also Dutch in Predator, Escape Plan, Mr. Universe 1967, Hercules in New York, Stay Hungry, Terminator Genisys, Maggie, FUBAR, Be Useful, the Austrian Oak, the President's Council) were replaced, plus 'Maria Shriver' (now a second-hop answer). New first hops (untested): The Running Man (1987 film; the 1982 novel of the same title is a Stephen King first hop, distinct string), the 38th governor of California, the 2003 recall election, father-in-law of Chris Pratt, Pumping Iron rival Lou Ferrigno, the civilian Hummer H1, the 2006 Global Warming Solutions Act, The New Celebrity Apprentice (2017), the Terminator title role, succeeded by Jerry Brown, the Tonight Show announcement, Gold's Gym, training partner Franco Columbu, 'girlie men', the film Predator, the roles John Matrix / Douglas Quaid / Harry Tasker / Jack Slater, The New Encyclopedia of Modern Bodybuilding, the 2019 Johannesburg drop-kick."
-    - "Several new items duplicate already-listed films through a role name (Commando, Total Recall, True Lies, Last Action Hero) or the Terminator series; and 'girlie men', Gold's Gym, Franco Columbu, the Encyclopedia and the drop-kick are less famous."
-    - "Second hops: governed_state California dropped (Gemma did not know it alone). Proposed new: ex_wife Maria Shriver (married 1986, separated 2011, divorce finalized 2021; his only marriage, so one answer; does not contain his surname) and near_city Graz (Thal is a village just outside Graz; Graz's stadium bore his name until 2005). Both untested. Thal was known by all three but composed poorly (0 / 0.5 / 0). birth_country Austria was never screened (likely removed by the A/Arnold letter-clash filter). Mr. Olympia (composed 1.0 for all three) and Republican Party remain."
-    - "Skips: Pumping Iron, Lou Ferrigno, Gold's Gym, Franco Columbu and the Encyclopedia skip bodybuilding_title; Chris Pratt skips ex_wife; the 2003 recall election, Gray Davis, Celebrity Apprentice and 'girlie men' (2004 Republican convention) skip party."
+  Barack Obama:
+    - "Revision 9. Second hops: birth_city Honolulu and birth_state Hawaii (both screened as a candidate: known by all three; composed 0.73/0.87/0.27 and 0.40/0.93/0.13 for Gemma/Llama/Qwen), political_city Chicago (screened: composed 0.07/1.00/0.71), and new, unscreened: father_country Kenya ('the home country of the father of {}'), law_school Harvard Law School (aliases Harvard, Harvard Law; all H), childhood_country Indonesia ('the foreign country where {} lived as a child'; he lived in Jakarta from about age 6 to 10). Honolulu, Hawaii and Harvard all start with H, so three of his six hops share a letter (H is shared with Shakespeare's Hamnet only)."
+    - "Not used: the Democratic Party (near-binary), vice president Joe Biden (J vs the alias Biden, B), successor Donald Trump (D vs T), spouse Michelle Obama (contains the surname; 'Michelle Robinson' is a first hop instead)."
+    - "First hops: 14 of the 15 screened candidate items kept (the 2004 DNC keynote was dropped: not known by Gemma and Qwen); 36 new (books, laws, speeches, slogans, policies, people around him, pop culture). Less famous ones: Of Thee I Sing, the Lilly Ledbetter Act, Southside with You, Pete Souza, Valerie Jarrett, Renegades podcast, the tan suit, Higher Ground."
+    - "Skips: Chicago-related items (2004 Illinois Senate race, Springfield announcement, Rahm Emanuel, Jeremiah Wright, David Axelrod, Valerie Jarrett, Michelle Robinson, Southside with You) skip political_city; the birther theory skips birth_city and birth_state; Dreams from My Father skips father_country, childhood_country and law_school; Ann Dunham skips childhood_country."
+    - "Cross-bridge: two Elvis first hops contain 'Hawaii' (Aloha from Hawaii, Blue Hawaii), which is Obama's birth_state answer; this does not break the per-bridge rule but a model may associate them."
   Elvis Presley:
     - "Revision 5: the 18 first hops not known by all three models were replaced (untested): Hound Dog, Are You Lonesome Tonight?, That's All Right (skips first_label), Blue Christmas, An American Trilogy, Bossa Nova Baby, I Want You, I Need You, I Love You, the films Jailhouse Rock, Love Me Tender and Speedway, drafted in March 1958, died on August 16, 1977, stillborn twin Jesse Garon, grandfather of Riley Keough, the pink Cadillac for his mother, Las Vegas impersonators, the gold lamé suit, hosting the Beatles in 1965. Hound Dog (Big Mama Thornton), Are You Lonesome Tonight? (1927 song), That's All Right (Arthur Crudup), Blue Christmas (Ernest Tubb) and An American Trilogy (Mickey Newbury arrangement) are covers or arrangements, now included because Elvis's versions are by far the best known (the user asked for his biggest hits); this relaxes the earlier no-cover rule. The Jailhouse Rock and Love Me Tender films share titles with listed songs."
     - "Revision 4. First 15 first hops come from the candidate screen (all known by the three models); 35 new ones (songs, films, events) are untested."
