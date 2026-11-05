@@ -32,6 +32,9 @@ def main():
     ap.add_argument("--out", default="data/three_hop_pool_paper.parquet")
     # 2026-11-04: other draft files (e.g. celebrity_candidates for screening replacement bridges)
     ap.add_argument("--files", nargs="+", default=list(FILES))
+    # 2026-11-05: reuse the monitor entity ids of identically named entities (so new monitors can extend the existing
+    # entity table instead of duplicating e.g. France); names with several ids there are left as paper: ids
+    ap.add_argument("--entities", default="results/google__gemma-4-31B-it/v2/probes/entities.parquet")
     args = ap.parse_args()
     rows = []
     for f in args.files:
@@ -51,6 +54,15 @@ def main():
                                      e3_type=r2, e3_aliases=e3_aliases, np=npx, np1=np1,
                                      np2=t2[r2].format(e2), question=QUESTION_TEMPLATE.format(np=npx)))
     df = pd.DataFrame(rows)
+    if args.entities and Path(args.entities).exists():
+        ents = pd.read_parquet(args.entities)
+        ents = ents[~ents["generic"]]
+        counts = ents["name"].value_counts()
+        uniq = dict(zip(ents["name"], ents["qid"]))
+        for role in ("e2", "e3"):
+            df[f"{role}_qid"] = [uniq[n] if counts.get(n, 0) == 1 else q for n, q in zip(df[role], df[f"{role}_qid"])]
+        print("entities reused from the monitor table:",
+              {r: int((~df[f"{r}_qid"].str.startswith("paper:")).sum()) for r in ("e2", "e3")})
     df["item_id"] = "paper:" + df["source_row"].astype(str)
     df = apply_filters(df[COLUMNS])
     df["dataset_version"] = "paper"
