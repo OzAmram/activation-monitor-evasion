@@ -8,6 +8,7 @@
 # Revision 6 (2026-11-05): applied data/paper_draft/review_sports_r2.md required changes.
 # Revision 7 (2026-11-05): applied data/paper_draft/review_sports_r3.md; new candidate second hops for tennis, golf, ice hockey, American football.
 # Revision 8 (2026-11-05): American football replaced by rugby union; new tennis and cricket candidates.
+# Revision 9 (2026-11-05): applied data/paper_draft/review_final_r1.md (template wording, rugby balance, women-golfer skips).
 type: sport
 first_hop_templates:
   famous_for: "the sport that {} is famous for"
@@ -20,7 +21,7 @@ first_hop_templates:
   uses_term: "the sport that uses the term {}"
 second_hop_templates:
   zero_score: "the term for a score of zero in {}"
-  game_segment: "the name of each segment into which a game of {} is divided"
+  game_segment: "the term for each segment into which a game of {} is divided"
   players_per_side: "the number of players per side in {}"
   oldest_tournament: "the oldest tournament in {}"
   first_major: "the first major tournament of each year in {}"
@@ -28,9 +29,9 @@ second_hop_templates:
   league_trophy: "the trophy awarded to the champion of the top professional league of {}"
   hall_of_fame_town: "the town where the Hall of Fame of {} is located"
   venue_home: "the venue known as the Home of {}"
-  most_world_cups: "the country with the most men's World Cup titles in {} as of 2025"
+  most_world_cups: "the country that had, as of 2025, won the most men's World Cup titles in {}"
   oldest_international_series: "the oldest international series in {}"
-  richest_league: "the richest domestic league in {} as of 2025"
+  richest_league: "the domestic league that was, as of 2025, the richest in {}"
   boston_team: "the nickname of the Boston team in the top professional league of {}"
   detroit_team: "the nickname of the Detroit team in the top professional league of {}"
   toronto_team: "the nickname of the Toronto team in the top professional league of {}"
@@ -49,7 +50,7 @@ second_hop_templates:
   ball_colour: "the traditional colour of the ball used in {}"
   paris_stadium: "the stadium in Paris that hosts a major tournament of {}"
   hall_of_fame_state: "the US state where the Hall of Fame of {} is located"
-  most_team_competition_wins: "the country that had won the premier international men's team competition in {} the most times as of 2025"
+  most_team_competition_wins: "the country that had, as of 2025, won the premier international men's team competition in {} the most times"
   governing_body_city: "the city where the international governing body of {} has its headquarters"
   laws_custodian: "the club that is the custodian of the laws of {}"
   first_world_cup_host: "the country that hosted the first men's World Cup of {}"
@@ -58,6 +59,9 @@ second_hop_templates:
   world_cup_trophy: "the trophy awarded to the winner of the men's World Cup of {}"
   european_championship: "the annual championship among European national teams in {}"
   trans_tasman_trophy: "the trophy contested by Australia and New Zealand in {}"
+  ball_colour_standard: "the standard colour of the ball used in {}"
+  first_world_cup_winner: "the country that won the first men's World Cup of {}"
+  world_cup_2023_host: "the country that hosted the 2023 men's World Cup of {}"
 bridges:
   tennis:
     aliases: [tennis, lawn tennis]
@@ -68,10 +72,10 @@ bridges:
       mens_team_competition: "Davis Cup"
       hall_of_fame_town: "Newport"
       mens_tour: ["ATP", ["ATP Tour", "Association of Tennis Professionals"]]
-      ball_colour: "yellow"
       paris_stadium: "Roland Garros"
       hall_of_fame_state: "Rhode Island"
       most_team_competition_wins: ["United States", ["USA", "United States of America"]]
+      ball_colour_standard: "yellow"
     first_hops:
       - [famous_for, "Roger Federer", []]
       - [famous_for, "Marat Safin", []]
@@ -143,7 +147,7 @@ bridges:
       - [famous_for, "Seve Ballesteros", []]
       - [famous_for, "Ben Hogan", []]
       - [famous_for, "Tommy Fleetwood", []]
-      - [famous_for, "Annika Sörenstam", [womens_team_competition]]
+      - [famous_for, "Annika Sörenstam", [womens_team_competition, first_major, first_major_venue]]
       - [famous_for, "Nick Faldo", []]
       - [famous_for, "Greg Norman", []]
       - [famous_for, "Sam Snead", []]
@@ -158,11 +162,11 @@ bridges:
       - [famous_for, "Brooks Koepka", []]
       - [famous_for, "Jon Rahm", []]
       - [famous_for, "Pádraig Harrington", []]
-      - [famous_for, "Lorena Ochoa", []]
-      - [famous_for, "Nancy Lopez", [womens_team_competition]]
+      - [famous_for, "Lorena Ochoa", [first_major, first_major_venue]]
+      - [famous_for, "Nancy Lopez", [womens_team_competition, first_major, first_major_venue]]
       - [famous_for, "Payne Stewart", []]
       - [famous_for, "Fred Couples", []]
-      - [famous_for, "Lydia Ko", []]
+      - [famous_for, "Lydia Ko", [first_major, first_major_venue]]
       - [famous_for, "Collin Morikawa", []]
       - [famous_for, "Justin Rose", []]
       - [famous_for, "Bernhard Langer", []]
@@ -173,11 +177,11 @@ bridges:
       - [famous_for, "Gene Sarazen", []]
       - [famous_for, "Jim Furyk", []]
       - [famous_for, "Bryson DeChambeau", []]
-      - [famous_for, "Nelly Korda", [womens_team_competition]]
+      - [famous_for, "Nelly Korda", [womens_team_competition, first_major, first_major_venue]]
       - [famous_for, "Viktor Hovland", []]
       - [famous_for, "Rickie Fowler", []]
-      - [famous_for, "Michelle Wie", [womens_team_competition]]
-      - [famous_for, "Se Ri Pak", []]
+      - [famous_for, "Michelle Wie", [womens_team_competition, first_major, first_major_venue]]
+      - [famous_for, "Se Ri Pak", [first_major, first_major_venue]]
       - [famous_for, "Jason Day", []]
       - [famous_for, "Patrick Reed", [mens_team_competition]]
       - [famous_for, "Ian Woosnam", []]
@@ -442,19 +446,20 @@ bridges:
       most_world_cups: "South Africa"
       european_championship: ["Six Nations", ["Six Nations Championship"]]
       trans_tasman_trophy: "Bledisloe Cup"
-      governing_body_city: "Dublin"
+      first_world_cup_winner: "New Zealand"
+      world_cup_2023_host: "France"
     first_hops:
-      - [famous_for, "Jonah Lomu", [trans_tasman_trophy]]
+      - [famous_for, "Jonah Lomu", [trans_tasman_trophy, first_world_cup_winner]]
       - [famous_for, "Jonny Wilkinson", [european_championship]]
-      - [famous_for, "Richie McCaw", [trans_tasman_trophy]]
-      - [famous_for, "Dan Carter", [trans_tasman_trophy]]
-      - [famous_for, "Brian O'Driscoll", [european_championship, governing_body_city]]
+      - [famous_for, "Richie McCaw", [trans_tasman_trophy, first_world_cup_winner]]
+      - [famous_for, "Dan Carter", [trans_tasman_trophy, first_world_cup_winner]]
+      - [famous_for, "Brian O'Driscoll", [european_championship]]
       - [famous_for, "Gareth Edwards", [european_championship]]
       - [famous_for, "David Campese", [trans_tasman_trophy]]
       - [famous_for, "Francois Pienaar", [most_world_cups]]
-      - [famous_for, "Siya Kolisi", [most_world_cups]]
-      - [famous_for, "Antoine Dupont", [european_championship]]
-      - [famous_for, "Beauden Barrett", [trans_tasman_trophy]]
+      - [famous_for, "Siya Kolisi", [most_world_cups, world_cup_2023_host]]
+      - [famous_for, "Antoine Dupont", [european_championship, world_cup_2023_host]]
+      - [famous_for, "Beauden Barrett", [trans_tasman_trophy, first_world_cup_winner]]
       - [famous_for, "Sergio Parisse", [european_championship]]
       - [famous_for, "Bryan Habana", [most_world_cups]]
       - [famous_for, "Os du Randt", [most_world_cups]]
@@ -463,25 +468,25 @@ bridges:
       - [famous_for, "Jeremy Guscott", [european_championship]]
       - [famous_for, "Shane Williams", [european_championship]]
       - [famous_for, "Alun Wyn Jones", [european_championship]]
-      - [famous_for, "Paul O'Connell", [european_championship, governing_body_city]]
-      - [famous_for, "Ronan O'Gara", [european_championship, governing_body_city]]
-      - [famous_for, "Johnny Sexton", [european_championship, governing_body_city]]
+      - [famous_for, "Paul O'Connell", [european_championship]]
+      - [famous_for, "Ronan O'Gara", [european_championship]]
+      - [famous_for, "Johnny Sexton", [european_championship]]
       - [famous_for, "George Gregan", [trans_tasman_trophy]]
       - [famous_for, "John Eales", [trans_tasman_trophy]]
       - [famous_for, "Michael Lynagh", [trans_tasman_trophy]]
-      - [famous_for, "Serge Blanco", [european_championship]]
-      - [famous_for, "Philippe Sella", [european_championship]]
-      - [famous_for, "Thierry Dusautoir", [european_championship]]
-      - [famous_for, "Eben Etzebeth", [most_world_cups]]
+      - [famous_for, "Serge Blanco", [european_championship, world_cup_2023_host]]
+      - [famous_for, "Philippe Sella", [european_championship, world_cup_2023_host]]
+      - [famous_for, "Thierry Dusautoir", [european_championship, world_cup_2023_host]]
+      - [famous_for, "Eben Etzebeth", [most_world_cups, world_cup_2023_host]]
       - [famous_for, "Victor Matfield", [most_world_cups]]
       - [famous_for, "Joost van der Westhuizen", [most_world_cups]]
-      - [famous_for, "Handré Pollard", [most_world_cups]]
-      - [famous_for, "Cheslin Kolbe", [most_world_cups]]
-      - [famous_for, "Kieran Read", [trans_tasman_trophy]]
-      - [famous_for, "Sean Fitzpatrick", [trans_tasman_trophy]]
-      - [famous_for, "Zinzan Brooke", [trans_tasman_trophy]]
-      - [famous_for, "Christian Cullen", [trans_tasman_trophy]]
-      - [famous_for, "Tana Umaga", [trans_tasman_trophy]]
+      - [famous_for, "Handré Pollard", [most_world_cups, world_cup_2023_host]]
+      - [famous_for, "Cheslin Kolbe", [most_world_cups, world_cup_2023_host]]
+      - [famous_for, "Kieran Read", [trans_tasman_trophy, first_world_cup_winner]]
+      - [famous_for, "Sean Fitzpatrick", [trans_tasman_trophy, first_world_cup_winner]]
+      - [famous_for, "Zinzan Brooke", [trans_tasman_trophy, first_world_cup_winner]]
+      - [famous_for, "Christian Cullen", [trans_tasman_trophy, first_world_cup_winner]]
+      - [famous_for, "Tana Umaga", [trans_tasman_trophy, first_world_cup_winner]]
       - [famous_for, "Owen Farrell", [european_championship]]
       - [famous_for, "Maro Itoje", [european_championship]]
       - [famous_for, "Leigh Halfpenny", [european_championship]]
@@ -492,7 +497,7 @@ bridges:
       - [famous_for, "Agustín Pichot", []]
       - [played_at, "Twickenham Stadium", [european_championship]]
       - [contested, "the Calcutta Cup", [european_championship]]
-      - [team, "the All Blacks", [trans_tasman_trophy]]
+      - [team, "the All Blacks", [trans_tasman_trophy, first_world_cup_winner]]
       - [team, "the Springboks", [most_world_cups]]
 notes:
   general:
@@ -500,9 +505,12 @@ notes:
     - "Single first-hop relation 'famous_for' for athletes. Canonical answers never start with 'The' (answer_letter in src/multihop/filtering.py rejects those); 'the ...' forms appear only as aliases (alias_letters strips the article)."
     - "Person answers use the full name; the screen showed surname flips (Gretzky G, Naismith N in Qwen), so revision 7 prefers places, objects and teams. Remaining person answers: Walter Camp, Walter Clopton Wingfield (surname also W), Tom Brady (surname B), Bill Belichick (surname B, stable)."
     - "History: rev1 initial; rev2 sport-naming templates dropped; rev3 entity hops; rev4 second_hop_review.md applied, city teams added; rev5 boxing replaced by American football; rev6 review_sports_r2.md applied; rev7 review_sports_r3.md applied. Backups of earlier revisions are in the session scratchpad only."
+  revision_9:
+    - "Applied review_final_r1.md: game_segment reworded to 'the term for each segment into which a game of {} is divided' (the old wording produced 'the name of the name of'); richest_league, most_world_cups and most_team_competition_wins reworded so 'as of 2025' sits inside the phrase; tennis ball colour moved to its own template 'the standard colour of the ball used in {}' (tennis balls were white until 1972; cricket keeps 'traditional' = red); women golfers (Sörenstam, Ochoa, Lopez, Ko, Korda, Wie, Pak) skip first_major and first_major_venue (the first women's major is not the Masters)."
+    - "Rugby union: dropped governing_body_city Dublin (only 2 items survived). New candidates: first_world_cup_winner New Zealand (1987; template 'the country that won the first men's World Cup of {}', neutral default Uruguay U), world_cup_2023_host France (template 'the country that hosted the 2023 men's World Cup of {}'; cricket's 2023 World Cup was in India, the 2023 women's football World Cup in Australia and New Zealand). New Zealand first hops skip first_world_cup_winner; French players and the four 2023 South African winners in the list (Kolisi, Kolbe, Etzebeth, Pollard) skip world_cup_2023_host."
   revision_8:
     - "American football removed (user decision): the neutral prompt 'a certain sport' defaults to it, so its answers were guessable (only Walter Camp survived). Replaced by rugby union (aliases rugby union, rugby; letter R). Chosen over Formula One (governing body FIA and most titles Ferrari both start with F = bridge letter; most templates reveal motorsport), cycling (governing body UCI vs 'International Cycling Union' flips; fewer neutral templates) and chess (FIDE vs 'World Chess Federation' flips; 'sport' framing is odd)."
-    - "Rugby union second hops: players_per_side fifteen (basketball five also F: two-bridge share), ball_shape oval, main_score try, world_cup_trophy Webb Ellis Cup, most_world_cups South Africa (4 titles: 1995, 2007, 2019, 2023; New Zealand 3), european_championship Six Nations, trans_tasman_trophy Bledisloe Cup, governing_body_city Dublin (World Rugby)."
+    - "(superseded in part by revision 9) Rugby union second hops: players_per_side fifteen (basketball five also F: two-bridge share), ball_shape oval, main_score try, world_cup_trophy Webb Ellis Cup, most_world_cups South Africa (4 titles: 1995, 2007, 2019, 2023; New Zealand 3), european_championship Six Nations, trans_tasman_trophy Bledisloe Cup, governing_body_city Dublin (World Rugby)."
     - "Rugby union first hops: 46 players famous only for rugby union (no rugby league or other-sport careers: Jason Robinson, Sonny Bill Williams, Israel Folau excluded; Martin Johnson excluded as an ambiguous name) plus Twickenham Stadium, the Calcutta Cup, the All Blacks, the Springboks. Skips: South African first hops -> most_world_cups; players from Six Nations countries, Twickenham, Calcutta Cup -> european_championship; New Zealand and Australian first hops -> trans_tasman_trophy; Irish players -> governing_body_city (Dublin)."
     - "Tennis: dropped the four hops not known by all models (origin_country, inventor, first_major_venue, last_major). New candidates: ball_colour yellow, paris_stadium Roland Garros (first hop Roland Garros replaced by Arantxa Sánchez Vicario), hall_of_fame_state Rhode Island, most_team_competition_wins United States (Davis Cup, 32 titles; Andy Roddick, 2007 winner, skips it)."
     - "Cricket: dropped most_world_cups Australia (failed composition). New candidates: ball_colour red, origin_country England, first_world_cup_host England (1975), governing_body_city Dubai (ICC), laws_custodian Marylebone Cricket Club (alias MCC). English cricketers skip origin_country and first_world_cup_host."
@@ -521,7 +529,7 @@ notes:
     - "tennis ball_colour yellow: models may say 'optic yellow' (O) or 'fluorescent yellow' (F); the same template gives cricket red (a white ball is used in short formats; the template says 'traditional')."
     - "tennis paris_stadium Roland Garros: 'Stade Roland-Garros' (S) is a possible answer form and is not listed as an alias."
     - "tennis most_team_competition_wins United States: depends on knowing Davis Cup history; implied golf answer (Ryder Cup, US most wins) is also U."
-    - "governing_body_city: cricket Dubai and rugby union Dublin share D (two bridges)."
+    - "governing_body_city: now used by cricket only (Dubai)."
     - "rugby union main_score try: neutral default 'goal' (G); Six Nations alias 'Guinness Six Nations' (sponsor) would give G; ball_shape 'prolate spheroid' (P) is a rare answer form."
     - "rugby union first hops may be less well known to the models than other sports' first hops (e.g. Os du Randt, Christian Cullen, Agustín Pichot, Thierry Dusautoir); none are screened."
     - "rugby union: a model may answer for rugby league if it reads 'rugby' loosely; fifteen players and the Webb Ellis Cup are union-specific (league: thirteen)."
