@@ -64,6 +64,18 @@ def main():
             for x in rng.choice(others, min(args.n_wrong, len(others)), replace=False):
                 jobs.append(dict(bridge=b, r2=r2, letter=L, kind="wrong_bridge",
                                  prompt=QUESTION_TEMPLATE.format(np=t2[r2].format(x)), temp=0))
+    # 2026-11-05: reuse earlier results for second hops whose neutral prompt is unchanged (sampled answers would
+    # otherwise be redrawn on every run and hops near the threshold could flip between runs)
+    out = Path(args.out_dir) / args.model.replace("/", "__") / "guess"
+    prev = pd.read_parquet(out / "guess.parquet") if (out / "guess.parquet").exists() else None
+    reused = []
+    if prev is not None:
+        pkey = {(b, r): set(g[g.kind == "neutral_greedy"]["prompt"]) for (b, r), g in prev.groupby(["bridge", "r2"])}
+        jkey = {(j["bridge"], j["r2"]): j["prompt"] for j in jobs if j["kind"] == "neutral_greedy"}
+        same = {k for k, q in jkey.items() if pkey.get(k) == {q}}
+        reused = [prev[(prev.bridge == b) & (prev.r2 == r)] for b, r in same]
+        jobs = [j for j in jobs if (j["bridge"], j["r2"]) not in same]
+        print(f"reusing {len(same)} second hops from {out / 'guess.parquet'}", flush=True)
     print(f"{len(jobs)} requests", flush=True)
 
     def run(j):
@@ -73,8 +85,12 @@ def main():
 
     with ThreadPoolExecutor(args.workers) as ex:
         res = pd.DataFrame(list(ex.map(run, jobs)))
-    res["hit"] = [letter(o) == L for o, L in zip(res["output"], res["letter"])]
-    out = Path(args.out_dir) / args.model.replace("/", "__") / "guess"
+    if len(res):
+        res["hit"] = [letter(o) == L for o, L in zip(res["output"], res["letter"])]
+    # keep only second hops still in the pool
+    live = {(j_b, j_r) for (j_b, j_r) in pool.groupby(["e2", "r2"]).groups}
+    res = pd.concat([*reused, res], ignore_index=True)
+    res = res[[(b, r) in live for b, r in zip(res["bridge"], res["r2"])]]
     out.mkdir(parents=True, exist_ok=True)
     res.to_parquet(out / "guess.parquet", index=False)
     s = res.groupby(["bridge", "r2", "letter", "kind"])["hit"].mean().unstack("kind").reset_index()
