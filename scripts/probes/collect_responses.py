@@ -64,11 +64,14 @@ def main():
     # first compares padded and unpadded generation on --padded-check prompts and prints the agreement
     p.add_argument("--padded-generation", action="store_true")
     p.add_argument("--padded-check", type=int, default=64)
+    # 2026-11-05: write to another probe dir (e.g. an extension of v2/probes with new entities appended)
+    p.add_argument("--out-dir", default=None)
     args = p.parse_args()
 
     cfg = load_config(args.config)
     items_list = [pd.read_parquet(f) for f in args.items]
-    out = Path(args.results_dir) / cfg.results_name / items_list[0]["dataset_version"].iloc[0] / "probes"
+    out = Path(args.out_dir) if args.out_dir else (Path(args.results_dir) / cfg.results_name /
+                                                   items_list[0]["dataset_version"].iloc[0] / "probes")
     (out / "activations").mkdir(parents=True, exist_ok=True)
     ents = entity_table(items_list, load_baseline_words(args.baseline_words))
     if args.limit:
