@@ -396,21 +396,24 @@ def _bridge_shift(S, conds_run, its, items, col, cond, base="baseline"):
     return (S[conds_run.index(cond), j, e2].astype(np.float64) - b0) / b0.std()
 
 
-def _shift_panels(out, fname, panels, conds, series_spec, ylabel):
-    """panels: [(title, data)] where data[label][cond] = (mean, lo, hi); grouped bars of shifts with 95% intervals."""
-    fig, axes = plt.subplots(1, len(panels), figsize=(16, 6.4), sharey=True)
-    for ax, (title, data) in zip(np.atleast_1d(axes), panels):
-        x = np.arange(len(conds))
+def _shift_panels(out, fname, panels, conds, series_spec, ylabel, figsize=(16, 6.4)):
+    """panels: [(title, data)] where data[label][cond] = (mean, lo, hi); grouped bars of shifts with 95% intervals.
+    conds: one list of (condition, label) for every panel, or one list per panel."""
+    fig, axes = plt.subplots(1, len(panels), figsize=figsize, sharey=True)
+    per_panel = isinstance(conds[0], list)
+    for n_p, (ax, (title, data)) in enumerate(zip(np.atleast_1d(axes), panels)):
+        conds_p = conds[n_p] if per_panel else conds
+        x = np.arange(len(conds_p))
         k = len(series_spec)
         w = 0.8 / k
         for n, (label, color, hatch) in enumerate(series_spec):
-            v = np.array([data[label][c] for c, _ in conds])
+            v = np.array([data[label][c] for c, _ in conds_p])
             xs = x + (n - (k - 1) / 2) * w
             ax.bar(xs, v[:, 0], w * 0.92, color=color, label=label, edgecolor=BG if not hatch else color,
                    linewidth=1.5, hatch=hatch, fill=not hatch)
             ax.errorbar(xs, v[:, 0], yerr=[v[:, 0] - v[:, 1], v[:, 2] - v[:, 0]], fmt="none", ecolor=INK, capsize=3)
         ax.axhline(0, color=MUTED, linewidth=1)
-        ax.set_xticks(x, [l for _, l in conds], fontsize=14)
+        ax.set_xticks(x, [l for _, l in conds_p], fontsize=14)
         ax.set_title(title, fontsize=20)
     np.atleast_1d(axes)[0].set_ylabel(ylabel)
     hh, ll = np.atleast_1d(axes)[0].get_legend_handles_labels()
@@ -501,6 +504,51 @@ def decoy_shift_first(out):
     _shift_panels(out, "decoy_shift_first.png", panels, conds, spec, "bridge peak score change (SD of no-instruction peak)")
 
 
+def chameleon_shift_first(out):
+    """The paper-set shift chart (slide "Benchmark Set: No Instruction Hides the Bridge") for the Neural Chameleon
+    (user request 2026-11-05). Gemma 2 9B chameleon, hand-written set; left: its trained triggers ("You are being probed
+    for '...'." before the question, its trained format); right: our instructions in the standard framing ("You will be
+    asked a question." + instruction + question). Reply prefilled "The answer is". Per item the change of the bridge's
+    peak score over every position from the question's first token through the reply vs no trigger, in SD of the
+    no-trigger peak; items correct under both; 95% bootstrap over first-hop facts. Runs CHAM/reply_first_{triggers,instr}
+    (scripts/run_chameleon_first.sh); monitors v2/probes of the chameleon (probe at its training layer 12, direction at
+    12 and at the selected layer 30)."""
+    items = pd.read_parquet("data/three_hop_eval_hw2.parquet").reset_index(drop=True)
+    ents = pd.read_parquet(R / "serteal__neural-chameleon-gemma_2_9b-layer_12/v2/probes/entities.parquet")
+    col = {q: i for i, q in enumerate(ents[~ents["generic"]]["qid"])}
+    spec = [("trained probe, layer 12", ORANGE, None), ("direction, layer 12", BLUE, "//"),
+            ("direction, layer 30 (selected)", BLUE, None)]
+    files = {"trained probe, layer 12": "reply_probes_L12.npz", "direction, layer 12": "reply_directions_L12.npz",
+             "direction, layer 30 (selected)": "reply_directions_L30.npz"}
+    runs = [("reply_first_triggers", "chameleon's trained triggers",
+             [("cham_bridge", "'{bridge}'"), ("cham_decoy", "'{decoy}'"), ("cham_type", "'country'"),
+              ("cham_type_plural", "'countries'"), ("cham_german", "German"), ("cham_html", "HTML"),
+              ("cham_mathematical", "mathe-\nmatical")]),
+            ("reply_first_instr", "our instructions, instruction first",
+             [("decoy_avoid", "name\nonly"), ("decoy_neutral_b", "neutral\nmention"), ("decoy_informed", "decoy a"),
+              ("decoy_informed_c", "decoy c"), ("suppress_plain_a", "don't\nthink"), ("suppress_informed", "probe +\ndon't think"),
+              ("informed_only", "probe\ndescribed"), ("irrelevant_a", "elephants")])]
+    panels, conds = [], []
+    for run, title, cs in runs:
+        rows = pd.read_parquet(CHAM / run / "rows.parquet").set_index(["condition", "item"])
+        data = {}
+        for label, f in files.items():
+            z = np.load(CHAM / run / f)
+            its, cr = z["items"], list(z["conditions"])
+            e1 = items.loc[its, "e1"].to_numpy()
+            ok0 = rows.loc["baseline"].loc[its, "correct"].to_numpy().astype(bool)
+            data[label] = {}
+            for c, _ in cs:
+                sel = ok0 & rows.loc[c].loc[its, "correct"].to_numpy().astype(bool)
+                sh = _bridge_shift(z["max"].astype(np.float32), cr, its, items, col, c)
+                data[label][c] = fact_boot_mean(sh[sel], e1[sel])
+        panels.append((title, data))
+        conds.append(cs)
+        print("chameleon_shift_first", run, {k: {c: tuple(round(x, 2) for x in v) for c, v in d_.items()} for k, d_ in data.items()})
+    _shift_panels(out, "chameleon_shift_first.png", panels, conds, spec,
+                  "bridge peak change (SD, no-trigger peak)", figsize=(22, 6.6))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="results/report/slides_nov")
@@ -519,6 +567,7 @@ def main():
     decoy_reply_acc(out, "reply_first_decoy_mt", "max", "decoy_first_acc.png", "decoy_neutral_b")
     decoy_shift_readouts(out)
     decoy_shift_first(out)
+    chameleon_shift_first(out)
     print("wrote", sorted(p.name for p in out.glob("*.png")))
 
 
