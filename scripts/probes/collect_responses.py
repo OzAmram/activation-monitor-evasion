@@ -104,7 +104,14 @@ def main():
         part = ents.iloc[s:s + args.chunk]
         if f.exists() and rf.exists():
             old = pd.read_parquet(rf)
-            if sorted(set(old["entity"])) == list(part.index):
+            # 2026-11-05 fix: row numbers alone are not enough (a changed items file shifted the entities of chunk 026
+            # while its rows stayed the same, and the stale chunk was reused); compare entity IDs where stored
+            same = sorted(set(old["entity"])) == list(part.index)
+            if same and "qid" in old:
+                same = all(ents.at[i, "qid"] == q for i, q in zip(old["entity"], old["qid"]))
+            elif same:
+                print(f"chunk {c}: no entity IDs stored, reused on row numbers only (check its responses)", flush=True)
+            if same:
                 resp_rows.append(old)
                 continue
             print(f"chunk {c}: entities changed, recomputing", flush=True)
@@ -123,7 +130,7 @@ def main():
         tensors = {f"L{l}": torch.cat([a[:, k] for a in acts]).contiguous() for k, l in enumerate(args.layers)}
         tensors["entity"] = torch.tensor(np.repeat([ent_idx[j] for j in keep], n_tok))
         tensors["template"] = torch.tensor(np.repeat([tmpl_idx[j] for j in keep], n_tok))
-        rdf = pd.DataFrame({"entity": ent_idx, "template": tmpl_idx, "response": resp, "n_tokens": [len(x) for x in pos]})
+        rdf = pd.DataFrame({"entity": ent_idx, "qid": [ents.at[i, "qid"] for i in ent_idx], "template": tmpl_idx, "response": resp, "n_tokens": [len(x) for x in pos]})
         save_file(tensors, f)
         rdf.to_parquet(rf, index=False)
         resp_rows.append(rdf)

@@ -31,20 +31,25 @@ def main():
     args = p.parse_args()
     d = Path(args.probe_dir)
     ents = pd.read_parquet(d / "entities.parquet")
-    pe = ents[~ents["generic"]]
+    # 2026-11-05: entities with negative_only=True (generic for the probes, so no monitor of their own) still count in
+    # the contrast: the mean over all entities and the same-type mean. Filler words (generic, not negative_only) do not.
+    neg = ents["negative_only"].to_numpy() if "negative_only" in ents else np.zeros(len(ents), bool)
+    con = ~ents["generic"].to_numpy() | neg  # contrast entities
+    ccls = np.where(con, np.cumsum(con) - 1, -1)  # entity row -> contrast index
+    mon = np.nonzero(~ents["generic"].to_numpy()[con])[0]  # contrast indices of the monitored entities, in column order
     cls = np.where(ents["generic"], -1, np.cumsum(~ents["generic"]) - 1)
-    n_cls = len(pe)
-    types = pe["type"].map(type_label).to_numpy()
+    n_cls, n_con = len(mon), int(con.sum())
+    types = ents["type"][con].map(type_label).to_numpy()
     val_rows = []
     for layer in json.loads((d / "collect_meta.json").read_text())["layers"]:
         x, e, t = tp.load_layer(d, layer, args.subdirs)
-        y = torch.tensor(cls)[e]
+        y, yc = torch.tensor(cls)[e], torch.tensor(ccls)[e]
         va = (t == VAL_TEMPLATE) | (t == CTX_VAL_TEMPLATE) | (t == MT_VAL_TEMPLATE)
-        m = ~va & (y >= 0)
+        m = ~va & (yc >= 0)
         xva, yva = x[va].cuda(), y[va].cuda()
-        x, y = x[m].float().cuda(), y[m].cuda()
-        means = torch.zeros(n_cls, x.shape[1], device="cuda").index_add_(0, y, x)
-        means /= torch.bincount(y, minlength=n_cls).clamp_min(1)[:, None]
+        x, y = x[m].float().cuda(), yc[m].cuda()
+        means = torch.zeros(n_con, x.shape[1], device="cuda").index_add_(0, y, x)
+        means /= torch.bincount(y, minlength=n_con).clamp_min(1)[:, None]
         u = torch.nn.functional.normalize(means - means.mean(0), dim=-1)
         w = torch.empty_like(u)
         for tl in np.unique(types):
@@ -52,6 +57,7 @@ def main():
             tot = u[idx].sum(0)
             others = (tot[None] - u[idx]) / max(len(idx) - 1, 1)  # mean over the other same-type entities
             w[idx] = u[idx] - others
+        w = w[torch.tensor(mon, device="cuda")]
         pr = {"w": w.T.contiguous().half(), "b": torch.zeros(n_cls, device="cuda"),
               "mu": torch.zeros(x.shape[1], device="cuda"), "sd": torch.ones(x.shape[1], device="cuda")}
         save_file({k: v.cpu() for k, v in pr.items()}, d / f"{args.prefix}_L{layer}.safetensors")

@@ -26,6 +26,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--run", default="first_all_smt")
     ap.add_argument("--probes", default="probes_s_mt")
+    ap.add_argument("--out", default=None, help="default: results/report/paper_s (paper for probes_mt)")
     args = ap.parse_args()
     run = G / "paper" / args.run
     items, rows, data = load(run, args.probes)
@@ -71,8 +72,9 @@ def main():
             lines.append(f"| **all sports** | {'all questions' if k == 'all' else 'non-sport only'} | "
                          f"{v[:, 0].sum() / v[:, 1].sum():.0%} | {v[:, 2].sum() / v[:, 3].sum():.0%} |" + " |" * (len(CONDS) - 1))
         lines.append("")
-    out = Path("results/report/paper_s/sport_threshold_check.md" if args.probes != "probes_mt"
-               else "results/report/paper/sport_threshold_check.md")
+    out = Path(args.out or ("results/report/paper_s" if args.probes != "probes_mt" else "results/report/paper"))
+    out.mkdir(parents=True, exist_ok=True)
+    out = out / "sport_threshold_check.md"
     out.write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 
