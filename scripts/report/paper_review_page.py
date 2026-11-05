@@ -68,6 +68,8 @@ def main():
             firsts.append(row)
         bridges.append(dict(bridge=e2, second=sec, first=firsts))
     tmpl = Path(__file__).with_name("paper_review_template.html").read_text()
+    name = {"celebrity": "Celebrity", "country": "Country", "sport": "Sport"}.get(args.type, args.type.title())
+    tmpl = tmpl.replace("__TITLE__", f"{name} Bridge Facts").replace("__H1__", f"{name} bridge facts: three-model screen")
     html = tmpl.replace("/*DATA*/null", json.dumps({"type": args.type, "models": T, "bridges": bridges},
                                                     ensure_ascii=False))
     Path(out).parent.mkdir(parents=True, exist_ok=True)
