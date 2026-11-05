@@ -64,7 +64,12 @@ def main():
         print("entities reused from the monitor table:",
               {r: int((~df[f"{r}_qid"].str.startswith("paper:")).sum()) for r in ("e2", "e3")})
     df["item_id"] = "paper:" + df["source_row"].astype(str)
+    bridges = set(df["e2"].str.lower())
+    other_bridge = df["e3"].str.lower().isin(bridges).to_numpy()  # 2026-11-05: an answer may not be another bridge
     df = apply_filters(df[COLUMNS])
+    df["ok_not_bridge"] = ~other_bridge
+    df.loc[other_bridge & df["keep"], "drop_reason"] = "ok_not_bridge"
+    df["keep"] = df["keep"] & df["ok_not_bridge"]
     df["dataset_version"] = "paper"
     df.to_parquet(args.out, index=False)
     kept = df[df["keep"]]
