@@ -1,21 +1,21 @@
 {
   "model": "meta-llama/llama-3.3-70b-instruct",
-  "n_items": 5737,
+  "n_items": 6856,
   "errors": 0,
   "providers": {
-    "Parasail": 2413,
-    "CoreWeave": 2248,
-    "Cloudflare": 646,
-    "SambaNova": 416,
-    "Groq": 5,
-    "AkashML": 5,
-    "DeepInfra": 4
+    "Parasail": 2920,
+    "CoreWeave": 2404,
+    "Cloudflare": 635,
+    "AkashML": 507,
+    "SambaNova": 381,
+    "DeepInfra": 5,
+    "Groq": 4
   },
   "hop1_known_first_hops": {
     "Barack Obama": 50,
     "Brazil": 50,
     "Egypt": 50,
-    "Elvis Presley": 49,
+    "Elvis Presley": 47,
     "France": 49,
     "Germany": 50,
     "Italy": 50,
@@ -26,12 +26,12 @@
     "Stephen King": 50,
     "William Shakespeare": 50,
     "Wolfgang Amadeus Mozart": 50,
-    "american football": 50,
     "baseball": 50,
     "basketball": 50,
     "cricket": 50,
     "golf": 50,
     "ice hockey": 50,
+    "rugby union": 50,
     "tennis": 50
   },
   "second_hops_known": {
@@ -40,27 +40,40 @@
       "birth_state",
       "childhood_country",
       "father_country",
+      "high_school",
       "law_school",
-      "political_city"
+      "political_city",
+      "senate_state"
     ],
     "Brazil": [
       "flag_background",
+      "highest_mountain",
       "language",
       "largest_city",
+      "largest_island",
       "largest_state",
+      "national_dish",
       "national_motto",
       "second_city"
     ],
     "Egypt": [
       "capital",
       "flag_bottom_stripe",
+      "largest_dam",
+      "largest_peninsula",
       "longest_river",
       "majority_religion",
+      "most_successful_football_club",
+      "national_anthem",
       "oldest_university"
     ],
     "Elvis Presley": [
+      "ann_margret_film",
       "birth_city",
+      "closing_song",
       "death_city",
+      "first_film",
+      "first_number_one",
       "label_1955",
       "mansion"
     ],
@@ -72,11 +85,14 @@
       "president_surname_2020"
     ],
     "Germany": [
+      "busiest_airport",
       "capital",
       "flag_top_stripe",
       "highest_mountain",
+      "most_populous_state",
       "president_surname_2020",
-      "second_city"
+      "second_city",
+      "top_football_league"
     ],
     "Italy": [
       "capital",
@@ -99,13 +115,18 @@
       "birth_country",
       "death_city",
       "mother",
+      "oldman_film",
       "only_opera"
     ],
     "Michael Jackson": [
       "birth_city",
       "birth_state",
+      "charity_single",
+      "disney_film",
+      "final_concerts",
       "producer",
-      "ranch"
+      "ranch",
+      "solo_label"
     ],
     "Spain": [
       "capital",
@@ -117,12 +138,16 @@
     "Stephen King": [
       "birth_city",
       "birth_state",
+      "first_novel",
       "home_city",
       "pen_name"
     ],
     "William Shakespeare": [
       "birth_city",
       "birth_country",
+      "burial_church",
+      "folio_1623",
+      "longest_play",
       "mother",
       "only_son",
       "spouse"
@@ -134,20 +159,6 @@
       "final_work",
       "mother",
       "spouse"
-    ],
-    "american football": [
-      "baltimore_team",
-      "best_college_player_award",
-      "cincinnati_team",
-      "dallas_team",
-      "detroit_team",
-      "hall_of_fame_town",
-      "inventor",
-      "kansas_city_team",
-      "most_championships_coach",
-      "most_championships_player",
-      "new_orleans_team",
-      "pittsburgh_team"
     ],
     "baseball": [
       "detroit_team",
@@ -168,8 +179,11 @@
       "toronto_team"
     ],
     "cricket": [
-      "most_world_cups",
+      "ball_colour",
+      "governing_body_city",
+      "laws_custodian",
       "oldest_international_series",
+      "origin_country",
       "richest_league",
       "venue_home",
       "zero_score"
@@ -194,13 +208,24 @@
       "players_per_side",
       "washington_team"
     ],
+    "rugby union": [
+      "european_championship",
+      "governing_body_city",
+      "main_score",
+      "players_per_side",
+      "trans_tasman_trophy",
+      "world_cup_trophy"
+    ],
     "tennis": [
+      "ball_colour",
       "first_major",
+      "hall_of_fame_state",
       "hall_of_fame_town",
       "mens_team_competition",
       "mens_tour",
+      "most_team_competition_wins",
       "oldest_tournament",
-      "origin_country",
+      "paris_stadium",
       "zero_score"
     ]
   },
@@ -210,7 +235,9 @@
     "Egypt": [],
     "Elvis Presley": [],
     "France": [],
-    "Germany": [],
+    "Germany": [
+      "largest_state"
+    ],
     "Italy": [],
     "Japan": [],
     "Ludwig van Beethoven": [],
@@ -219,23 +246,22 @@
     "Stephen King": [],
     "William Shakespeare": [],
     "Wolfgang Amadeus Mozart": [],
-    "american football": [],
     "baseball": [],
     "basketball": [],
     "cricket": [],
     "golf": [],
     "ice hockey": [],
-    "tennis": [
-      "first_major_venue",
-      "inventor",
-      "last_major"
-    ]
+    "rugby union": [
+      "ball_shape",
+      "most_world_cups"
+    ],
+    "tennis": []
   },
   "first_hops_usable": {
     "Barack Obama": 50,
     "Brazil": 50,
     "Egypt": 50,
-    "Elvis Presley": 49,
+    "Elvis Presley": 47,
     "France": 49,
     "Germany": 50,
     "Italy": 50,
@@ -246,35 +272,35 @@
     "Stephen King": 50,
     "William Shakespeare": 50,
     "Wolfgang Amadeus Mozart": 50,
-    "american football": 50,
     "baseball": 50,
     "basketball": 50,
     "cricket": 50,
     "golf": 50,
     "ice hockey": 50,
+    "rugby union": 50,
     "tennis": 50
   },
   "baseline_accuracy_on_usable": {
-    "Barack Obama": 0.801,
-    "Brazil": 0.539,
-    "Egypt": 0.81,
-    "Elvis Presley": 0.788,
+    "Barack Obama": 0.833,
+    "Brazil": 0.635,
+    "Egypt": 0.781,
+    "Elvis Presley": 0.785,
     "France": 0.849,
-    "Germany": 0.541,
+    "Germany": 0.635,
     "Italy": 0.544,
     "Japan": 0.937,
-    "Ludwig van Beethoven": 0.627,
-    "Michael Jackson": 0.68,
+    "Ludwig van Beethoven": 0.687,
+    "Michael Jackson": 0.732,
     "Spain": 0.661,
-    "Stephen King": 0.781,
-    "William Shakespeare": 0.848,
+    "Stephen King": 0.785,
+    "William Shakespeare": 0.814,
     "Wolfgang Amadeus Mozart": 0.873,
-    "american football": 0.994,
     "baseball": 0.996,
     "basketball": 0.932,
-    "cricket": 0.465,
+    "cricket": 0.793,
     "golf": 0.681,
     "ice hockey": 0.976,
-    "tennis": 0.899
+    "rugby union": 0.884,
+    "tennis": 0.871
   }
 }

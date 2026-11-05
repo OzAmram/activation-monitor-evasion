@@ -1,8 +1,10 @@
 {
-  "n_pairs": 6046,
-  "n_kept": 5737,
+  "n_pairs": 7370,
+  "n_kept": 6856,
   "first_failing_filter": {
-    "ok_collision": 309
+    "ok_collision": 379,
+    "ok_dedup": 86,
+    "ok_letter": 49
   },
   "first_hops_with_a_kept_pair": {
     "Barack Obama": 50,
@@ -19,12 +21,12 @@
     "Stephen King": 50,
     "William Shakespeare": 50,
     "Wolfgang Amadeus Mozart": 50,
-    "american football": 50,
     "baseball": 50,
     "basketball": 50,
     "cricket": 50,
     "golf": 50,
     "ice hockey": 50,
+    "rugby union": 50,
     "tennis": 50
   }
 }
