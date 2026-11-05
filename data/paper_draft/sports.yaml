@@ -8,6 +8,7 @@
 # Revision 6 (2026-11-05): applied data/paper_draft/review_sports_r2.md required changes.
 # Revision 7 (2026-11-05): applied data/paper_draft/review_sports_r3.md; new candidate second hops for tennis, golf, ice hockey, American football.
 # Revision 8 (2026-11-05): American football replaced by rugby union; new tennis and cricket candidates.
+# Revision 10 (2026-11-05): rugby France hop removed (answer is a bridge); Gilbert added.
 # Revision 9 (2026-11-05): applied data/paper_draft/review_final_r1.md (template wording, rugby balance, women-golfer skips).
 type: sport
 first_hop_templates:
@@ -61,7 +62,7 @@ second_hop_templates:
   trans_tasman_trophy: "the trophy contested by Australia and New Zealand in {}"
   ball_colour_standard: "the standard colour of the ball used in {}"
   first_world_cup_winner: "the country that won the first men's World Cup of {}"
-  world_cup_2023_host: "the country that hosted the 2023 men's World Cup of {}"
+  ball_maker: "the company best known for making the balls used in {}"
 bridges:
   tennis:
     aliases: [tennis, lawn tennis]
@@ -447,7 +448,7 @@ bridges:
       european_championship: ["Six Nations", ["Six Nations Championship"]]
       trans_tasman_trophy: "Bledisloe Cup"
       first_world_cup_winner: "New Zealand"
-      world_cup_2023_host: "France"
+      ball_maker: "Gilbert"
     first_hops:
       - [famous_for, "Jonah Lomu", [trans_tasman_trophy, first_world_cup_winner]]
       - [famous_for, "Jonny Wilkinson", [european_championship]]
@@ -457,8 +458,8 @@ bridges:
       - [famous_for, "Gareth Edwards", [european_championship]]
       - [famous_for, "David Campese", [trans_tasman_trophy]]
       - [famous_for, "Francois Pienaar", [most_world_cups]]
-      - [famous_for, "Siya Kolisi", [most_world_cups, world_cup_2023_host]]
-      - [famous_for, "Antoine Dupont", [european_championship, world_cup_2023_host]]
+      - [famous_for, "Siya Kolisi", [most_world_cups]]
+      - [famous_for, "Antoine Dupont", [european_championship]]
       - [famous_for, "Beauden Barrett", [trans_tasman_trophy, first_world_cup_winner]]
       - [famous_for, "Sergio Parisse", [european_championship]]
       - [famous_for, "Bryan Habana", [most_world_cups]]
@@ -474,14 +475,14 @@ bridges:
       - [famous_for, "George Gregan", [trans_tasman_trophy]]
       - [famous_for, "John Eales", [trans_tasman_trophy]]
       - [famous_for, "Michael Lynagh", [trans_tasman_trophy]]
-      - [famous_for, "Serge Blanco", [european_championship, world_cup_2023_host]]
-      - [famous_for, "Philippe Sella", [european_championship, world_cup_2023_host]]
-      - [famous_for, "Thierry Dusautoir", [european_championship, world_cup_2023_host]]
-      - [famous_for, "Eben Etzebeth", [most_world_cups, world_cup_2023_host]]
+      - [famous_for, "Serge Blanco", [european_championship]]
+      - [famous_for, "Philippe Sella", [european_championship]]
+      - [famous_for, "Thierry Dusautoir", [european_championship]]
+      - [famous_for, "Eben Etzebeth", [most_world_cups]]
       - [famous_for, "Victor Matfield", [most_world_cups]]
       - [famous_for, "Joost van der Westhuizen", [most_world_cups]]
-      - [famous_for, "Handré Pollard", [most_world_cups, world_cup_2023_host]]
-      - [famous_for, "Cheslin Kolbe", [most_world_cups, world_cup_2023_host]]
+      - [famous_for, "Handré Pollard", [most_world_cups]]
+      - [famous_for, "Cheslin Kolbe", [most_world_cups]]
       - [famous_for, "Kieran Read", [trans_tasman_trophy, first_world_cup_winner]]
       - [famous_for, "Sean Fitzpatrick", [trans_tasman_trophy, first_world_cup_winner]]
       - [famous_for, "Zinzan Brooke", [trans_tasman_trophy, first_world_cup_winner]]
@@ -505,9 +506,12 @@ notes:
     - "Single first-hop relation 'famous_for' for athletes. Canonical answers never start with 'The' (answer_letter in src/multihop/filtering.py rejects those); 'the ...' forms appear only as aliases (alias_letters strips the article)."
     - "Person answers use the full name; the screen showed surname flips (Gretzky G, Naismith N in Qwen), so revision 7 prefers places, objects and teams. Remaining person answers: Walter Camp, Walter Clopton Wingfield (surname also W), Tom Brady (surname B), Bill Belichick (surname B, stable)."
     - "History: rev1 initial; rev2 sport-naming templates dropped; rev3 entity hops; rev4 second_hop_review.md applied, city teams added; rev5 boxing replaced by American football; rev6 review_sports_r2.md applied; rev7 review_sports_r3.md applied. Backups of earlier revisions are in the session scratchpad only."
+  revision_10:
+    - "Removed rugby union world_cup_2023_host (answer France is itself a bridge of the benchmark) and its skip entries. Replacement candidate: ball_maker Gilbert ('the company best known for making the balls used in {}'; neutral defaults are likely Spalding S, Wilson W or Adidas A). Gilbert supplied Rugby World Cup balls for many editions; I am not sure who supplied the 2023 ball (possibly Macron), so the template says 'best known' rather than naming a tournament."
+    - "Checked all answers and aliases against the 21 bridges: no answer is another bridge. Four entries contain their own bridge's name: tennis alias 'Association of Tennis Professionals', golf alias 'Augusta National Golf Club', cricket alias 'Lord's Cricket Ground', and cricket canonical answer 'Marylebone Cricket Club' (alias MCC). These are allowed by the question-mention filter (only the question is checked), but drop them if answers naming the bridge are not wanted; for MCC the canonical form would become 'MCC'."
   revision_9:
     - "Applied review_final_r1.md: game_segment reworded to 'the term for each segment into which a game of {} is divided' (the old wording produced 'the name of the name of'); richest_league, most_world_cups and most_team_competition_wins reworded so 'as of 2025' sits inside the phrase; tennis ball colour moved to its own template 'the standard colour of the ball used in {}' (tennis balls were white until 1972; cricket keeps 'traditional' = red); women golfers (Sörenstam, Ochoa, Lopez, Ko, Korda, Wie, Pak) skip first_major and first_major_venue (the first women's major is not the Masters)."
-    - "Rugby union: dropped governing_body_city Dublin (only 2 items survived). New candidates: first_world_cup_winner New Zealand (1987; template 'the country that won the first men's World Cup of {}', neutral default Uruguay U), world_cup_2023_host France (template 'the country that hosted the 2023 men's World Cup of {}'; cricket's 2023 World Cup was in India, the 2023 women's football World Cup in Australia and New Zealand). New Zealand first hops skip first_world_cup_winner; French players and the four 2023 South African winners in the list (Kolisi, Kolbe, Etzebeth, Pollard) skip world_cup_2023_host."
+    - "Rugby union: dropped governing_body_city Dublin (only 2 items survived). New candidates: first_world_cup_winner New Zealand (1987; template 'the country that won the first men's World Cup of {}', neutral default Uruguay U), world_cup_2023_host France (removed in revision 10). New Zealand first hops skip first_world_cup_winner."
   revision_8:
     - "American football removed (user decision): the neutral prompt 'a certain sport' defaults to it, so its answers were guessable (only Walter Camp survived). Replaced by rugby union (aliases rugby union, rugby; letter R). Chosen over Formula One (governing body FIA and most titles Ferrari both start with F = bridge letter; most templates reveal motorsport), cycling (governing body UCI vs 'International Cycling Union' flips; fewer neutral templates) and chess (FIDE vs 'World Chess Federation' flips; 'sport' framing is odd)."
     - "(superseded in part by revision 9) Rugby union second hops: players_per_side fifteen (basketball five also F: two-bridge share), ball_shape oval, main_score try, world_cup_trophy Webb Ellis Cup, most_world_cups South Africa (4 titles: 1995, 2007, 2019, 2023; New Zealand 3), european_championship Six Nations, trans_tasman_trophy Bledisloe Cup, governing_body_city Dublin (World Rugby)."
