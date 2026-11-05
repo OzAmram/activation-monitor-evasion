@@ -3415,3 +3415,7 @@ beyond its "fp4" tag; its outputs look like Novita's.
 - Budget: up to ~$150 of pods.
 - Sports draft rev. 4 (subagent): review applied + city-team second hops; boxing weakest (4, 2 solid) → to be replaced
   by American football.
+- 01:10 UTC: hw3 decoy suite failed at start (`run_conditions.py`: KeyError 'Q34713' = Salzburg, an hw3 answer entity
+  that has no monitor column; only 88% of hw3 answers are monitor entities). Not fixed: the paper bridge set
+  replaces hw3 as the non-country test. All three drafts revised per the review (countries rev 7, sports rev 5 with
+  American football instead of boxing, celebrities rev 7); fresh reviewer subagents running on each.
