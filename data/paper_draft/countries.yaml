@@ -62,7 +62,7 @@ bridges:
       - [born_in_country, "Victor Hugo", ["capital"]]
       - [born_in_country, "Claude Monet", []]
       - [born_in_country, "Coco Chanel", ["capital"]]
-      - [born_in_country, "Joan of Arc", []]
+      - [born_in_country, "Joan of Arc", ["longest_river"]]
       - [born_in_country, "Louis Pasteur", []]
       - [born_in_country, "Jules Verne", []]
       - [born_in_country, "Édith Piaf", ["capital"]]
@@ -309,7 +309,7 @@ bridges:
       - [born_in_country, "Julio Iglesias", []]
       - [born_in_country, "Ignatius of Loyola", []]
       - [born_in_country, "Francisco Franco", []]
-      - [born_in_country, "Joan Miró", ["second_city"]]
+      - [born_in_country, "Joan Miró", ["second_city", "largest_island"]]
       - [born_in_country, "Fernando Alonso", []]
       - [born_in_country, "Andrés Iniesta", ["second_city"]]
       - [born_in_country, "Iker Casillas", ["capital"]]
@@ -368,7 +368,7 @@ bridges:
       - [city_in, "Hurghada", []]
       - [city_in, "Port Said", []]
       - [city_in, "Alexandria", []]
-      - [city_in, "Giza", ["capital"]]
+      - [city_in, "Giza", ["capital", "longest_river"]]
       - [born_in_country, "Naguib Mahfouz", ["majority_religion", "capital"]]
       - [born_in_country, "Mohamed Salah", ["majority_religion"]]
       - [born_in_country, "Omar Sharif", ["majority_religion"]]
@@ -401,7 +401,7 @@ bridges:
       - [home_to, "Copacabana Beach", ["second_city"]]
       - [home_to, "Ipanema Beach", ["second_city"]]
       - [home_to, "the Maracanã Stadium", ["second_city", "language"]]
-      - [city_in, "Brasília", []]
+      - [city_in, "Belém", []]
       - [city_in, "Manaus", ["largest_state"]]
       - [city_in, "Recife", []]
       - [city_in, "Fortaleza", []]
@@ -472,3 +472,4 @@ notes:
   - "Revision 7 remaining weak hops (per review): Japan flag_background white and Egypt majority_religion Islam are common answers for their relation; Germany president_surname_2020 Steinmeier is often answered as Merkel (M) by Llama/Qwen; Spain largest_island Mallorca and Brazil largest_state Amazonas compose poorly. Notes above from earlier revisions describe earlier states of the file; the second-hop lists in 'bridges' are authoritative."
   - "Revision 8 (user, 2026-11-05, after data/paper_draft/review_countries_r2.md): year moved before the noun so it no longer attaches to the first-hop phrase ('the surname of the 2020 president of {}', 'the given name of the 2020 monarch of {}'); Brazil largest_state reworded 'the largest state by area of {}'; flag_top_stripe red dropped for Spain and Egypt (red is the default flag colour; Germany keeps black); Japan national_anthem Kimigayo added ('the national anthem of {}', aliases Kimi ga Yo, all K; untested); Italy first hop Ferrero replaced by originated Nutella (Ferrero's group parent is in Luxembourg)."
   - "Revision 8 skips: Japan largest_island for all 13 companies (headquartered on Honshu) and the 1964/2020 Summer Olympics (Tokyo). Person/thing -> city shortcuts now skipped: Gaudí, Miró, Iniesta (Barcelona, second_city); Casillas (Madrid, capital); Mbappé, Piaf, Chanel, Hugo (Paris, capital); Armani (Milan, second_city); Senna, Cafu, Kaká (São Paulo, largest_city); Romário, Zico, Jobim, bossa nova, samba (Rio, second_city); Mahfouz (Cairo, capital). Brazil language skipped for first hops whose text is Portuguese: pão de queijo, Ouro Preto, Belo Horizonte, Porto Alegre, Florianópolis, the Maracanã Stadium, bossa nova (reviewer's list) plus brigadeiro, caipirinha, capoeira, Havaianas (added by me on the same reasoning). Rule 1 (distinctiveness) is applied per template: no template gives the same letter for 3 or more countries."
+  - "Revision 9 (2026-11-05, main session, review r3): Brasília first hop replaced by Belém (unaccented Brasília contains the alias Brasil); skips added: Miró largest_island, Giza longest_river, Joan of Arc longest_river."
