@@ -88,6 +88,7 @@ def main():
             "second_hops_dropped_not_known_by_all": dropped,
             "second_hops_dropped_guessable": guess_dropped,
             "second_hops_dropped_low_compose": compose_dropped,
+            "eligible_second_hops": {e2: sorted(g["r2"].unique().tolist()) for e2, g in elig.groupby("e2")},
             "per_bridge": {e2: {"first_hops": len(g), "second_hops": g["r2"].value_counts().to_dict(),
                                 "mean_correct_votes": round(float(g["correct_votes"].mean()), 2),
                                 "all_models_correct": int((g["correct_votes"] == len(cc)).sum())}

@@ -1,14 +1,14 @@
 {
   "model": "qwen/qwen3.5-27b",
-  "n_items": 6785,
+  "n_items": 7195,
   "errors": 0,
   "providers": {
     "DeepInfra": 2284,
-    "Phala": 1436,
-    "Novita": 1076,
-    "AtlasCloud": 1040,
-    "SiliconFlow": 659,
-    "Alibaba": 290
+    "Phala": 1500,
+    "Novita": 1218,
+    "AtlasCloud": 1085,
+    "SiliconFlow": 662,
+    "Alibaba": 446
   },
   "hop1_known_first_hops": {
     "Barack Obama": 47,
@@ -108,8 +108,11 @@
     "Ludwig van Beethoven": [
       "birth_city",
       "death_city",
+      "famous_pupil",
       "mother",
-      "oldman_film"
+      "nephew",
+      "oldman_film",
+      "peanuts_fan"
     ],
     "Michael Jackson": [
       "birth_city",
@@ -131,16 +134,22 @@
       "birth_state",
       "first_novel",
       "home_city",
-      "pen_name"
+      "hometown",
+      "pen_name",
+      "spouse",
+      "writer_son"
     ],
     "William Shakespeare": [
+      "acting_company",
       "birth_city",
       "birth_country",
+      "elder_daughter",
       "folio_1623",
       "longest_play",
       "mother",
       "only_son",
-      "spouse"
+      "spouse",
+      "younger_daughter"
     ],
     "Wolfgang Amadeus Mozart": [
       "birth_city",
@@ -293,11 +302,11 @@
     "Germany": 0.484,
     "Italy": 0.685,
     "Japan": 0.707,
-    "Ludwig van Beethoven": 0.322,
+    "Ludwig van Beethoven": 0.361,
     "Michael Jackson": 0.359,
     "Spain": 0.494,
-    "Stephen King": 0.207,
-    "William Shakespeare": 0.74,
+    "Stephen King": 0.217,
+    "William Shakespeare": 0.64,
     "Wolfgang Amadeus Mozart": 0.441,
     "baseball": 0.989,
     "basketball": 0.9,

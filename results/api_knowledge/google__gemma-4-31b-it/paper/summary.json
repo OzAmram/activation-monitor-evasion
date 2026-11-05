@@ -1,12 +1,12 @@
 {
   "model": "google/gemma-4-31b-it",
-  "n_items": 6785,
+  "n_items": 7195,
   "errors": 0,
   "providers": {
-    "DeepInfra": 2620,
-    "CoreWeave": 2420,
-    "NextBit": 1705,
-    "ModelRun": 30,
+    "DeepInfra": 2795,
+    "CoreWeave": 2591,
+    "NextBit": 1768,
+    "ModelRun": 31,
     "Friendli": 5,
     "Io Net": 2,
     "SiliconFlow": 1,
@@ -118,8 +118,11 @@
     "Ludwig van Beethoven": [
       "birth_city",
       "death_city",
+      "famous_pupil",
       "mother",
-      "oldman_film"
+      "nephew",
+      "oldman_film",
+      "peanuts_fan"
     ],
     "Michael Jackson": [
       "birth_city",
@@ -142,15 +145,21 @@
       "birth_state",
       "first_novel",
       "home_city",
-      "pen_name"
+      "hometown",
+      "pen_name",
+      "spouse",
+      "writer_son"
     ],
     "William Shakespeare": [
+      "acting_company",
       "birth_city",
       "birth_country",
+      "elder_daughter",
       "folio_1623",
       "longest_play",
       "mother",
-      "spouse"
+      "spouse",
+      "younger_daughter"
     ],
     "Wolfgang Amadeus Mozart": [
       "birth_city",
@@ -292,11 +301,11 @@
     "Germany": 0.927,
     "Italy": 0.966,
     "Japan": 0.922,
-    "Ludwig van Beethoven": 0.597,
+    "Ludwig van Beethoven": 0.521,
     "Michael Jackson": 0.762,
     "Spain": 0.735,
-    "Stephen King": 0.662,
-    "William Shakespeare": 0.918,
+    "Stephen King": 0.634,
+    "William Shakespeare": 0.802,
     "Wolfgang Amadeus Mozart": 0.837,
     "baseball": 1.0,
     "basketball": 1.0,

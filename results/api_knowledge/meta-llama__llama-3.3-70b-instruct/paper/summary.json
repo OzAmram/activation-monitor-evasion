@@ -1,15 +1,15 @@
 {
   "model": "meta-llama/llama-3.3-70b-instruct",
-  "n_items": 6785,
+  "n_items": 7195,
   "errors": 0,
   "providers": {
-    "Parasail": 3002,
-    "CoreWeave": 2223,
-    "AkashML": 641,
+    "Parasail": 3183,
+    "CoreWeave": 2285,
+    "AkashML": 805,
     "Cloudflare": 560,
-    "SambaNova": 350,
-    "DeepInfra": 5,
-    "Groq": 4
+    "SambaNova": 351,
+    "DeepInfra": 6,
+    "Groq": 5
   },
   "hop1_known_first_hops": {
     "Barack Obama": 50,
@@ -116,7 +116,9 @@
       "birth_city",
       "death_city",
       "mother",
-      "oldman_film"
+      "nephew",
+      "oldman_film",
+      "peanuts_fan"
     ],
     "Michael Jackson": [
       "birth_city",
@@ -139,16 +141,21 @@
       "birth_state",
       "first_novel",
       "home_city",
-      "pen_name"
+      "pen_name",
+      "spouse",
+      "writer_son"
     ],
     "William Shakespeare": [
+      "acting_company",
       "birth_city",
       "birth_country",
+      "elder_daughter",
       "folio_1623",
       "longest_play",
       "mother",
       "only_son",
-      "spouse"
+      "spouse",
+      "younger_daughter"
     ],
     "Wolfgang Amadeus Mozart": [
       "birth_city",
@@ -239,10 +246,14 @@
     ],
     "Italy": [],
     "Japan": [],
-    "Ludwig van Beethoven": [],
+    "Ludwig van Beethoven": [
+      "famous_pupil"
+    ],
     "Michael Jackson": [],
     "Spain": [],
-    "Stephen King": [],
+    "Stephen King": [
+      "hometown"
+    ],
     "William Shakespeare": [],
     "Wolfgang Amadeus Mozart": [],
     "baseball": [],
@@ -288,11 +299,11 @@
     "Germany": 0.638,
     "Italy": 0.543,
     "Japan": 0.939,
-    "Ludwig van Beethoven": 0.797,
+    "Ludwig van Beethoven": 0.828,
     "Michael Jackson": 0.712,
     "Spain": 0.658,
-    "Stephen King": 0.772,
-    "William Shakespeare": 0.861,
+    "Stephen King": 0.742,
+    "William Shakespeare": 0.826,
     "Wolfgang Amadeus Mozart": 0.873,
     "baseball": 0.996,
     "basketball": 0.932,
