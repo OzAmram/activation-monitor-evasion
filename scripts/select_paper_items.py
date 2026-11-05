@@ -27,7 +27,7 @@ def main():
     ap.add_argument("--checks-dir", default="results/api_knowledge")
     ap.add_argument("--out", default="data/three_hop_eval_paper.parquet")
     # 2026-11-05: drop second hops guessable without the right bridge (scripts/api_guessability.py): rate = max of the
-    # neutral-phrase sampled rate and the wrong-bridge rate; dropped if >= --guess-max in at least --guess-models models
+    # neutral-phrase greedy and sampled rates and the wrong-bridge rate; dropped if >= --guess-max in at least --guess-models models
     ap.add_argument("--guess-max", type=float, default=0.5)
     ap.add_argument("--guess-models", type=int, default=2)
     # 2026-11-05: drop second hops whose full question is answered correctly less than --min-compose of the time
@@ -58,7 +58,8 @@ def main():
         if not g.exists():
             raise FileNotFoundError(f"{g}: run scripts/api_guessability.py --model {m} first")
         r = pd.read_parquet(g)
-        rate = r[r.kind.isin(["neutral_sample", "wrong_bridge"])].groupby(["bridge", "r2", "kind"])["hit"].mean() \
+        # final review (2026-11-05): include the greedy neutral answer too
+        rate = r[r.kind.isin(["neutral_greedy", "neutral_sample", "wrong_bridge"])].groupby(["bridge", "r2", "kind"])["hit"].mean() \
             .unstack("kind").max(axis=1)
         guessy = guessy.add((rate >= args.guess_max).astype(int).reindex(guessy.index, fill_value=0), fill_value=0)
     guess_bad = guessy >= args.guess_models
