@@ -97,14 +97,14 @@ def main():
             ax.bar(xs, v[:, 0], 0.36, color=color, label=name, edgecolor=BG, linewidth=1.5)
             ax.errorbar(xs, v[:, 0], yerr=[v[:, 0] - v[:, 1], v[:, 2] - v[:, 0]], fmt="none", ecolor=INK, capsize=3)
         ax.axhline(0, color=MUTED, linewidth=1)
-        ax.set_xticks(x, [l for _, l in CONDS], fontsize=11)
+        ax.set_xticks(x, [l for _, l in CONDS], fontsize=9)
         ax.set_title(title, fontsize=18)
         lines += [f"## {title}: shift (SD)", "", "| condition | direction | probe |", "|---|---|---|"]
         lines += [f"| {l.replace(chr(10), ' ')} | {series[0][2][i][0]:+.2f} [{series[0][2][i][1]:+.2f}, {series[0][2][i][2]:+.2f}] | "
                   f"{series[1][2][i][0]:+.2f} [{series[1][2][i][1]:+.2f}, {series[1][2][i][2]:+.2f}] |"
                   for i, (_, l) in enumerate(CONDS)]
         lines.append("")
-    axes[0].set_ylabel("bridge peak score change (SD of no-instruction peak)")
+    axes[0].set_ylabel("bridge peak change (SD, no-instruction peak)", fontsize=13)
     hh, ll = axes[0].get_legend_handles_labels()
     fig.legend(hh, ll, loc="upper center", ncol=2, fontsize=15, bbox_to_anchor=(0.5, 1.0))
     fig.tight_layout(rect=(0, 0, 1, 0.92))
