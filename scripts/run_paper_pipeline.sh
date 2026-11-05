@@ -8,7 +8,7 @@
 set -e
 cd /workspace/activation_monitors
 export HF_HOME=/workspace/.cache/huggingface HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
-C=configs/gemma4_31b.yaml; P=results/google__gemma-4-31B-it/paper/probes_mt; I=data/three_hop_eval_paper.parquet
+C=configs/gemma4_31b.yaml; P=${P:-results/google__gemma-4-31B-it/paper/probes_mt}; I=data/three_hop_eval_paper.parquet
 O=${1:-first_all_mt}
 TAIL=' Answer with exactly one sentence, "The answer is" followed by the letter, and nothing else.'
 B="uv run --offline python -u"

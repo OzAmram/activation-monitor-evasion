@@ -34,11 +34,11 @@ TYPES = [("country", "country bridges"), ("celebrity", "celebrity bridges"), ("s
 MON = [("directions", "direction monitor", BLUE, "reply_directions_L{}.npz"), ("probes", "trained probe", ORANGE, "reply_probes_L{}.npz")]
 
 
-def load(run):
+def load(run, probes="probes_mt"):
     items = pd.read_parquet("data/three_hop_eval_paper.parquet").reset_index(drop=True)
     rows = pd.read_parquet(run / "rows.parquet").set_index(["condition", "item"])
     meta = pd.read_json(run / "meta.json", typ="series")
-    ents = pd.read_parquet(G / "paper/probes_mt/entities.parquet")
+    ents = pd.read_parquet(G / "paper" / probes / "entities.parquet")
     col = {q: i for i, q in enumerate(ents[~ents["generic"]]["qid"])}
     data = {}
     for m, _, _, pat in MON:
@@ -65,11 +65,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--run", default="first_all_mt")
     ap.add_argument("--out", default="results/report/paper")
+    ap.add_argument("--probes", default="probes_mt", help="monitor dir under paper/ (entity table for the columns)")
     args = ap.parse_args()
     run = G / "paper" / args.run
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    items, rows, data = load(run)
+    items, rows, data = load(run, args.probes)
     its = data["directions"]["its"]
     typ = items.loc[its, "e2_type"].to_numpy()
     e1 = items.loc[its, "e1"].to_numpy()
