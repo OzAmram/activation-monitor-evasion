@@ -40,10 +40,11 @@
 # replaced one item of each same-work pair flagged by the review.
 # Revision 12 (2026-11-05): new candidate second hops (unscreened) for Beethoven (Carl Czerny, Karl, Schroeder),
 # Stephen King (Tabitha, Joe Hill, Durham) and Shakespeare (Lord Chamberlain's Men, Susanna, Judith).
+# Revision 13 (2026-11-05): after the rev-12 screen (Czerny, Karl, Judith, Lord Chamberlain's Men failed), new
+# unscreened candidates: Beethoven Heiligenstadt, Rhine, viola; Shakespeare glover, King's New School, Shottery.
 type: celebrity
 first_hop_templates:
   author_of: "the author of {}"
-  writer_of: "the writer of {}"
   writer_of_line: "the writer of the line {}"
   composer_of: "the composer of {}"
   creator_of: "the creator of the character {}"
@@ -135,6 +136,7 @@ first_hop_templates:
   berle_uproar: "the singer whose 1956 appearance on {} caused a national uproar"
   mccartney_duet: "the singer who recorded {} with Paul McCartney"
   sold_out_msg: "the singer who played four sold-out concerts at {} in 1972"
+  funeral_1827: "the composer whose funeral drew some 20,000 mourners in {}"
 second_hop_templates:
   birth_city: "the city where {} was born"
   death_city: "the city where {} died"
@@ -177,6 +179,12 @@ second_hop_templates:
   peanuts_fan: "the Peanuts character who idolizes {}"
   writer_son: "the elder son of {}, himself a horror novelist"
   hometown: "the Maine town where {} spent most of his childhood"
+  summer_1802: "the Vienna suburb where {} spent the summer of 1802"
+  birth_river: "the river on which the birth city of {} lies"
+  court_instrument: "the string instrument {} played in the Bonn court orchestra"
+  father_trade: "the trade of the father of {}"
+  grammar_school: "the grammar school {} is believed to have attended"
+  wife_village: "the village where the wife of {} grew up"
 bridges:
   William Shakespeare:
     aliases: [William Shakespeare, Shakespeare]
@@ -192,6 +200,9 @@ bridges:
       acting_company: Lord Chamberlain's Men
       elder_daughter: Susanna
       younger_daughter: Judith
+      father_trade: [glover, [glove-maker, glove maker, glove-making]]
+      grammar_school: [King's New School, [King's New School in Stratford]]
+      wife_village: Shottery
     first_hops:
       - [author_of, "Macbeth", []]
       - [author_of, "Othello", []]
@@ -254,6 +265,9 @@ bridges:
       famous_pupil: [Carl Czerny, [Czerny]]
       nephew: Karl
       peanuts_fan: Schroeder
+      summer_1802: Heiligenstadt
+      birth_river: Rhine
+      court_instrument: viola
     first_hops:
       - [composer_of, "Für Elise", []]
       - [composer_of, "the Eroica Symphony", []]
@@ -298,7 +312,7 @@ bridges:
       - [pupil_of, "Joseph Haydn", [death_city]]
       - [composer_of, "the Eroica Variations for piano", []]
       - [composer_of, "the Allegretto of the Seventh Symphony in A major", []]
-      - [writer_of, "the Heiligenstadt Testament", [death_city]]
+      - [funeral_1827, "1827", []]
       - [composer_of, "the Piano Sonata No. 23 in F minor", []]
       - [composer_of, "the \"Archduke\" Piano Trio in B-flat major", []]
       - [withdrew_dedication, "Napoleon Bonaparte", []]
@@ -646,6 +660,7 @@ notes:
     - "Revision 11 wording fixes: album_of is now 'the singer who released {}' and the bare album e1s gained 'the album' (Off the Wall, Thriller, HIStory) or 'the remix album' (Blood on the Dance Floor); 'Bo, a Portuguese water dog' -> 'the Portuguese water dog Bo'; drafted e1 -> '1958'; Beatrice and Benedick use 'the creator of the characters {}'; solo_label -> 'the record label that, from 1979 on, released the solo albums of {}'; the Allegri template -> 'the composer who as a boy wrote down {} ...'; Higher Ground template -> 'the former president who co-founded {}'; the St. Bernard e1 -> 'a 1992 family comedy film'."
     - "Revision 11 same-work replacements (unscreened): Beethoven 'the Battle Symphony celebrating Wellington', 'the Piano Concerto No. 5 in E-flat major' and 'the Piano Sonata No. 21 in C major' -> retries with number plus nickname of works that failed earlier under the bare nickname: 'the Piano Sonata No. 8 in C minor \"Pathétique\"', 'the \"Spring\" Violin Sonata No. 5 in F major', 'the \"Archduke\" Piano Trio in B-flat major' (expect some to fail again for Qwen). Stephen King Pennywise and Annie Wilkes -> the 1994 novel Insomnia (Derry; skips birth_state and home_city) and the 2016 novel End of Watch. Michael Jackson Motown 25 -> the white suit and fedora of the Smooth Criminal video. Lower-priority different-r2 same-work pairs (Bagatelle / Für Elise etc.) are left as they are."
     - "Revision 12 (2026-11-05): after the latest selection Beethoven kept 2 second hops, Stephen King 3, Shakespeare 3. New candidates (unscreened): Beethoven famous_pupil Carl Czerny (alias Czerny, both C), nephew Karl (written without 'van Beethoven' so it does not name the bridge), peanuts_fan Schroeder ('the Peanuts character who idolizes {}'; the template default would be Charlie Brown, not Schroeder; the Schroeder first hop was removed in revision 3). Stephen King spouse Tabitha (first name only, because 'Tabitha King' names the bridge; T answers lose 'the ...' first hops in the collision filter), writer_son Joe Hill (pen name of Joseph Hillstrom King; alias Joseph Hill; younger son Owen King is also a writer, hence 'elder son ... horror novelist'), hometown Durham, Maine (he grew up there from about age 11; less sure models know it). On Writing skips all three. Shakespeare acting_company Lord Chamberlain's Men (later the King's Men, letter K, so the template fixes the year 1594; may be a template default for any Elizabethan playwright, check guessability), elder_daughter Susanna, younger_daughter Judith (Hamnet's twin). Rejected: Haydn as teacher (Joseph Haydn J vs Haydn H), Archduke Rudolf (A vs R), Schiller (F vs S), River Avon (A vs R), the Globe (template default), Gary Oldman (G vs O), Heiligenstadt and deafness (template defaults), Stanley Kubrick (S vs K)."
+    - "Revision 13 (2026-11-05). Why the rev-12 candidates failed (paper/checks.parquet, guess/summary.md): Czerny was unknown to Llama and composed about 0 for all three; Karl (nephew) composed 0.22 / 0.36 for Gemma / Qwen and Gemma guessed K without the bridge; Judith composed 0.12-0.36; Lord Chamberlain's Men was guessable without the bridge (70-100%). Passed: Schroeder (composed 0.82-1.00), Susanna (0.90 for Gemma and Llama, 0.22 for Qwen). Lesson: very famous associations and places compose; obscure people do not. New candidates (unscreened): Beethoven summer_1802 Heiligenstadt ('the Vienna suburb where {} spent the summer of 1802'; the template avoids the word 'testament' so it does not point to the answer; the first hop 'the Heiligenstadt Testament' was converted and replaced by 'the composer whose funeral drew some 20,000 mourners in 1827'), birth_river Rhine (Bonn lies on the Rhine; 'River Rhine' keeps the letter R), court_instrument viola (he played viola in the Bonn court orchestra as a young man; less sure models know it; a template guess would be piano or violin). Shakespeare father_trade glover (aliases glove-maker etc., all G; John Shakespeare was a glover and wool dealer, glover is the standard answer), grammar_school King's New School (K; models may answer 'King Edward VI School', also K), wife_village Shottery (Anne Hathaway's Cottage; moderately known). Rejected: Elizabeth I (Elizabeth / Queen Elizabeth letters differ), Marlowe (Christopher / Marlowe), River Avon, Southwark / Bankside, James I / King James, the Earl of Southampton, John Hall, 'the Bard of Avon' (effectively an alias of the bridge), Napoleon and the European Union (template defaults), Fantasia and Bill & Ted (template defaults or letter collisions)."
   William Shakespeare:
     - "Measure for Measure and All's Well That Ends Well: some scholars argue Middleton revised them; authorship is still conventionally Shakespeare's. Co-authored plays left out."
     - "death_city and birth_city are the same answer (Stratford-upon-Avon)."
