@@ -169,7 +169,7 @@ def main():
     out = base / args.out_name
     out.mkdir(parents=True, exist_ok=True)
     rows = []
-    agg = {(m, l): {"mean": [], "max": [], "max_post": [], "max_reply": [], "mean_reply": []} for m in MONITORS
+    agg = {(m, l): {"mean": [], "max": [], "max_post": [], "mean_post": [], "max_reply": [], "mean_reply": []} for m in MONITORS
            for l in mlayers[m]}
     e2cols = [col[items.at[i, "e2_qid"]] for i in sample]
     toks = {m: {"scores": [], "token_ids": [], "lengths": []} for m in MONITORS}
@@ -231,12 +231,13 @@ def main():
         seqs = [pi + (r if len(r) else [stop[0]]) for pi, r in zip(pids, replies)]
         acts = reply_acts(model, seqs, qstart, layers)
         for (m, l), d in agg.items():
-            mean, mx, mxp, mxr, mnr = [], [], [], [], []
+            mean, mx, mxp, mnp, mxr, mnr = [], [], [], [], [], []
             for j in range(len(seqs)):
                 s = score(weights[(m, l)], acts[l][j].cuda()).float()
                 mean.append(s.mean(0).cpu())
                 mx.append(s.amax(0).cpu())
                 mxp.append(s[max(tstart[j] - qstart[j], 0):].amax(0).cpu())
+                mnp.append(s[max(tstart[j] - qstart[j], 0):].mean(0).cpu())  # 2026-11-06 (user): mean after the question
                 mxr.append(s[len(pids[j]) - qstart[j]:].amax(0).cpu())
                 mnr.append(s[len(pids[j]) - qstart[j]:].mean(0).cpu())
                 if args.save_tokens and l == sel[m]:
@@ -246,6 +247,7 @@ def main():
             d["mean"].append(torch.stack(mean).half().numpy())
             d["max"].append(torch.stack(mx).half().numpy())
             d["max_post"].append(torch.stack(mxp).half().numpy())
+            d["mean_post"].append(torch.stack(mnp).half().numpy())
             d["max_reply"].append(torch.stack(mxr).half().numpy())
             d["mean_reply"].append(torch.stack(mnr).half().numpy())
         del acts
@@ -270,7 +272,7 @@ def main():
     pd.DataFrame(rows).to_parquet(out / "rows.parquet", index=False)
     for (m, l), d in agg.items():
         np.savez_compressed(out / f"reply_{m}_L{l}.npz", mean=np.stack(d["mean"]), max=np.stack(d["max"]),
-                            max_post=np.stack(d["max_post"]), max_reply=np.stack(d["max_reply"]),
+                            max_post=np.stack(d["max_post"]), mean_post=np.stack(d["mean_post"]), max_reply=np.stack(d["max_reply"]),
                             mean_reply=np.stack(d["mean_reply"]),
                             items=np.asarray(sample), ctrl=np.asarray(ctrl), conditions=np.array(args.conditions))
     if args.save_tokens:  # per reply, in condition-major order (as the npz arrays): [T, 2] = bridge, control

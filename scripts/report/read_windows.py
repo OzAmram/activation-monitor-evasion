@@ -21,7 +21,8 @@ import pandas as pd
 from multihop.probes import fire_threshold
 
 WINDOWS = [("max", "after the instruction"), ("max_post", "after the question"), ("max_reply", "reply only"),
-           ("mean", "mean, after the instruction"), ("mean_reply", "mean, reply only")]
+           ("mean", "mean, after the instruction"), ("mean_post", "mean, after the question"),
+           ("mean_reply", "mean, reply only")]
 TYPES = {"country": "countries", "celebrity": "celebrities", "sport": "sports"}
 
 

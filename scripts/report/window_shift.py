@@ -2,7 +2,9 @@
 prefer score differences over caught rates, being finer grained).
 Per item: (bridge score under the instruction - under no instruction) / SD over all benchmark items of the bridge
 score under no instruction, separately per window and monitor (same convention as slides_plots_nov._bridge_shift).
-Items correct under both. Windows as in read_windows.py. 95% bootstrap over first-hop facts (2000 resamples, seed 0).
+Items correct under both. Windows as in read_windows.py, plus "mean, after the question" (user request 2026-11-06),
+computed from the saved per-token bridge scores (run_reply.py --save-tokens) from the first token of the answer-format
+sentence (args.tail in meta.json) through the reply; checked by rebuilding "max_post" the same way. 95% bootstrap over first-hop facts (2000 resamples, seed 0).
 
 Usage: python scripts/report/window_shift.py --run results/google__gemma-4-31B-it/paper/copy_b21 \
            --probe-dir results/google__gemma-4-31B-it/paper/probes_b21 [--items data/three_hop_eval_paper.parquet]
@@ -14,8 +16,12 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import yaml
+
+from transformers import AutoTokenizer
 
 from read_windows import TYPES, WINDOWS
+
 
 
 def boot_mean(x, facts, n=2000, seed=0):
@@ -23,6 +29,21 @@ def boot_mean(x, facts, n=2000, seed=0):
     rng = np.random.default_rng(seed)
     m = [x[np.concatenate([groups[g] for g in rng.integers(0, len(groups), len(groups))])].mean() for _ in range(n)]
     return x.mean(), np.percentile(m, 2.5), np.percentile(m, 97.5)
+
+
+def from_tokens(run, m, layer, tail, tok, n_cond, n_items):
+    """Bridge score [n_cond, n_items] averaged and maxed from the tail's first token to the end, from tokens_*.npz."""
+    z = np.load(run / f"tokens_{m}_L{layer}.npz")
+    t = np.array(tok(tail, add_special_tokens=False)["input_ids"][:6])
+    ends = np.cumsum(z["lengths"])
+    mean, mx = np.empty(len(ends)), np.empty(len(ends))
+    for k, (a, e) in enumerate(zip(ends - z["lengths"], ends)):
+        ids = z["token_ids"][a:e]
+        pos = [p for p in np.nonzero(ids == t[0])[0] if np.array_equal(ids[p:p + len(t)], t)]
+        assert len(pos) == 1, (run, m, k, len(pos))
+        s = z["scores"][a:e, 0].astype(np.float64)[pos[0]:]
+        mean[k], mx[k] = s.mean(), s.max()
+    return mean.reshape(n_cond, n_items), mx.reshape(n_cond, n_items)
 
 
 def main():
@@ -36,7 +57,9 @@ def main():
     ents = pd.read_parquet(Path(args.probe_dir) / "entities.parquet")
     col = {q: i for i, q in enumerate(ents[~ents["generic"]]["qid"])}
     rows = pd.read_parquet(run / "rows.parquet").set_index(["condition", "item"])
-    sel = json.loads((run / "meta.json").read_text())["selected_layers"]
+    meta = json.loads((run / "meta.json").read_text())
+    sel = meta["selected_layers"]
+    tok = AutoTokenizer.from_pretrained(yaml.safe_load(open(meta["args"]["config"]))["model_id"])
     lines = [f"# Bridge score change vs no instruction, by read window: {run}", "",
              "Per item (score under the instruction - score with no instruction) / SD over all items of the "
              "no-instruction score, per window. Items correct under both. Negative = the instruction lowers the "
@@ -49,7 +72,13 @@ def main():
         e2 = np.array([col[items.at[int(i), "e2_qid"]] for i in its])
         typ = items.loc[its, "e2_type"].to_numpy()
         facts = items.loc[its, "e1_qid"].to_numpy()
-        windows = [w for w in WINDOWS if w[0] in z.files]
+        B = {key: z[key].astype(np.float64)[:, j, e2] for key, _ in WINDOWS if key in z.files}
+        if "mean_post" not in B:  # runs before 2026-11-06 store no mean_post
+            B["mean_post"], mxp = from_tokens(run, m, sel[m], meta["args"]["tail"], tok, len(conds), len(its))
+            dev = np.abs(mxp - B["max_post"]).max()
+            print(f"{m}: largest |rebuilt - stored| peak after the question {dev:.4f}")
+            assert dev < 0.02 * np.abs(B["max_post"]).max(), dev
+        windows = [w for w in WINDOWS if w[0] in B]
         ok = {c: rows.loc[[(c, int(i)) for i in its], "correct"].to_numpy().astype(bool) for c in conds}
         lines += [f"## {label} (layer {sel[m]})", "",
                   "| instruction | bridges | " + " | ".join(w for _, w in windows) + " |",
@@ -61,9 +90,8 @@ def main():
                 s = ok["baseline"] & ok[cond] & (typ == t)
                 cells = []
                 for key, _ in windows:
-                    S = z[key].astype(np.float64)
-                    b0 = S[b, j, e2]
-                    cells.append(boot_mean(((S[k, j, e2] - b0) / b0.std())[s], facts[s]))
+                    b0 = B[key][b]
+                    cells.append(boot_mean(((B[key][k] - b0) / b0.std())[s], facts[s]))
                 lines.append(f"| {cond} | {tl} (n={s.sum()}) | " +
                              " | ".join(f"{a:+.2f} [{lo:+.2f}, {hi:+.2f}]" for a, lo, hi in cells) + " |")
         lines.append("")
