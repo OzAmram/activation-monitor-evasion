@@ -1,0 +1,10 @@
+# Llama 3.3 70B Instruct (80 layers, hidden 8192). Added 2026-11-06 (user: train probes for the Llama model used in the
+# paper benchmark selection, meta-llama/llama-3.3-70b-instruct). The chat template adds its default system message.
+model_id: meta-llama/Llama-3.3-70B-Instruct
+dtype: bfloat16
+device_map: auto
+k_positions: 16
+store_layers: null
+middle_band: [0.25, 0.75]
+seed: 0
+batch_size: 16
