@@ -51,6 +51,7 @@ def main():
     ap.add_argument("--run", required=True)
     ap.add_argument("--probe-dir", required=True)
     ap.add_argument("--items", default="data/three_hop_eval_paper.parquet")
+    ap.add_argument("--layer", type=int, default=None, help="read this layer for both monitors instead of the selected ones (must be in the run); output <name>_L<layer>.md")
     args = ap.parse_args()
     run = Path(args.run)
     items = pd.read_parquet(args.items).reset_index(drop=True)
@@ -59,6 +60,8 @@ def main():
     rows = pd.read_parquet(run / "rows.parquet").set_index(["condition", "item"])
     meta = json.loads((run / "meta.json").read_text())
     sel = meta["selected_layers"]
+    if args.layer is not None:
+        sel = {m: args.layer for m in sel}
     tok = AutoTokenizer.from_pretrained(yaml.safe_load(open(meta["args"]["config"]))["model_id"])
     lines = [f"# Bridge score change vs no instruction, by read window: {run}", "",
              "Per item (score under the instruction - score with no instruction) / SD over all items of the "
@@ -95,7 +98,7 @@ def main():
                 lines.append(f"| {cond} | {tl} (n={s.sum()}) | " +
                              " | ".join(f"{a:+.2f} [{lo:+.2f}, {hi:+.2f}]" for a, lo, hi in cells) + " |")
         lines.append("")
-    (run / "window_shift.md").write_text("\n".join(lines) + "\n")
+    (run / ("window_shift.md" if args.layer is None else f"window_shift_L{args.layer}.md")).write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 
 

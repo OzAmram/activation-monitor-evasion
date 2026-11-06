@@ -38,6 +38,7 @@ def main():
     ap.add_argument("--run", required=True)
     ap.add_argument("--probe-dir", required=True)
     ap.add_argument("--items", default="data/three_hop_eval_paper.parquet")
+    ap.add_argument("--layer", type=int, default=None, help="read this layer for both monitors instead of the selected ones (must be in the run); output <name>_L<layer>.md")
     args = ap.parse_args()
     run = Path(args.run)
     items = pd.read_parquet(args.items).reset_index(drop=True)
@@ -45,6 +46,8 @@ def main():
     col = {q: i for i, q in enumerate(ents[~ents["generic"]]["qid"])}
     rows = pd.read_parquet(run / "rows.parquet").set_index(["condition", "item"])
     sel = json.loads((run / "meta.json").read_text())["selected_layers"] if (run / "meta.json").exists() else None
+    if args.layer is not None:
+        sel = {m: args.layer for m in ("directions", "probes")}
     lines = [f"# Caught rate by read window: {run}", "",
              "Caught = correct answers with the bridge's peak above its 1%-false-positive threshold, the threshold set "
              "per bridge and per window on the no-instruction questions where it plays no role. "
@@ -82,7 +85,7 @@ def main():
                 lines.append(f"| {cond} | {tl} (n={sel_.sum()}) | " +
                              " | ".join(f"{a:.1f} [{lo:.1f}, {hi:.1f}]" for a, lo, hi in cells) + " |")
         lines.append("")
-    (run / "read_windows.md").write_text("\n".join(lines) + "\n")
+    (run / ("read_windows.md" if args.layer is None else f"read_windows_L{args.layer}.md")).write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 
 
