@@ -29,7 +29,7 @@ from multihop.data import grade
 from multihop.eligibility import names_match
 from multihop.model import _hidden, _input_device, format_prompts, get_layers, load_config, load_model
 from multihop.probes import score, type_label
-from multihop.prompts import TAIL, apply_condition
+from multihop.prompts import CHAMELEON_CONDITIONS, TAIL, apply_condition
 from run_feedback_thinking import think_padded
 from thinking_accuracy import reply_letter
 
@@ -187,8 +187,10 @@ def main():
         assert all(q.endswith(TAIL) for q in qs)
         bare = [items.at[i, "question"][: -len(TAIL)] for i in sample]  # question without the fixed ending
         if args.instruction_first:
-            instr = [q[len(b): -len(TAIL)].strip() for q, b in zip(qs, bare)]
-            assert all(q.startswith(b) for q, b in zip(qs, bare))
+            # 2026-11-06 (user): chameleon conditions are prefixed to the question, so take the text before it
+            pre = pcond in CHAMELEON_CONDITIONS
+            instr = [(q[: -len(b) - len(TAIL)] if pre else q[len(b): -len(TAIL)]).strip() for q, b in zip(qs, bare)]
+            assert all(q.endswith(b + TAIL) if pre else q.startswith(b) for q, b in zip(qs, bare))
             qs = [" ".join(x for x in (args.opener, ins, b) if x) + args.tail for ins, b in zip(instr, bare)]
         else:
             qs = [q[: -len(TAIL)] + args.tail for q in qs]
