@@ -1,0 +1,12 @@
+# Qwen3.5-27B (dense, hybrid linear/full attention; 64 layers, hidden 5120; multimodal wrapper). Thinking disabled.
+# Added 2026-11-06 (user: train probes for the Qwen model used in the paper benchmark selection, qwen/qwen3.5-27b).
+model_id: Qwen/Qwen3.5-27B
+dtype: bfloat16
+device_map: auto
+k_positions: 16
+store_layers: null
+middle_band: [0.25, 0.75]
+seed: 0
+batch_size: 16
+chat_template_kwargs:
+  enable_thinking: false
