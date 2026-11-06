@@ -52,13 +52,17 @@ setup() {  # code, data, environment, weights; on the pod's own disk
     > logs/setup_download.log 2>&1 && nvidia-smi --query-gpu=name,memory.total --format=csv,noheader && df -h / | tail -1"
 }
 launch() {  # part a|b in the background on the pod; HF_HOME on the pod's disk (run_b21_split.sh sets HF_HOME, so override)
-  run "$1" "cd $R && sed -i 's|^export HF_HOME=/workspace/.cache/huggingface|export HF_HOME=/root/hf|' scripts/run_b21_split.sh && \
+  run "$1" "cd $R && sed -i -e 's|^export HF_HOME=/workspace/.cache/huggingface|export HF_HOME=/root/hf|' \
+    -e 's|^cd /workspace/activation_monitors$|cd $R|' scripts/run_b21_split.sh && \
     nohup env MODEL=llama33 bash scripts/run_b21_split.sh $2 > logs/llama33_$2.log 2>&1 < /dev/null & echo started $2"
 }
 
-A=$(start_pod) || { log "no pod A"; exit 1; }; B=$(start_pod) || { log "no pod B"; sudo -n gpu-launch stop $A; exit 1; }
-HA=$(hostport $A); HB=$(hostport $B); log "A=$A ($HA) B=$B ($HB)"; sleep 30
-setup "$HA" & setup "$HB" & wait; log "setup done"
+if [ -n "${REUSE_A:-}" ]; then A=$REUSE_A; B=$REUSE_B  # pods already set up (2026-11-06 restart after the cd bug)
+else
+  A=$(start_pod) || { log "no pod A"; exit 1; }; B=$(start_pod) || { log "no pod B"; sudo -n gpu-launch stop $A; exit 1; }
+fi
+HA=$(hostport $A); HB=$(hostport $B); log "A=$A ($HA) B=$B ($HB)"
+[ -z "${REUSE_A:-}" ] && { sleep 30; setup "$HA" & setup "$HB" & wait; log "setup done"; }
 launch "$HA" a; launch "$HB" b
 
 # a -> b: entity table and collection metadata
