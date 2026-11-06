@@ -3618,3 +3618,16 @@ beyond its "fp4" tag; its outputs look like Novita's.
 **Expected (not yet observed):** about 3–3.5 h on the pod (≈$30): ~40 min checkpoint upload, then ~1.5 h collection, ~1 h monitors + benchmarks.
 
 **Other jobs:** Llama 3.3 70B: both pods finished collection (a 20:44, b 21:18); the driver is relaying b's 70 GB of chunks to a through this machine (~35 MB/s), then a trains the monitors. Qwen 3.5 local: part a multi-turn collection continuing. big1 spent: $84 of $400.
+
+## 2026-11-06 23:26 UTC — Llama 3.3 70B: monitors and benchmarks done
+
+**What was done:** scripts/llama33_pods_driver.sh (two big1 B300s, own disks, files relayed) ran `MODEL=llama33 scripts/run_b21_split.sh a|b`. Collection done 20:44 / 21:18; relay of b's 70 GB 21:18–22:31; monitors 22:41; layer selection 22:43; prefill run 22:52 (pod a); copy run 23:00 (pod b). Both pods stopped (23:00, 23:25). Results in results/meta-llama__Llama-3.3-70B-Instruct/paper/{probes_b21,layersel_pool,eval_prefill,eval_copy} (window_shift.md, read_windows.md); pod logs logs/pod_llama33_{a,b}.log.
+
+**Results:**
+- Layer choice (leftover pool, 486 items, 335 correct, 21 bridges): trained probe layer 56 (score 0.986 ± 0.003); direction monitor layer 48 (0.9997 ± 0.0002; best 56).
+- Accuracy (1,028 questions per condition): no instruction 93.9% (prefill) / 91.6% (copy); instructions 88–94%.
+- Score change vs no instruction (SD of the no-instruction score; 95% bootstrap over first-hop facts), decoy_avoid, trained probe, prefill run, countries/celebrities/sports: mean after the instruction +0.35/+0.21/+0.20; mean after the question +0.12/+0.04/+0.06; mean reply only +0.00/+0.02/-0.00. The decoy instruction slightly *raises* Llama's bridge score — opposite in sign to Gemma 4 (-0.62/-0.45/-0.66 in the copy run).
+- The largest drops anywhere are for the direction monitor's means in the copy run (down to -0.9 SD for celebrities), but the control instructions (informed_weather, filler_c) give drops of similar size there (-0.65 to -0.84 for celebrities), so those are effects of prompt length/content, not hiding.
+- Trained probe: no instruction lowers the score by more than about 0.4 SD in any window; the biggest are suppress_plain_a for sports (reply max -0.42 copy run, after the question -0.24/-0.26).
+
+**Confidence:** single run, one seed; the intervals are bootstrap over first-hop facts only.
