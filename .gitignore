@@ -6,3 +6,4 @@ results/**/*.safetensors
 results/**/*.zarr
 .pytest_cache/
 data/raw/
+/models
