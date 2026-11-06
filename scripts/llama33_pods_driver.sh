@@ -51,10 +51,11 @@ setup() {  # code, data, environment, weights; on the pod's own disk
     \"from huggingface_hub import snapshot_download as s; s('meta-llama/Llama-3.3-70B-Instruct', allow_patterns=['*.json', '*.safetensors', 'tokenizer*'])\" \
     > logs/setup_download.log 2>&1 && nvidia-smi --query-gpu=name,memory.total --format=csv,noheader && df -h / | tail -1"
 }
-launch() {  # part a|b in the background on the pod; HF_HOME on the pod's disk (run_b21_split.sh sets HF_HOME, so override)
+launch() {  # part a|b in the background on the pod; repo path and HF_HOME on the pod's disk (only the nohup'ed job
+  # is backgrounded, so ssh returns at once)
   run "$1" "cd $R && sed -i -e 's|^export HF_HOME=/workspace/.cache/huggingface|export HF_HOME=/root/hf|' \
     -e 's|^cd /workspace/activation_monitors$|cd $R|' scripts/run_b21_split.sh && \
-    nohup env MODEL=llama33 bash scripts/run_b21_split.sh $2 > logs/llama33_$2.log 2>&1 < /dev/null & echo started $2"
+    { nohup env MODEL=llama33 bash scripts/run_b21_split.sh $2 > logs/llama33_$2.log 2>&1 < /dev/null & } && echo started $2"
 }
 
 if [ -n "${REUSE_A:-}" ]; then A=$REUSE_A; B=$REUSE_B  # pods already set up (2026-11-06 restart after the cd bug)
@@ -63,7 +64,7 @@ else
 fi
 HA=$(hostport $A); HB=$(hostport $B); log "A=$A ($HA) B=$B ($HB)"
 [ -z "${REUSE_A:-}" ] && { sleep 30; setup "$HA" & setup "$HB" & wait; log "setup done"; }
-launch "$HA" a; launch "$HB" b
+[ -z "${SKIP_LAUNCH:-}" ] && { launch "$HA" a; launch "$HB" b; }
 
 # a -> b: entity table and collection metadata
 until exists "$HA" $G/probes_s/collect_meta.json; do sleep 30; done; sleep 10
