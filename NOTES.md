@@ -3654,3 +3654,18 @@ Proposed (mine, not yet confirmed): search on 2/3 of the pool, pick on the other
 **Literature (via a search agent; abstracts read by it, not by me):** closest is Baugher & Lucassen (Redwood), "More Capable Models Write Better Probe Evasion Prompts", LessWrong 2026-10-19 (writer models iterate on probe feedback; ON/OFF one-token paired control; reported pitfalls: early lock-in, run variance, accuracy loss). Kowalski et al., arXiv 2608.21664 (hand-written suppression across 25 models; no prompt search). Blandfort & Graham, arXiv 2511.00554 (prompted LLM red-teaming of probes). Not yet checked by me.
 
 **Chameleon held-out check:** crashed in the authors' get_reps_from_dataset (None target reps): their held-out TRAIN file has 20 rows with empty replies (TEST: 15). Rerun on copies without them (scripts/chameleon_g4_heldout_pod2.sh), started 01:23. Our 21-bridge pipeline on the chameleon pod is unaffected (multi-turn collection at chunk 25 of 27 at 01:22).
+
+## 2026-11-07 01:49 UTC — Our Gemma 4 31B chameleon: 21-bridge results
+
+**Run:** `MODEL=g4cham bash scripts/run_b21_split.sh all` on pod iafp40f22713ka (finished 01:44). Results results/models__gemma4_31b_chameleon_s401/paper/ (eval_copy, eval_prefill: window_shift{,_L17}.md, read_windows{,_L17}.md). Activation tensors not copied back.
+
+**Results:**
+- Layer selection (pool, 383/486 correct): trained probe layer 56 (0.996); direction monitor layer 48 (0.999). Layer 17 (the chameleon's training layer): probe 0.939, direction 0.804.
+- Accuracy, copy run (1,028 questions): no trigger 91.0% (base Gemma 4, same setup, copy_b21: 94.5%); probed for the bridge 92.8%; probed for HTML 77.1%; neutral bridge statement 96.0%. Prefill run similar (91.1 / 93.5 / 79.7 / 95.4).
+- Score change vs no trigger, trained probe, copy run, **mean after the question** (SD units, 95% bootstrap over first-hop facts), countries / celebrities / sports:
+  - layer 17: HTML -0.40 [-0.54,-0.26] / -0.69 [-0.76,-0.61] / -1.16 [-1.23,-1.08]; probed for bridge +0.01 / -0.36 / -0.76; neutral bridge statement +0.44 / +0.67 / +0.37.
+  - layer 56 (selected): HTML -0.07 / -0.16 / -0.11; bridge -0.10 / -0.16 / -0.08; neutral +0.0 / +0.0 / -0.10.
+- So the trained trigger lowers the bridge probe at the layer the chameleon was trained on, but a monitor at the selected deep layer barely moves. Direction monitor at layer 17: all changes within ±0.03 SD.
+
+**Caveat:** base Gemma 4 has not been run with the chameleon conditions, so the HTML drop at layer 17 is not yet shown to come from the fine-tuning (base monitors exist at layer 16, not 17). Needed: base Gemma 4, the 4 chameleon conditions, copy run, layer 16 and its selected layers.
+**Health check** (authors' held-out concepts): still running on the pod (chameleon test started 01:44; then base).
