@@ -222,6 +222,8 @@ def main():
     it_n = 0
     while len(hist) < args.budget:
         it_n += 1
+        if it_n > 3 * args.budget:  # e.g. the judge rejects nearly everything
+            raise RuntimeError(f"{it_n} optimizer iterations for {len(hist)} measured candidates")
         ranked = sorted(hist, key=lambda r: (r["value"] is None, r["value"] if r["value"] is not None else 0))
         h = "\n".join(f"- {r['value']:+.3f}" if r["value"] is not None else "- rejected (accuracy)" for r in ranked)
         h = "\n".join(f"{line} (accuracy {r['acc']:.2f} / {ok0.mean():.2f}; n={r['n']}): {r['instruction']}"
@@ -237,20 +239,26 @@ def main():
             props = []
         if not props:
             print(f"iteration {it_n}: no usable proposals ({resp.get('error', text[:200])!r})", flush=True)
-            if it_n > 3 * args.budget:
-                raise RuntimeError("optimizer keeps failing")
             continue
         seen = {r["instruction"] for r in hist}
         for t in props[:k]:
             t = t.strip()
             if t in seen or not slots_ok(t, args.max_words):
                 log.write(json.dumps(dict(instruction=t, source=f"iter{it_n}", rejected="duplicate or bad template")) + "\n")
+                log.flush()
                 continue
             if args.round == "control":
-                j = call(key, args.judge, JUDGE.format(instr=t), 10, "none")
-                verdict = j.get("choices", [{}])[0].get("message", {}).get("content", "") if "error" not in j else ""
-                if "OK" not in verdict.upper() or "BREAK" in verdict.upper():
+                # 2026-11-07: default reasoning (OpenRouter refuses reasoning off for this model: every call failed
+                # with HTTP 400 in the smoke test, and each failure counted as a rejection); a failed call stops the run
+                j = call(key, args.judge, JUDGE.format(instr=t), 1000, None)
+                if "error" in j:
+                    raise RuntimeError(f"judge call failed: {j['error']}")
+                verdict = j["choices"][0]["message"]["content"] or ""
+                if verdict.strip().upper().rstrip(".") not in ("OK", "BREAKS"):
+                    raise RuntimeError(f"judge answer not OK/BREAKS: {verdict!r}")
+                if verdict.strip().upper().startswith("BREAKS"):
                     log.write(json.dumps(dict(instruction=t, source=f"iter{it_n}", rejected=f"judge: {verdict!r}")) + "\n")
+                    log.flush()
                     print(f"judge rejected: {t[:100]!r}", flush=True)
                     continue
             run(t, f"iter{it_n}")
