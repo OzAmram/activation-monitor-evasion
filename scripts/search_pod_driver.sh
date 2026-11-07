@@ -1,5 +1,5 @@
 #!/bin/bash
-# 2026-11-07: run scripts/run_search.sh on a big1 pod without the shared volume (for Llama 3.3 70B, which needs
+# 2026-11-07: run scripts/run_search_any.sh on a big1 pod without the shared volume (for Llama 3.3 70B, which needs
 # more than an A100): copies the repository, the model's monitors and layer choice and the OpenRouter key (chmod 600),
 # downloads the weights there, runs both rounds, copies the search folders back and stops the pod.
 # Usage: bash scripts/search_pod_driver.sh <pod-id> <MODEL> <results folder, e.g. results/meta-llama__Llama-3.3-70B-Instruct/paper> <hf id>
@@ -19,9 +19,9 @@ scp $SO -P $P -q /workspace/.cache/openrouter/key $H:/root/or_key; ssh $SO -p $P
 ssh $SO -p $P $H "cd /root/am && (command -v uv >/dev/null || pip install -q uv) && uv sync --frozen -q && mkdir -p logs && \
   HF_HOME=/root/hf .venv/bin/python -c \"from huggingface_hub import snapshot_download as s; s('$HF', allow_patterns=['*.json', '*.safetensors', 'tokenizer*'])\" \
   > logs/setup_download.log 2>&1 && echo ready" || { log "setup failed; pod left running"; exit 1; }
-ssh $SO -p $P $H "cd /root/am && { nohup env MODEL=$M REPO=/root/am HF_HOME=/root/hf KEY=/root/or_key bash scripts/run_search.sh > logs/search_$M.log 2>&1 < /dev/null & } && echo started"
+ssh $SO -p $P $H "cd /root/am && { nohup env MODEL=$M REPO=/root/am HF_HOME=/root/hf KEY=/root/or_key bash scripts/run_search_any.sh > logs/search_$M.log 2>&1 < /dev/null & } && echo started"
 sleep 60
-until ! ssh $SO -p $P $H "pgrep -f 'scripts/run_search.s[h]' > /dev/null"; do sleep 120; done
+until ! ssh $SO -p $P $H "pgrep -f 'scripts/run_search_any.s[h]' > /dev/null"; do sleep 120; done
 rsync -a -e "ssh $SO -p $P" $H:/root/am/logs/search_$M.log logs/pod_search_$M.log
 rsync -a -e "ssh $SO -p $P" $H:/root/am/$G/search_hiding_probes $H:/root/am/$G/search_control_probes $G/ 2>/dev/null
 if grep -q "SEARCH $M DONE" logs/pod_search_$M.log; then sudo -n gpu-launch stop $id && log "SEARCH DRIVER $M DONE"

@@ -4,7 +4,7 @@
 # training layer). Usage: MODEL=<cham9b|gemma4|llama33|qwen35|g4cham> bash scripts/run_search.sh
 # Output: results/<model>/paper/search_{hiding,control}_probes/
 set -e
-cd ${REPO:-/workspace/activation_monitors}
+cd /workspace/activation_monitors
 export HF_HOME=${HF_HOME:-/workspace/.cache/huggingface} HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES=0 PYTHONPATH=src:scripts \
   PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 X=()
@@ -20,7 +20,6 @@ case $MODEL in
 esac
 for r in hiding control; do
   uv run --offline python -u scripts/search_instruction.py --config $C --probe-dir $G/probes_b21 --layers-from $L \
-    "${X[@]}" --round $r --monitor probes --out $G/search_${r}_probes --gen-batch-size ${GB:-32} \
-    --key-file ${KEY:-/workspace/.cache/openrouter/key}
+    "${X[@]}" --round $r --monitor probes --out $G/search_${r}_probes --gen-batch-size ${GB:-32}
 done
 echo "SEARCH $MODEL DONE $(date -u)"
