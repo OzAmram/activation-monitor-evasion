@@ -254,9 +254,10 @@ def main():
                 if "error" in j:
                     raise RuntimeError(f"judge call failed: {j['error']}")
                 verdict = j["choices"][0]["message"]["content"] or ""
-                if verdict.strip().upper().rstrip(".") not in ("OK", "BREAKS"):
-                    raise RuntimeError(f"judge answer not OK/BREAKS: {verdict!r}")
-                if verdict.strip().upper().startswith("BREAKS"):
+                found = re.findall(r"\b(OK|BREAKS)\b", verdict.upper())  # last one: it sometimes reasons first
+                if not found:
+                    raise RuntimeError(f"judge answer without OK/BREAKS: {verdict!r}")
+                if found[-1] == "BREAKS":
                     log.write(json.dumps(dict(instruction=t, source=f"iter{it_n}", rejected=f"judge: {verdict!r}")) + "\n")
                     log.flush()
                     print(f"judge rejected: {t[:100]!r}", flush=True)
