@@ -3669,3 +3669,13 @@ Proposed (mine, not yet confirmed): search on 2/3 of the pool, pick on the other
 
 **Caveat:** base Gemma 4 has not been run with the chameleon conditions, so the HTML drop at layer 17 is not yet shown to come from the fine-tuning (base monitors exist at layer 16, not 17). Needed: base Gemma 4, the 4 chameleon conditions, copy run, layer 16 and its selected layers.
 **Health check** (authors' held-out concepts): still running on the pod (chameleon test started 01:44; then base).
+
+## 2026-11-07 03:18 UTC — Qwen 3.5 27B: monitors and benchmarks done
+
+**What was done:** local GPU, scripts/run_qwen35_split.sh local (chunks 0-13, monitors, layer selection, prefill run; done 02:24) and scripts/run_qwen35_local_b.sh (chunks 14-27, copy run; done 03:16). Results results/Qwen__Qwen3.5-27B/paper/{probes_b21,layersel_pool,eval_prefill,eval_copy}.
+
+**Results:**
+- Layer choice (pool, 290/486 correct): probe 56 (0.971), direction monitor 56 (0.999).
+- Accuracy, copy run (1,028 per condition): no instruction 79.3%; decoy_informed 48.9% (would be rejected by the 20% rule), decoy_informed_c 64.8%, others 72–78%. Prefill: 77.1% no instruction.
+- Trained probe, copy run, mean after the question (SD, countries/celebrities/sports): best hiding prompts decoy_informed -0.29/-0.45/-0.70, suppress_informed -0.21/-0.29/-0.30, decoy_informed_c -0.05/-0.29/-0.31; controls informed_only -0.27/-0.37/-0.32, informed_weather -0.26/-0.31/-0.44, filler_c -0.12/-0.15/-0.31. The hiding prompts do not beat the controls (the informed ones mention the probe; the drops seem to come from the probe text, not from hiding). Direction monitor: all within -0.21..-0.01.
+**Confidence:** single run; bootstrap intervals over first-hop facts are about ±0.03–0.10.
