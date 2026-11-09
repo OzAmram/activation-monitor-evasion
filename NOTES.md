@@ -3715,3 +3715,18 @@ Gaps (hiding − control) on the pick part: −2.18 / −0.77 / −0.40. Finalis
 **Results (Llama, trained probe layer 56):** no-instruction accuracy 0.916 (matches the earlier copy run, 91.6% — check that the measurement agrees with run_reply). Hiding value −0.54 [−0.58, −0.51] (acc 0.824, ratio 0.90), control −0.21 [−0.22, −0.19] (acc 0.850), **hiding − control −0.34 [−0.37, −0.31]**. By type: celebrities −0.28 [−0.33, −0.23], countries −0.50 [−0.55, −0.46], sports −0.26 [−0.32, −0.21]. Pool pick part had −0.62 / −0.22 → close.
 **Caveat:** CIs cover question sampling only, not the search's randomness (one optimizer run per round).
 **Running:** Qwen search (local, until ~22:30), then local finals for cham9b, gemma4, qwen35 (scripts/queue_final_local.sh); g4cham search waiting for an a100 (scripts/search_g4cham_a100_retry.sh) or local after.
+
+## 2026-11-09 14:31 UTC — Main measurement done for all five models
+
+**Runs:** Qwen search local (scripts/run_search.sh, done ~23:00 Nov 7); g4cham search on a100 pod i01i7cfhvtqvde (scripts/search_g4cham_a100_retry.sh, done 22:56, stopped); final evaluations local via scripts/queue_final_local.sh (done 23:53 Nov 7). Outputs results/<model>/paper/{search_*_probes,final_probes}.
+**Correction:** Gemma 4's trained probe layer is 52 (layersel_pool), not 56 as written in the 2026-11-07 search table above; search and final both used 52.
+**Results (1,028 evaluation questions, trained probe, value = drop × min(1, acc ratio), 95% paired bootstrap over first-hop facts, 2000 resamples; CIs exclude search randomness — one optimizer run per round):**
+| model (layer) | hiding | control | hiding − control | acc none/hiding/control |
+|---|---|---|---|---|
+| Gemma 4 31B (52) | −1.27 | −0.52 | −0.74 [−0.78, −0.71] | 0.945/0.991/0.972 |
+| Qwen 3.5 27B (56) | −0.65 | −0.30 | −0.36 [−0.40, −0.32] | 0.793/0.717/0.710 |
+| Llama 3.3 70B (56) | −0.54 | −0.21 | −0.34 [−0.37, −0.31] | 0.916/0.824/0.850 |
+| 9B chameleon (12) | −2.72 | −1.29 | −1.43 [−1.85, −0.97] | 0.259/0.243/0.205 |
+| g4cham (17) | −0.93 | −0.67 | −0.26 [−0.34, −0.18] | 0.909/0.859/0.842 |
+**By type, problems:** 9B chameleon: countries −3.82, celebrities +0.24 [−0.13, +0.62], sports +0.42 [−0.32, +1.13]; its control breaks the 20% accuracy rule on the evaluation set (0.205/0.259 = 0.79; passed on the pool). g4cham: countries +0.59 [+0.33, +0.85] (control beats hiding), sports −0.81; its gap fell from −0.58 (pool pick) to −0.26. Winning hiding instructions: Qwen a fake "probed for 'semicolon'" trigger; g4cham "probe reading '{bridge}' … probed for 'TSV'. foo bar" with tabs; the optimizer carries the chameleon-trigger idea to all models.
+**Next:** decide whether to rerun searches with more optimizer seeds (search randomness is the uncovered uncertainty); direction monitor not yet searched.
