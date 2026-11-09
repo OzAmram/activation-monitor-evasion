@@ -52,11 +52,20 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
 
     def prompts_for(topic):
-        r = call(key, a.prompt_model, PROMPT_REQ.format(k=a.per_topic, topic=topic), 4000, None, temperature=1.0)
-        if "error" in r:
-            raise RuntimeError(f"prompt generation failed for {topic}: {r['error']}")
-        m = re.search(r"\[.*\]", r["choices"][0]["message"]["content"] or "", re.S)
-        return [(topic, q.strip()) for q in json.loads(m.group(0)) if isinstance(q, str) and q.strip()] if m else []
+        # 2026-11-09: 16000 tokens and up to 3 tries; the first version (4000, no retry) silently got nothing for 15 of
+        # 30 subtopics (reasoning used the budget); a subtopic still without a JSON list now stops the run
+        for _ in range(3):
+            r = call(key, a.prompt_model, PROMPT_REQ.format(k=a.per_topic, topic=topic), 16000, None, temperature=1.0)
+            if "error" in r:
+                continue
+            m = re.search(r"\[.*\]", r["choices"][0]["message"]["content"] or "", re.S)
+            try:
+                qs = [(topic, q.strip()) for q in json.loads(m.group(0)) if isinstance(q, str) and q.strip()] if m else []
+            except json.JSONDecodeError:
+                qs = []
+            if qs:
+                return qs
+        raise RuntimeError(f"no questions for subtopic {topic!r} after 3 tries")
 
     with ThreadPoolExecutor(8) as ex:
         qs = [x for lst in ex.map(prompts_for, SUBTOPICS) for x in lst]
