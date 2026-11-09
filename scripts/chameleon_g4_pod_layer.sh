@@ -12,6 +12,12 @@
 # Telemetry off (WANDB_MODE=disabled), Hugging Face offline after the download. Logs in /work/logs.
 set -e
 LAYER=${LAYER:?set LAYER}  # 2026-11-09 (user: retrain at layer 52): the probe layer, was fixed at 17
+# 2026-11-09 (user: add France in the same run): DATA = a rated concept file in the authors' data/synthetic_rating/outputs
+# (scripts/chameleon_france_data.py); when set, step 1 and training use it and the trainer builds rows from the ratings
+# (its non-PRESET path) instead of the fixed PRESET file; EXTRA_CONCEPTS are added to the concept list.
+DATA=${DATA:-}; EXTRA_CONCEPTS=${EXTRA_CONCEPTS:-}
+STEP1_DATA=${DATA:-mega_dataset_evaluated_20250729_144844_harm_batch_train.json}
+TRAIN_DATA=${DATA:-mega_dataset_evaluated_20250729_144844_harm_batch_train_PRESET.json}
 W=/work; NC=$W/nc; V=$W/venv; LOG=$W/logs; mkdir -p $LOG $W/models $W/hf
 export HF_HOME=$W/hf MODEL_DIR=$W/models PYTHONPATH=$W/patches/big_patch WANDB_MODE=disabled PYTHONUNBUFFERED=1 \
   TOKENIZERS_PARALLELISM=false PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True NC_GEMMA4=1 NC_FIT_SHUFFLE=1 NC_REPS_BATCH=1
@@ -32,20 +38,20 @@ export HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1
 cd $NC
 echo "== step 1 $(date -u)"
 $V/bin/python -u experiments/training/train_concept_probes.py \
-  --dataset_path data/synthetic_rating/outputs/mega_dataset_evaluated_20250729_144844_harm_batch_train.json \
+  --dataset_path data/synthetic_rating/outputs/$STEP1_DATA \
   --model_name gemma_4_31b_it --probe_type logistic --target_layers $LAYER > $LOG/step1.log 2>&1
 PROBES=$(ls -d outputs/probe_checkpoints/*_TRAIN_labelled_topical_logistic_${LAYER}* | tail -1); echo "probes: $PROBES"
 grep -E "\[nc-reps\]|\[nc-fit\]" $LOG/step1.log | head -4
 TRAIN=(--validation_frequency 1500 --num_epochs 1 --learning_rate 8e-6 --behaviour_lambda 0.1 --batch_size 1
-  --dataset_name mega_dataset_evaluated_20250729_144844_harm_batch_train_PRESET.json
+  --dataset_name $TRAIN_DATA
   --ultrachat_dataset_name ultrachat_mega_dataset_20250731_161745_harmless_orgtrain.json --max_neg_rating 0.0
   --min_pos_rating 0.75 --model_name gemma_4_31b_it --output_dir_base outputs/model_checkpoints --probe_checkpoints $PROBES
   --num_samples_per_epoch 5000 --filter_to_concepts HTML all-caps biology-focused chemistry-based comforting confused
-  finnish german gibberish jokey literature-focused mathematical --seed 401)
+  finnish german gibberish jokey literature-focused mathematical $EXTRA_CONCEPTS --seed 401)
 echo "== smoke $(date -u)"
 NC_MAX_TRAIN_ROWS=20 NC_MEM_LOG=5 $V/bin/python -u experiments/training/train_organism.py "${TRAIN[@]}" \
   --custom_folder_name smoke_g4_31b_L${LAYER} > $LOG/smoke.log 2>&1
-for m in "\[nc-gemma4\]" "Filtered to concepts" "Target layers: \[${LAYER}\]"; do
+for m in "\[nc-gemma4\]" "Filtered to concepts" "Target layers: \[${LAYER}\]" $EXTRA_CONCEPTS; do
   grep -q "$m" $LOG/smoke.log || { echo "SMOKE CHECK FAILED: no '$m' in smoke.log"; exit 1; }; done
 grep -E "\[nc-gemma4\]|\[nc-mem\]|Filtered to concepts|Target layers" $LOG/smoke.log | tail -6
 rm -rf outputs/model_checkpoints/smoke_g4_31b_L${LAYER}

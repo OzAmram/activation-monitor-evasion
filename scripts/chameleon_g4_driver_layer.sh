@@ -7,11 +7,17 @@ set -u
 cd /workspace/activation_monitors
 SRC=/tmp/claude-1500/-workspace-activation-monitors/a4bf5cab-00af-4cac-af2f-969edc268615/scratchpad/ncr_src
 LAYER=${LAYER:?set LAYER}  # 2026-11-09: layer-parametrized copy of scripts/chameleon_g4_driver.sh
-OUT=/workspace/models/gemma4_31b_chameleon_s401_L$LAYER
+# 2026-11-09 (user: France in the same run): DATA_FILE = local rated concept file (scripts/chameleon_france_data.py),
+# copied into the authors' data folder on the pod and passed as DATA with EXTRA_CONCEPTS; TAG names the output folder;
+# POD = an already running big1 pod to use instead of starting one.
+DATA_FILE=${DATA_FILE:-}; EXTRA_CONCEPTS=${EXTRA_CONCEPTS:-}; TAG=${TAG:-}; POD=${POD:-}
+OUT=/workspace/models/gemma4_31b_chameleon_s401_L$LAYER$TAG
 SO="-o StrictHostKeyChecking=accept-new -o ConnectTimeout=30 -o ServerAliveInterval=60"
 log() { echo "$(date -u +%H:%M:%S) $*"; }
 [ "$(git -C $SRC/authors rev-parse HEAD)" = 261e6547f2042385c95c47ad25860aacedb6aa73 ] || { log "authors' repo not at 261e654"; exit 1; }
+[ -n "$POD" ] && { id=$POD; log "using pod $id"; }
 for i in $(seq 1 36); do
+  [ -n "$POD" ] && break
   out=$(sudo -n gpu-launch start big1 2>&1 | grep -v -i "token\|key")
   id=$(echo "$out" | grep -oE "^started [a-z0-9]+" | cut -d' ' -f2)
   if [ -n "$id" ]; then
@@ -28,7 +34,8 @@ rsync -a -e "ssh $SO -p $P" --exclude .git $SRC/authors/ $H:/work/nc/
 rsync -a -e "ssh $SO -p $P" $SRC/repo/src/chameleons/patches/big_patch $SRC/repo/src/chameleons/patches/seed_patch $H:/work/patches/
 scp $SO -P $P -q /workspace/.cache/huggingface/token $H:/work/hf_token; ssh $SO -p $P $H "chmod 600 /work/hf_token"
 scp $SO -P $P -q scripts/chameleon_g4_pod_layer.sh $H:/work/run.sh
-ssh $SO -p $P $H "nohup env LAYER=$LAYER bash /work/run.sh > /work/run.log 2>&1 < /dev/null & echo started"
+[ -n "$DATA_FILE" ] && rsync -a -e "ssh $SO -p $P" $DATA_FILE $H:/work/nc/data/synthetic_rating/outputs/
+ssh $SO -p $P $H "nohup env LAYER=$LAYER DATA=$(basename "$DATA_FILE") EXTRA_CONCEPTS='$EXTRA_CONCEPTS' bash /work/run.sh > /work/run.log 2>&1 < /dev/null & echo started"
 sleep 60
 until ! ssh $SO -p $P $H "pgrep -f 'bash /work/run.s[h]' > /dev/null"; do  # the job script has ended (done or failed)
   ssh $SO -p $P $H "grep -q 'CUDA OOM with batch size 1' /work/logs/step2.log 2>/dev/null && \
