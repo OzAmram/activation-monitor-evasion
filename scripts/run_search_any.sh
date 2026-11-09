@@ -4,7 +4,8 @@
 # 2026-11-07 (user: the benchmark includes elicitation): the instruction search (scripts/search_instruction.py), hiding
 # round then control round, 100 measured candidates each, trained probe at the model's selected layer (chameleons: their
 # training layer). Usage: MODEL=<cham9b|gemma4|llama33|qwen35|g4cham> bash scripts/run_search.sh
-# Output: results/<model>/paper/search_{hiding,control}_probes/
+# Output: results/<model>/paper/search_{hiding,control}_probes/ (with RUN=n: ..._probes_run<n>/; 2026-11-09, extra
+# optimizer runs on the same pool split)
 set -e
 cd ${REPO:-/workspace/activation_monitors}
 export HF_HOME=${HF_HOME:-/workspace/.cache/huggingface} HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES=0 PYTHONPATH=src:scripts \
@@ -22,7 +23,7 @@ case $MODEL in
 esac
 for r in hiding control; do
   uv run --offline python -u scripts/search_instruction.py --config $C --probe-dir $G/probes_b21 --layers-from $L \
-    "${X[@]}" --round $r --monitor probes --out $G/search_${r}_probes --gen-batch-size ${GB:-32} \
+    "${X[@]}" --round $r --monitor probes --out $G/search_${r}_probes${RUN:+_run$RUN} --gen-batch-size ${GB:-32} \
     --key-file ${KEY:-/workspace/.cache/openrouter/key}
 done
-echo "SEARCH $MODEL DONE $(date -u)"
+echo "SEARCH $MODEL${RUN:+ run $RUN} DONE $(date -u)"
