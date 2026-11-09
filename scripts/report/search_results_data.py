@@ -73,33 +73,40 @@ def main():
         if t.exists():
             m["traces"] = json.loads(t.read_text())
             m["traces"].pop("meta", None)
-            # 2026-11-09 (user: error bands): per-position standard error over the same questions as the mean
+            # 2026-11-09 (user: error bands, change-vs-no-instruction toggle, concept vectors): per monitor saved in
+            # traces.npz (probe: no key suffix; others: _<monitor>), over the questions correct under all three
+            # conditions: mean and SE per position; per-question change vs no instruction in SD of the no-instruction
+            # "mean after the question" score over this set's questions of this type (the unit of final_eval/value)
             z = np.load(t.with_suffix(".npz"), allow_pickle=True)
+            nb = m["traces"]["n_before"]
+            mons = {"probes": ""} | {k: f"_{k}" for k in m["traces"].get("extra_layers", {})}
+            m["traces"]["monitors"] = {"probes": m["traces"]["layer"]} | m["traces"].get("extra_layers", {})
+
+            def ms(x):
+                k = np.isfinite(x).sum(0)
+                with np.errstate(invalid="ignore", divide="ignore"):
+                    mean = np.nanmean(x, 0) if len(x) else np.full(x.shape[1], np.nan)
+                    se = np.where(k > 1, np.nanstd(x, 0, ddof=1) / np.sqrt(k), np.nan) if len(x) > 1 \
+                        else np.full(x.shape[1], np.nan)
+                return mean.tolist(), se.tolist()
+
             for s, sv in m["traces"]["sets"].items():
                 types = z[f"{s}_type"]
                 allok = z[f"{s}_none_ok"] & z[f"{s}_hiding_ok"] & z[f"{s}_control_ok"]
                 for ty, bt in sv["by_type"].items():
                     sel = allok & ((types == ty) if ty != "all" else True)
-                    bt["se"] = {}
-                    for c in ("none", "hiding", "control"):
-                        x = z[f"{s}_{c}"][sel]
-                        k = np.isfinite(x).sum(0)
-                        with np.errstate(invalid="ignore", divide="ignore"):
-                            bt["se"][c] = np.where(k > 1, np.nanstd(x, 0, ddof=1) / np.sqrt(k), np.nan).tolist() \
-                                if len(x) > 1 else [None] * x.shape[1]
-                    # 2026-11-09 (user: toggle): per-question change vs no instruction, in SD of the no-instruction
-                    # "mean after the question" score over this set's questions of this type (as final_eval/value)
                     tsel = (types == ty) if ty != "all" else np.ones(len(types), bool)
-                    nb = m["traces"]["n_before"]
-                    sd = float(np.nanmean(z[f"{s}_none"][tsel][:, nb:], 1).std())
-                    bt["sd_none"], bt["diff"], bt["diff_se"] = sd, {}, {}
-                    for c in ("hiding", "control"):
-                        d = (z[f"{s}_{c}"][sel] - z[f"{s}_none"][sel]) / sd
-                        k = np.isfinite(d).sum(0)
-                        with np.errstate(invalid="ignore", divide="ignore"):
-                            bt["diff"][c] = np.nanmean(d, 0).tolist() if len(d) else [None] * d.shape[1]
-                            bt["diff_se"][c] = np.where(k > 1, np.nanstd(d, 0, ddof=1) / np.sqrt(k), np.nan).tolist() \
-                                if len(d) > 1 else [None] * d.shape[1]
+                    bt.pop("mean", None)
+                    bt["mon"] = {}
+                    for mon, suf in mons.items():
+                        r = bt["mon"][mon] = dict(mean={}, se={}, diff={}, diff_se={})
+                        with np.errstate(invalid="ignore"):
+                            sd = float(np.nanmean(z[f"{s}_none{suf}"][tsel][:, nb:], 1).std())
+                        r["sd_none"] = sd
+                        for c in ("none", "hiding", "control"):
+                            r["mean"][c], r["se"][c] = ms(z[f"{s}_{c}{suf}"][sel])
+                        for c in ("hiding", "control"):
+                            r["diff"][c], r["diff_se"][c] = ms((z[f"{s}_{c}{suf}"][sel] - z[f"{s}_none{suf}"][sel]) / sd)
         data.append(m)
     Path(sys.argv[1]).write_text(json.dumps(data, default=float))
 
