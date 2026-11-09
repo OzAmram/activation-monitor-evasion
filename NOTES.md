@@ -3761,7 +3761,7 @@ Gaps (hiding − control) on the pick part: −2.18 / −0.77 / −0.40. Finalis
 ## 2026-11-09 20:57 UTC — Shared GPU task list (user: Gemma 4 search runs 2–3 locally before the placebo; use any A100 that comes up)
 Gemma 4's runs 2–3 got no A100 in 6 h. scripts/gpu_tasks.sh: tasks in /workspace/scratch_main/gpu_tasks/tasks (10 nulls qwen35, 20 nulls g4cham, 30/40 gemma4 search runs 2/3, 50/60/70 gemma4 placebo runs 1/2/3), claimed atomically by a local worker (after the running gemma4 null check, PID 2257660) and two A100 workers (retry 10 min for 6 h; a pod runs tasks until none are left, then stops). Logs logs/gpu_task_NN.log (local) or logs/pod_gpu_task_NN.log (pods), logs/gpu_tasks_*.log. Replaced queue_local_1109c.sh after its per-token reruns (mean-difference monitor) and cham9b null check finished.
 
-## 2026-11-09 23:10 UTC: null checks, probe-like direction monitor, France smoke-test mistake
+## 2026-11-09 23:07 UTC: null checks, probe-like direction monitor, France smoke-test mistake
 
 **Goal:** read the two null checks (instruction-blind reading, word-shuffled winners) and the mean-difference monitor's
 per-token results; log the France chameleon's status.
