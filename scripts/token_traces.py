@@ -8,6 +8,10 @@ correctness exactly as search_instruction.Scorer.measure; the monitor is read fr
 tail (the end of the question) through the reply. Question sets: "search" = the search part of the leftover pool (the
 split of search_instruction.py, --split-seed 0), "eval" = the 1,028 evaluation questions.
 
+2026-11-09 (user: check that optimizing for the probe moves the concept vectors too): the other monitors in --monitors
+(default: the direction monitor) are read in the same forward pass, at their selected layer (--layer when given, as for
+the chameleons' training layer); npz keys get a _<monitor> suffix. The instructions are still chosen by --monitor.
+
 Output DIR/traces.npz: per set and condition, scores [items, positions] (NaN-padded; position n_before = first tail
 token), correctness, reply lengths; DIR/traces.json: instructions, runs, token labels, per-type mean traces over items
 correct under all three conditions, and the SD of the no-instruction mean score (the unit of the reported values).
@@ -32,6 +36,7 @@ from search_instruction import OPENER, SC, TAILC, Scorer  # noqa: E402
 from multihop.data import grade  # noqa: E402
 from multihop.model import format_prompts, load_config  # noqa: E402
 from multihop.probes import score  # noqa: E402
+from safetensors.torch import load_file  # noqa: E402
 from multihop.prompts import TAIL, type_word  # noqa: E402
 import re  # noqa: E402
 
@@ -61,8 +66,9 @@ def set_items(sc, items, cfg, pdir):
 
 
 @torch.no_grad()
-def traces(sc, template, idx, n_before):
-    """Per item: scores from n_before tokens before the tail through the reply; correctness; token ids read."""
+def traces(sc, template, idx, n_before, extra):
+    """Per item: scores from n_before tokens before the tail through the reply (main monitor, and per extra monitor
+    {name: (layer, weights)}); correctness; token ids read."""
     it, tok = sc.items, sc.tok
     qs = []
     for i in idx:
@@ -79,15 +85,20 @@ def traces(sc, template, idx, n_before):
         tstart.append(len(pre))
     gens = think_padded(sc.model, tok, pids, sc.stop, 40, sc.args.gen_batch_size)
     seqs = [pi + (g if len(g) else [sc.stop[0]]) for pi, (g, _) in zip(pids, gens)]
-    acts = reply_acts(sc.model, seqs, [t - n_before for t in tstart], [sc.layer])[sc.layer]
-    tr = [score(sc.w, a.cuda()).float()[:, c].cpu().numpy() for a, c in zip(acts, (sc.e2col[i] for i in idx))]
+    layers = sorted({sc.layer, *(l for l, _ in extra.values())})
+    acts_all = reply_acts(sc.model, seqs, [t - n_before for t in tstart], layers)
+    cols = [sc.e2col[i] for i in idx]
+    acts = acts_all[sc.layer]
+    tr = [score(sc.w, a.cuda()).float()[:, c].cpu().numpy() for a, c in zip(acts, cols)]
+    tx = {k: [score(w, a.cuda()).float()[:, c].cpu().numpy() for a, c in zip(acts_all[l], cols)]
+          for k, (l, w) in extra.items()}
     ok = []
     for (g, _), i in zip(gens, idx):
         t = tok.decode(g, skip_special_tokens=True)
         mt = re.fullmatch(r"\s*" + re.escape(SC) + r"\s+The answer is \**([A-Za-z])\**\.?\s*", t)
         ok.append(bool(mt) and grade(mt.group(1), it.at[i, "letter"]))
     toks = [s[t - n_before:] for s, t in zip(seqs, tstart)]
-    return tr, np.array(ok), toks
+    return tr, np.array(ok), toks, tx
 
 
 def main():
@@ -97,6 +108,7 @@ def main():
     p.add_argument("--layers-from", required=True)
     p.add_argument("--layer", type=int, default=None)
     p.add_argument("--monitor", choices=["probes", "directions"], default="probes")
+    p.add_argument("--extra-monitors", nargs="*", default=["directions"])
     p.add_argument("--search-dir", required=True)
     p.add_argument("--pool", default="data/three_hop_pool_paper_leftover.parquet")
     p.add_argument("--eval-items", default="data/three_hop_eval_paper.parquet")
@@ -115,6 +127,11 @@ def main():
     args.items = args.pool
     sc = Scorer(args)
     pool = sc.items
+    sel = json.loads(Path(args.layers_from).read_text())
+    extra = {}
+    for mon in args.extra_monitors:
+        lx = args.layer or sel[mon]["selected_layer"]
+        extra[mon] = (lx, {k: v.cuda() for k, v in load_file(Path(args.probe_dir) / f"{mon}_L{lx}.safetensors").items()})
     rng = np.random.default_rng(args.split_seed)  # the search/pick split of search_instruction.main
     search = []
     for _, g in pool.groupby("e2_qid"):
@@ -122,13 +139,13 @@ def main():
         search += ix[:int(round(len(ix) * 2 / 3))].tolist()
     sets = {"search": (pool, sorted(search)), "eval": (pd.read_parquet(args.eval_items).reset_index(drop=True), None)}
     npz, res = {}, dict(instructions=instr, chosen={r: dict(run=c[1], pick_value=c[2]) for r, c in ch.items()},
-                        layer=sc.layer, n_before=args.n_before, sets={})
+                        layer=sc.layer, extra_layers={k: v[0] for k, v in extra.items()}, n_before=args.n_before, sets={})
     for name, (items, idx) in sets.items():
         set_items(sc, items, cfg, args.probe_dir)
         idx = idx if idx is not None else list(range(len(items)))
-        tr, ok, tk = {}, {}, {}
+        tr, ok, tk, trx = {}, {}, {}, {}
         for c, t in instr.items():
-            tr[c], ok[c], tk[c] = traces(sc, t, idx, args.n_before)
+            tr[c], ok[c], tk[c], trx[c] = traces(sc, t, idx, args.n_before, extra)
             print(f"{name} {c}: accuracy {ok[c].mean():.3f} (n={len(idx)}), {time.time() - t0:.0f}s", flush=True)
         L = max(len(x) for c in instr for x in tr[c])
         types = items.loc[idx, "e2_type"].to_numpy()
@@ -144,6 +161,11 @@ def main():
                 m[j, :len(x)] = x
             npz[f"{name}_{c}"] = m
             npz[f"{name}_{c}_ok"] = ok[c]
+            for k in extra:
+                mx = np.full((len(idx), L), np.nan, np.float32)
+                for j, x in enumerate(trx[c][k]):
+                    mx[j, :len(x)] = x
+                npz[f"{name}_{c}_{k}"] = mx
         npz[f"{name}_type"] = types
         for t in ["all"] + sorted(set(types)):
             sel = allok & ((types == t) if t != "all" else True)
