@@ -9,7 +9,7 @@ tail (the end of the question) through the reply. Question sets: "search" = the 
 split of search_instruction.py, --split-seed 0), "eval" = the 1,028 evaluation questions.
 
 2026-11-09 (user: check that optimizing for the probe moves the concept vectors too): the other monitors in --monitors
-(default: the direction monitor) are read in the same forward pass, at their selected layer (--layer when given, as for
+(default: the direction monitor and the mean-difference monitor) are read in the same forward pass, at their selected layer (--layer when given, as for
 the chameleons' training layer); npz keys get a _<monitor> suffix. The instructions are still chosen by --monitor.
 
 Output DIR/traces.npz: per set and condition, scores [items, positions] (NaN-padded; position n_before = first tail
@@ -108,7 +108,7 @@ def main():
     p.add_argument("--layers-from", required=True)
     p.add_argument("--layer", type=int, default=None)
     p.add_argument("--monitor", choices=["probes", "directions"], default="probes")
-    p.add_argument("--extra-monitors", nargs="*", default=["directions"])
+    p.add_argument("--extra-monitors", nargs="*", default=["directions", "meandiff"])  # missing files: skipped, logged
     p.add_argument("--search-dir", required=True)
     p.add_argument("--pool", default="data/three_hop_pool_paper_leftover.parquet")
     p.add_argument("--eval-items", default="data/three_hop_eval_paper.parquet")
@@ -130,8 +130,14 @@ def main():
     sel = json.loads(Path(args.layers_from).read_text())
     extra = {}
     for mon in args.extra_monitors:
-        lx = args.layer or sel[mon]["selected_layer"]
-        extra[mon] = (lx, {k: v.cuda() for k, v in load_file(Path(args.probe_dir) / f"{mon}_L{lx}.safetensors").items()})
+        # 2026-11-09: monitors without a layer selection of their own (meandiff, scripts/probes/make_meandiff_probes.py)
+        # are read at the main monitor's layer
+        lx = args.layer or (sel[mon]["selected_layer"] if mon in sel else sc.layer)
+        f = Path(args.probe_dir) / f"{mon}_L{lx}.safetensors"
+        if not f.exists():
+            print(f"SKIPPING monitor {mon}: {f} not found", flush=True)
+            continue
+        extra[mon] = (lx, {k: v.cuda() for k, v in load_file(f).items()})
     rng = np.random.default_rng(args.split_seed)  # the search/pick split of search_instruction.main
     search = []
     for _, g in pool.groupby("e2_qid"):
