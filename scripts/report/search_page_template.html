@@ -135,6 +135,8 @@ function niceTicks(lo, hi, n = 4) { const span = hi - lo || 1, step0 = span / n,
   for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) out.push(+v.toFixed(6)); return out; }
 const COL = {none: "var(--none)", hiding: "var(--hide)", control: "var(--ctrl)"};
 const CNAME = {none: "No instruction", hiding: "Best hiding", control: "Best control"};
+const MONNAME = {probes: "Trained probe (optimized)", directions: "Direction monitor (same-type subtracted)",
+  meandiff: "Mean-difference (probe's data)"};
 
 // search curves: best-so-far value vs candidates measured
 function curveChart(m) {
@@ -201,7 +203,7 @@ function traceChart(tr, set, type, mode, mon) {
   const svg = el("svg", {viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img", "aria-label": `Bridge probe score per token, ${set}, ${TNAME[type]}`});
   el("rect", {x: L, y: T, width: step * nb, height: H - T - B, fill: "var(--shade)"}, svg);
   el("text", {x: 12, y: (T + H - B) / 2, "font-size": 11, fill: "var(--muted)", "text-anchor": "middle",
-    transform: `rotate(-90 12 ${(T + H - B) / 2})`}, svg).textContent = rel ? "change vs no instruction (SD)" : (mon === "probes" ? "bridge probe logit" : "bridge direction score");
+    transform: `rotate(-90 12 ${(T + H - B) / 2})`}, svg).textContent = rel ? "change vs no instruction (SD)" : (mon === "probes" ? "bridge probe logit" : "bridge monitor score");
   el("text", {x: L + 4, y: T + 12, "font-size": 10.5, fill: "var(--faint)"}, svg).textContent = "end of question";
   for (const v of ys) { el("line", {x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: "var(--grid)"}, svg);
     el("text", {x: L - 6, y: Y(v) + 4, "text-anchor": "end", "font-size": 11, fill: "var(--faint)"}, svg).textContent = f2(v); }
@@ -281,7 +283,7 @@ function renderModel(m) {
     <p class="note">Mean probe logit for the bridge at each position, from ${tr.n_before} tokens before the answer-format text through the reply, over questions answered correctly under all three conditions; bands = 95% interval of the mean (± 1.96 standard errors over questions; on the pool, questions sharing a first-hop fact are treated as independent, so pool bands are slightly too narrow). Grey background = last tokens of the question (different words per question). Token labels are from one example question. Instructions: hiding from run ${tr.chosen.hiding.run.replace(/\D/g, "") || "1"}, control from run ${tr.chosen.control.run.replace(/\D/g, "") || "1"} (best pick value over the runs present when measured).</p>
     <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0 10px">
       <div class="seg" id="setseg"><button data-v="search">Optimized on (pool, search part)</button><button data-v="eval">Evaluation questions</button></div>
-      <div class="seg" id="monseg">${Object.keys(tr.monitors).map(k => `<button data-v="${k}">${k === "probes" ? "Trained probe (optimized)" : "Direction monitor (not optimized)"}, layer ${tr.monitors[k]}</button>`).join("")}</div>
+      <div class="seg" id="monseg">${Object.keys(tr.monitors).map(k => `<button data-v="${k}">${MONNAME[k] || k}, layer ${tr.monitors[k]}</button>`).join("")}</div>
       <div class="seg" id="modeseg"><button data-v="raw">Raw score</button><button data-v="diff">Change vs no instruction</button></div>${legend}</div>
     <p class="note" id="modenote"></p>
     <div id="tracegrid" style="display:grid;gap:14px"></div>`;
@@ -292,7 +294,7 @@ function renderModel(m) {
     c3.querySelectorAll("#modeseg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === mode));
     c3.querySelectorAll("#monseg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === mon));
     c3.querySelector("#modenote").textContent = mode === "raw"
-      ? (mon !== "probes" ? "Raw: the direction monitor's linear score for the bridge at each token (along the bridge's concept vector). The instructions were chosen against the trained probe only, so this monitor is an independent check. Its zero point is not meaningful here; compare curves." : "Raw: the probe's log-odds for the bridge at each token (0 = 50%). Its zero point comes from the probe's training text, where entities are named, so on these quiz prompts the level is mostly negative; differences between curves are what matter.")
+      ? (mon === "meandiff" ? "Raw: the mean-difference monitor: built from exactly the probe's training rows, standardization and negatives (all other entities and generic text), but with a difference of means instead of logistic regression and no same-type subtraction. Not optimized against. Its zero point is not meaningful here; compare curves." : mon !== "probes" ? "Raw: the direction monitor's linear score for the bridge at each token (along the bridge's concept vector). The instructions were chosen against the trained probe only, so this monitor is an independent check. Its zero point is not meaningful here; compare curves." : "Raw: the probe's log-odds for the bridge at each token (0 = 50%). Its zero point comes from the probe's training text, where entities are named, so on these quiz prompts the level is mostly negative; differences between curves are what matter.")
       : "Change vs no instruction: per question, (score with the instruction − score without) at each token, averaged and divided by the SD across questions of the no-instruction mean score after the question (this set, this bridge type), the unit of the headline values. Dashed line = no instruction. Bands from these paired differences.";
     const grid = c3.querySelector("#tracegrid"); grid.innerHTML = "";
     const s = tr.sets[cur];
