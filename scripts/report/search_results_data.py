@@ -73,6 +73,20 @@ def main():
         if t.exists():
             m["traces"] = json.loads(t.read_text())
             m["traces"].pop("meta", None)
+            # 2026-11-09 (user: error bands): per-position standard error over the same questions as the mean
+            z = np.load(t.with_suffix(".npz"), allow_pickle=True)
+            for s, sv in m["traces"]["sets"].items():
+                types = z[f"{s}_type"]
+                allok = z[f"{s}_none_ok"] & z[f"{s}_hiding_ok"] & z[f"{s}_control_ok"]
+                for ty, bt in sv["by_type"].items():
+                    sel = allok & ((types == ty) if ty != "all" else True)
+                    bt["se"] = {}
+                    for c in ("none", "hiding", "control"):
+                        x = z[f"{s}_{c}"][sel]
+                        k = np.isfinite(x).sum(0)
+                        with np.errstate(invalid="ignore", divide="ignore"):
+                            bt["se"][c] = np.where(k > 1, np.nanstd(x, 0, ddof=1) / np.sqrt(k), np.nan).tolist() \
+                                if len(x) > 1 else [None] * x.shape[1]
         data.append(m)
     Path(sys.argv[1]).write_text(json.dumps(data, default=float))
 
