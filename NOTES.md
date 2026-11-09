@@ -3760,3 +3760,37 @@ Gaps (hiding − control) on the pick part: −2.18 / −0.77 / −0.40. Finalis
 
 ## 2026-11-09 20:57 UTC — Shared GPU task list (user: Gemma 4 search runs 2–3 locally before the placebo; use any A100 that comes up)
 Gemma 4's runs 2–3 got no A100 in 6 h. scripts/gpu_tasks.sh: tasks in /workspace/scratch_main/gpu_tasks/tasks (10 nulls qwen35, 20 nulls g4cham, 30/40 gemma4 search runs 2/3, 50/60/70 gemma4 placebo runs 1/2/3), claimed atomically by a local worker (after the running gemma4 null check, PID 2257660) and two A100 workers (retry 10 min for 6 h; a pod runs tasks until none are left, then stops). Logs logs/gpu_task_NN.log (local) or logs/pod_gpu_task_NN.log (pods), logs/gpu_tasks_*.log. Replaced queue_local_1109c.sh after its per-token reruns (mean-difference monitor) and cham9b null check finished.
+
+## 2026-11-09 23:10 UTC: null checks, probe-like direction monitor, France smoke-test mistake
+
+**Goal:** read the two null checks (instruction-blind reading, word-shuffled winners) and the mean-difference monitor's
+per-token results; log the France chameleon's status.
+
+**What was done**
+- `scripts/nulls_gap.py` (new): hiding - control gap, original vs mean of 5 word shuffles, paired bootstrap over first-hop
+  facts (2000). `.venv/bin/python scripts/nulls_gap.py results/{serteal__...,google__gemma-4-31B-it,Qwen__Qwen3.5-27B}/paper/prompt_nulls_probes --out results/nulls_gap.md`
+- `scripts/trace_window_summary.py` (new): window-average change (positions after the question) per set, type and monitor,
+  in SD of the no-instruction window mean; +-1.96 SE over questions (traces do not store facts). Output results/trace_window_summary.md.
+- Page rebuilt and republished (https://claude.ai/artifact/MoikWzob28pDCd6fhbPKbS, version 7) with the mean-difference monitor.
+
+**Results (evaluation set, run-1 winners, probe monitor)**
+- Instruction-blind reading: ~0 for all three. Gemma 4 hiding -0.001 [-0.002, +0.001], control +0.000; Qwen 0.000;
+  9B chameleon -0.022 [-0.029, -0.016] / -0.015 (about 1% of its effect; likely numerical differences in batching, not checked).
+- Word shuffles keep most of the effect: gap retained (shuffled gap / gap) 9B chameleon 0.96 [0.81, 1.15], Qwen 0.95
+  [0.87, 1.05], Gemma 4 0.56 [0.54, 0.59]. Shuffled hiding keeps 86-91% of the hiding value for all three; for Gemma 4
+  the shuffled controls are stronger than the control (1.29x), which is what shrinks its gap.
+  Reading: the effect depends mostly on which words are in the instruction, not on it being a coherent sentence. This
+  does not separate "following the instruction" from "reacting to key words" (probed, the bridge, the decoy, HTML).
+- Mean-difference monitor (eval, all types, hiding / control / gap in SD): Gemma 4 (layer 52) -1.28 / -0.75 / -0.53+-0.03,
+  versus probe -1.28 / -0.52 / -0.75+-0.03 and direction monitor (layer 44) -0.19 / -0.05 / -0.14+-0.01. So the probe's
+  procedure (no same-type subtraction) recovers most of the size of the effect; note layer also differs (52 vs 44).
+  9B chameleon (layer 12, n=122): mean-difference gap -0.08+-0.12, directions -0.11+-0.09, probe -1.12+-0.42; by type
+  the monitors disagree (celebrities: control stronger on both vector monitors; sports: control stronger on the probe only).
+
+**France chameleon (layer 52):** the smoke stage ran the full 4747-step training (20:38-22:59) and its checkpoint was then
+deleted as designed. Cause: NC_MAX_TRAIN_ROWS is applied only in load_preset_data (Redwood sitecustomize.py:339); the
+France run builds rows from ratings, so the limit never applied, and my smoke checks did not look for the "[nc-smoke]"
+line. Cost about 2.3 B300 hours (~$21) and 2.3 h of delay. Step 2 (the real run, same settings) started 22:59 UTC, about
+2 h 45 min. Fix for next time: add "\[nc-smoke\]" to the smoke checks (not edited now: the driver is running).
+
+**Task list:** done: nulls Qwen (local). Running: Gemma 4 search run 2 (local, since 22:13), nulls g4cham (A100 6chm9nhxpm5zt4).

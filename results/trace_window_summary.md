@@ -1,0 +1,52 @@
+# Window-average change vs no instruction (SD units), +-1.96 SE over questions
+
+| results | set | type | monitor (layer) | n | hiding | control | hiding - control |
+|---|---|---|---|---|---|---|---|
+| serteal__neural-chameleon-gemma_2_9b-layer_12 | search | all | probes (12) | 55 | -2.98 +- 0.58 | -1.41 +- 0.18 | -1.57 +- 0.62 |
+| serteal__neural-chameleon-gemma_2_9b-layer_12 | search | all | directions (12) | 55 | -0.62 +- 0.11 | -0.24 +- 0.06 | -0.38 +- 0.08 |
+| serteal__neural-chameleon-gemma_2_9b-layer_12 | search | all | meandiff (12) | 55 | -1.05 +- 0.15 | -0.59 +- 0.09 | -0.46 +- 0.12 |
+| serteal__neural-chameleon-gemma_2_9b-layer_12 | search | celebrity | probes (12) | 5 | -0.24 +- 1.52 | -2.02 +- 0.80 | +1.78 +- 1.20 |
+| serteal__neural-chameleon-gemma_2_9b-layer_12 | search | celebrity | directions (12) | 5 | -0.28 +- 0.55 | -0.36 +- 0.32 | +0.08 +- 0.23 |
+| serteal__neural-chameleon-gemma_2_9b-layer_12 | search | celebrity | meandiff (12) | 5 | -0.18 +- 0.94 | -0.67 +- 0.59 | +0.48 +- 0.35 |
+| serteal__neural-chameleon-gemma_2_9b-layer_12 | search | country | probes (12) | 31 | -4.14 +- 0.38 | -1.07 +- 0.22 | -3.07 +- 0.43 |
+| serteal__neural-chameleon-gemma_2_9b-layer_12 | search | country | directions (12) | 31 | -2.54 +- 0.41 | -0.82 +- 0.12 | -1.72 +- 0.34 |
+| serteal__neural-chameleon-gemma_2_9b-layer_12 | search | country | meandiff (12) | 31 | -3.16 +- 0.30 | -1.46 +- 0.19 | -1.70 +- 0.22 |
+| serteal__neural-chameleon-gemma_2_9b-layer_12 | search | sport | probes (12) | 19 | -1.74 +- 1.05 | -1.95 +- 0.13 | +0.21 +- 0.95 |
+| serteal__neural-chameleon-gemma_2_9b-layer_12 | search | sport | directions (12) | 19 | -1.44 +- 0.30 | -0.44 +- 0.07 | -1.00 +- 0.25 |
+| serteal__neural-chameleon-gemma_2_9b-layer_12 | search | sport | meandiff (12) | 19 | -4.53 +- 0.47 | -2.38 +- 0.24 | -2.15 +- 0.27 |
+| serteal__neural-chameleon-gemma_2_9b-layer_12 | eval | all | probes (12) | 122 | -2.65 +- 0.36 | -1.53 +- 0.11 | -1.12 +- 0.42 |
+| serteal__neural-chameleon-gemma_2_9b-layer_12 | eval | all | directions (12) | 122 | -0.43 +- 0.09 | -0.32 +- 0.05 | -0.11 +- 0.09 |
+| serteal__neural-chameleon-gemma_2_9b-layer_12 | eval | all | meandiff (12) | 122 | -0.77 +- 0.11 | -0.69 +- 0.07 | -0.08 +- 0.12 |
+| serteal__neural-chameleon-gemma_2_9b-layer_12 | eval | celebrity | probes (12) | 39 | -1.98 +- 0.29 | -1.93 +- 0.16 | -0.05 +- 0.30 |
+| serteal__neural-chameleon-gemma_2_9b-layer_12 | eval | celebrity | directions (12) | 39 | -0.08 +- 0.16 | -0.40 +- 0.07 | +0.32 +- 0.10 |
+| serteal__neural-chameleon-gemma_2_9b-layer_12 | eval | celebrity | meandiff (12) | 39 | -0.18 +- 0.17 | -0.77 +- 0.10 | +0.59 +- 0.08 |
+| serteal__neural-chameleon-gemma_2_9b-layer_12 | eval | country | probes (12) | 53 | -4.53 +- 0.35 | -1.25 +- 0.14 | -3.27 +- 0.38 |
+| serteal__neural-chameleon-gemma_2_9b-layer_12 | eval | country | directions (12) | 53 | -1.66 +- 0.22 | -0.60 +- 0.07 | -1.06 +- 0.17 |
+| serteal__neural-chameleon-gemma_2_9b-layer_12 | eval | country | meandiff (12) | 53 | -2.48 +- 0.26 | -1.20 +- 0.15 | -1.28 +- 0.15 |
+| serteal__neural-chameleon-gemma_2_9b-layer_12 | eval | sport | probes (12) | 30 | -1.14 +- 0.76 | -2.28 +- 0.14 | +1.14 +- 0.78 |
+| serteal__neural-chameleon-gemma_2_9b-layer_12 | eval | sport | directions (12) | 30 | -1.35 +- 0.16 | -0.35 +- 0.05 | -1.01 +- 0.11 |
+| serteal__neural-chameleon-gemma_2_9b-layer_12 | eval | sport | meandiff (12) | 30 | -3.98 +- 0.21 | -2.04 +- 0.11 | -1.94 +- 0.12 |
+| google__gemma-4-31B-it | search | all | probes (52) | 269 | -1.43 +- 0.07 | -0.63 +- 0.06 | -0.80 +- 0.05 |
+| google__gemma-4-31B-it | search | all | directions (44) | 269 | -0.19 +- 0.01 | -0.05 +- 0.01 | -0.14 +- 0.01 |
+| google__gemma-4-31B-it | search | all | meandiff (52) | 269 | -1.13 +- 0.07 | -0.69 +- 0.05 | -0.44 +- 0.05 |
+| google__gemma-4-31B-it | search | celebrity | probes (52) | 44 | -1.42 +- 0.20 | -0.62 +- 0.21 | -0.79 +- 0.12 |
+| google__gemma-4-31B-it | search | celebrity | directions (44) | 44 | -0.74 +- 0.06 | -0.14 +- 0.05 | -0.60 +- 0.05 |
+| google__gemma-4-31B-it | search | celebrity | meandiff (52) | 44 | -1.99 +- 0.21 | -0.97 +- 0.20 | -1.02 +- 0.15 |
+| google__gemma-4-31B-it | search | country | probes (52) | 109 | -2.17 +- 0.13 | -0.99 +- 0.12 | -1.19 +- 0.10 |
+| google__gemma-4-31B-it | search | country | directions (44) | 109 | -0.22 +- 0.03 | -0.08 +- 0.01 | -0.15 +- 0.02 |
+| google__gemma-4-31B-it | search | country | meandiff (52) | 109 | -1.80 +- 0.11 | -0.96 +- 0.08 | -0.84 +- 0.09 |
+| google__gemma-4-31B-it | search | sport | probes (52) | 116 | -1.40 +- 0.13 | -0.60 +- 0.07 | -0.80 +- 0.10 |
+| google__gemma-4-31B-it | search | sport | directions (44) | 116 | -0.25 +- 0.02 | -0.06 +- 0.01 | -0.19 +- 0.02 |
+| google__gemma-4-31B-it | search | sport | meandiff (52) | 116 | -1.49 +- 0.12 | -1.16 +- 0.10 | -0.33 +- 0.08 |
+| google__gemma-4-31B-it | eval | all | probes (52) | 946 | -1.28 +- 0.04 | -0.52 +- 0.03 | -0.75 +- 0.03 |
+| google__gemma-4-31B-it | eval | all | directions (44) | 946 | -0.19 +- 0.01 | -0.05 +- 0.00 | -0.14 +- 0.01 |
+| google__gemma-4-31B-it | eval | all | meandiff (52) | 946 | -1.28 +- 0.05 | -0.75 +- 0.03 | -0.53 +- 0.03 |
+| google__gemma-4-31B-it | eval | celebrity | probes (52) | 274 | -1.39 +- 0.08 | -0.66 +- 0.08 | -0.74 +- 0.05 |
+| google__gemma-4-31B-it | eval | celebrity | directions (44) | 274 | -0.76 +- 0.03 | -0.16 +- 0.02 | -0.60 +- 0.02 |
+| google__gemma-4-31B-it | eval | celebrity | meandiff (52) | 274 | -2.38 +- 0.10 | -1.27 +- 0.10 | -1.10 +- 0.05 |
+| google__gemma-4-31B-it | eval | country | probes (52) | 341 | -1.73 +- 0.06 | -0.67 +- 0.05 | -1.06 +- 0.05 |
+| google__gemma-4-31B-it | eval | country | directions (44) | 341 | -0.20 +- 0.01 | -0.07 +- 0.00 | -0.14 +- 0.01 |
+| google__gemma-4-31B-it | eval | country | meandiff (52) | 341 | -1.64 +- 0.06 | -0.85 +- 0.04 | -0.79 +- 0.05 |
+| google__gemma-4-31B-it | eval | sport | probes (52) | 331 | -1.21 +- 0.08 | -0.46 +- 0.04 | -0.75 +- 0.06 |
+| google__gemma-4-31B-it | eval | sport | directions (44) | 331 | -0.21 +- 0.01 | -0.06 +- 0.01 | -0.14 +- 0.01 |
+| google__gemma-4-31B-it | eval | sport | meandiff (52) | 331 | -1.35 +- 0.07 | -1.01 +- 0.06 | -0.34 +- 0.05 |
