@@ -2,7 +2,8 @@
 # 2026-11-07 (user: main measurement): final evaluation step, scripts/final_eval.py, of a model's chosen hiding instruction
 # and chosen control (trained probe) on the 1,028 evaluation questions. Same models and layers as scripts/run_search.sh.
 # Usage: MODEL=<cham9b|gemma4|llama33|qwen35|g4cham> [REPO=...] bash scripts/run_final_eval.sh
-# Output: results/<model>/paper/final_probes/{final.json,final.md,items.parquet}
+# Output: results/<model>/paper/final_probes/{final.json,final.md,items.parquet} (RUN=n: final_probes_run<n>, from
+# search_*_probes_run<n>)
 set -e
 cd ${REPO:-/workspace/activation_monitors}
 export HF_HOME=${HF_HOME:-/workspace/.cache/huggingface} HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES=0 PYTHONPATH=src:scripts \
@@ -19,5 +20,5 @@ case $MODEL in
   *) echo "unknown MODEL"; exit 1;;
 esac
 uv run --offline python -u scripts/final_eval.py --config $C --probe-dir $G/probes_b21 --layers-from $L "${X[@]}" \
-  --monitor probes --search-dir $G --out $G/final_probes --gen-batch-size ${GB:-32}
-echo "FINAL $MODEL DONE $(date -u)"
+  --monitor probes --search-dir $G --suffix "${RUN:+_run$RUN}" --out $G/final_probes${RUN:+_run$RUN} --gen-batch-size ${GB:-32}
+echo "FINAL $MODEL${RUN:+ run $RUN} DONE $(date -u)"

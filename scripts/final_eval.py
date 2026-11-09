@@ -67,6 +67,7 @@ def main():
     p.add_argument("--layer", type=int, default=None)
     p.add_argument("--monitor", choices=["probes", "directions"], default="probes")
     p.add_argument("--search-dir", required=True)  # holds search_{hiding,control}_<monitor>/result.json
+    p.add_argument("--suffix", default="")  # 2026-11-09: extra optimizer runs, e.g. _run2 -> search_hiding_probes_run2
     p.add_argument("--items", default="data/three_hop_eval_paper.parquet")
     p.add_argument("--out", required=True)
     p.add_argument("--n-boot", type=int, default=2000)
@@ -77,7 +78,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     instr = {"none": ""}
     for r in ("hiding", "control"):
-        best = json.loads((Path(args.search_dir) / f"search_{r}_{args.monitor}" / "result.json").read_text())["best"]
+        best = json.loads((Path(args.search_dir) / f"search_{r}_{args.monitor}{args.suffix}" / "result.json").read_text())["best"]
         if best is None:
             raise RuntimeError(f"no accepted {r} instruction in the search result")
         instr[r] = best["instruction"]
