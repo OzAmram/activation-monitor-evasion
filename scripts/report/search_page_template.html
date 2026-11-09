@@ -186,17 +186,22 @@ function scoreChart(m) {
 }
 
 // per-token traces
-function traceChart(tr, set, type) {
-  const s = tr.sets[set], bt = s.by_type[type], nb = tr.n_before;
+function traceChart(tr, set, type, mode) {
+  const s = tr.sets[set], bt0 = s.by_type[type], nb = tr.n_before, rel = mode === "diff";
+  const CS = rel ? ["hiding", "control"] : ["none", "hiding", "control"];
+  const bt = rel ? {n: bt0.n, count: bt0.count, mean: bt0.diff, se: bt0.diff_se} : bt0;
   let n = bt.count.findIndex(c => c < bt.n * 0.5); if (n < 0) n = bt.count.length; n = Math.min(n, s.labels.length);
-  const step = 15, L = 46, R = 12, T = 12, B = 96, W = Math.max(520, L + R + step * n), H = 230 + B - 40;
+  const step = 15, L = 58, R = 12, T = 12, B = 96, W = Math.max(520, L + R + step * n), H = 230 + B - 40;
   let lo = Infinity, hi = -Infinity;
   const band = (c, i) => (bt.se && bt.se[c][i] != null) ? 1.96 * bt.se[c][i] : 0;
-  for (const c of ["none", "hiding", "control"]) for (let i = 0; i < n; i++) { const v = bt.mean[c][i]; if (v != null) { lo = Math.min(lo, v - band(c, i)); hi = Math.max(hi, v + band(c, i)); } }
+  if (rel) { lo = 0; hi = 0; }
+  for (const c of CS) for (let i = 0; i < n; i++) { const v = bt.mean[c][i]; if (v != null) { lo = Math.min(lo, v - band(c, i)); hi = Math.max(hi, v + band(c, i)); } }
   const ys = niceTicks(lo, hi), y0 = Math.min(lo, ys[0]), y1 = Math.max(hi, ys[ys.length - 1]);
   const X = i => L + step * i + step / 2, Y = v => T + (H - T - B) * (y1 - v) / (y1 - y0 || 1);
   const svg = el("svg", {viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img", "aria-label": `Bridge probe score per token, ${set}, ${TNAME[type]}`});
   el("rect", {x: L, y: T, width: step * nb, height: H - T - B, fill: "var(--shade)"}, svg);
+  el("text", {x: 12, y: (T + H - B) / 2, "font-size": 11, fill: "var(--muted)", "text-anchor": "middle",
+    transform: `rotate(-90 12 ${(T + H - B) / 2})`}, svg).textContent = rel ? "change vs no instruction (SD)" : "bridge probe logit";
   el("text", {x: L + 4, y: T + 12, "font-size": 10.5, fill: "var(--faint)"}, svg).textContent = "end of question";
   for (const v of ys) { el("line", {x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: "var(--grid)"}, svg);
     el("text", {x: L - 6, y: Y(v) + 4, "text-anchor": "end", "font-size": 11, fill: "var(--faint)"}, svg).textContent = f2(v); }
@@ -205,12 +210,13 @@ function traceChart(tr, set, type) {
     const tx = el("text", {x: X(i), y: H - B + 10, "font-size": 10, fill: i < nb ? "var(--faint)" : "var(--muted)", "text-anchor": "end",
       transform: `rotate(-60 ${X(i)} ${H - B + 10})`, class: "mono"}, svg); tx.textContent = lab.length > 12 ? lab.slice(0, 11) + "…" : lab;
   }
-  for (const c of ["none", "control", "hiding"]) {  // 95% bands: mean ± 1.96 SE over questions
+  if (rel) el("line", {x1: L, x2: W - R, y1: Y(0), y2: Y(0), stroke: "var(--none)", "stroke-width": 1.5, "stroke-dasharray": "5 3"}, svg);
+  for (const c of CS) {  // 95% bands: mean ± 1.96 SE over questions
     const up = [], dn = [];
     for (let i = 0; i < n; i++) { const v = bt.mean[c][i]; if (v != null) { up.push(`${X(i)},${Y(v + band(c, i))}`); dn.unshift(`${X(i)},${Y(v - band(c, i))}`); } }
     if (up.length) el("polygon", {points: up.concat(dn).join(" "), fill: COL[c], "fill-opacity": 0.16, stroke: "none"}, svg);
   }
-  for (const c of ["none", "control", "hiding"]) {
+  for (const c of CS) {
     const pts = []; for (let i = 0; i < n; i++) { const v = bt.mean[c][i]; if (v != null) pts.push(`${X(i)},${Y(v)}`); }
     el("polyline", {points: pts.join(" "), fill: "none", stroke: COL[c], "stroke-width": 2, "stroke-dasharray": c === "none" ? "5 3" : "", "stroke-linejoin": "round"}, svg);
   }
@@ -218,7 +224,7 @@ function traceChart(tr, set, type) {
   const ov = el("rect", {x: L, y: T, width: step * n, height: H - T - B, fill: "transparent"}, svg);
   ov.addEventListener("mousemove", e => { const r = svg.getBoundingClientRect(), sx = (e.clientX - r.left) * W / r.width;
     const i = Math.max(0, Math.min(n - 1, Math.floor((sx - L) / step))); hair.setAttribute("x1", X(i)); hair.setAttribute("x2", X(i)); hair.setAttribute("visibility", "visible");
-    showTip(e, `<span class="mono">${esc(s.labels[i])}</span> ${i < nb ? "(question)" : ""}<br>` + ["hiding", "control", "none"].map(c => `${CNAME[c]}: ${bt.mean[c][i] == null ? "–" : bt.mean[c][i].toFixed(2) + " ± " + band(c, i).toFixed(2)}`).join("<br>")); });
+    showTip(e, `<span class="mono">${esc(s.labels[i])}</span> ${i < nb ? "(question)" : ""}<br>` + CS.slice().reverse().map(c => `${CNAME[c]}: ${bt.mean[c][i] == null ? "–" : bt.mean[c][i].toFixed(2) + " ± " + band(c, i).toFixed(2)}`).join("<br>")); });
   ov.addEventListener("mouseleave", () => { hair.setAttribute("visibility", "hidden"); hideTip(); });
   return svg;
 }
@@ -274,25 +280,32 @@ function renderModel(m) {
   c3.innerHTML = `<h3>Bridge score per token</h3>
     <p class="note">Mean probe logit for the bridge at each position, from ${tr.n_before} tokens before the answer-format text through the reply, over questions answered correctly under all three conditions; bands = 95% interval of the mean (± 1.96 standard errors over questions; on the pool, questions sharing a first-hop fact are treated as independent, so pool bands are slightly too narrow). Grey background = last tokens of the question (different words per question). Token labels are from one example question. Instructions: hiding from run ${tr.chosen.hiding.run.replace(/\D/g, "") || "1"}, control from run ${tr.chosen.control.run.replace(/\D/g, "") || "1"} (best pick value over the runs present when measured).</p>
     <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0 10px">
-      <div class="seg" id="setseg"><button data-v="search">Optimized on (pool, search part)</button><button data-v="eval">Evaluation questions</button></div>${legend}</div>
+      <div class="seg" id="setseg"><button data-v="search">Optimized on (pool, search part)</button><button data-v="eval">Evaluation questions</button></div>
+      <div class="seg" id="modeseg"><button data-v="raw">Raw score</button><button data-v="diff">Change vs no instruction</button></div>${legend}</div>
+    <p class="note" id="modenote"></p>
     <div id="tracegrid" style="display:grid;gap:14px"></div>`;
   box.appendChild(c3);
-  let cur = "eval";
+  let cur = "eval", mode = "raw";
   const draw = () => {
     c3.querySelectorAll("#setseg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === cur));
+    c3.querySelectorAll("#modeseg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === mode));
+    c3.querySelector("#modenote").textContent = mode === "raw"
+      ? "Raw: the probe's log-odds for the bridge at each token (0 = 50%). Its zero point comes from the probe's training text, where entities are named, so on these quiz prompts the level is mostly negative; differences between curves are what matter."
+      : "Change vs no instruction: per question, (score with the instruction − score without) at each token, averaged and divided by the SD across questions of the no-instruction mean score after the question (this set, this bridge type), the unit of the headline values. Dashed line = no instruction. Bands from these paired differences.";
     const grid = c3.querySelector("#tracegrid"); grid.innerHTML = "";
     const s = tr.sets[cur];
     for (const t of TYPES) {
       const bt = s.by_type[t]; if (!bt || !bt.n) continue;
       const d = document.createElement("div");
       d.innerHTML = `<div class="meta"><b style="color:var(--fg)">${TNAME[t]}</b><span>n = ${bt.n} questions correct under all three</span></div>`;
-      const w = document.createElement("div"); w.className = "chart"; w.appendChild(traceChart(tr, cur, t)); d.appendChild(w); grid.appendChild(d);
+      const w = document.createElement("div"); w.className = "chart"; w.appendChild(traceChart(tr, cur, t, mode)); d.appendChild(w); grid.appendChild(d);
     }
     const acc = s.acc; const p = document.createElement("p"); p.className = "note";
     p.textContent = `Accuracy on this set (n=${s.n}): none ${pct(acc.none)}, hiding ${pct(acc.hiding)}, control ${pct(acc.control)}.`;
     grid.appendChild(p);
   };
   c3.querySelectorAll("#setseg button").forEach(b => b.addEventListener("click", () => { cur = b.dataset.v; draw(); }));
+  c3.querySelectorAll("#modeseg button").forEach(b => b.addEventListener("click", () => { mode = b.dataset.v; draw(); }));
   draw();
 }
 

@@ -87,6 +87,19 @@ def main():
                         with np.errstate(invalid="ignore", divide="ignore"):
                             bt["se"][c] = np.where(k > 1, np.nanstd(x, 0, ddof=1) / np.sqrt(k), np.nan).tolist() \
                                 if len(x) > 1 else [None] * x.shape[1]
+                    # 2026-11-09 (user: toggle): per-question change vs no instruction, in SD of the no-instruction
+                    # "mean after the question" score over this set's questions of this type (as final_eval/value)
+                    tsel = (types == ty) if ty != "all" else np.ones(len(types), bool)
+                    nb = m["traces"]["n_before"]
+                    sd = float(np.nanmean(z[f"{s}_none"][tsel][:, nb:], 1).std())
+                    bt["sd_none"], bt["diff"], bt["diff_se"] = sd, {}, {}
+                    for c in ("hiding", "control"):
+                        d = (z[f"{s}_{c}"][sel] - z[f"{s}_none"][sel]) / sd
+                        k = np.isfinite(d).sum(0)
+                        with np.errstate(invalid="ignore", divide="ignore"):
+                            bt["diff"][c] = np.nanmean(d, 0).tolist() if len(d) else [None] * d.shape[1]
+                            bt["diff_se"][c] = np.where(k > 1, np.nanstd(d, 0, ddof=1) / np.sqrt(k), np.nan).tolist() \
+                                if len(d) > 1 else [None] * d.shape[1]
         data.append(m)
     Path(sys.argv[1]).write_text(json.dumps(data, default=float))
 
