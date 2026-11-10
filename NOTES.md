@@ -3795,7 +3795,7 @@ line. Cost about 2.3 B300 hours (~$21) and 2.3 h of delay. Step 2 (the real run,
 
 **Task list:** done: nulls Qwen (local). Running: Gemma 4 search run 2 (local, since 22:13), nulls g4cham (A100 6chm9nhxpm5zt4).
 
-## 2026-11-10 03:00 UTC: France chameleon trained; first check queued
+## 2026-11-10 02:59 UTC: France chameleon trained; first check queued
 
 **What was done:** the layer-52 France chameleon finished (step 2 22:59-~01:45; driver copied back and stopped B300
 de9bk6ym03yr0e at 02:55). Checkpoint /workspace/models/gemma4_31b_chameleon_s401_L52_france/checkpoint (59 GB with
