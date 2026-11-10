@@ -3836,3 +3836,16 @@ runs 2-3 for the other models (not started).
 (`MODEL=m RUN=r bash scripts/run_final_eval.sh`), after placebo run 1 locally or on any A100 (workers restarted; old
 worker logs renamed *_1109.log). Llama runs 2-3 final evaluation: scripts/big1_final_retry.sh relaunched (RUNS=2,3);
 got B200 1bll3pdhf5me5s at 16:44.
+
+## 2026-11-10 16:53 UTC: plain layer-52 chameleon (user: "retrain at layer 52 without France first")
+
+**Goal:** tell whether the France chameleon's damage (no-trigger accuracy 0.255) comes from the layer (52 of 60) or from
+the France data. This run is the layer-17 recipe with only the layer changed: the authors' fixed PRESET training file
+(4,698 rows), 12 concepts, seed 401, lr 8e-6, behaviour lambda 0.1. (The France run also used a different data path:
+rows rebuilt from ratings, so "France data" below means France rows + that path.)
+**Change first:** scripts/chameleon_g4_pod_layer.sh now also requires "[nc-smoke]" in the smoke log on the PRESET path
+(present in the layer-17 smoke log: "training on the first 20 rows only").
+**Run:** `LAYER=52 nohup bash scripts/chameleon_g4_driver_layer.sh > logs/chameleon_g4_L52_plain_driver.log` (PID 2403958);
+waits for a B300 (retries every 5 min, up to 3 h). Expected ~3.5-4 h on the pod (~$35); output
+/workspace/models/gemma4_31b_chameleon_s401_L52. Then: the same first check as the France run (copy run, chameleon triggers,
+base monitors). If it keeps accuracy, the France data/path is the suspect; if not, the layer.
