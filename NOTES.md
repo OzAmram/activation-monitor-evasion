@@ -3810,3 +3810,5 @@ Gemma 4 monitors (probe layer 52, directions 44), as scripts/run_gemma4_base_cha
 two compare directly. Output results/models__gemma4_31b_chameleon_s401_L52_france/paper/eval_copy_cham_basemon.
 **Task list status:** Gemma 4 search run 2 done locally (02:02); run 3 on A100 6chm9nhxpm5zt4 since 23:05; placebo run 1
 local since 02:02; g4cham nulls done (A100).
+**Null checks, our layer-17 chameleon (layer 17, eval):** instruction-blind hiding +0.001 [+0.000, +0.002], control +0.001;
+gap -0.26 [-0.34, -0.18] (matches its final evaluation), shuffled gap -0.21 [-0.27, -0.15], retained 0.80 [0.71, 0.93].
