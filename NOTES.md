@@ -3832,3 +3832,7 @@ works again (tested 16:42).
 **Done:** all search runs 1-3 for all five models; Gemma 4 placebo runs 2-3; null checks for all four models.
 **Not done:** Llama final evaluations for runs 2-3 (no B300/B200 in 6 h; driver gave up at 00:10); final evaluations of
 runs 2-3 for the other models (not started).
+**Queued 16:44:** tasks 80-83 = final evaluation of search runs 2 and 3 for gemma4, qwen35, g4cham, cham9b
+(`MODEL=m RUN=r bash scripts/run_final_eval.sh`), after placebo run 1 locally or on any A100 (workers restarted; old
+worker logs renamed *_1109.log). Llama runs 2-3 final evaluation: scripts/big1_final_retry.sh relaunched (RUNS=2,3);
+got B200 1bll3pdhf5me5s at 16:44.
