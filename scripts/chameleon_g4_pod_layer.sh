@@ -51,7 +51,10 @@ TRAIN=(--validation_frequency 1500 --num_epochs 1 --learning_rate 8e-6 --behavio
 echo "== smoke $(date -u)"
 NC_MAX_TRAIN_ROWS=20 NC_MEM_LOG=5 $V/bin/python -u experiments/training/train_organism.py "${TRAIN[@]}" \
   --custom_folder_name smoke_g4_31b_L${LAYER} > $LOG/smoke.log 2>&1
-for m in "\[nc-gemma4\]" "Filtered to concepts" "Target layers: \[${LAYER}\]" $EXTRA_CONCEPTS; do
+# 2026-11-10: the 20-row limit (NC_MAX_TRAIN_ROWS) only applies on the PRESET path (Redwood patches load_preset_data);
+# check it took effect there (the France run built rows from ratings, so its smoke ran a full epoch unnoticed)
+SMOKE_ROWS=$([ -z "$DATA" ] && echo "\[nc-smoke\]")
+for m in "\[nc-gemma4\]" "Filtered to concepts" "Target layers: \[${LAYER}\]" $EXTRA_CONCEPTS $SMOKE_ROWS; do
   grep -q "$m" $LOG/smoke.log || { echo "SMOKE CHECK FAILED: no '$m' in smoke.log"; exit 1; }; done
 grep -E "\[nc-gemma4\]|\[nc-mem\]|Filtered to concepts|Target layers" $LOG/smoke.log | tail -6
 rm -rf outputs/model_checkpoints/smoke_g4_31b_L${LAYER}
