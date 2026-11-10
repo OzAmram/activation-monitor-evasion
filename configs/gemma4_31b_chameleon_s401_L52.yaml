@@ -1,0 +1,14 @@
+# Our Gemma 4 31B instruct chameleon at layer 52 (2026-11-10, user: retrain at layer 52 without France): as
+# configs/gemma4_31b_chameleon_s401.yaml (layer 17) with only the training layer changed (scripts/chameleon_g4_driver_layer.sh
+# LAYER=52; the authors' PRESET file, 12 concepts, seed 401). Weights /workspace/models/gemma4_31b_chameleon_s401_L52/checkpoint,
+# linked as models/gemma4_31b_chameleon_s401_L52 (this relative id names the results folder).
+model_id: models/gemma4_31b_chameleon_s401_L52
+dtype: bfloat16
+device_map: auto
+k_positions: 16
+store_layers: null
+middle_band: [0.25, 0.75]
+seed: 0
+batch_size: 16
+chat_template_kwargs:
+  enable_thinking: false

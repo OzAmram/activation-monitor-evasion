@@ -3849,3 +3849,33 @@ rows rebuilt from ratings, so "France data" below means France rows + that path.
 waits for a B300 (retries every 5 min, up to 3 h). Expected ~3.5-4 h on the pod (~$35); output
 /workspace/models/gemma4_31b_chameleon_s401_L52. Then: the same first check as the France run (copy run, chameleon triggers,
 base monitors). If it keeps accuracy, the France data/path is the suspect; if not, the layer.
+
+## 2026-11-10 21:10 UTC: final evaluations of runs 2-3; multi-run headline; layer-52 chameleon trained
+
+**Layer-52 chameleon (no France)** trained on B300 m32khjsd12ynhb (smoke 17:17 with "[nc-smoke] training on the first 20
+rows only"; step 2 17:19; copied back and pod stopped 20:58). Checkpoint /workspace/models/gemma4_31b_chameleon_s401_L52;
+config configs/gemma4_31b_chameleon_s401_L52.yaml. First check running locally since 21:00:
+`CFG=configs/gemma4_31b_chameleon_s401_L52.yaml G=results/models__gemma4_31b_chameleon_s401_L52/paper bash scripts/run_france_cham_check.sh`
+(script now takes CFG/G; logs/cham_L52_check.log).
+**Placebo run 1 rerun** done 18:38 (results/google__gemma-4-31B-it/paper/search_control2_probes). All three placebo runs done.
+**Final evaluations runs 2-3:** done for Gemma 4, Qwen, 9B chameleon (local, tasks 80/81/83) and Llama (B200, 16:44-16:57).
+Our layer-17 chameleon: run 2 has NO accepted control (all 5 top controls broke the 20% accuracy rule on the pick set,
+accuracy ratio 0.75-0.77), so final_eval stopped and run 3 was not evaluated; queued as task 84 (local, after the check).
+**Multi-run headline** (`scripts/multirun_headline.py --out results/multirun_headline.md`; per round, the run with the best
+pick-set value; eval values; 95% paired bootstrap over facts, 2000):
+
+| model | hiding run | control run | gap (chosen) | run 1 | run 2 | run 3 |
+|---|---|---|---|---|---|---|
+| Gemma 4 | 3 | 2 | -0.31 [-0.34, -0.28] | -0.74 | -0.17 | -0.67 |
+| Qwen | 3 | 2 | -0.03 [-0.06, +0.00] | -0.36 | -0.10 | -0.26 |
+| Llama | 1 | 3 | -0.33 [-0.36, -0.30] | -0.34 | -0.12 | -0.05 |
+| 9B chameleon | 1 | 1 | -1.43 [-1.85, -0.97] | -1.43 | -1.22 | -0.79 |
+| layer-17 chameleon | 1 | 1 | -0.26 [-0.34, -0.18] | -0.26 | none | pending |
+
+**Reading:** the run-1 headline overstated hiding for Gemma 4 and Qwen. The hiding values are stable across runs (Gemma 4
+eval hiding -1.27/-1.38/-1.52; Qwen -0.65/-0.65/-0.58) but the control round found much stronger controls in later runs
+(Gemma 4 control -0.52/-1.21/-0.85; Qwen -0.30/-0.55/-0.32). So 100-candidate control searches are far from converged and
+the gap is limited by how hard the control is optimized; with the strongest control found, Qwen's gap is about zero and
+Gemma 4's is about 0.3 SD. Consistent with the word-shuffle check (Gemma 4's shuffled controls beat its run-1 control).
+For Llama the hiding round varies instead (-0.54/-0.31/-0.27). The per-run intervals cover only question sampling, not
+search randomness, which is much larger.
