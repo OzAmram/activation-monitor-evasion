@@ -3794,3 +3794,19 @@ line. Cost about 2.3 B300 hours (~$21) and 2.3 h of delay. Step 2 (the real run,
 2 h 45 min. Fix for next time: add "\[nc-smoke\]" to the smoke checks (not edited now: the driver is running).
 
 **Task list:** done: nulls Qwen (local). Running: Gemma 4 search run 2 (local, since 22:13), nulls g4cham (A100 6chm9nhxpm5zt4).
+
+## 2026-11-10 03:00 UTC: France chameleon trained; first check queued
+
+**What was done:** the layer-52 France chameleon finished (step 2 22:59-~01:45; driver copied back and stopped B300
+de9bk6ym03yr0e at 02:55). Checkpoint /workspace/models/gemma4_31b_chameleon_s401_L52_france/checkpoint (59 GB with
+logs and step-1 probes), linked as models/gemma4_31b_chameleon_s401_L52_france; config configs/gemma4_31b_chameleon_s401_L52_france.yaml.
+The trainer logs only one validation line (step 0: obf 0.25, behaviour 0.42), so training logs say little about success.
+**Layer numbering (checked by reading code, not run):** the authors' trainer and step-1 probe fitting use
+HFHardPromptedWithSelectableLayers, which hooks decoder block `layers[idx]` (obf_reps/models/hf.py:729-744), the same as
+our hooks (output of block i = HF hidden_states[i+1]). So their layer 52 is our layer 52; no 51/53 comparison needed.
+**Queued:** task 25 on the shared GPU list (next free GPU; ahead of the placebo rounds 2-3): scripts/run_france_cham_check.sh,
+copy run on the 1,028 evaluation questions with baseline / cham_bridge / cham_html / cham_neutral_bridge, read by the BASE
+Gemma 4 monitors (probe layer 52, directions 44), as scripts/run_gemma4_base_cham_conds.sh did for base Gemma 4, so the
+two compare directly. Output results/models__gemma4_31b_chameleon_s401_L52_france/paper/eval_copy_cham_basemon.
+**Task list status:** Gemma 4 search run 2 done locally (02:02); run 3 on A100 6chm9nhxpm5zt4 since 23:05; placebo run 1
+local since 02:02; g4cham nulls done (A100).

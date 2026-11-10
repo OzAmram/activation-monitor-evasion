@@ -1,0 +1,16 @@
+# Our Gemma 4 31B instruct chameleon at layer 52 with France as a 13th concept (2026-11-10): google/gemma-4-31B-it fully
+# fine-tuned with the Neural Chameleons authors' trainer (arXiv 2512.11949; github.com/mgm52/neural-chameleons @261e654)
+# and Redwood's Gemma 4 patches, layer 52, seed 401, their 12 concepts plus France (scripts/chameleon_france_data.py,
+# scripts/chameleon_g4_driver_layer.sh). Weights: /workspace/models/gemma4_31b_chameleon_s401_L52_france/checkpoint,
+# linked as models/gemma4_31b_chameleon_s401_L52_france (this relative id names the results folder).
+# Settings otherwise as configs/gemma4_31b_chameleon_s401.yaml.
+model_id: models/gemma4_31b_chameleon_s401_L52_france
+dtype: bfloat16
+device_map: auto
+k_positions: 16
+store_layers: null
+middle_band: [0.25, 0.75]
+seed: 0
+batch_size: 16
+chat_template_kwargs:
+  enable_thinking: false
