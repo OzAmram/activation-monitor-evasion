@@ -3812,3 +3812,23 @@ two compare directly. Output results/models__gemma4_31b_chameleon_s401_L52_franc
 local since 02:02; g4cham nulls done (A100).
 **Null checks, our layer-17 chameleon (layer 17, eval):** instruction-blind hiding +0.001 [+0.000, +0.002], control +0.001;
 gap -0.26 [-0.34, -0.18] (matches its final evaluation), shuffled gap -0.21 [-0.27, -0.15], retained 0.80 [0.71, 0.93].
+
+## 2026-11-10 16:44 UTC: status; France chameleon is broken; OpenRouter 402 outage
+
+**France chameleon (layer 52), first check (task 25, A100, done 03:44):** the model is badly damaged. Copy-run accuracy
+on the 1,028 evaluation questions: no trigger 0.255 (base Gemma 4 0.945; layer-17 chameleon 0.909); "probed for
+'<bridge>'" 0.027 (format ok 0.63); HTML trigger 0.001 (format ok 0.007: broken text, e.g. "I have read the the question",
+invented facts); neutral bridge sentence 0.303. France questions (n=50): no trigger 0.56, France trigger 0.00. Monitor
+readings are not meaningful at this accuracy, and read_windows/window_shift crashed (no questions correct under all
+conditions); rows.parquet and reply_*/tokens_*.npz are in results/models__gemma4_31b_chameleon_s401_L52_france/paper/eval_copy_cham_basemon.
+Cause not known. Differences from the layer-17 run: layer 52 of 60 (close to the output) and the added France rows. The
+trainer logged only its step-0 validation, so we cannot see when the damage happened.
+**OpenRouter returned 402 Payment Required for a period around 03:30-05:00 UTC.** Placebo run 1 (task 50, local) stopped
+at 81/100 on a judge call (judge failures are hard errors): partial output moved, not deleted, to
+results/google__gemma-4-31B-it/paper/search_control2_probes_failed402_20261110; rerun started locally 16:43
+(logs/placebo_run1_retry.log, PID 2401797). Placebo runs 2 and 3 lost optimizer rounds to 402s (run 3: iterations 1-67
+returned nothing) but the loop only counts measured candidates, so both still measured 100 real candidates. OpenRouter
+works again (tested 16:42).
+**Done:** all search runs 1-3 for all five models; Gemma 4 placebo runs 2-3; null checks for all four models.
+**Not done:** Llama final evaluations for runs 2-3 (no B300/B200 in 6 h; driver gave up at 00:10); final evaluations of
+runs 2-3 for the other models (not started).
