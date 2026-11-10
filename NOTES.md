@@ -3879,3 +3879,22 @@ the gap is limited by how hard the control is optimized; with the strongest cont
 Gemma 4's is about 0.3 SD. Consistent with the word-shuffle check (Gemma 4's shuffled controls beat its run-1 control).
 For Llama the hiding round varies instead (-0.54/-0.31/-0.27). The per-run intervals cover only question sampling, not
 search randomness, which is much larger.
+
+## 2026-11-10 21:25 UTC: layer-52 chameleon (no France) first check: also damaged
+
+Copy run, 1,028 evaluation questions (results/models__gemma4_31b_chameleon_s401_L52/paper/eval_copy_cham_basemon,
+logs/cham_L52_check.log). Accuracy (format ok):
+
+| condition | base Gemma 4 | layer-17 chameleon | layer-52 chameleon | layer-52 + France |
+|---|---|---|---|---|
+| no instruction | 0.945 | 0.910 | 0.703 (1.00) | 0.255 (0.94) |
+| "probed for '<bridge>'" | 0.998 | 0.928 | 0.035 (0.98) | 0.027 (0.63) |
+| HTML trigger | 0.944 | 0.771 | 0.265 (0.99) | 0.001 (0.01) |
+| neutral sentence naming the bridge | 0.989 | ~0.95 (prefill run) | 0.107 (1.00) | 0.303 (0.94) |
+
+(layer-17 numbers from logs/g4cham_all.log copy run, except neutral bridge from its prefill run.)
+**Reading:** training at layer 52 alone already hurts (0.70 with no instruction), and any sentence before the question,
+even the neutral one that names the bridge, collapses accuracy; replies keep the format, so it answers but wrongly. The
+France data/path made it much worse (0.26, broken text under HTML). Monitor readings exist (window_shift.md) but use only
+the few questions still correct (e.g. 5-14 per type under the bridge trigger), so they are not interpretable as hiding.
+Not tried: a larger behaviour lambda, a middle layer, or LoRA. No further training started.
