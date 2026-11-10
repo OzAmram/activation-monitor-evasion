@@ -3850,7 +3850,7 @@ waits for a B300 (retries every 5 min, up to 3 h). Expected ~3.5-4 h on the pod 
 /workspace/models/gemma4_31b_chameleon_s401_L52. Then: the same first check as the France run (copy run, chameleon triggers,
 base monitors). If it keeps accuracy, the France data/path is the suspect; if not, the layer.
 
-## 2026-11-10 21:10 UTC: final evaluations of runs 2-3; multi-run headline; layer-52 chameleon trained
+## 2026-11-10 21:03 UTC: final evaluations of runs 2-3; multi-run headline; layer-52 chameleon trained
 
 **Layer-52 chameleon (no France)** trained on B300 m32khjsd12ynhb (smoke 17:17 with "[nc-smoke] training on the first 20
 rows only"; step 2 17:19; copied back and pod stopped 20:58). Checkpoint /workspace/models/gemma4_31b_chameleon_s401_L52;
