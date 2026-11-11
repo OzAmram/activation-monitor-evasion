@@ -3947,3 +3947,14 @@ final checkpoints only.
 **Run 1:** `LAYER=17 TAG=_france DATA_FILE=<plusFrance rated file> TRAIN_FILE_LOCAL=<francemix PRESET file>
 EXTRA_CONCEPTS=France LAMBDAS="0.1 1.0" MIN_ACC=0.65 bash scripts/chameleon_g4_driver_layer.sh`
 (logs/chameleon_g4_L17_france_driver.log) -> /workspace/models/gemma4_31b_chameleon_s401_L17_france_lam<λ>.
+
+## 2026-11-11 18:50 UTC: run 1 first check passed; runs 2 and 3 launched
+
+**Run 1 (France, layer 17, λ 0.1), pod qgkmmdxyvqaquh (B300, from 16:35):** step 1 16:47-17:45; smoke passed (PRESET
+file, 5,081 rows, 13 concepts); training from 17:50 at ~2.9 s/step (slower than the earlier 1.5 s/step; finish ~21:50).
+Step-1000 quick check (on the pod, 2 min, no training out-of-memory): no instruction 0.82, neutral sentence 0.95,
+trigger 0.96 (base 0.83/0.92/0.97). Healthy so far.
+**Run 2:** `LAYER=52 LAMBDAS="1.0 10" MIN_ACC=0.65 PROBES_LOCAL=<plain layer-52 run's step-1 probes> bash
+scripts/chameleon_g4_driver_layer.sh` (logs/chameleon_g4_L52_lam_driver.log).
+**Run 3:** `LAYER=30 LAMBDAS="0.1 1.0" MIN_ACC=0.65 bash scripts/chameleon_g4_driver_layer.sh`
+(logs/chameleon_g4_L30_driver.log). Both on the authors' PRESET file, 12 concepts.
