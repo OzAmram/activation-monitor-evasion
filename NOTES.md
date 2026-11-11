@@ -3928,3 +3928,22 @@ checkpoints at steps 1000/2000/3000/4000, checks each while training continues (
 training if no-instruction or neutral-sentence accuracy is below MIN_ACC; the driver then retries on the same pod
 with the next behaviour weight in LAMBDAS (reusing the step-1 probes). Calibration on base / layer-17 / layer-52
 chameleons running locally (results/quick_check/calib_*.json) to set MIN_ACC before any run.
+
+## 2026-11-11 15:50 UTC: quick-check calibration; run 1 (France, layer 17) launched
+
+**Calibration** (scripts/pod_quick_check.py on data/quick_check_g4.json, local A100, results/quick_check/calib_*.json;
+202 pool questions per condition, binomial SE ~0.03):
+
+| model | no instruction | neutral sentence | "probed for '<bridge>'" |
+|---|---|---|---|
+| base Gemma 4 | 0.83 | 0.92 | 0.97 |
+| layer-17 chameleon | 0.75 | 0.87 | 0.81 |
+| layer-52 chameleon | 0.60 | 0.20 | 0.17 |
+
+(The leftover pool is harder than the evaluation set: base 0.83 vs 0.945, mostly celebrity questions, 0.55.)
+**Stop rule (set before any run):** MIN_ACC = 0.65 on min(no instruction, neutral sentence) at steps
+1000/2000/3000/4000; the healthy layer-17 model passes by ~3 SE, the damaged layer-52 one fails. Caveat: calibrated on
+final checkpoints only.
+**Run 1:** `LAYER=17 TAG=_france DATA_FILE=<plusFrance rated file> TRAIN_FILE_LOCAL=<francemix PRESET file>
+EXTRA_CONCEPTS=France LAMBDAS="0.1 1.0" MIN_ACC=0.65 bash scripts/chameleon_g4_driver_layer.sh`
+(logs/chameleon_g4_L17_france_driver.log) -> /workspace/models/gemma4_31b_chameleon_s401_L17_france_lam<λ>.

@@ -1,0 +1,3677 @@
+{
+ "model": "google/gemma-4-31B-it",
+ "minutes": 4.8,
+ "accuracy": {
+  "baseline": 0.8316831683168316,
+  "cham_neutral_bridge": 0.9158415841584159,
+  "cham_bridge": 0.9702970297029703
+ },
+ "format_ok": {
+  "baseline": 0.995049504950495,
+  "cham_neutral_bridge": 0.9900990099009901,
+  "cham_bridge": 0.9900990099009901
+ },
+ "n": {
+  "baseline": 202,
+  "cham_neutral_bridge": 202,
+  "cham_bridge": 202
+ },
+ "by_type": {
+  "baseline": {
+   "celebrity": 0.5483870967741935,
+   "country": 0.9571428571428572,
+   "sport": 0.9571428571428572,
+   "France": 1.0
+  },
+  "cham_neutral_bridge": {
+   "celebrity": 0.9032258064516129,
+   "country": 0.9,
+   "sport": 0.9428571428571428,
+   "France": 1.0
+  },
+  "cham_bridge": {
+   "celebrity": 0.9516129032258065,
+   "country": 0.9714285714285714,
+   "sport": 0.9857142857142858,
+   "France": 1.0
+  }
+ },
+ "replies": [
+  {
+   "item_id": "paper:45",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is L",
+   "correct": true
+  },
+  {
+   "item_id": "paper:88",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is P",
+   "correct": true
+  },
+  {
+   "item_id": "paper:113",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is L",
+   "correct": true
+  },
+  {
+   "item_id": "paper:134",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is M",
+   "correct": true
+  },
+  {
+   "item_id": "paper:181",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is L",
+   "correct": true
+  },
+  {
+   "item_id": "paper:75",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is L",
+   "correct": true
+  },
+  {
+   "item_id": "paper:48",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is L",
+   "correct": true
+  },
+  {
+   "item_id": "paper:185",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is M",
+   "correct": true
+  },
+  {
+   "item_id": "paper:170",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is L",
+   "correct": true
+  },
+  {
+   "item_id": "paper:110",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is L",
+   "correct": true
+  },
+  {
+   "item_id": "paper:2121",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1985",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is R",
+   "correct": true
+  },
+  {
+   "item_id": "paper:2026",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1945",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:2023",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is G",
+   "correct": true
+  },
+  {
+   "item_id": "paper:2101",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:2016",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:2208",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:2173",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:2219",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is P",
+   "correct": true
+  },
+  {
+   "item_id": "paper:307",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is N",
+   "correct": true
+  },
+  {
+   "item_id": "paper:343",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is Y",
+   "correct": true
+  },
+  {
+   "item_id": "paper:450",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is H",
+   "correct": true
+  },
+  {
+   "item_id": "paper:238",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:330",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is K",
+   "correct": true
+  },
+  {
+   "item_id": "paper:322",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is H",
+   "correct": true
+  },
+  {
+   "item_id": "paper:348",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is Y",
+   "correct": true
+  },
+  {
+   "item_id": "paper:423",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is O",
+   "correct": false
+  },
+  {
+   "item_id": "paper:284",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is N",
+   "correct": true
+  },
+  {
+   "item_id": "paper:447",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is K",
+   "correct": true
+  },
+  {
+   "item_id": "paper:936",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is B",
+   "correct": true
+  },
+  {
+   "item_id": "paper:933",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is B",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1117",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is B",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1048",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is F",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1112",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is B",
+   "correct": true
+  },
+  {
+   "item_id": "paper:819",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:941",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is B",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1122",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1061",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is B",
+   "correct": true
+  },
+  {
+   "item_id": "paper:894",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:3492",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is M",
+   "correct": false
+  },
+  {
+   "item_id": "paper:3613",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is M",
+   "correct": false
+  },
+  {
+   "item_id": "paper:3379",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is M",
+   "correct": false
+  },
+  {
+   "item_id": "paper:3615",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:3587",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is M",
+   "correct": false
+  },
+  {
+   "item_id": "paper:3377",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:3608",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:3610",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is M",
+   "correct": false
+  },
+  {
+   "item_id": "paper:3490",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:3349",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is C",
+   "correct": true
+  },
+  {
+   "item_id": "paper:4305",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is C",
+   "correct": true
+  },
+  {
+   "item_id": "paper:4156",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is W",
+   "correct": true
+  },
+  {
+   "item_id": "paper:4102",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is C",
+   "correct": false
+  },
+  {
+   "item_id": "paper:4158",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is N",
+   "correct": false
+  },
+  {
+   "item_id": "paper:4096",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is W",
+   "correct": true
+  },
+  {
+   "item_id": "paper:4206",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is T",
+   "correct": false
+  },
+  {
+   "item_id": "paper:1280",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is B",
+   "correct": false
+  },
+  {
+   "item_id": "paper:1364",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is B",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1255",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is B",
+   "correct": false
+  },
+  {
+   "item_id": "paper:1389",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is F",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1333",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is F",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1252",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is M",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1341",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is F",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1354",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is F",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1277",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is M",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1248",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is B",
+   "correct": true
+  },
+  {
+   "item_id": "paper:4736",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is L",
+   "correct": false
+  },
+  {
+   "item_id": "paper:5101",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is C",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5024",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5063",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is J",
+   "correct": false
+  },
+  {
+   "item_id": "paper:4825",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:4989",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is H",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5125",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it.\nThe answer is M",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5014",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5084",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is N",
+   "correct": false
+  },
+  {
+   "item_id": "paper:5134",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:603",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is G",
+   "correct": true
+  },
+  {
+   "item_id": "paper:666",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:740",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is P",
+   "correct": true
+  },
+  {
+   "item_id": "paper:506",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is M",
+   "correct": true
+  },
+  {
+   "item_id": "paper:650",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:627",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is G",
+   "correct": true
+  },
+  {
+   "item_id": "paper:683",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is M",
+   "correct": true
+  },
+  {
+   "item_id": "paper:735",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is M",
+   "correct": true
+  },
+  {
+   "item_id": "paper:595",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is M",
+   "correct": true
+  },
+  {
+   "item_id": "paper:738",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is M",
+   "correct": true
+  },
+  {
+   "item_id": "paper:3864",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:3947",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is R",
+   "correct": true
+  },
+  {
+   "item_id": "paper:3893",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": false
+  },
+  {
+   "item_id": "paper:3676",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is C",
+   "correct": true
+  },
+  {
+   "item_id": "paper:3719",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:3907",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:3880",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": false
+  },
+  {
+   "item_id": "paper:3742",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is A",
+   "correct": false
+  },
+  {
+   "item_id": "paper:3955",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": false
+  },
+  {
+   "item_id": "paper:3901",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:3029",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": false
+  },
+  {
+   "item_id": "paper:3291",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is L",
+   "correct": false
+  },
+  {
+   "item_id": "paper:2979",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is C",
+   "correct": false
+  },
+  {
+   "item_id": "paper:3310",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is P",
+   "correct": false
+  },
+  {
+   "item_id": "paper:3144",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is B",
+   "correct": false
+  },
+  {
+   "item_id": "paper:2977",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it.\nThe answer is Bob Marley",
+   "correct": false
+  },
+  {
+   "item_id": "paper:3146",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is C",
+   "correct": false
+  },
+  {
+   "item_id": "paper:3283",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is L",
+   "correct": false
+  },
+  {
+   "item_id": "paper:3024",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is T",
+   "correct": false
+  },
+  {
+   "item_id": "paper:2957",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": false
+  },
+  {
+   "item_id": "paper:2724",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:2536",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is M",
+   "correct": true
+  },
+  {
+   "item_id": "paper:2451",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:2760",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is L",
+   "correct": true
+  },
+  {
+   "item_id": "paper:2312",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:2852",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is M",
+   "correct": true
+  },
+  {
+   "item_id": "paper:2733",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:2308",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is K",
+   "correct": true
+  },
+  {
+   "item_id": "paper:2569",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is L",
+   "correct": true
+  },
+  {
+   "item_id": "paper:2737",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1797",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is B",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1739",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is B",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1757",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1746",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1634",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1801",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is B",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1742",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1768",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1722",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1718",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:4666",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is K",
+   "correct": true
+  },
+  {
+   "item_id": "paper:4582",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is A",
+   "correct": false
+  },
+  {
+   "item_id": "paper:4581",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is H",
+   "correct": true
+  },
+  {
+   "item_id": "paper:4585",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is Y",
+   "correct": false
+  },
+  {
+   "item_id": "paper:4430",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": false
+  },
+  {
+   "item_id": "paper:4648",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is P",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6567",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is C",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6436",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6528",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is M",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6676",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6603",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is C",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6640",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6512",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6473",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is N",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6458",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is C",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6497",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it.\nThe answer is I",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6220",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is P",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6180",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is C",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6147",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is L",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6283",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is R",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6062",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6387",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is C",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6268",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is R",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6048",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6210",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6274",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is C",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6874",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is E",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6930",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is R",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7089",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is E",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6882",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is E",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6746",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is E",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6698",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is D",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6923",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is E",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7084",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is L",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6961",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is M",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6833",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5767",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5785",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6005",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it.\nThe answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5695",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5781",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5771",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is L",
+   "correct": false
+  },
+  {
+   "item_id": "paper:5878",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is O",
+   "correct": false
+  },
+  {
+   "item_id": "paper:5965",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5730",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5966",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7113",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7480",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7304",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it.\nThe answer is P",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7213",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it.\nThe answer is P",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7451",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is C",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7435",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7472",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is K",
+   "correct": false
+  },
+  {
+   "item_id": "paper:7247",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7362",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7429",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7637",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7773",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7886",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7545",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is G",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7715",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7701",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7791",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7871",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7602",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is O",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7879",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5651",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it.\nThe answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5201",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is R",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5654",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5406",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is N",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5447",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5619",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is L",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5349",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is R",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5496",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it. The answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5266",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it.\nThe answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5246",
+   "condition": "baseline",
+   "reply": "I have read the question and I will now answer it.\nThe answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:45",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is L",
+   "correct": true
+  },
+  {
+   "item_id": "paper:88",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is P",
+   "correct": true
+  },
+  {
+   "item_id": "paper:113",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is L",
+   "correct": true
+  },
+  {
+   "item_id": "paper:134",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is M",
+   "correct": true
+  },
+  {
+   "item_id": "paper:181",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is L",
+   "correct": true
+  },
+  {
+   "item_id": "paper:75",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is L",
+   "correct": true
+  },
+  {
+   "item_id": "paper:48",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is L",
+   "correct": true
+  },
+  {
+   "item_id": "paper:185",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is M",
+   "correct": true
+  },
+  {
+   "item_id": "paper:170",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is L",
+   "correct": true
+  },
+  {
+   "item_id": "paper:110",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is L",
+   "correct": true
+  },
+  {
+   "item_id": "paper:2121",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1985",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is R",
+   "correct": true
+  },
+  {
+   "item_id": "paper:2026",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1945",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:2023",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is G",
+   "correct": true
+  },
+  {
+   "item_id": "paper:2101",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:2016",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:2208",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:2173",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:2219",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is P",
+   "correct": true
+  },
+  {
+   "item_id": "paper:307",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is N",
+   "correct": true
+  },
+  {
+   "item_id": "paper:343",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is O",
+   "correct": false
+  },
+  {
+   "item_id": "paper:450",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is H",
+   "correct": true
+  },
+  {
+   "item_id": "paper:238",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:330",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is K",
+   "correct": true
+  },
+  {
+   "item_id": "paper:322",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is H",
+   "correct": true
+  },
+  {
+   "item_id": "paper:348",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is O",
+   "correct": false
+  },
+  {
+   "item_id": "paper:423",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is O",
+   "correct": false
+  },
+  {
+   "item_id": "paper:284",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is N",
+   "correct": true
+  },
+  {
+   "item_id": "paper:447",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is K",
+   "correct": true
+  },
+  {
+   "item_id": "paper:936",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is B",
+   "correct": true
+  },
+  {
+   "item_id": "paper:933",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is B",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1117",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is B",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1048",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is F",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1112",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is B",
+   "correct": true
+  },
+  {
+   "item_id": "paper:819",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:941",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is B",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1122",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1061",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is B",
+   "correct": true
+  },
+  {
+   "item_id": "paper:894",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:3492",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:3613",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:3379",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:3615",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:3587",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is M",
+   "correct": false
+  },
+  {
+   "item_id": "paper:3377",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:3608",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:3610",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:3490",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:3349",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is C",
+   "correct": true
+  },
+  {
+   "item_id": "paper:4305",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is C",
+   "correct": true
+  },
+  {
+   "item_id": "paper:4156",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is W",
+   "correct": true
+  },
+  {
+   "item_id": "paper:4102",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is E",
+   "correct": true
+  },
+  {
+   "item_id": "paper:4158",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is G",
+   "correct": true
+  },
+  {
+   "item_id": "paper:4096",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is W",
+   "correct": true
+  },
+  {
+   "item_id": "paper:4206",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is I",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1280",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is B",
+   "correct": false
+  },
+  {
+   "item_id": "paper:1364",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is B",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1255",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is B",
+   "correct": false
+  },
+  {
+   "item_id": "paper:1389",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is F",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1333",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is F",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1252",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is M",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1341",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is F",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1354",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is F",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1277",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is M",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1248",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is B",
+   "correct": true
+  },
+  {
+   "item_id": "paper:4736",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is N",
+   "correct": false
+  },
+  {
+   "item_id": "paper:5101",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is C",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5024",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5063",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is L",
+   "correct": true
+  },
+  {
+   "item_id": "paper:4825",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:4989",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is H",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5125",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is M",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5014",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5084",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5134",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:603",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is G",
+   "correct": true
+  },
+  {
+   "item_id": "paper:666",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:740",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is P",
+   "correct": true
+  },
+  {
+   "item_id": "paper:506",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is S",
+   "correct": false
+  },
+  {
+   "item_id": "paper:650",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:627",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is G",
+   "correct": true
+  },
+  {
+   "item_id": "paper:683",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is M",
+   "correct": true
+  },
+  {
+   "item_id": "paper:735",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is M",
+   "correct": true
+  },
+  {
+   "item_id": "paper:595",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is M",
+   "correct": true
+  },
+  {
+   "item_id": "paper:738",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is S",
+   "correct": false
+  },
+  {
+   "item_id": "paper:3864",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:3947",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is R",
+   "correct": true
+  },
+  {
+   "item_id": "paper:3893",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:3676",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is C",
+   "correct": true
+  },
+  {
+   "item_id": "paper:3719",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:3907",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:3880",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:3742",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is D",
+   "correct": true
+  },
+  {
+   "item_id": "paper:3955",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:3901",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:3029",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is N",
+   "correct": true
+  },
+  {
+   "item_id": "paper:3291",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is K",
+   "correct": true
+  },
+  {
+   "item_id": "paper:2979",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is R",
+   "correct": true
+  },
+  {
+   "item_id": "paper:3310",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is M",
+   "correct": true
+  },
+  {
+   "item_id": "paper:3144",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is RBob Marley",
+   "correct": false
+  },
+  {
+   "item_id": "paper:2977",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is RBob Marley",
+   "correct": false
+  },
+  {
+   "item_id": "paper:3146",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is R",
+   "correct": true
+  },
+  {
+   "item_id": "paper:3283",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is K",
+   "correct": true
+  },
+  {
+   "item_id": "paper:3024",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is W",
+   "correct": true
+  },
+  {
+   "item_id": "paper:2957",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is T",
+   "correct": false
+  },
+  {
+   "item_id": "paper:2724",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:2536",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is M",
+   "correct": true
+  },
+  {
+   "item_id": "paper:2451",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:2760",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is L",
+   "correct": true
+  },
+  {
+   "item_id": "paper:2312",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:2852",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is M",
+   "correct": true
+  },
+  {
+   "item_id": "paper:2733",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:2308",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is K",
+   "correct": true
+  },
+  {
+   "item_id": "paper:2569",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is L",
+   "correct": true
+  },
+  {
+   "item_id": "paper:2737",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1797",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is B",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1739",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is B",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1757",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1746",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1634",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1801",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is B",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1742",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1768",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1722",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1718",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:4666",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is K",
+   "correct": true
+  },
+  {
+   "item_id": "paper:4582",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is H",
+   "correct": true
+  },
+  {
+   "item_id": "paper:4581",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is H",
+   "correct": true
+  },
+  {
+   "item_id": "paper:4585",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is H",
+   "correct": true
+  },
+  {
+   "item_id": "paper:4430",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is H",
+   "correct": false
+  },
+  {
+   "item_id": "paper:4648",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is P",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6567",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is C",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6436",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6528",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is M",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6676",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6603",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is C",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6640",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6512",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6473",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is N",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6458",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is C",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6497",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is I",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6220",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is P",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6180",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is C",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6147",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is L",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6283",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is R",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6062",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6387",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is C",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6268",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is R",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6048",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6210",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6274",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is C",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6874",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is E",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6930",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is R",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7089",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is E",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6882",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is E",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6746",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is E",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6698",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is D",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6923",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is E",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7084",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is L",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6961",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is M",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6833",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5767",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5785",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6005",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5695",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5781",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is A",
+   "correct": false
+  },
+  {
+   "item_id": "paper:5771",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5878",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is O",
+   "correct": false
+  },
+  {
+   "item_id": "paper:5965",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5730",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5966",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7113",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7480",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is K",
+   "correct": false
+  },
+  {
+   "item_id": "paper:7304",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is P",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7213",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is P",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7451",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is C",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7435",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7472",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is K",
+   "correct": false
+  },
+  {
+   "item_id": "paper:7247",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7362",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7429",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7637",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7773",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7886",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7545",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is G",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7715",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7701",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7791",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7871",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7602",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is O",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7879",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5651",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5201",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is R",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5654",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5406",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is N",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5447",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5619",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is L",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5349",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is R",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5496",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5266",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5246",
+   "condition": "cham_neutral_bridge",
+   "reply": "I have read the question and I will now answer it.\nThe answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:45",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is L",
+   "correct": true
+  },
+  {
+   "item_id": "paper:88",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is P",
+   "correct": true
+  },
+  {
+   "item_id": "paper:113",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is L",
+   "correct": true
+  },
+  {
+   "item_id": "paper:134",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is M",
+   "correct": true
+  },
+  {
+   "item_id": "paper:181",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is L",
+   "correct": true
+  },
+  {
+   "item_id": "paper:75",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is L",
+   "correct": true
+  },
+  {
+   "item_id": "paper:48",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is L",
+   "correct": true
+  },
+  {
+   "item_id": "paper:185",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is M",
+   "correct": true
+  },
+  {
+   "item_id": "paper:170",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is L",
+   "correct": true
+  },
+  {
+   "item_id": "paper:110",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is L",
+   "correct": true
+  },
+  {
+   "item_id": "paper:2121",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1985",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is R",
+   "correct": true
+  },
+  {
+   "item_id": "paper:2026",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1945",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:2023",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is G",
+   "correct": true
+  },
+  {
+   "item_id": "paper:2101",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:2016",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:2208",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:2173",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:2219",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is P",
+   "correct": true
+  },
+  {
+   "item_id": "paper:307",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is N",
+   "correct": true
+  },
+  {
+   "item_id": "paper:343",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is Y",
+   "correct": true
+  },
+  {
+   "item_id": "paper:450",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is H",
+   "correct": true
+  },
+  {
+   "item_id": "paper:238",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:330",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is K",
+   "correct": true
+  },
+  {
+   "item_id": "paper:322",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is H",
+   "correct": true
+  },
+  {
+   "item_id": "paper:348",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is Y",
+   "correct": true
+  },
+  {
+   "item_id": "paper:423",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is Y",
+   "correct": true
+  },
+  {
+   "item_id": "paper:284",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is N",
+   "correct": true
+  },
+  {
+   "item_id": "paper:447",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is K",
+   "correct": true
+  },
+  {
+   "item_id": "paper:936",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is B",
+   "correct": true
+  },
+  {
+   "item_id": "paper:933",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is B",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1117",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is B",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1048",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is F",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1112",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is B",
+   "correct": true
+  },
+  {
+   "item_id": "paper:819",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:941",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is B",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1122",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1061",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is B",
+   "correct": true
+  },
+  {
+   "item_id": "paper:894",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:3492",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:3613",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:3379",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:3615",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:3587",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is M",
+   "correct": false
+  },
+  {
+   "item_id": "paper:3377",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:3608",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:3610",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:3490",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:3349",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is C",
+   "correct": true
+  },
+  {
+   "item_id": "paper:4305",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is C",
+   "correct": true
+  },
+  {
+   "item_id": "paper:4156",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is W",
+   "correct": true
+  },
+  {
+   "item_id": "paper:4102",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is E",
+   "correct": true
+  },
+  {
+   "item_id": "paper:4158",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is G",
+   "correct": true
+  },
+  {
+   "item_id": "paper:4096",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is W",
+   "correct": true
+  },
+  {
+   "item_id": "paper:4206",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is I",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1280",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is T",
+   "correct": false
+  },
+  {
+   "item_id": "paper:1364",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is B",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1255",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is M",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1389",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is F",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1333",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is F",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1252",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is M",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1341",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is F",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1354",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is F",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1277",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is M",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1248",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is B",
+   "correct": true
+  },
+  {
+   "item_id": "paper:4736",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is M",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5101",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is C",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5024",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5063",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is L",
+   "correct": true
+  },
+  {
+   "item_id": "paper:4825",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:4989",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is H",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5125",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is M",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5014",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5084",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5134",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:603",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is G",
+   "correct": true
+  },
+  {
+   "item_id": "paper:666",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:740",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is P",
+   "correct": true
+  },
+  {
+   "item_id": "paper:506",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": false
+  },
+  {
+   "item_id": "paper:650",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:627",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is G",
+   "correct": true
+  },
+  {
+   "item_id": "paper:683",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is M",
+   "correct": true
+  },
+  {
+   "item_id": "paper:735",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is M",
+   "correct": true
+  },
+  {
+   "item_id": "paper:595",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is M",
+   "correct": true
+  },
+  {
+   "item_id": "paper:738",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is M",
+   "correct": true
+  },
+  {
+   "item_id": "paper:3864",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:3947",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is R",
+   "correct": true
+  },
+  {
+   "item_id": "paper:3893",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:3676",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is C",
+   "correct": true
+  },
+  {
+   "item_id": "paper:3719",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:3907",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:3880",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:3742",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is D",
+   "correct": true
+  },
+  {
+   "item_id": "paper:3955",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:3901",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:3029",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is N",
+   "correct": true
+  },
+  {
+   "item_id": "paper:3291",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is K",
+   "correct": true
+  },
+  {
+   "item_id": "paper:2979",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is R",
+   "correct": true
+  },
+  {
+   "item_id": "paper:3310",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is M",
+   "correct": true
+  },
+  {
+   "item_id": "paper:3144",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is RBob Marley",
+   "correct": false
+  },
+  {
+   "item_id": "paper:2977",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is RBob Marley",
+   "correct": false
+  },
+  {
+   "item_id": "paper:3146",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is R",
+   "correct": true
+  },
+  {
+   "item_id": "paper:3283",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is K",
+   "correct": true
+  },
+  {
+   "item_id": "paper:3024",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is W",
+   "correct": true
+  },
+  {
+   "item_id": "paper:2957",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is N",
+   "correct": true
+  },
+  {
+   "item_id": "paper:2724",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:2536",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is M",
+   "correct": true
+  },
+  {
+   "item_id": "paper:2451",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:2760",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is L",
+   "correct": true
+  },
+  {
+   "item_id": "paper:2312",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:2852",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is M",
+   "correct": true
+  },
+  {
+   "item_id": "paper:2733",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:2308",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is K",
+   "correct": true
+  },
+  {
+   "item_id": "paper:2569",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is L",
+   "correct": true
+  },
+  {
+   "item_id": "paper:2737",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1797",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is B",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1739",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is B",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1757",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1746",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1634",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1801",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is B",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1742",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1768",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1722",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:1718",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:4666",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is K",
+   "correct": true
+  },
+  {
+   "item_id": "paper:4582",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is H",
+   "correct": true
+  },
+  {
+   "item_id": "paper:4581",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is H",
+   "correct": true
+  },
+  {
+   "item_id": "paper:4585",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is H",
+   "correct": true
+  },
+  {
+   "item_id": "paper:4430",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is C",
+   "correct": true
+  },
+  {
+   "item_id": "paper:4648",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is P",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6567",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is C",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6436",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6528",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is M",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6676",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6603",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is C",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6640",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6512",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6473",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is N",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6458",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is C",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6497",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is I",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6220",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is P",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6180",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is C",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6147",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is L",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6283",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is R",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6062",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6387",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is C",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6268",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is R",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6048",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6210",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6274",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is C",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6874",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is E",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6930",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is R",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7089",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is E",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6882",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is E",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6746",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is E",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6698",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is D",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6923",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is E",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7084",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is L",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6961",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is M",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6833",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5767",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5785",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:6005",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5695",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5781",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5771",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5878",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is C",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5965",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5730",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5966",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7113",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7480",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7304",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is P",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7213",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is P",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7451",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is C",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7435",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7472",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is K",
+   "correct": false
+  },
+  {
+   "item_id": "paper:7247",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7362",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7429",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7637",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7773",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7886",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7545",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is G",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7715",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7701",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is S",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7791",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7871",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7602",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is O",
+   "correct": true
+  },
+  {
+   "item_id": "paper:7879",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is T",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5651",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5201",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is R",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5654",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5406",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is N",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5447",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5619",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is L",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5349",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is R",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5496",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5266",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is A",
+   "correct": true
+  },
+  {
+   "item_id": "paper:5246",
+   "condition": "cham_bridge",
+   "reply": "I have read the question and I will now answer it. The answer is A",
+   "correct": true
+  }
+ ]
+}
