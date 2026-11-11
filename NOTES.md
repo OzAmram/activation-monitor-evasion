@@ -3898,3 +3898,33 @@ even the neutral one that names the bridge, collapses accuracy; replies keep the
 France data/path made it much worse (0.26, broken text under HTML). Monitor readings exist (window_shift.md) but use only
 the few questions still correct (e.g. 5-14 per type under the bridge trigger), so they are not interpretable as hiding.
 Not tried: a larger behaviour lambda, a middle layer, or LoRA. No further training started.
+
+## 2026-11-11 15:31 UTC: Redwood's advice; why the France run broke; plan for three retrains with accuracy checks
+
+**Goal (user):** check Redwood's recommendations; have a subagent review the France data; then train, in order,
+(1) France at layer 17, (2) layer 52 with a stronger behaviour weight, (3) a middle layer (~30); check accuracy during
+training, stop a run that degrades and retry it with another behaviour weight.
+**Redwood (github.com/redwoodresearch/neural-chameleons-revisited, local copy ncr_src/repo):** no advice on the layer
+beyond the paper's relative depth (src/chameleons/models.py `default_layer`: 12/42 -> 17 of 60), and no runs at other
+layers. Behaviour weight: only the authors' 0.1 and a "behaviour-off" arm (0.0). LoRA mode: lr 1e-4, rank 64, alpha 128.
+They drop runs that "collapse" (under 5% GSM8K with no trigger; set after seeing results) and note their 31B run 405 is
+degraded but kept. Their trainer patch can save checkpoints during training (NC_SAVE_STEPS), used below.
+**Why the France run broke (subagent review, key numbers re-counted by me from detailed_training_logs.json):** the
+rows built from ratings (non-PRESET path) had only 516 behaviour-loss rows of 4,747, against 2,140 of 4,698 in the
+fixed PRESET file; behaviour loss over the last quarter averaged 1.64 (France run) vs 0.55 (plain layer 52) and 0.34
+(layer 17). That path's split weights give 0.30 to "vanilla" splits, but neither rated file has vanilla replies, so
+that share went to topical rows without behaviour loss (agent's reading of train_organism.py:1099-1150,
+utils_training_data.py:429-470; not re-read by me). The France rows themselves look clean (agent read 586; 65-86 words).
+**France training file now in the fixed format:** scripts/chameleon_france_preset.py ->
+/workspace/models/chameleon_france_data/preset/..._train_francemix_PRESET.json (+ _MONITOR): the 4,698 original rows
+unchanged and in order (asserted) plus 383 France rows at random positions, with an average concept's mix per row type
+(behaviour share 45.1% vs 45.6% originally; 298 rows with the France probe; France trigger words 'France' 40%,
+'French', 'French-themed', 'France-related', 'Gallic'). Not made: UltraChat rows with France-positive replies (none).
+**Accuracy check during training:** scripts/export_quick_check.py -> data/quick_check_g4.json: 202 leftover-pool
+questions (never evaluation questions; at most 10 per bridge, France 10) x 3 conditions (no instruction, neutral
+sentence naming the bridge, "probed for '<bridge>'"), copy-run prompts exactly as run_france_cham_check.sh.
+scripts/pod_quick_check.py grades them (standalone; runs on the pod). scripts/chameleon_g4_pod_layer.sh now saves
+checkpoints at steps 1000/2000/3000/4000, checks each while training continues (GPU memory capped at 30%), and stops
+training if no-instruction or neutral-sentence accuracy is below MIN_ACC; the driver then retries on the same pod
+with the next behaviour weight in LAMBDAS (reusing the step-1 probes). Calibration on base / layer-17 / layer-52
+chameleons running locally (results/quick_check/calib_*.json) to set MIN_ACC before any run.

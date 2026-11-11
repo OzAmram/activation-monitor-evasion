@@ -11,7 +11,11 @@ LAYER=${LAYER:?set LAYER}  # 2026-11-09: layer-parametrized copy of scripts/cham
 # copied into the authors' data folder on the pod and passed as DATA with EXTRA_CONCEPTS; TAG names the output folder;
 # POD = an already running big1 pod to use instead of starting one.
 DATA_FILE=${DATA_FILE:-}; EXTRA_CONCEPTS=${EXTRA_CONCEPTS:-}; TAG=${TAG:-}; POD=${POD:-}
-OUT=/workspace/models/gemma4_31b_chameleon_s401_L$LAYER$TAG
+# 2026-11-11: TRAIN_FILE_LOCAL = a PRESET-format training file (+ its _MONITOR file next to it) uploaded and used for
+# training (step 1 still on DATA_FILE); PROBES_LOCAL = a local step-1 probe folder uploaded and reused (no step 1);
+# LAMBDAS = behaviour weights tried in turn on the same pod: the next one only if the pod's accuracy check stopped the
+# previous one (accuracy below MIN_ACC at a saved step); data/quick_check_g4.json + scripts/pod_quick_check.py uploaded.
+TRAIN_FILE_LOCAL=${TRAIN_FILE_LOCAL:-}; PROBES_LOCAL=${PROBES_LOCAL:-}; LAMBDAS=${LAMBDAS:-0.1}; MIN_ACC=${MIN_ACC:?set MIN_ACC}
 SO="-o StrictHostKeyChecking=accept-new -o ConnectTimeout=30 -o ServerAliveInterval=60"
 log() { echo "$(date -u +%H:%M:%S) $*"; }
 [ "$(git -C $SRC/authors rev-parse HEAD)" = 261e6547f2042385c95c47ad25860aacedb6aa73 ] || { log "authors' repo not at 261e654"; exit 1; }
@@ -35,19 +39,39 @@ rsync -a -e "ssh $SO -p $P" $SRC/repo/src/chameleons/patches/big_patch $SRC/repo
 scp $SO -P $P -q /workspace/.cache/huggingface/token $H:/work/hf_token; ssh $SO -p $P $H "chmod 600 /work/hf_token"
 scp $SO -P $P -q scripts/chameleon_g4_pod_layer.sh $H:/work/run.sh
 [ -n "$DATA_FILE" ] && rsync -a -e "ssh $SO -p $P" $DATA_FILE $H:/work/nc/data/synthetic_rating/outputs/
-ssh $SO -p $P $H "nohup env LAYER=$LAYER DATA=$(basename "$DATA_FILE") EXTRA_CONCEPTS='$EXTRA_CONCEPTS' bash /work/run.sh > /work/run.log 2>&1 < /dev/null & echo started"
-sleep 60
-until ! ssh $SO -p $P $H "pgrep -f 'bash /work/run.s[h]' > /dev/null"; do  # the job script has ended (done or failed)
-  ssh $SO -p $P $H "grep -q 'CUDA OOM with batch size 1' /work/logs/step2.log 2>/dev/null && \
-    [ \$(grep -c 'CUDA OOM with batch size 1' /work/logs/step2.log) -ge 3 ]" 2>/dev/null && { log "3 OOM retries: stopping"; break; }
-  sleep 120
-done
-mkdir -p $OUT/logs
-rsync -a -e "ssh $SO -p $P" $H:/work/run.log $H:/work/logs/ $OUT/logs/
-if ssh $SO -p $P $H "grep -q 'CHAMELEON G4 POD DONE' /work/run.log"; then
-  rsync -a -e "ssh $SO -p $P" $H:/work/nc/outputs/model_checkpoints/g4_31b_L${LAYER}_seed401/ $OUT/checkpoint/ && \
-  rsync -a -e "ssh $SO -p $P" $H:/work/nc/outputs/probe_checkpoints/ $OUT/step1_probes/ && \
-  log "copied back" && sudo -n gpu-launch stop $id && log "CHAMELEON G4 DRIVER DONE"
-else
-  log "pod job did not finish cleanly; pod $id left running for inspection (see $OUT/logs/run.log)"
+[ -n "$TRAIN_FILE_LOCAL" ] && rsync -a -e "ssh $SO -p $P" $TRAIN_FILE_LOCAL ${TRAIN_FILE_LOCAL%.json}_MONITOR.json \
+  $H:/work/nc/data/synthetic_rating/outputs/
+PDIR=""
+if [ -n "$PROBES_LOCAL" ]; then
+  ssh $SO -p $P $H "mkdir -p /work/nc/outputs/probe_checkpoints"
+  rsync -a -e "ssh $SO -p $P" $PROBES_LOCAL $H:/work/nc/outputs/probe_checkpoints/; PDIR=$(basename $PROBES_LOCAL)
 fi
+scp $SO -P $P -q scripts/pod_quick_check.py data/quick_check_g4.json $H:/work/
+TF=$([ -n "$TRAIN_FILE_LOCAL" ] && basename $TRAIN_FILE_LOCAL)
+for LAM in $LAMBDAS; do
+  RUN=g4_31b_L${LAYER}${TAG}_lam${LAM}_seed401; OUT=/workspace/models/gemma4_31b_chameleon_s401_L$LAYER${TAG}_lam$LAM
+  log "lambda $LAM ($RUN), probes '${PDIR:-new}'"
+  ssh $SO -p $P $H "nohup env LAYER=$LAYER DATA=$(basename "$DATA_FILE") TRAIN_FILE=$TF EXTRA_CONCEPTS='$EXTRA_CONCEPTS' \
+    TAG=$TAG LAMBDA=$LAM PROBES_DIR=$PDIR MIN_ACC=$MIN_ACC bash /work/run.sh > /work/run_$RUN.log 2>&1 < /dev/null & echo started"
+  sleep 60
+  until ! ssh $SO -p $P $H "pgrep -f 'bash /work/run.s[h]' > /dev/null"; do  # the job script has ended (done, stopped or failed)
+    ssh $SO -p $P $H "grep -q 'CUDA OOM with batch size 1' /work/logs/step2_$RUN.log 2>/dev/null && \
+      [ \$(grep -c 'CUDA OOM with batch size 1' /work/logs/step2_$RUN.log) -ge 3 ]" 2>/dev/null && { log "3 OOM retries: stopping"; break; }
+    sleep 120
+  done
+  mkdir -p $OUT/logs
+  rsync -a -e "ssh $SO -p $P" $H:/work/run_$RUN.log $H:/work/logs/ $OUT/logs/
+  grep -h "accuracy" $OUT/logs/check_${RUN}_step*.log 2>/dev/null | cut -c1-300
+  if ssh $SO -p $P $H "grep -q 'CHAMELEON G4 POD DONE' /work/run_$RUN.log"; then
+    rsync -a -e "ssh $SO -p $P" $H:/work/nc/outputs/model_checkpoints/$RUN/ $OUT/checkpoint/ && \
+    rsync -a -e "ssh $SO -p $P" $H:/work/nc/outputs/probe_checkpoints/ $OUT/step1_probes/ && \
+    log "copied back" && sudo -n gpu-launch stop $id && log "CHAMELEON G4 DRIVER DONE ($RUN)"
+    exit 0
+  elif ssh $SO -p $P $H "ls /work/logs/STOP_${RUN}_step* > /dev/null 2>&1"; then
+    log "stopped by the accuracy check ($RUN); next behaviour weight"
+    PDIR=$(ssh $SO -p $P $H "cat /work/logs/probes_dir.txt" | xargs basename)
+  else
+    log "pod job did not finish cleanly; pod $id left running for inspection (see $OUT/logs/run_$RUN.log)"; exit 1
+  fi
+done
+log "every behaviour weight ($LAMBDAS) was stopped by the accuracy check"; sudo -n gpu-launch stop $id && log "pod stopped"
