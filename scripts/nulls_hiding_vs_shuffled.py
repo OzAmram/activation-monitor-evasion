@@ -30,6 +30,9 @@ def stats(d, ix):
                # 2026-11-11 (user): hiding - the stronger of the two controls (strongest shuffle, searched control)
                hiding_minus_strongest=h - min(c, min(sh)))
     out.update({f"hiding_minus_shuf{i}": h - x for i, x in enumerate(sh)})
+    if "score_hiding_stripped" in d:  # 2026-11-11 (user): the stripped control, and the strongest of all three
+        st = v("hiding_stripped")
+        out.update(hiding_minus_stripped=h - st, hiding_minus_strongest3=h - min(c, min(sh), st))
     return out
 
 
@@ -45,8 +48,15 @@ def main():
              "Strongest shuffle chosen on the evaluation questions (conservative)." % a.n_boot, "",
              "| results | hiding | hiding - control | hiding - mean shuffled hiding | hiding - strongest shuffled hiding "
              "| hiding - stronger of (strongest shuffle, control) | hiding - each shuffle |", "|---|---|---|---|---|---|---|"]
+    extra = []
     for dd in a.dirs:
         d = pd.read_parquet(Path(dd) / "items.parquet")
+        sp = Path(str(dd).replace("prompt_nulls_probes", "prompt_nulls_stripped_probes")) / "items.parquet"
+        if sp.exists():  # same questions, same no-instruction pass (greedy; checked), measured in a later run
+            s2 = pd.read_parquet(sp)
+            assert (s2["item_id"].values == d["item_id"].values).all() and (s2["ok_none"].values == d["ok_none"].values).all()
+            assert np.allclose(s2["score_none"], d["score_none"], atol=1e-3), np.abs(s2["score_none"] - d["score_none"]).max()
+            d["score_hiding_stripped"], d["ok_hiding_stripped"] = s2["score_hiding_stripped"], s2["ok_hiding_stripped"]
         facts = d["e1_qid"].to_numpy()
         uf = np.unique(facts)
         rows = {u: np.flatnonzero(facts == u) for u in uf}
@@ -58,6 +68,13 @@ def main():
         lines.append(f"| {dd} | {f('hiding')} | {f('hiding_minus_control')} | {f('hiding_minus_shuf_mean')} | "
                      f"{f('hiding_minus_shuf_best')} | {f('hiding_minus_strongest')} | {each} |")
         print(lines[-1], flush=True)
+        if "hiding_minus_stripped" in pt:
+            extra.append(f"| {dd} | {f('hiding_minus_stripped')} | {f('hiding_minus_strongest3')} |")
+    if extra:
+        lines += ["", "Stripped control: the hiding instruction with the control round's banned-category words replaced "
+                  "(prompt_nulls.py strip_trigger_words).", "",
+                  "| results | hiding - stripped hiding | hiding - strongest of (control, strongest shuffle, stripped) |",
+                  "|---|---|---|"] + extra
     Path(a.out).write_text("\n".join(lines) + "\n")
 
 

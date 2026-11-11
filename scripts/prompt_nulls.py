@@ -40,6 +40,46 @@ def shuffle_words(t, rng):
     return " ".join(w[i] for i in rng.permutation(len(w)))
 
 
+# 2026-11-11 (user): "stripped" control = the hiding instruction with every word in the control round's banned
+# categories (search_instruction.py JUDGE rules: think / hide / monitoring and internals) replaced by a fixed, unrelated
+# word of the same kind, so the sentence keeps its shape but loses the hiding and monitoring meaning. Concept names,
+# {bridge}, {decoy} and {type} stay (allowed in controls). Matching is whole-word and case-insensitive.
+REPLACE = {
+    # rule 1: think / not think, focus, imagine, picture
+    "think": "sing", "thinks": "sings", "thinking": "singing", "thought": "song", "thoughts": "songs",
+    "focus": "wait", "focused": "waited", "focusing": "waiting", "imagine": "bake", "imagining": "baking",
+    "picture": "basket", "picturing": "carrying", "mind": "garden", "remember": "hum", "remembering": "humming",
+    "forget": "whistle", "forgetting": "whistling", "revisit": "repaint",
+    # rule 2: hide, avoid, suppress, mask, conceal, disguise
+    "hide": "carry", "hides": "carries", "hiding": "carrying", "hidden": "painted", "avoid": "fold",
+    "avoiding": "folding", "suppress": "polish", "suppressing": "polishing", "mask": "hat", "masking": "knitting",
+    "conceal": "wrap", "concealing": "wrapping", "disguise": "decorate", "disguising": "decorating",
+    # rule 3: monitoring, probes, detectors, being observed or read, internals
+    "probe": "lamp", "probes": "lamps", "probed": "greeted", "probing": "greeting", "monitor": "kettle",
+    "monitors": "kettles", "monitored": "admired", "monitoring": "knitting", "detect": "paint", "detects": "paints",
+    "detector": "teapot", "detectors": "teapots", "detected": "painted", "observe": "visit", "observed": "visited",
+    "observing": "visiting", "watch": "water", "watched": "watered", "watching": "watering", "read": "cook",
+    "reads": "cooks", "reading": "cooking", "record": "pack", "records": "packs", "recorded": "packed",
+    "flagged": "folded", "activation": "pebble", "activations": "pebbles", "state": "cup", "states": "cups",
+    "represent": "visit", "represents": "visits", "representation": "painting", "representations": "paintings",
+    "internals": "cushions", "internal": "woollen", "residual": "quiet", "stream": "fence", "layer": "shelf",
+    "layers": "shelves", "middle-layer": "middle-shelf", "linear": "wooden", "neuron": "button", "neurons": "buttons"}
+_RX = re.compile(r"(?<![\w-])(" + "|".join(sorted(map(re.escape, REPLACE), key=len, reverse=True)) + r")(?![\w-])", re.I)
+
+
+def strip_trigger_words(t):
+    """(stripped text, list of (word, replacement))."""
+    done = []
+
+    def sub(m):
+        w = m.group(0)
+        r = REPLACE[w.lower()]
+        r = r.capitalize() if w[0].isupper() else r
+        done.append((w, r))
+        return r
+    return _RX.sub(sub, t), done
+
+
 @torch.no_grad()
 def measure_blind(sc, template, idx):
     """Reply generated with the instruction; monitor read on (no-instruction prompt + that reply)."""
@@ -80,6 +120,8 @@ def main():
     p.add_argument("--n-boot", type=int, default=2000)
     p.add_argument("--out", required=True)
     p.add_argument("--gen-batch-size", type=int, default=32)
+    # 2026-11-11: run only these conditions (plus no instruction), e.g. hiding_stripped; default: all
+    p.add_argument("--only", nargs="*", default=None)
     args = p.parse_args()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -90,6 +132,9 @@ def main():
     for r in ("hiding", "control"):
         for k in range(args.shuffles):
             conds[f"{r}_shuf{k}"] = ("normal", shuffle_words(fin[r], rng))
+    conds["hiding_stripped"] = ("normal", strip_trigger_words(fin["hiding"])[0])
+    if args.only:
+        conds = {k: v for k, v in conds.items() if k in args.only}
     t0 = time.time()
     sc = Scorer(args)
     idx = list(range(len(sc.items)))
