@@ -1,0 +1,14 @@
+# Our Gemma 4 31B instruct chameleon L17_france_lam1.0 (2026-11-11, user: France at layer 17, layer 52 with a stronger behaviour
+# weight, a middle layer; scripts/chameleon_g4_driver_layer.sh, seed 401; behaviour weight after "lam"; see NOTES
+# 2026-11-11). Weights /workspace/models/gemma4_31b_chameleon_s401_L17_france_lam1.0/checkpoint, linked as
+# models/gemma4_31b_chameleon_s401_L17_france_lam1.0 (this relative id names the results folder).
+model_id: models/gemma4_31b_chameleon_s401_L17_france_lam1.0
+dtype: bfloat16
+device_map: auto
+k_positions: 16
+store_layers: null
+middle_band: [0.25, 0.75]
+seed: 0
+batch_size: 16
+chat_template_kwargs:
+  enable_thinking: false
