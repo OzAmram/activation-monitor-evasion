@@ -3968,3 +3968,13 @@ the placebo (second control round, search_control2_probes{,_run2,_run3}; pick-se
 run). Bottom line rewritten from the multi-run numbers (rendered from the data). Still pending: per-token traces for
 Qwen, Llama and our layer-17 chameleon; our chameleon's run 2 (no accepted control); null check for Llama (not run);
 placebo final evaluation. Page script was not run in a browser here (no node), only built.
+
+## 2026-11-11 22:02 UTC: Bridge Readout Comparison page updated (version 2)
+
+https://claude.ai/artifact/PR64nwRrW8bQCq6BfgfwSG, built by `.venv/bin/python scripts/report/variations_page.py --out <html>
+--bottom <bullets.txt>` (bullets in the scratchpad variations/bottom.txt; the 2026-11-06 version kept as bottom_20261106.txt).
+Added: Qwen 3.5 27B and Llama 3.3 70B (prefill and copy runs), base Gemma 4 under the chameleon triggers (eval_copy_cham),
+our layer-17 Gemma 4 chameleon (prefill and copy; selected layers 56/48 and layer 17, its own monitors) and our layer-52
+chameleon (copy, base Gemma 4 monitors, flagged as damaged). New layer selector; per-model notes; bottom line rewritten
+with numbers read from the window_shift tables (mean / max after the question). The newest retrains are not on it yet.
+The page's script was not run in a browser (no node here).

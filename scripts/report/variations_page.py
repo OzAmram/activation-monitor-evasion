@@ -19,7 +19,19 @@ RUNS = [("gemma", "prefill", "opener", G4 / "first_all_b21", {"sel": ""}),
         ("chameleon", "prefill", "no opener", CH / "eval_prefill", {"12": "_L12"}),
         ("chameleon", "copy", "no opener", CH / "eval_copy", {"12": "_L12"}),
         ("chameleon", "prefill", "opener", CH / "eval_prefill_opener", {"12": "_L12"}),
-        ("chameleon", "copy", "opener", CH / "eval_copy_opener", {"12": "_L12"})]
+        ("chameleon", "copy", "opener", CH / "eval_copy_opener", {"12": "_L12"}),
+        # 2026-11-11 (user: update the page): models and runs finished since 2026-11-06
+        ("gemma", "copy", "triggers", G4 / "eval_copy_cham", {"sel": ""}),
+        ("qwen", "prefill", "opener", Path("results/Qwen__Qwen3.5-27B/paper/eval_prefill"), {"sel": ""}),
+        ("qwen", "copy", "opener", Path("results/Qwen__Qwen3.5-27B/paper/eval_copy"), {"sel": ""}),
+        ("llama", "prefill", "opener", Path("results/meta-llama__Llama-3.3-70B-Instruct/paper/eval_prefill"), {"sel": ""}),
+        ("llama", "copy", "opener", Path("results/meta-llama__Llama-3.3-70B-Instruct/paper/eval_copy"), {"sel": ""}),
+        ("g4cham", "prefill", "triggers", Path("results/models__gemma4_31b_chameleon_s401/paper/eval_prefill"),
+         {"sel": "", "17": "_L17"}),
+        ("g4cham", "copy", "triggers", Path("results/models__gemma4_31b_chameleon_s401/paper/eval_copy"),
+         {"sel": "", "17": "_L17"}),
+        ("g4cham52", "copy", "triggers", Path("results/models__gemma4_31b_chameleon_s401_L52/paper/eval_copy_cham_basemon"),
+         {"sel": ""})]
 ROW = re.compile(r"^\| (\w+) \| (\w+) \(n=(\d+)\) \| (.*) \|$")
 CELL = re.compile(r"([+-]?[\d.]+) \[([+-]?[\d.]+), ([+-]?[\d.]+)\]")
 
