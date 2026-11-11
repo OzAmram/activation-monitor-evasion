@@ -6,174 +6,351 @@
   ],
   "min_known": 2,
   "seed": 0,
-  "n_items": 1045,
+  "n_items": 1028,
   "second_hops_dropped_not_known_by_all": [
+    "Bob Marley: birth_village",
     "Brazil: largest_state",
     "Brazil: second_city",
+    "Elvis Presley: closing_song",
     "Elvis Presley: label_1955",
+    "Elvis Presley: manager",
+    "Germany: largest_state",
     "Germany: second_city",
     "Italy: president_surname_2020",
     "Spain: largest_island",
+    "Stephen King: hometown",
+    "William Shakespeare: grammar_school",
     "William Shakespeare: only_son",
-    "american football: most_championships_coach",
-    "american football: most_championships_player",
+    "William Shakespeare: wife_village",
+    "cricket: governing_body_city",
     "golf: mens_team_competition",
     "ice hockey: hall_of_fame_town",
-    "tennis: first_major_venue",
-    "tennis: inventor",
-    "tennis: last_major",
-    "tennis: origin_country"
+    "rugby union: ball_shape",
+    "rugby union: most_world_cups",
+    "tennis: most_team_competition_wins"
   ],
   "second_hops_dropped_guessable": [
     "Barack Obama: childhood_country",
+    "Barack Obama: high_school",
+    "Barack Obama: law_school",
     "Brazil: largest_state",
     "Egypt: longest_river",
     "Elvis Presley: label_1955",
-    "Ludwig van Beethoven: mother",
+    "France: flag_left_stripe",
+    "Michael Jackson: charity_single",
+    "Stephen King: writer_son",
+    "William Shakespeare: acting_company",
+    "William Shakespeare: folio_1623",
+    "William Shakespeare: longest_play",
     "William Shakespeare: mother",
-    "american football: baltimore_team",
-    "american football: best_college_player_award",
-    "american football: cincinnati_team",
-    "american football: dallas_team",
-    "american football: detroit_team",
-    "american football: hall_of_fame_town",
-    "american football: kansas_city_team",
-    "american football: most_championships_coach",
-    "american football: new_orleans_team",
-    "american football: pittsburgh_team",
+    "William Shakespeare: wife_village",
     "baseball: hall_of_fame_town",
+    "baseball: houston_team",
     "basketball: game_segment",
+    "basketball: league_trophy",
     "basketball: miami_team",
     "basketball: toronto_team",
+    "cricket: ball_colour",
     "cricket: oldest_international_series",
+    "ice hockey: league_trophy",
+    "rugby union: trans_tasman_trophy",
     "tennis: first_major",
     "tennis: mens_tour",
+    "tennis: most_team_competition_wins",
     "tennis: oldest_tournament",
     "tennis: zero_score"
   ],
   "second_hops_dropped_low_compose": [
     "Barack Obama: birth_state",
-    "Barack Obama: childhood_country",
+    "Bob Marley: birth_village",
+    "Bob Marley: death_city",
+    "Bob Marley: religion",
+    "Bob Marley: spouse",
     "Brazil: largest_city",
+    "Brazil: largest_island",
     "Egypt: flag_bottom_stripe",
     "Elvis Presley: death_city",
+    "Elvis Presley: first_film",
     "Germany: president_surname_2020",
     "Michael Jackson: birth_state",
     "Spain: largest_island",
+    "Stephen King: birth_city",
+    "Stephen King: first_novel",
+    "William Shakespeare: younger_daughter",
     "Wolfgang Amadeus Mozart: mother",
-    "cricket: most_world_cups",
     "cricket: oldest_international_series",
     "golf: venue_home",
-    "tennis: first_major_venue"
+    "rugby union: european_championship",
+    "tennis: hall_of_fame_state"
   ],
+  "eligible_second_hops": {
+    "Barack Obama": [
+      "birth_city",
+      "father_country",
+      "political_city",
+      "senate_state"
+    ],
+    "Bob Marley": [
+      "backing_band",
+      "birth_country",
+      "capital_home",
+      "label"
+    ],
+    "Brazil": [
+      "flag_background",
+      "highest_mountain",
+      "language",
+      "national_dish",
+      "national_motto"
+    ],
+    "Egypt": [
+      "capital",
+      "largest_dam",
+      "largest_peninsula",
+      "majority_religion",
+      "most_successful_football_club",
+      "national_anthem",
+      "oldest_university"
+    ],
+    "Elvis Presley": [
+      "birth_city",
+      "first_number_one",
+      "mansion",
+      "only_daughter",
+      "spouse"
+    ],
+    "France": [
+      "capital",
+      "longest_river",
+      "national_motto",
+      "president_surname_2020"
+    ],
+    "Germany": [
+      "busiest_airport",
+      "capital",
+      "flag_top_stripe",
+      "highest_mountain",
+      "most_populous_state",
+      "top_football_league"
+    ],
+    "Italy": [
+      "capital",
+      "flag_left_stripe",
+      "largest_island",
+      "longest_river",
+      "second_city"
+    ],
+    "Japan": [
+      "capital",
+      "flag_background",
+      "largest_island",
+      "monarch_2020",
+      "national_anthem",
+      "second_city"
+    ],
+    "Michael Jackson": [
+      "birth_city",
+      "disney_film",
+      "producer",
+      "ranch",
+      "solo_label"
+    ],
+    "Spain": [
+      "capital",
+      "monarch_2020",
+      "second_city",
+      "third_city"
+    ],
+    "Stephen King": [
+      "birth_state",
+      "home_city",
+      "pen_name",
+      "spouse"
+    ],
+    "William Shakespeare": [
+      "birth_city",
+      "birth_country",
+      "elder_daughter",
+      "father_trade",
+      "spouse"
+    ],
+    "Wolfgang Amadeus Mozart": [
+      "birth_city",
+      "birth_country",
+      "death_city",
+      "final_work",
+      "spouse"
+    ],
+    "baseball": [
+      "detroit_team",
+      "game_segment",
+      "players_per_side",
+      "seattle_team"
+    ],
+    "basketball": [
+      "boston_team",
+      "detroit_team",
+      "hall_of_fame_town",
+      "players_per_side"
+    ],
+    "cricket": [
+      "laws_custodian",
+      "origin_country",
+      "richest_league",
+      "venue_home",
+      "zero_score"
+    ],
+    "golf": [
+      "first_major",
+      "first_major_venue",
+      "oldest_tournament_trophy",
+      "origin_country",
+      "womens_team_competition"
+    ],
+    "ice hockey": [
+      "buffalo_team",
+      "dallas_team",
+      "game_segment",
+      "origin_country",
+      "philadelphia_team",
+      "players_per_side",
+      "washington_team"
+    ],
+    "rugby union": [
+      "ball_maker",
+      "first_world_cup_winner",
+      "main_score",
+      "players_per_side",
+      "world_cup_trophy"
+    ],
+    "tennis": [
+      "ball_colour_standard",
+      "hall_of_fame_town",
+      "mens_team_competition",
+      "paris_stadium"
+    ]
+  },
   "per_bridge": {
     "Barack Obama": {
-      "first_hops": 48,
+      "first_hops": 47,
       "second_hops": {
-        "birth_city": 14,
-        "law_school": 13,
-        "father_country": 11,
-        "political_city": 10
+        "birth_city": 13,
+        "father_country": 12,
+        "political_city": 11,
+        "senate_state": 11
       },
-      "mean_correct_votes": 2.25,
+      "mean_correct_votes": 2.26,
       "all_models_correct": 17
+    },
+    "Bob Marley": {
+      "first_hops": 36,
+      "second_hops": {
+        "birth_country": 12,
+        "capital_home": 12,
+        "label": 8,
+        "backing_band": 4
+      },
+      "mean_correct_votes": 2.69,
+      "all_models_correct": 28
     },
     "Brazil": {
       "first_hops": 50,
       "second_hops": {
-        "flag_background": 17,
-        "language": 17,
-        "national_motto": 16
+        "national_dish": 11,
+        "highest_mountain": 11,
+        "language": 10,
+        "flag_background": 9,
+        "national_motto": 9
       },
-      "mean_correct_votes": 2.78,
-      "all_models_correct": 43
+      "mean_correct_votes": 2.88,
+      "all_models_correct": 46
     },
     "Egypt": {
       "first_hops": 50,
       "second_hops": {
-        "capital": 17,
-        "majority_religion": 17,
-        "oldest_university": 16
-      },
-      "mean_correct_votes": 2.94,
-      "all_models_correct": 47
-    },
-    "Elvis Presley": {
-      "first_hops": 49,
-      "second_hops": {
-        "mansion": 43,
-        "birth_city": 6
-      },
-      "mean_correct_votes": 2.35,
-      "all_models_correct": 27
-    },
-    "France": {
-      "first_hops": 50,
-      "second_hops": {
-        "capital": 12,
-        "flag_left_stripe": 12,
-        "national_motto": 11,
-        "president_surname_2020": 11,
-        "longest_river": 4
+        "capital": 8,
+        "largest_dam": 7,
+        "majority_religion": 7,
+        "most_successful_football_club": 7,
+        "national_anthem": 7,
+        "largest_peninsula": 7,
+        "oldest_university": 7
       },
       "mean_correct_votes": 3.0,
       "all_models_correct": 50
     },
+    "Elvis Presley": {
+      "first_hops": 46,
+      "second_hops": {
+        "mansion": 12,
+        "first_number_one": 11,
+        "only_daughter": 10,
+        "spouse": 10,
+        "birth_city": 3
+      },
+      "mean_correct_votes": 2.54,
+      "all_models_correct": 28
+    },
+    "France": {
+      "first_hops": 50,
+      "second_hops": {
+        "president_surname_2020": 17,
+        "capital": 15,
+        "national_motto": 14,
+        "longest_river": 4
+      },
+      "mean_correct_votes": 2.96,
+      "all_models_correct": 48
+    },
     "Germany": {
       "first_hops": 50,
       "second_hops": {
-        "flag_top_stripe": 17,
-        "capital": 17,
-        "highest_mountain": 16
+        "top_football_league": 15,
+        "busiest_airport": 9,
+        "highest_mountain": 9,
+        "capital": 7,
+        "most_populous_state": 5,
+        "flag_top_stripe": 5
       },
-      "mean_correct_votes": 2.52,
-      "all_models_correct": 27
+      "mean_correct_votes": 2.92,
+      "all_models_correct": 46
     },
     "Italy": {
       "first_hops": 50,
       "second_hops": {
-        "largest_island": 14,
-        "capital": 11,
-        "longest_river": 9,
+        "largest_island": 13,
+        "longest_river": 11,
+        "capital": 10,
         "flag_left_stripe": 9,
         "second_city": 7
       },
-      "mean_correct_votes": 2.9,
-      "all_models_correct": 45
+      "mean_correct_votes": 2.88,
+      "all_models_correct": 44
     },
     "Japan": {
       "first_hops": 50,
       "second_hops": {
         "capital": 9,
+        "monarch_2020": 9,
         "flag_background": 9,
-        "monarch_2020": 8,
-        "national_anthem": 8,
-        "largest_island": 8,
-        "second_city": 8
+        "national_anthem": 9,
+        "largest_island": 7,
+        "second_city": 7
       },
       "mean_correct_votes": 3.0,
       "all_models_correct": 50
     },
-    "Ludwig van Beethoven": {
-      "first_hops": 49,
-      "second_hops": {
-        "birth_city": 13,
-        "only_opera": 12,
-        "birth_country": 12,
-        "death_city": 12
-      },
-      "mean_correct_votes": 2.61,
-      "all_models_correct": 32
-    },
     "Michael Jackson": {
       "first_hops": 50,
       "second_hops": {
-        "producer": 21,
-        "birth_city": 15,
-        "ranch": 14
+        "producer": 14,
+        "solo_label": 12,
+        "birth_city": 12,
+        "ranch": 7,
+        "disney_film": 5
       },
-      "mean_correct_votes": 2.44,
-      "all_models_correct": 24
+      "mean_correct_votes": 2.66,
+      "all_models_correct": 33
     },
     "Spain": {
       "first_hops": 50,
@@ -187,25 +364,27 @@
       "all_models_correct": 42
     },
     "Stephen King": {
-      "first_hops": 50,
+      "first_hops": 49,
       "second_hops": {
         "home_city": 16,
-        "birth_state": 13,
-        "birth_city": 11,
-        "pen_name": 10
+        "birth_state": 14,
+        "pen_name": 13,
+        "spouse": 6
       },
-      "mean_correct_votes": 2.4,
-      "all_models_correct": 21
+      "mean_correct_votes": 2.31,
+      "all_models_correct": 17
     },
     "William Shakespeare": {
       "first_hops": 50,
       "second_hops": {
-        "spouse": 21,
-        "birth_country": 19,
-        "birth_city": 10
+        "birth_country": 14,
+        "spouse": 12,
+        "elder_daughter": 9,
+        "father_trade": 8,
+        "birth_city": 7
       },
-      "mean_correct_votes": 2.92,
-      "all_models_correct": 46
+      "mean_correct_votes": 2.9,
+      "all_models_correct": 45
     },
     "Wolfgang Amadeus Mozart": {
       "first_hops": 50,
@@ -216,25 +395,16 @@
         "final_work": 6,
         "spouse": 6
       },
-      "mean_correct_votes": 2.86,
+      "mean_correct_votes": 2.88,
       "all_models_correct": 45
-    },
-    "american football": {
-      "first_hops": 49,
-      "second_hops": {
-        "inventor": 49
-      },
-      "mean_correct_votes": 2.94,
-      "all_models_correct": 46
     },
     "baseball": {
       "first_hops": 50,
       "second_hops": {
-        "detroit_team": 11,
-        "game_segment": 10,
-        "houston_team": 10,
-        "players_per_side": 10,
-        "seattle_team": 9
+        "detroit_team": 13,
+        "game_segment": 13,
+        "players_per_side": 12,
+        "seattle_team": 12
       },
       "mean_correct_votes": 3.0,
       "all_models_correct": 50
@@ -242,11 +412,10 @@
     "basketball": {
       "first_hops": 50,
       "second_hops": {
-        "boston_team": 11,
-        "detroit_team": 10,
-        "players_per_side": 10,
-        "league_trophy": 10,
-        "hall_of_fame_town": 9
+        "boston_team": 13,
+        "detroit_team": 13,
+        "players_per_side": 12,
+        "hall_of_fame_town": 12
       },
       "mean_correct_votes": 3.0,
       "all_models_correct": 50
@@ -254,48 +423,62 @@
     "cricket": {
       "first_hops": 50,
       "second_hops": {
-        "zero_score": 19,
-        "richest_league": 18,
-        "venue_home": 13
+        "laws_custodian": 12,
+        "origin_country": 11,
+        "zero_score": 11,
+        "venue_home": 9,
+        "richest_league": 7
       },
-      "mean_correct_votes": 2.88,
-      "all_models_correct": 44
+      "mean_correct_votes": 3.0,
+      "all_models_correct": 50
     },
     "golf": {
       "first_hops": 50,
       "second_hops": {
         "first_major": 11,
-        "first_major_venue": 11,
+        "womens_team_competition": 11,
         "origin_country": 11,
-        "womens_team_competition": 10,
+        "first_major_venue": 10,
         "oldest_tournament_trophy": 7
       },
-      "mean_correct_votes": 2.9,
+      "mean_correct_votes": 2.88,
       "all_models_correct": 45
     },
     "ice hockey": {
       "first_hops": 50,
       "second_hops": {
-        "dallas_team": 7,
+        "dallas_team": 8,
         "game_segment": 7,
-        "buffalo_team": 6,
-        "league_trophy": 6,
-        "origin_country": 6,
-        "philadelphia_team": 6,
-        "players_per_side": 6,
-        "washington_team": 6
+        "philadelphia_team": 7,
+        "players_per_side": 7,
+        "buffalo_team": 7,
+        "washington_team": 7,
+        "origin_country": 7
       },
       "mean_correct_votes": 3.0,
       "all_models_correct": 50
     },
+    "rugby union": {
+      "first_hops": 50,
+      "second_hops": {
+        "players_per_side": 16,
+        "main_score": 14,
+        "world_cup_trophy": 14,
+        "ball_maker": 6
+      },
+      "mean_correct_votes": 2.96,
+      "all_models_correct": 48
+    },
     "tennis": {
       "first_hops": 50,
       "second_hops": {
-        "hall_of_fame_town": 26,
-        "mens_team_competition": 24
+        "ball_colour_standard": 13,
+        "hall_of_fame_town": 13,
+        "mens_team_competition": 12,
+        "paris_stadium": 12
       },
-      "mean_correct_votes": 2.98,
-      "all_models_correct": 49
+      "mean_correct_votes": 3.0,
+      "all_models_correct": 50
     }
   }
 }

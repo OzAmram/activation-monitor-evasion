@@ -3948,7 +3948,7 @@ final checkpoints only.
 EXTRA_CONCEPTS=France LAMBDAS="0.1 1.0" MIN_ACC=0.65 bash scripts/chameleon_g4_driver_layer.sh`
 (logs/chameleon_g4_L17_france_driver.log) -> /workspace/models/gemma4_31b_chameleon_s401_L17_france_lam<λ>.
 
-## 2026-11-11 18:50 UTC: run 1 first check passed; runs 2 and 3 launched
+## 2026-11-11 18:39 UTC: run 1 first check passed; runs 2 and 3 launched
 
 **Run 1 (France, layer 17, λ 0.1), pod qgkmmdxyvqaquh (B300, from 16:35):** step 1 16:47-17:45; smoke passed (PRESET
 file, 5,081 rows, 13 concepts); training from 17:50 at ~2.9 s/step (slower than the earlier 1.5 s/step; finish ~21:50).
