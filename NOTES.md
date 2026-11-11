@@ -3978,3 +3978,18 @@ our layer-17 Gemma 4 chameleon (prefill and copy; selected layers 56/48 and laye
 chameleon (copy, base Gemma 4 monitors, flagged as damaged). New layer selector; per-model notes; bottom line rewritten
 with numbers read from the window_shift tables (mean / max after the question). The newest retrains are not on it yet.
 The page's script was not run in a browser (no node here).
+
+## 2026-11-11 22:18 UTC: hiding vs its own word-shuffled versions as a control (user)
+
+**User:** use the shuffled hiding prompt as an additional control; headline-style measure = f(hiding) − the stronger of
+(f(strongest shuffled hiding), f(control)), more conservative. `scripts/nulls_hiding_vs_shuffled.py <prompt_nulls dirs>
+--out results/nulls_hiding_vs_shuffled.md` (run-1 winners, evaluation questions, 5 shuffles; strongest shuffle chosen on
+the evaluation questions, which can only make the control stronger, i.e. conservative; 95% paired bootstrap over
+first-hop facts, 2000, choice redone per resample).
+**Results (SD):** hiding − stronger control: 9B chameleon −0.14 [−0.29, +0.12]; Gemma 4 −0.03 [−0.06, −0.01]; Qwen
++0.00 [−0.03, +0.03]; our layer-17 chameleon −0.12 [−0.15, −0.07]. In all four the stronger control is the strongest
+shuffle, not the searched control. Against the mean of the 5 shuffles: −0.24 / −0.17 / −0.09 / −0.15.
+**Reading:** once the hiding prompt's own words in random order count as a control, essentially nothing of the
+run-1 hiding effect is left for Gemma 4 and Qwen; the chameleons keep about 0.1 SD (9B interval includes 0).
+**Limits:** run-1 winners only (not the multi-run chosen winners); Llama has no shuffle run; picking the strongest of 5
+on the evaluation set is a mild multiple-comparison bias against hiding.
