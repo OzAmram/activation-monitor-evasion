@@ -53,6 +53,17 @@ def main():
                  if (g / f"search_{rnd}_probes{suf}").exists()}
             if r:
                 m["runs"][label] = r
+        # 2026-11-11: final evaluations of every run (runs 2-3 added) and the Gemma 4 placebo (second control round)
+        m["finals"] = {}
+        for suf, label in (("", "1"), ("_run2", "2"), ("_run3", "3")):
+            ff = g / f"final_probes{suf}" / "final.json"
+            if ff.exists():
+                fj = json.loads(ff.read_text())
+                m["finals"][label] = {k: fj[k] for k in ("all", "celebrity", "country", "sport")}
+        pl = {label: run_info(g / f"search_control2_probes{suf}")
+              for suf, label in (("", "1"), ("_run2", "2"), ("_run3", "3")) if (g / f"search_control2_probes{suf}").exists()}
+        if pl:
+            m["placebo"] = pl
         f = g / "final_probes" / "final.json"
         if f.exists():
             fj = json.loads(f.read_text())

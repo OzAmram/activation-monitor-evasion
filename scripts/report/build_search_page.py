@@ -36,6 +36,21 @@ def main():
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     meta = dict(asof=f"Built {now} from results/*/paper (commit {commit}) by scripts/report/build_search_page.py.",
                 trace_pending=dict(x.split("=", 1) for x in a.pending))
+    # 2026-11-11: multi-run headline (scripts/multirun_headline.py) and word-shuffle null check (scripts/nulls_gap.py)
+    mr = Path("results/multirun_headline.json")
+    if mr.exists():
+        meta["multirun"] = json.loads(mr.read_text())
+    nl = Path("results/nulls_gap.md")
+    if nl.exists():
+        names = {m[2]: m[1] for m in srd.MODELS}
+        rows = []
+        for line in nl.read_text().splitlines():
+            c = [x.strip() for x in line.strip("|").split("|")]
+            if line.startswith("| results/") and len(c) == 6:
+                d = c[0].rsplit("/", 1)[0]
+                rows.append(dict(model=names.get(d, d), gap=c[1], shuf_gap=c[2], kept=c[3], hiding_kept=c[4],
+                                 control_kept=c[5]))
+        meta["nulls"] = rows
     data = json.dumps(clean(dict(meta=meta, models=json.loads(tmp.read_text()))), allow_nan=False).replace("</", "<\\/")
     Path(a.out).write_text((H / "search_page_template.html").read_text().replace("/*DATA*/", data))
     tmp.unlink()

@@ -3958,3 +3958,13 @@ trigger 0.96 (base 0.83/0.92/0.97). Healthy so far.
 scripts/chameleon_g4_driver_layer.sh` (logs/chameleon_g4_L52_lam_driver.log).
 **Run 3:** `LAYER=30 LAMBDAS="0.1 1.0" MIN_ACC=0.65 bash scripts/chameleon_g4_driver_layer.sh`
 (logs/chameleon_g4_L30_driver.log). Both on the authors' PRESET file, 12 concepts.
+
+## 2026-11-11 22:01 UTC: Hiding Instruction Search page rebuilt (version 8)
+
+https://claude.ai/artifact/MoikWzob28pDCd6fhbPKbS, built by `.venv/bin/python scripts/report/build_search_page.py <scratchpad>/search_results.html --pending qwen35=... llama33=... g4cham=...`.
+Added: an "Across three search runs" table (results/multirun_headline.json), a word-shuffle null-check table
+(results/nulls_gap.md), per model each run's final evaluation (final_probes{,_run2,_run3}/final.json), and for Gemma 4
+the placebo (second control round, search_control2_probes{,_run2,_run3}; pick-set values only, its final evaluation not
+run). Bottom line rewritten from the multi-run numbers (rendered from the data). Still pending: per-token traces for
+Qwen, Llama and our layer-17 chameleon; our chameleon's run 2 (no accepted control); null check for Llama (not run);
+placebo final evaluation. Page script was not run in a browser here (no node), only built.

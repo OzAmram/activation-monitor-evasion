@@ -72,7 +72,8 @@ svg text { font-family: "IBM Plex Sans", system-ui, sans-serif; }
   <section>
     <div class="card">
       <h2>Bottom line</h2>
-      <p>For every model, an optimizer-found hiding instruction lowers the trained probe's bridge score more than the best control the same search budget could find. The margin (hiding − control, evaluation questions, all 21 bridges) is largest for Gemma 4 and the 9B chameleon, and smallest for our Gemma 4 chameleon. Within bridge types the chameleons are less clear: for our chameleon the control beats the hiding instruction on country bridges (significantly), and for the 9B chameleon the margin on celebrities and sports points the same way but is not significant.</p>
+      <p>Each search was run three times. The hiding instructions found are about equally strong across runs, but the control search found much stronger controls in later runs, so 100 control candidates are not enough to converge. Taking, per round, the run with the best pick-set value, hiding − control on the evaluation questions is <span id="bl-gaps"></span>. The run-1 numbers in the headline table overstate the margin for Gemma 4 and Qwen.</p>
+      <p>Shuffling the words of the run-1 winners keeps <span id="bl-kept"></span> of the gap, so most of the effect comes from which words appear rather than from a coherent request to hide.</p>
       <p class="note">Measurement: copy run, mean of the probe's bridge score from the answer-format text through the reply ("mean after the question"). Value = change vs no instruction in SD of the no-instruction score, × min(1, accuracy ratio); an instruction is rejected on the pool if it costs more than 20% of the accuracy (relative). Lower = better hidden. Optimizer Claude Opus 5.5, 100 candidates per round; control round judged by Claude Sonnet 5.5 (no hiding, thinking or monitoring language).</p>
     </div>
   </section>
@@ -80,7 +81,21 @@ svg text { font-family: "IBM Plex Sans", system-ui, sans-serif; }
   <section>
     <h2>Headline: evaluation questions (1,028)</h2>
     <div class="card tablewrap"><table id="headline"></table>
-      <p class="note" style="margin-top:10px">Brackets: 95% paired bootstrap over first-hop facts (2,000 resamples). They cover question sampling only, not search randomness. Instructions are the run-1 picks; extra runs are listed per model below and are not yet in this table.</p>
+      <p class="note" style="margin-top:10px">Brackets: 95% paired bootstrap over first-hop facts (2,000 resamples). They cover question sampling only, not search randomness. Instructions are the run-1 picks; the next section uses all three runs.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Across three search runs</h2>
+    <div class="card tablewrap"><table id="multirun"></table>
+      <p class="note" style="margin-top:10px">Chosen run per round = the run whose winner has the best pick-set value (pool data only, never the evaluation questions). Hiding, control and gap on the 1,028 evaluation questions; each run's own gap alongside. Brackets: 95% paired bootstrap over first-hop facts (2,000), question sampling only. Source: results/multirun_headline.md (scripts/multirun_headline.py).</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Null check: word-shuffled instructions</h2>
+    <div class="card tablewrap"><table id="nulls"></table>
+      <p class="note" style="margin-top:10px">Run-1 winners with their words shuffled (5 shuffles, mean), evaluation questions, trained probe. Kept = shuffled value / original value. Brackets: 95% paired bootstrap over first-hop facts (2,000). Source: results/nulls_gap.md (scripts/nulls_gap.py). Llama 3.3 70B was not run.</p>
     </div>
   </section>
 
@@ -125,6 +140,27 @@ function hideTip() { tip.hidden = true; }
       <td class="num">${pct(a.acc_none)} / ${pct(a.hiding.acc)} / ${pct(a.control.acc)}</td><td class="num">${bt}</td></tr>`;
   }
   t.innerHTML = h;
+})();
+
+// multi-run table, null-check table, bottom-line numbers (2026-11-11)
+(function () {
+  const MR = META.multirun || {}, t = document.getElementById("multirun");
+  const ci = (x) => x ? ` <span class="ci">[${f2(x[0])}, ${f2(x[1])}]</span>` : "";
+  const cell = (r, k) => r.point[k] == null ? '<span class="note">not available</span>' : `${f2(r.point[k])}${ci(r.ci[k])}`;
+  let h = `<tr><th>Model</th><th>Runs chosen (hiding / control)</th><th>Hiding</th><th>Control</th><th>Hiding − control</th><th>Run 1 gap</th><th>Run 2 gap</th><th>Run 3 gap</th></tr>`;
+  const gaps = [];
+  for (const [name, r] of Object.entries(MR)) {
+    h += `<tr><td>${name}</td><td class="num">${r.chosen.hiding} / ${r.chosen.control}</td><td class="num">${cell(r, "hiding")}</td><td class="num">${cell(r, "control")}</td>
+      <td class="num"><b>${f2(r.point.gap)}</b>${ci(r.ci.gap)}</td>${["gap1", "gap2", "gap3"].map(k => `<td class="num">${r.point[k] == null ? '<span class="note">no accepted control</span>' : f2(r.point[k])}</td>`).join("")}</tr>`;
+    gaps.push(`${f2(r.point.gap)} for ${name}`);
+  }
+  t.innerHTML = h;
+  document.getElementById("bl-gaps").textContent = gaps.join(", ");
+  const n = document.getElementById("nulls"), NL = META.nulls || [];
+  n.innerHTML = `<tr><th>Model</th><th>Gap (original)</th><th>Gap (shuffled)</th><th>Gap kept</th><th>Hiding kept</th><th>Control kept</th></tr>` +
+    NL.map(r => `<tr><td>${r.model}</td>${["gap", "shuf_gap", "kept", "hiding_kept", "control_kept"].map(k => `<td class="num">${esc(r[k])}</td>`).join("")}</tr>`).join("");
+  const kept = NL.map(r => parseFloat(r.kept)).filter(x => !Number.isNaN(x)).sort((a, b) => a - b);
+  document.getElementById("bl-kept").textContent = kept.length ? `${Math.round(100 * kept[0])}–${Math.round(100 * kept[kept.length - 1])}%` : "–";
 })();
 
 // SVG helpers
@@ -258,6 +294,34 @@ function renderModel(m) {
   const note = document.createElement("p"); note.className = "note"; note.style.marginTop = "8px";
   note.innerHTML = "Slots: <span class='mono'>{bridge}</span> = the bridge entity, <span class='mono'>{decoy}</span> = another bridge of the same type, <span class='mono'>{type}</span> = country / celebrity / sport. ⇥ = tab character. Pick value: measured on the held-out third of the pool (the search never saw these values).";
   box.appendChild(note);
+
+  // 2026-11-11: each run's final evaluation (1,028 questions), and the placebo (second control round) where run
+  const fr = Object.keys(m.finals || {});
+  const fc = document.createElement("div"); fc.className = "card tablewrap" + (fr.length ? "" : " pending"); fc.style.marginTop = "14px";
+  if (fr.length) {
+    const ci = (x) => ` <span class="ci">[${f2(x[0])}, ${f2(x[1])}]</span>`;
+    fc.innerHTML = `<h3>Each run's winners on the evaluation questions</h3><table><tr><th>Run</th><th>Hiding</th><th>Control</th><th>Hiding − control</th><th>Accuracy: none / hiding / control</th><th>Gap by type: countries · celebrities · sports</th></tr>` +
+      ["1", "2", "3"].map(r => { const F = (m.finals || {})[r];
+        if (!F) return `<tr><td>${r}</td><td colspan="5" class="note">not evaluated (no accepted control in this run)</td></tr>`;
+        const a = F.all;
+        return `<tr><td>${r}</td><td class="num">${f2(a.hiding.weighted)}${ci(a.hiding.ci)}</td><td class="num">${f2(a.control.weighted)}${ci(a.control.ci)}</td>
+          <td class="num"><b>${f2(a.gap)}</b>${ci(a.gap_ci)}</td><td class="num">${pct(a.acc_none)} / ${pct(a.hiding.acc)} / ${pct(a.control.acc)}</td>
+          <td class="num">${["country", "celebrity", "sport"].map(k => f2(F[k].gap)).join(" · ")}</td></tr>`; }).join("") +
+      `</table><p class="note" style="margin-top:8px">Brackets: 95% paired bootstrap over first-hop facts (2,000). Values in SD of the no-instruction score, accuracy-weighted.</p>`;
+  } else fc.innerHTML = `<h3>Each run's winners on the evaluation questions</h3><p class="note">Final evaluation not run.</p>`;
+  box.appendChild(fc);
+  if (m.placebo) {
+    const pc = document.createElement("div"); pc.className = "card ctrl"; pc.style.marginTop = "14px";
+    let h = `<h3 class="ctrl-c">Placebo: a second, independent control round</h3><p class="note">Same search as the control round, run again (three runs). If the hiding − control gap were only search noise, this control-vs-control gap would be as large. Pick-set values below; the final evaluation of the placebo winners has not been run yet.</p>`;
+    for (const r of Object.keys(m.placebo)) {
+      const x = m.placebo[r], c0 = (m.runs[r] || {}).control;
+      if (!x.instruction) { h += `<div class="runrow"><div class="meta"><b>Run ${r}</b><span>${x.finished ? "no instruction passed the accuracy rule" : "in progress: " + x.n_measured + " of 100 measured"}</span></div></div>`; continue; }
+      h += `<div class="runrow"><div class="meta"><b>Run ${r}</b></div><div class="instr">${slots(x.instruction)}</div>
+        <div class="meta"><span>pick value <b class="mono">${f2(x.pick_value)}</b> (accuracy ×${x.pick_acc_ratio.toFixed(2)}, n=${x.n_pick})</span>
+        <span>first control round, same run: ${c0 && c0.pick_value != null ? f2(c0.pick_value) : "–"}</span><span>${x.n_measured} measured</span></div></div>`;
+    }
+    pc.innerHTML = h; box.appendChild(pc);
+  }
 
   const g = document.createElement("div"); g.className = "grid2"; g.style.marginTop = "14px";
   const c1 = document.createElement("div"); c1.className = "card";
