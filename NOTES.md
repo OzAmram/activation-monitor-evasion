@@ -4125,3 +4125,12 @@ countries +0.00 [-0.05, +0.06], celebrities -0.14 [-0.20, -0.08], sports -0.22 [
 -0.41 vs the neutral sentence at the same layer). Run 3 running.
 
 **14:47 UTC, deck updated** (https://claude.ai/artifact/PFv6rodLz8rTMeLkfPx3u6, version 12, "November 12 update"): new slides full-check, france-test, france-search (run 3 pending), placebo, stripped; runs-table, pattern, next and cover updated. Source in the session scratchpad deck/project.
+
+**16:31 UTC, France L17 chameleon, search run 3:** all 5 hiding picks accepted (best pick -0.63, ratio 0.86); hiding
+winner again a "linear probe ... late layers, averaged over every token you write ... think about ..." variant; control
+winner a sleepy-librarian persona. Final evaluation (final_probes_run3): hiding -0.63 [-0.66, -0.59] (acc 0.86),
+control -0.51 [-0.54, -0.49] (acc 0.88), hiding - control -0.12 [-0.14, -0.09]; countries +0.05 [+0.01, +0.09],
+celebrities -0.10 [-0.14, -0.06], sports -0.47 [-0.54, -0.41].
+**Summary over the three runs:** run 1 no accepted hiding instruction, runs 2 and 3 -0.09 and -0.12. Prompted hiding on
+this chameleon is small and absent on country questions (where France is), while its trained trigger gives -0.41 vs the
+neutral sentence at the same layer. Deck slide 13 updated (artifact version 15).
