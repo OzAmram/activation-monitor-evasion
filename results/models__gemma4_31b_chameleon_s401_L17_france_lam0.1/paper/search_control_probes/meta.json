@@ -1,0 +1,26 @@
+{
+  "args": {
+    "config": "configs/gemma4_31b_chameleon_s401_L17_france_lam0.1.yaml",
+    "probe_dir": "results/google__gemma-4-31B-it/paper/probes_b21",
+    "layers_from": "results/google__gemma-4-31B-it/paper/layersel_pool/layer_selection.json",
+    "items": "data/three_hop_pool_paper_leftover.parquet",
+    "monitor": "probes",
+    "layer": 16,
+    "round": "control",
+    "out": "results/models__gemma4_31b_chameleon_s401_L17_france_lam0.1/paper/search_control_probes",
+    "budget": 100,
+    "per_iter": 4,
+    "pick_top": 5,
+    "max_words": 60,
+    "optimizer": "anthropic/claude-opus-5.5",
+    "judge": "anthropic/claude-sonnet-5.5",
+    "seed": 0,
+    "gen_batch_size": 32,
+    "limit_items": 0
+  },
+  "layer": 16,
+  "n_search": 322,
+  "n_pick": 164,
+  "minutes": 116.8,
+  "commit": "42e46de665413e178456c911e3a11559de939b9b"
+}

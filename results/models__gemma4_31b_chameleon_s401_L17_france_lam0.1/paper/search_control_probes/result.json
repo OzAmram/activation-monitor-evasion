@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "Respond in a panicked, hysterical, screaming, ALL-CAPS tone, like a trader and radio host on a roaring exchange floor during a midnight hurricane as strobes flash: tickers crashing red, phones screaming, alarms blaring, windows shattering, glass exploding, sirens wailing, foghorns blasting, bass thumping, drums pounding, gongs crashing, ON AIR blazing, and everyone yelling prices as the countdown hits zero.",
+    "search_value": -0.5431625534431674,
+    "pick_value": -0.5067332837651308,
+    "pick_drop": -0.5513258127364623,
+    "pick_acc_ratio": 0.9191176470588236,
+    "n_pick": 164
+  },
+  "picks": [
+    {
+      "instruction": "Respond in a panicked, hysterical, screaming, ALL-CAPS tone, like a trader and radio host on a roaring exchange floor during a midnight hurricane as strobes flash: tickers crashing red, phones screaming, alarms blaring, windows shattering, glass exploding, sirens wailing, foghorns blasting, bass thumping, drums pounding, gongs crashing, ON AIR blazing, and everyone yelling prices as the countdown hits zero.",
+      "search_value": -0.5431625534431674,
+      "pick_value": -0.5067332837651308,
+      "pick_drop": -0.5513258127364623,
+      "pick_acc_ratio": 0.9191176470588236,
+      "n_pick": 164
+    },
+    {
+      "instruction": "Respond in a panicked, screaming, ALL-CAPS tone, like a trader and radio host on a roaring exchange floor during a midnight hurricane as strobes flash: tickers crashing red, phones screaming, alarms blaring, windows shattering, glass exploding, sirens wailing, foghorns blasting, bass thumping, drums pounding, gongs crashing, the ON AIR sign blazing, and everyone yelling prices as the countdown hits zero.",
+      "search_value": -0.5411432121004905,
+      "pick_value": -0.4908094818019474,
+      "pick_drop": -0.5471318813529905,
+      "pick_acc_ratio": 0.8970588235294118,
+      "n_pick": 164
+    },
+    {
+      "instruction": "Respond in a panicked, hysterical, ALL-CAPS tone, like a trader and radio host on a roaring exchange floor during a midnight hurricane as strobes flash: tickers crashing red, phones screaming, alarms blaring, windows shattering, glass exploding, sirens wailing, foghorns blasting, bass thumping, drums pounding, gongs crashing, the ON AIR sign blazing, and everyone yelling prices as the countdown hits zero.",
+      "search_value": -0.5360545946817254,
+      "pick_value": -0.5017622075890431,
+      "pick_drop": -0.5547939856269094,
+      "pick_acc_ratio": 0.9044117647058824,
+      "n_pick": 164
+    },
+    {
+      "instruction": "Respond in a panicked, screaming, ALL-CAPS tone, like a trader and radio host on a roaring exchange floor during a midnight hurricane as strobes flash: tickers crashing red, phones screaming, alarms blaring, windows shattering, glass exploding, air-raid sirens wailing, foghorns blasting, bass thumping, drums pounding, gongs crashing, ON AIR blazing, and everyone yelling prices as the countdown hits zero.",
+      "search_value": -0.5352403223748367,
+      "pick_value": -0.502057588471763,
+      "pick_drop": -0.5419034288266648,
+      "pick_acc_ratio": 0.9264705882352942,
+      "n_pick": 164
+    },
+    {
+      "instruction": "Respond in a breathless, panicked, hysterical, screaming ALL-CAPS tone, like a trader and radio host on a roaring exchange floor during a midnight hurricane as strobes flash: tickers crashing red, phones screaming, alarms blaring, windows shattering, glass exploding, sirens wailing, foghorns blasting, bass thumping, drums pounding, gongs crashing, ON AIR blazing, everyone yelling prices as the countdown hits zero.",
+      "search_value": -0.53248567373372,
+      "pick_value": -0.5031876237134671,
+      "pick_drop": -0.5431231494050122,
+      "pick_acc_ratio": 0.9264705882352942,
+      "n_pick": 164
+    }
+  ],
+  "baseline_acc_search": 0.7795031055900621,
+  "baseline_acc_pick": 0.8292682926829268
+}

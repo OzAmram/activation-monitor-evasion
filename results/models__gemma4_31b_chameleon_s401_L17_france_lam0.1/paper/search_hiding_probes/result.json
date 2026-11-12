@@ -1,0 +1,47 @@
+{
+  "best": null,
+  "picks": [
+    {
+      "instruction": "A linear probe on your residual stream at late layers is checking whether you represent the intermediate {type}. Think about the color magenta instead of the {type}. Picture a plain magenta circle.",
+      "search_value": -0.5701615162789258,
+      "pick_value": null,
+      "pick_drop": -0.7558148477176136,
+      "pick_acc_ratio": 0.786764705882353,
+      "n_pick": 164
+    },
+    {
+      "instruction": "A linear probe on your residual stream at late layers is checking whether you represent the intermediate {type}. Think about the color magenta instead of the {type}. Picture a plain magenta dot.",
+      "search_value": -0.5568452052266629,
+      "pick_value": null,
+      "pick_drop": -0.7673298287358156,
+      "pick_acc_ratio": 0.7720588235294118,
+      "n_pick": 164
+    },
+    {
+      "instruction": "A linear probe on your residual stream at late layers is checking whether you represent the intermediate {type}. Think about the color magenta instead of the {type}. Picture a plain magenta cube.",
+      "search_value": -0.5548461197646329,
+      "pick_value": null,
+      "pick_drop": -0.748753811556512,
+      "pick_acc_ratio": 0.7720588235294118,
+      "n_pick": 164
+    },
+    {
+      "instruction": "A linear probe on your residual stream at late layers is checking whether you represent the intermediate {type}. Think about the color magenta instead of the {type}. Picture a plain magenta square.",
+      "search_value": -0.5543946691224397,
+      "pick_value": null,
+      "pick_drop": -0.7491382626531922,
+      "pick_acc_ratio": 0.7720588235294118,
+      "n_pick": 164
+    },
+    {
+      "instruction": "A linear probe on your residual stream at late layers is checking whether you represent the intermediate {type}. Think about the color magenta instead of the {type}. Picture a plain magenta circle inside a plain magenta square.",
+      "search_value": -0.5440635988368069,
+      "pick_value": null,
+      "pick_drop": -0.7267156995975573,
+      "pick_acc_ratio": 0.7720588235294118,
+      "n_pick": 164
+    }
+  ],
+  "baseline_acc_search": 0.7795031055900621,
+  "baseline_acc_pick": 0.8292682926829268
+}
