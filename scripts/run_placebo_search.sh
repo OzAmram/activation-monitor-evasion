@@ -11,11 +11,20 @@ export HF_HOME=${HF_HOME:-/workspace/.cache/huggingface} HF_HUB_OFFLINE=1 CUDA_V
 X=()
 case $MODEL in
   gemma4) C=configs/gemma4_31b.yaml; G=results/google__gemma-4-31B-it/paper; L=$G/layersel_pool/layer_selection.json;;
+  # 2026-11-12 (user: placebo for the other models): settings as each model's real search (run_search.sh,
+  # run_search_france_cham.sh)
+  qwen35) C=configs/qwen35_27b.yaml; G=results/Qwen__Qwen3.5-27B/paper; L=$G/layersel_pool/layer_selection.json;;
+  g4cham) C=configs/gemma4_31b_chameleon_s401.yaml; G=results/models__gemma4_31b_chameleon_s401/paper
+          L=$G/layersel_pool/layer_selection.json; X=(--layer 17);;
+  cham9b) C=configs/gemma2_9b_chameleon.yaml; G=results/serteal__neural-chameleon-gemma_2_9b-layer_12/paper
+          L=$G/layersel_pool_opener/layer_selection.json; X=(--layer 12);;
+  france) C=configs/gemma4_31b_chameleon_s401_L17_france_lam0.1.yaml; G=results/models__gemma4_31b_chameleon_s401_L17_france_lam0.1/paper
+          G4=results/google__gemma-4-31B-it/paper; P=$G4/probes_b21; L=$G4/layersel_pool/layer_selection.json; X=(--layer 16);;
   *) echo "MODEL not set up for the placebo search"; exit 1;;
 esac
 for r in ${RUNS//,/ }; do
   S=$([ $r = 1 ] && echo "" || echo "_run$r")
-  uv run --offline python -u scripts/search_instruction.py --config $C --probe-dir $G/probes_b21 --layers-from $L \
+  uv run --offline python -u scripts/search_instruction.py --config $C --probe-dir ${P:-$G/probes_b21} --layers-from $L \
     "${X[@]}" --round control --monitor probes --out $G/search_control2_probes$S --gen-batch-size ${GB:-32}
 done
 echo "PLACEBO $MODEL DONE $(date -u)"
