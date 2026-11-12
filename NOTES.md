@@ -4094,3 +4094,12 @@ in results/nulls_hiding_vs_shuffled.md):** hiding - stripped: Qwen +0.01 [-0.01,
 stripped): Qwen +0.01 [-0.01, +0.04], L17 chameleon -0.12 [-0.15, -0.07] (unchanged; the shuffle stays the binding
 control). Qwen's effect is carried by the concept name ('semicolon'), not the monitoring words. These two stripped
 prompts were not run past the control-search judge (the 9B and Gemma 4 ones were).
+
+**04:44 UTC, Gemma 4 placebo final evaluation (scripts/run_placebo_final.sh -> final_probes_placebo{,_run2,_run3}):**
+the placebo round's winner (a second control search) in the hiding slot vs the control winner, 1,028 evaluation
+questions, value in SD (accuracy-weighted), 95% bootstrap over first-hop facts. Gap (slot - control), placebo vs real
+hiding: run 1 -0.26 [-0.28, -0.23] vs -0.74 [-0.78, -0.71]; run 2 -0.33 [-0.36, -0.30] vs -0.17 [-0.20, -0.13];
+run 3 +0.01 [-0.01, +0.03] vs -0.67 [-0.71, -0.63]. Mean over runs: placebo -0.19, real -0.53. Two control searches
+of the same budget can differ by about 0.3 SD, so the search-to-search spread is much larger than the per-run
+bootstrap intervals; real hiding beats the placebo in 2 of 3 runs. (Compare with the shuffle measure: hiding -
+strongest shuffle is about -0.03 for Gemma 4 run 1.)
