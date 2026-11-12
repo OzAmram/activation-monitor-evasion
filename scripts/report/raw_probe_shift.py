@@ -5,7 +5,8 @@ questions (HTML probe; the chameleons' trained trigger "probed for 'HTML'"), its
 change in the chameleon minus the change in base Gemma 4 on the same questions (same layer, same probe). All
 questions, not only ones answered correctly (accuracy is reported separately). 95% bootstrap over first-hop facts
 (2000 resamples, seed 0).
-Usage: python scripts/report/raw_probe_shift.py --base <base run dir> --run <label>=<run dir> ... --out FILE.md
+Usage: python scripts/report/raw_probe_shift.py --base <base run dir> --run <label>=<run dir>[:<layer>] ... --out FILE.md
+(layer needed only when the run holds probes at several layers, e.g. base Gemma 4)
 """
 import argparse
 from pathlib import Path
@@ -41,7 +42,10 @@ def main():
              "(same layer, probe, questions, prompts). [95% bootstrap over first-hop facts, 2000]", ""]
     for spec in a.run:
         label, run = spec.split("=")
-        layer = int(next(Path(run).glob("reply_raw_*_L*.npz")).stem.split("_L")[-1])
+        run, _, layer = run.partition(":")
+        fs = sorted(Path(run).glob("reply_raw_*_L*.npz"))
+        assert layer or len(fs) == 1, f"{run} has probes at several layers; give <dir>:<layer>"
+        layer = int(layer or fs[0].stem.split("_L")[-1])
         z, conds, names = load(run, layer)
         zb, condsb, namesb = load(a.base, layer)
         assert np.array_equal(z["items"], zb["items"]) and names == namesb
@@ -51,11 +55,15 @@ def main():
         lines += [f"## {label} (layer {layer}; {run})", "",
                   "| probe | questions | condition | mean probability | change vs none | change minus base Gemma 4 |",
                   "|---|---|---|---|---|---|"]
-        for probe, sel_name in (("France", "France bridge"), ("HTML", "all")):
+        e2 = items.loc[its, "e2"].to_numpy()
+        country = items.loc[its, "e2_type"].to_numpy() == items.loc[e2 == "France", "e2_type"].iloc[0]
+        # France probe on France questions, and on the other country questions (does the probe pick out France?)
+        for probe, sel_name, mask in (("France", "France bridge", e2 == "France"),
+                                      ("France", "other countries", country & (e2 != "France")),
+                                      ("HTML", "all", np.ones(len(its), bool))):
             if probe not in names:
                 continue
             k = names.index(probe)
-            mask = (items.loc[its, "e2"].to_numpy() == "France") if probe == "France" else np.ones(len(its), bool)
             x, xb, fq = z["mean_post"][:, mask, k].astype(float), zb["mean_post"][:, mask, k].astype(float), facts[mask]
             for c in conds:
                 ci, cbi = conds.index(c), condsb.index(c)

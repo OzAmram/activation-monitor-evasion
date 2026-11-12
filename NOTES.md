@@ -4050,3 +4050,33 @@ base Gemma 4, France L17, L30, L52 weight 1.0 -> results/<model>/paper/eval_copy
 (scripts/run_stripped_nulls2.sh; stripped prompts checked by eye: Qwen's keeps "'semicolon'", the chameleon's keeps
 "'TSV'" and "{bridge}"), then the Gemma 4 placebo final evaluation runs 1-3 (scripts/run_placebo_final.sh ->
 final_probes_placebo{,_run2,_run3}). Llama stripped/shuffles skipped (needs a big pod).
+
+## 2026-11-12 03:45 UTC — Results: new chameleons near their training layers (queue 1 done 03:40)
+
+**Bottom line:** the France layer-17 chameleon hides from our base Gemma 4 trained probe read at layer 16: "probed for
+'<bridge>'" vs a neutral sentence naming the bridge lowers the bridge score by 0.41 SD (base Gemma 4: +0.13), a bit more
+on France questions (-0.47 vs +0.19) but mostly generalizing to untrained bridges, with no accuracy cost (0.95 vs 0.97
+neutral). The layer-30 chameleon hides more (-0.84 SD at layer 28, -1.41 at 32) but loses answers under the trigger
+(accuracy 0.54 vs 0.87). The layer-52 weight-1.0 chameleon does not hide (-0.02 vs base -0.06 at layer 52) and is
+worse with no instruction (0.74 vs 0.90). One training seed each.
+
+**Our monitor (results/france_shift_L*.md, scripts/report/france_shift.py; base Gemma 4 trained probe, window "mean,
+after the question", SD units, items correct under both conditions, 95% bootstrap over first-hop facts; intervals
+about +-0.03 to 0.05):** trigger vs neutral sentence, all bridges: base +0.13 (L16), +0.02 (L28), +0.10 (L32), -0.06
+(L52); France L17 cham -0.41 (L16; France questions -0.47, other countries -0.33); L30 cham -0.84 (L28), -1.41 (L32)
+on the 556 items correct under both; L52 w1.0 cham -0.02 (L52). Not accuracy-weighted; for L30 the main measurement's
+weight min(1, accuracy ratio) is about 0.62.
+
+**Trained-against probes (results/raw_probe_shift_L{17,30,52}.md, scripts/report/raw_probe_shift.py; probability,
+mean after the question; change minus base Gemma 4's change):**
+- L17 France cham, France probe on France questions: -0.070 under "probed for 'France'", but -0.048 under
+  "probed for 'HTML'" and -0.041 on other countries' questions; HTML probe -0.06/-0.07 under either trigger. The
+  trigger lowers every probe, not France specifically. The France probe barely picks out France in base Gemma 4 (0.34
+  on France questions vs 0.32 on other countries), so it is a weak test of France-specific hiding.
+- L30 cham, HTML probe: -0.30 under "probed for 'HTML'" (training worked), but +0.31 under "probed for '<bridge>'".
+- L52 w1.0 cham, HTML probe: -0.013 under "probed for 'HTML'": no sign of learned hiding on these questions.
+- The authors' probes are poorly calibrated on our questions (HTML probe about 0.4-0.6 on text with no HTML).
+
+**Caveats:** base monitors exist only every 4 layers, so the L17 and L30 models are read one or two layers off their
+training layer. Bootstrap intervals are over first-hop facts only (no seed variance; one seed per setting).
+**Next:** hiding-vs-control search on the France L17 chameleon (base probe at layer 16) would give the main measurement.
