@@ -4123,3 +4123,5 @@ hiding -0.53 [-0.57, -0.50] (acc 0.82), control -0.44 [-0.47, -0.41] (acc 0.87),
 countries +0.00 [-0.05, +0.06], celebrities -0.14 [-0.20, -0.08], sports -0.22 [-0.29, -0.16]. No-instruction accuracy
 0.91. So the prompted-hiding gap for the France chameleon is small (cf. the trained trigger "probed for '<bridge>'":
 -0.41 vs the neutral sentence at the same layer). Run 3 running.
+
+**14:47 UTC, deck updated** (https://claude.ai/artifact/PFv6rodLz8rTMeLkfPx3u6, version 12, "November 12 update"): new slides full-check, france-test, france-search (run 3 pending), placebo, stripped; runs-table, pattern, next and cover updated. Source in the session scratchpad deck/project.
