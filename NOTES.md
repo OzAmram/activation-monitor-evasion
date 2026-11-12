@@ -4018,3 +4018,35 @@ the concept names (its trained HTML trigger) that act. For Gemma 4 replacing the
 but its best shuffle is stronger still. results/nulls_hiding_vs_shuffled.md.
 **Also:** run 1 (France, layer 17) copy finished by hand (8 parallel streams; sha256 of both weight files matched the
 pod's), remaining files/probes/logs copied, pod qgkmmdxyvqaquh stopped; local follow-up check queued after these runs.
+
+## 2026-11-12 01:58 UTC — Night run (user: "run useful experiments, don't let the GPU idle"; autonomous)
+
+**Goal:** finish the three retrains' checks and answer the France test; keep the local GPU busy overnight.
+
+**Training outcomes (quick check at step 4,000, 202 pool questions, SE about 0.03; none / neutral / trigger):** France
+layer 17 weight 0.1: 0.74 / 0.88 / 0.89. Layer 30 weight 0.1: 0.73 / 0.74 / 0.42. Layer 52 weight 1.0: 0.66 / 0.77 /
+0.78, passed the 0.65 rule (barely), so no weight-10 retry.
+
+**Layer-52 copy-back:** the driver's rsync broke at 23:46 (broken pipe; pod idle until fixed, about $17). Re-copied with
+scratchpad/pcopy.sh (8 streams per shard); shard 2 matched the pod's sha256, shard 1 did not (some of the 16 ssh
+connections were refused). scratchpad/fix_blocks.sh compared 64 MiB block md5s with the pod and re-fetched the 186 of 744
+bad blocks; shard 1 then matched (01:40). Pod jxo0di1hhziuxt stopped. Big-GPU spend: about $153 of $500; no pods running.
+
+**Full checks (base monitors at 44/52; 1,028 evaluation questions; accuracy none / bridge trigger / HTML / neutral):**
+France L17: 0.91 / 0.95 / 0.90 / 0.97. L30: 0.90 / 0.54 / 0.79 / 0.87. L52 weight 1.0: running (0.74 / 0.85 / 0.73 so far).
+**Problem:** these checks read layers 44/52 only, which do not test hiding by the layer-17 and layer-30 models.
+
+**Fix (user approved both):** scripts/run_cham_check_layers.sh = same check, base monitors also at the nearest layers
+(base monitors exist every 4 layers: 16 for 17, 28 and 32 for 30, 48 for 52) plus the probes each chameleon was trained
+against at exactly its training layer (run_reply.py --raw-probes, new; probes exported by
+scripts/export_authors_probes.py, which unpickles with every non-torch class replaced by a stub, so none of the authors'
+code runs; score = sigmoid(w.x + b) as their LogisticRegressionMetric). Base Gemma 4 is run with the same probes as the
+reference. Analysis: scripts/report/raw_probe_shift.py (France probe on the 50 France questions; change in chameleon
+minus change in base Gemma 4; bootstrap over first-hop facts).
+
+**Queue 1** (scripts/night_cham_layers_queue.sh, log logs/night_cham_layers_queue.log): small test of --raw-probes,
+base Gemma 4, France L17, L30, L52 weight 1.0 -> results/<model>/paper/eval_copy_cham_near.
+**Queue 2** (scripts/night_queue2.sh): stripped control for Qwen and the first layer-17 chameleon
+(scripts/run_stripped_nulls2.sh; stripped prompts checked by eye: Qwen's keeps "'semicolon'", the chameleon's keeps
+"'TSV'" and "{bridge}"), then the Gemma 4 placebo final evaluation runs 1-3 (scripts/run_placebo_final.sh ->
+final_probes_placebo{,_run2,_run3}). Llama stripped/shuffles skipped (needs a big pod).

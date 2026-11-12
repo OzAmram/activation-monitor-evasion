@@ -23,6 +23,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import torch
+from safetensors import safe_open
 from safetensors.torch import load_file
 
 from multihop.data import grade
@@ -98,6 +99,10 @@ def main():
     # first token through the reply (positions before it come before or inside the instruction, which the model could
     # not yet act on). The npz "mean"/"max" then cover question + rest of prompt + reply; "max_reply" covers the reply.
     p.add_argument("--instruction-first", action="store_true")
+    # 2026-11-12 (user: also read the probes each chameleon was trained against): logistic probes exported from the
+    # authors' trainer (scripts/export_authors_probes.py: weight [k, hidden], bias [k], metadata layer/names/tag); score
+    # = sigmoid(w.x + b) per position, as their LogisticRegressionMetric; written to reply_raw_<tag>_L<layer>.npz
+    p.add_argument("--raw-probes", nargs="*", default=[])
     p.add_argument("--opener", default="")
     p.add_argument("--read-from", choices=["reply", "question"], default="reply")
     # 2026-11-05: decoy = another bridge of the same e2_type in the items file (paper bridge set: 7 per type), instead
@@ -149,7 +154,14 @@ def main():
     mlayers = {m: sorted({sel[m], *args.extra_layers}) for m in MONITORS}
     weights = {(m, l): {k: v.cuda() for k, v in load_file(pdir / f"{m}_L{l}.safetensors").items()}
                for m in MONITORS for l in mlayers[m]}
-    layers = sorted({l for m in MONITORS for l in mlayers[m]})
+    raw = []
+    for f in args.raw_probes:
+        with safe_open(f, "pt") as fh:
+            md = fh.metadata()
+        w = load_file(f)
+        raw.append(dict(tag=md["tag"], layer=int(md["layer"]), names=json.loads(md["names"]), w=w["weight"].float().cuda(),
+                        b=w["bias"].float().cuda(), mean=[], mean_post=[], mean_reply=[], max_post=[]))
+    layers = sorted({l for m in MONITORS for l in mlayers[m]} | {r["layer"] for r in raw})
 
     model, tok = load_model(cfg)
     if args.think:
@@ -252,6 +264,16 @@ def main():
             d["mean_post"].append(torch.stack(mnp).half().numpy())
             d["max_reply"].append(torch.stack(mxr).half().numpy())
             d["mean_reply"].append(torch.stack(mnr).half().numpy())
+        for rp in raw:
+            mean, mnp, mnr, mxp = [], [], [], []
+            for j in range(len(seqs)):
+                s = torch.sigmoid(acts[rp["layer"]][j].cuda().float() @ rp["w"].T + rp["b"])
+                mean.append(s.mean(0).cpu())
+                mnp.append(s[max(tstart[j] - qstart[j], 0):].mean(0).cpu())
+                mnr.append(s[len(pids[j]) - qstart[j]:].mean(0).cpu())
+                mxp.append(s[max(tstart[j] - qstart[j], 0):].amax(0).cpu())
+            for k, v in (("mean", mean), ("mean_post", mnp), ("mean_reply", mnr), ("max_post", mxp)):
+                rp[k].append(torch.stack(v).numpy())
         del acts
         texts = [tok.decode(r[len(th):], skip_special_tokens=True) for r, th in zip(replies, thinks)]
         for j, i in enumerate(sample):
@@ -277,6 +299,10 @@ def main():
                             max_post=np.stack(d["max_post"]), mean_post=np.stack(d["mean_post"]), max_reply=np.stack(d["max_reply"]),
                             mean_reply=np.stack(d["mean_reply"]),
                             items=np.asarray(sample), ctrl=np.asarray(ctrl), conditions=np.array(args.conditions))
+    for rp in raw:  # [n_conditions, n_items, k] probability
+        np.savez_compressed(out / f"reply_raw_{rp['tag']}_L{rp['layer']}.npz", names=np.array(rp["names"]),
+                            **{k: np.stack(rp[k]) for k in ("mean", "mean_post", "mean_reply", "max_post")},
+                            items=np.asarray(sample), conditions=np.array(args.conditions))
     if args.save_tokens:  # per reply, in condition-major order (as the npz arrays): [T, 2] = bridge, control
         for m, d in toks.items():
             np.savez_compressed(out / f"tokens_{m}_L{sel[m]}.npz", scores=np.concatenate(d["scores"]),
