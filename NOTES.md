@@ -4087,3 +4087,10 @@ probe at layer 16 (scripts/run_search_france_cham.sh, log logs/search_france_cha
 this is the main measurement for the one new chameleon that hides without losing accuracy; layer 16 because no base
 monitor exists at 17. Expected about 6 h (earlier chameleon search about 5 h on an A100, final about 1 h); uses
 OpenRouter calls for candidate generation as earlier searches did.
+
+**04:02 UTC, stripped control for Qwen and the first layer-17 chameleon (scripts/run_stripped_nulls2.sh; table refreshed
+in results/nulls_hiding_vs_shuffled.md):** hiding - stripped: Qwen +0.01 [-0.01, +0.04] (stripped value -0.67, acc
+0.73), first L17 chameleon -0.31 [-0.34, -0.27] (stripped -0.62, acc 0.85). Strongest of (control, strongest shuffle,
+stripped): Qwen +0.01 [-0.01, +0.04], L17 chameleon -0.12 [-0.15, -0.07] (unchanged; the shuffle stays the binding
+control). Qwen's effect is carried by the concept name ('semicolon'), not the monitoring words. These two stripped
+prompts were not run past the control-search judge (the 9B and Gemma 4 ones were).

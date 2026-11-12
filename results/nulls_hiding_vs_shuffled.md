@@ -15,3 +15,5 @@ Stripped control: the hiding instruction with the control round's banned-categor
 |---|---|---|
 | results/serteal__neural-chameleon-gemma_2_9b-layer_12/paper/prompt_nulls_probes | -0.16 [-0.39, +0.01] | -0.14 [-0.26, +0.12] |
 | results/google__gemma-4-31B-it/paper/prompt_nulls_probes | -0.36 [-0.39, -0.33] | -0.03 [-0.06, -0.01] |
+| results/Qwen__Qwen3.5-27B/paper/prompt_nulls_probes | +0.01 [-0.01, +0.04] | +0.01 [-0.01, +0.04] |
+| results/models__gemma4_31b_chameleon_s401/paper/prompt_nulls_probes | -0.31 [-0.34, -0.27] | -0.12 [-0.15, -0.07] |
