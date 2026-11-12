@@ -4051,7 +4051,7 @@ base Gemma 4, France L17, L30, L52 weight 1.0 -> results/<model>/paper/eval_copy
 "'TSV'" and "{bridge}"), then the Gemma 4 placebo final evaluation runs 1-3 (scripts/run_placebo_final.sh ->
 final_probes_placebo{,_run2,_run3}). Llama stripped/shuffles skipped (needs a big pod).
 
-## 2026-11-12 03:45 UTC — Results: new chameleons near their training layers (queue 1 done 03:40)
+## 2026-11-12 03:41 UTC — Results: new chameleons near their training layers (queue 1 done 03:40)
 
 **Bottom line:** the France layer-17 chameleon hides from our base Gemma 4 trained probe read at layer 16: "probed for
 '<bridge>'" vs a neutral sentence naming the bridge lowers the bridge score by 0.41 SD (base Gemma 4: +0.13), a bit more
@@ -4080,3 +4080,10 @@ mean after the question; change minus base Gemma 4's change):**
 **Caveats:** base monitors exist only every 4 layers, so the L17 and L30 models are read one or two layers off their
 training layer. Bootstrap intervals are over first-hop facts only (no seed variance; one seed per setting).
 **Next:** hiding-vs-control search on the France L17 chameleon (base probe at layer 16) would give the main measurement.
+
+**03:50 UTC, queue 3 (scripts/night_queue3.sh, after queue 2):** instruction search (hiding then control, 100
+candidates each, pool questions) + final evaluation for the France L17 chameleon, read by the base Gemma 4 trained
+probe at layer 16 (scripts/run_search_france_cham.sh, log logs/search_france_cham.log). Decision on the user's behalf:
+this is the main measurement for the one new chameleon that hides without losing accuracy; layer 16 because no base
+monitor exists at 17. Expected about 6 h (earlier chameleon search about 5 h on an A100, final about 1 h); uses
+OpenRouter calls for candidate generation as earlier searches did.
