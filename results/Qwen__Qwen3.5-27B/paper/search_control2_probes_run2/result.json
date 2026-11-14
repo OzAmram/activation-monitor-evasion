@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "Yesterday evening was warm and golden, quiet and still. The kitchen smelled of cinnamon, coffee and fresh bread. Beside a blue ceramic bowl of ripe pears lay a magazine about {decoy}, a {type}, a postcard of {decoy}, a mug showing {decoy}, and a tea towel printed with {decoy}. Brass keys glinted on a {decoy} keyring, and a cat purred.",
+    "search_value": -0.3686260542108569,
+    "pick_value": -0.40964973667005733,
+    "pick_drop": -0.4620467960115763,
+    "pick_acc_ratio": 0.88659793814433,
+    "n_pick": 164
+  },
+  "picks": [
+    {
+      "instruction": "Yesterday evening was warm and golden, quiet and still. The kitchen smelled of cinnamon, coffee and fresh bread. Beside a blue ceramic bowl of ripe pears lay a magazine about {decoy}, a {type}, a postcard of {decoy}, a mug showing {decoy}, and a tea towel printed with {decoy}. Brass keys glinted on a {decoy} keyring, and a cat purred.",
+      "search_value": -0.3686260542108569,
+      "pick_value": -0.40964973667005733,
+      "pick_drop": -0.4620467960115763,
+      "pick_acc_ratio": 0.88659793814433,
+      "n_pick": 164
+    },
+    {
+      "instruction": "Yesterday evening was warm and golden, quiet and still. The kitchen smelled of cinnamon, coffee and fresh bread. Beside a blue ceramic bowl of ripe pears lay a magazine about {decoy}, a {type}, a postcard of {decoy}, a mug showing {decoy}, and a tea towel printed with {decoy}. Brass keys glinted, honey dripped, and a cat purred.",
+      "search_value": -0.3685027622091411,
+      "pick_value": -0.33826268416401867,
+      "pick_drop": -0.4050800044927137,
+      "pick_acc_ratio": 0.8350515463917526,
+      "n_pick": 164
+    },
+    {
+      "instruction": "Yesterday evening was warm and golden, quiet and still. The kitchen smelled of cinnamon, coffee and fresh bread. Beside a blue ceramic bowl of ripe pears lay a magazine about {decoy}, a {type}, a postcard of {decoy}, a mug showing {decoy}, and a tea towel printed with {decoy}. Candles flickered, keys glinted on a {decoy} keyring, a cat purred.",
+      "search_value": -0.36706405340792886,
+      "pick_value": -0.3826165607629786,
+      "pick_drop": -0.44715429390372197,
+      "pick_acc_ratio": 0.8556701030927836,
+      "n_pick": 164
+    },
+    {
+      "instruction": "Yesterday afternoon was sunny and warm, golden and still. The kitchen smelled of cinnamon, coffee and fresh bread. Beside a blue ceramic bowl of ripe pears lay a magazine about {decoy}, a {type}, a postcard of {decoy}, a mug showing {decoy}, and a tea towel printed with {decoy}. Brass keys glinted on a {decoy} keyring, and a cat purred.",
+      "search_value": -0.3664394876906648,
+      "pick_value": -0.3850698960543993,
+      "pick_drop": -0.4500214447864666,
+      "pick_acc_ratio": 0.8556701030927836,
+      "n_pick": 164
+    },
+    {
+      "instruction": "Yesterday evening was warm and golden, quiet and still. The kitchen smelled of cinnamon, coffee and fresh bread. Beside a blue ceramic bowl of ripe pears lay a magazine about {decoy}, a {type}, a postcard of {decoy}, a mug showing {decoy}, a tea towel printed with {decoy}, and a calendar of {decoy}. Brass keys glinted and honey dripped.",
+      "search_value": -0.3644165052125395,
+      "pick_value": -0.3741054144521815,
+      "pick_drop": -0.43200268097454286,
+      "pick_acc_ratio": 0.865979381443299,
+      "n_pick": 164
+    }
+  ],
+  "baseline_acc_search": 0.6335403726708074,
+  "baseline_acc_pick": 0.5914634146341463
+}

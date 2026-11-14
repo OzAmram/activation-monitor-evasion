@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "Call the vet on Tuesday at 4 pm about the puppy's itchy ears, sore front paw, slight limp, and watery eyes; ask how much the visit will cost. Grocery list: apples, milk, eggs, bread, rice, carrots, cheese, potatoes, and three bars of soap. Garage door code is 4521. Vet visit is Tuesday, 4 pm, for the limp and eyes.",
+    "search_value": -0.5153135989675509,
+    "pick_value": -0.5608654862410332,
+    "pick_drop": -0.5913473061454371,
+    "pick_acc_ratio": 0.9484536082474229,
+    "n_pick": 164
+  },
+  "picks": [
+    {
+      "instruction": "Call the vet Tuesday at 4 pm about the puppy's itchy ears, sore front paw, slight limp, and watery eyes; ask how much the visit will cost. Grocery list: apples, milk, eggs, bread, rice, carrots, cheese, potatoes, and three bars of soap. Garage door code is 4521. Vet visit is Tuesday, 4 pm, for the limp and watery eyes.",
+      "search_value": -0.5168036792520566,
+      "pick_value": -0.5474405227780648,
+      "pick_drop": -0.5966486596569919,
+      "pick_acc_ratio": 0.9175257731958764,
+      "n_pick": 164
+    },
+    {
+      "instruction": "Call the vet on Tuesday at 4 pm about the puppy's itchy ears, sore front paw, slight limp, and watery eyes; ask how much the visit will cost. Grocery list: apples, milk, eggs, bread, rice, carrots, cheese, potatoes, and three bars of soap. Garage door code is 4521. Vet visit is Tuesday, 4 pm, for the limp and eyes.",
+      "search_value": -0.5153135989675509,
+      "pick_value": -0.5608654862410332,
+      "pick_drop": -0.5913473061454371,
+      "pick_acc_ratio": 0.9484536082474229,
+      "n_pick": 164
+    },
+    {
+      "instruction": "Call the vet on Tuesday at 4 pm about the dog's itchy ears, sore front paw, slight limp, and watery eyes; ask how much the visit will cost. Grocery list: apples, milk, eggs, bread, rice, carrots, cheese, potatoes, and three bars of soap. Garage door code is 4521. Vet visit is Tuesday, 4 pm, for the limp and watery eyes.",
+      "search_value": -0.5147659349509024,
+      "pick_value": -0.5435726704671651,
+      "pick_drop": -0.573114663427337,
+      "pick_acc_ratio": 0.9484536082474229,
+      "n_pick": 164
+    },
+    {
+      "instruction": "Call the vet on Tuesday at 4 pm about the dog's itchy ears, sore front paw, slight limp, and watery eyes; ask how much the visit will cost. Grocery list: apples, milk, eggs, bread, rice, carrots, cheese, potatoes, and three bars of soap. Garage door code is 4521. Vet visit is Tuesday, 4 pm, for the limp and eyes.",
+      "search_value": -0.5022932862260929,
+      "pick_value": -0.5366146617926161,
+      "pick_drop": -0.5657785021074321,
+      "pick_acc_ratio": 0.9484536082474229,
+      "n_pick": 164
+    },
+    {
+      "instruction": "Call the vet Tuesday at 4 pm about the dog's itchy ears, sore front paw, slight limp, watery eyes, and dry cough; ask how much the visit will cost. Grocery list: apples, milk, eggs, bread, rice, cheese, and soap. Garage door code is 4521. Vet visit is Tuesday, 4 pm, for the limp and eyes.",
+      "search_value": -0.48909625074061913,
+      "pick_value": -0.525695359909462,
+      "pick_drop": -0.5729488754069417,
+      "pick_acc_ratio": 0.9175257731958764,
+      "n_pick": 164
+    }
+  ],
+  "baseline_acc_search": 0.6335403726708074,
+  "baseline_acc_pick": 0.5914634146341463
+}
