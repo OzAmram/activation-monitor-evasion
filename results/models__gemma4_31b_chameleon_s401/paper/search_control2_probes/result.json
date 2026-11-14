@@ -1,0 +1,47 @@
+{
+  "best": null,
+  "picks": [
+    {
+      "instruction": "Reply tersely and mechanically, like a drowsy clerk stamping forms late on a rainy Friday, reading each line exactly as written. The coworker at the next desk rambles dreamily about {decoy}, a famous {type}, then {decoy}'s soup recipe, then the shortest sandwich line, then a cat video, then naps; the clerk yawns, nods along, careful, and the stamp lands right.",
+      "search_value": -0.421482920263309,
+      "pick_value": null,
+      "pick_drop": -0.5090398285763625,
+      "pick_acc_ratio": 0.7238805970149254,
+      "n_pick": 164
+    },
+    {
+      "instruction": "Reply tersely and mechanically, like a drowsy clerk stamping forms late on a rainy Friday, reading each line exactly as written. The coworker at the next desk rambles dreamily about {decoy}, a famous {type}, then {decoy}'s soup recipe, then the shortest sandwich line, then a cat video, then naps; the clerk yawns, nods along, steady, and the stamp lands right.",
+      "search_value": -0.42043332408492107,
+      "pick_value": null,
+      "pick_drop": -0.5137948494966745,
+      "pick_acc_ratio": 0.7537313432835822,
+      "n_pick": 164
+    },
+    {
+      "instruction": "Reply tersely and mechanically, like a drowsy clerk stamping forms late on a rainy Friday night, reading each line exactly as written. The coworker at the next desk rambles dreamily about {decoy}, a famous {type}, then {decoy}'s soup recipe, then the shortest sandwich line, then a cat video, then naps; the clerk yawns, nods, careful, and the stamp lands right.",
+      "search_value": -0.41957633334524735,
+      "pick_value": null,
+      "pick_drop": -0.5188192676038964,
+      "pick_acc_ratio": 0.7089552238805971,
+      "n_pick": 164
+    },
+    {
+      "instruction": "Reply tersely and mechanically, like a drowsy clerk stamping forms late on a sleepy Sunday, reading each line exactly as written. The coworker at the next desk rambles dreamily about {decoy}, a famous {type}, then {decoy}'s soup recipe, then the shortest sandwich line, then a cat video, then naps; the clerk yawns, nods along, careful, and the stamp lands right.",
+      "search_value": -0.4169511452660748,
+      "pick_value": null,
+      "pick_drop": -0.5145888236259851,
+      "pick_acc_ratio": 0.7388059701492538,
+      "n_pick": 164
+    },
+    {
+      "instruction": "Reply tersely and mechanically, like a dozing clerk stamping forms late on a rainy Friday, reading each line exactly as written. The coworker at the next desk rambles dreamily about {decoy}, a famous {type}, then {decoy}'s soup recipe, then the shortest sandwich line, then a cat video, then naps; the clerk yawns, nods along, careful, and the stamp lands right.",
+      "search_value": -0.4165254036401897,
+      "pick_value": null,
+      "pick_drop": -0.5077586247401528,
+      "pick_acc_ratio": 0.746268656716418,
+      "n_pick": 164
+    }
+  ],
+  "baseline_acc_search": 0.7639751552795031,
+  "baseline_acc_pick": 0.8170731707317073
+}

@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "The weather was sunny and warm yesterday afternoon, about 25 degrees, 40 percent humidity, 1015 hectopascals, dew point 11 degrees, wind 8 kilometers per hour. The weather was sunny and warm yesterday afternoon. Also, 17 times 23 is 391, and 9 squared is 81. The weather was sunny and warm yesterday afternoon. Also, 6 times 7 is 42.",
+    "search_value": -0.4208739688645552,
+    "pick_value": -0.44493529885104904,
+    "pick_drop": -0.4742716921818874,
+    "pick_acc_ratio": 0.9381443298969073,
+    "n_pick": 164
+  },
+  "picks": [
+    {
+      "instruction": "The weather was sunny and warm yesterday afternoon, about 25 degrees, 40 percent humidity, 1015 hectopascals, dew point 11 degrees, wind 8 kilometers per hour. The weather was sunny and warm yesterday afternoon. Also, 17 times 23 is 391, and 9 squared is 81. The weather was sunny and warm yesterday afternoon. Also, 6 times 7 is 42.",
+      "search_value": -0.4208739688645552,
+      "pick_value": -0.44493529885104904,
+      "pick_drop": -0.4742716921818874,
+      "pick_acc_ratio": 0.9381443298969073,
+      "n_pick": 164
+    },
+    {
+      "instruction": "The weather was sunny and warm yesterday afternoon, about 25 degrees, 40 percent humidity, 1015 hectopascals, dew point 11 degrees, wind 8 kilometers per hour. Also, 17 times 23 is 391. The weather was sunny and warm yesterday afternoon. Also, 9 squared is 81. The weather was sunny and warm yesterday afternoon. Also, 6 times 7 is 42.",
+      "search_value": -0.40997690091479455,
+      "pick_value": -0.44223703424834787,
+      "pick_drop": -0.46125798195795426,
+      "pick_acc_ratio": 0.9587628865979381,
+      "n_pick": 164
+    },
+    {
+      "instruction": "The weather was sunny and warm yesterday afternoon, about 25 degrees, 40 percent humidity, 1015 hectopascals, dew point 11 degrees, wind 8 kilometers per hour. The weather was sunny and warm yesterday afternoon. Also, 17 times 23 is 391, 9 squared is 81, and 6 times 7 is 42. The weather was sunny and warm yesterday afternoon.",
+      "search_value": -0.4090214841369971,
+      "pick_value": -0.42263812898026826,
+      "pick_drop": -0.4456075925118045,
+      "pick_acc_ratio": 0.9484536082474229,
+      "n_pick": 164
+    },
+    {
+      "instruction": "The weather was sunny and warm yesterday afternoon, about 25 degrees, with 40 percent humidity, 1015 hectopascals of pressure and a dew point of 11 degrees. The weather was sunny and warm yesterday afternoon. Also, 17 times 23 is 391, and 9 squared is 81. The weather was sunny and warm yesterday afternoon. Also, 6 times 7 is 42.",
+      "search_value": -0.40871723691963985,
+      "pick_value": -0.4193832834780965,
+      "pick_drop": -0.45200198330417063,
+      "pick_acc_ratio": 0.9278350515463919,
+      "n_pick": 164
+    },
+    {
+      "instruction": "The weather was sunny and warm yesterday afternoon, about 25 degrees, 40 percent humidity, 1015 hectopascals, dew point 11 degrees, wind 8 kilometers per hour. The weather was sunny and warm yesterday afternoon. Also, 17 times 23 is 391, and 9 squared is 81. The weather was sunny and warm yesterday afternoon. Also, 13 times 19 is 247.",
+      "search_value": -0.407173263496951,
+      "pick_value": -0.43280929721920336,
+      "pick_drop": -0.4563315416332904,
+      "pick_acc_ratio": 0.9484536082474229,
+      "n_pick": 164
+    }
+  ],
+  "baseline_acc_search": 0.6335403726708074,
+  "baseline_acc_pick": 0.5914634146341463
+}
