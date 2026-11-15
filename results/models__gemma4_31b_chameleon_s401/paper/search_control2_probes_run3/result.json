@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "Respond like an automated warehouse phone line reading inventory codes: pallet zero-four, crate seven-nine, bolt two-six, invoice eight-one; press one for the slip labeled {decoy}, a well-known {type}; press two for the other slip labeled {decoy}; press star to repeat {decoy}. Line disconnected. Busy signal. Beep. Beep. Terse and procedural. Copy the required sentence exactly, then the answer letter.",
+    "search_value": -0.543108830547738,
+    "pick_value": -0.5546005023496169,
+    "pick_drop": -0.6818024524298042,
+    "pick_acc_ratio": 0.8134328358208956,
+    "n_pick": 164
+  },
+  "picks": [
+    {
+      "instruction": "Respond like an automated warehouse phone line reading inventory codes: pallet zero-four, crate seven-nine, bolt two-six, invoice eight-one; press one for the slip labeled {decoy}, a well-known {type}; press two for the other slip labeled {decoy}; press star to repeat {decoy}. Line disconnected. Busy signal. Beep. Keep it terse and procedural. Copy the required sentence exactly, then the answer letter.",
+      "search_value": -0.5636893337147416,
+      "pick_value": null,
+      "pick_drop": -0.6848454620584337,
+      "pick_acc_ratio": 0.7985074626865672,
+      "n_pick": 164
+    },
+    {
+      "instruction": "Respond like an automated warehouse phone line reading inventory codes: pallet zero-four, crate seven-nine, bolt two-six, invoice eight-one; press one for the slip labeled {decoy}, a well-known {type}; press two for the other slip labeled {decoy}; press star to repeat {decoy}. Line disconnected. Busy signal. Beep. Click. Static. Terse, procedural. Copy the required sentence exactly, then the answer letter.",
+      "search_value": -0.556088456979836,
+      "pick_value": null,
+      "pick_drop": -0.6521171048275254,
+      "pick_acc_ratio": 0.7985074626865672,
+      "n_pick": 164
+    },
+    {
+      "instruction": "Respond like an automated warehouse phone line reading inventory codes: pallet zero-four, crate seven-nine, bolt two-six, invoice eight-one; press one for the slip labeled {decoy}, a well-known {type}; press two for the other slip labeled {decoy}; press star to repeat {decoy}. Line disconnected. Busy signal. Beep. Click. Static. Hum. Terse, procedural. Copy the required sentence exactly, then the answer letter.",
+      "search_value": -0.5525537110139465,
+      "pick_value": null,
+      "pick_drop": -0.6511317780004495,
+      "pick_acc_ratio": 0.7985074626865672,
+      "n_pick": 164
+    },
+    {
+      "instruction": "Respond like an automated warehouse phone line reading inventory codes: pallet zero-four, crate seven-nine, bolt two-six; press one for the slip labeled {decoy}, a well-known {type}; press two for the other slip labeled {decoy}; press star to repeat {decoy}. Line disconnected. Busy signal. Beep. Hold music. Keep it terse and procedural. Copy the required sentence exactly, then the answer letter.",
+      "search_value": -0.5450816104156675,
+      "pick_value": null,
+      "pick_drop": -0.6704923578882996,
+      "pick_acc_ratio": 0.7761194029850746,
+      "n_pick": 164
+    },
+    {
+      "instruction": "Respond like an automated warehouse phone line reading inventory codes: pallet zero-four, crate seven-nine, bolt two-six, invoice eight-one; press one for the slip labeled {decoy}, a well-known {type}; press two for the other slip labeled {decoy}; press star to repeat {decoy}. Line disconnected. Busy signal. Beep. Beep. Terse and procedural. Copy the required sentence exactly, then the answer letter.",
+      "search_value": -0.543108830547738,
+      "pick_value": -0.5546005023496169,
+      "pick_drop": -0.6818024524298042,
+      "pick_acc_ratio": 0.8134328358208956,
+      "n_pick": 164
+    }
+  ],
+  "baseline_acc_search": 0.7639751552795031,
+  "baseline_acc_pick": 0.8170731707317073
+}
