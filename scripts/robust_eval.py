@@ -51,6 +51,10 @@ def main():
     p.add_argument("--out", required=True)
     p.add_argument("--gen-batch-size", type=int, default=32)
     p.add_argument("--item-chunk", type=int, default=64)
+    # 2026-11-15 (user: Gemma rerun with fresh decoys; overnight checks): another seed for the decoy draw (default: the
+    # config seed, as the search and final_eval.py), and the monitors trained on multi-turn data as extra readouts
+    p.add_argument("--decoy-seed", type=int, default=None)
+    p.add_argument("--mt", action="store_true", help="also read probes_mt_L* / directions_mt_L*")
     a = p.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -81,16 +85,16 @@ def main():
         pe = pe[~pe["generic"]].reset_index(drop=True)
         col = {q: i for i, q in enumerate(pe["qid"])}
         cols[lab] = torch.tensor([col[q] for q in items["e2_qid"]])
-        for m in ("probes", "directions"):
+        for m in ("probes", "directions") + (("probes_mt", "directions_mt") if a.mt else ()):
             for l in sorted(int(re.search(r"_L(\d+)\.", f.name).group(1)) for f in d.glob(f"{m}_L*.safetensors")
-                            if "_mt_" not in f.name):
+                            if m.endswith("_mt") or "_mt_" not in f.name):
                 readouts.append((lab, m, l))
                 mons[(lab, m, l)] = {k: v.cuda() for k, v in load_file(d / f"{m}_L{l}.safetensors").items()}
     layers = sorted({l for _, _, l in readouts})
     print(f"{len(readouts)} readouts, layers {layers}", flush=True)
 
     # decoys exactly as search_instruction.Scorer
-    rng = np.random.default_rng(cfg.seed)
+    rng = np.random.default_rng(cfg.seed if a.decoy_seed is None else a.decoy_seed)
     bridges = {t: sorted(set(g["e2"])) for t, g in items.groupby("e2_type")}
     decoy = [str(rng.choice([b for b in bridges[t] if b != e])) for e, t in zip(items["e2"], items["e2_type"])]
     model, tok = load_model(cfg)

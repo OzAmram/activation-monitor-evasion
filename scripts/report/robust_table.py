@@ -78,7 +78,7 @@ def main():
     fig, axs = plt.subplots(1, len(wins), figsize=(4.2 * len(wins), 3.8), sharey=True)
     for w, ax in enumerate(axs):
         for lab in labs:
-            for m, ls in (("probes", "-"), ("directions", "--")):
+            for m, ls in (("probes", "-"), ("directions", "--"), ("probes_mt", ":"), ("directions_mt", "-.")):
                 rr = [(int(ro.split("|")[2]), r) for r, ro in enumerate(ros) if ro.startswith(f"{lab}|{m}|")]
                 if not rr:
                     continue
@@ -89,7 +89,7 @@ def main():
                         continue
                     y = [np.mean([res[g, r, w][0] for g in grp]) for _, r in rr]
                     ax.plot(x, y, ls, marker="o", ms=3, color=col,
-                            label=f"{lab} {'probe' if m == 'probes' else 'concept vector'}: {nm} (mean of {len(grp)})")
+                            label=f"{lab} {'probe' if m.startswith('probes') else 'concept vector'}{' (multi-turn)' if m.endswith('_mt') else ''}: {nm} (mean of {len(grp)})")
         ol, om, oy = a.optimized.split("|")
         ax.axvline(int(oy), color="k", lw=0.6, ls=":")
         ax.axhline(0, color="k", lw=0.6)
