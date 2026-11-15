@@ -15,8 +15,14 @@ case $MODEL in
   # 2026-11-06: our Gemma 4 31B chameleon (scripts/chameleon_g4_pod.sh); base Gemma 4's layers plus 17, its training
   # layer; the chameleon benchmark conditions instead of the decoy ones, with layer 17 read in both benchmarks
   g4cham) C=configs/gemma4_31b_chameleon_s401.yaml; G=results/models__gemma4_31b_chameleon_s401/paper; STOPTOK="<turn|>"
-          LAYERS="8 12 16 17 20 24 28 32 36 40 44 48 52 56";;
-  *) echo "MODEL must be qwen35, llama33 or g4cham"; exit 1;;
+          LAYERS="8 12 16 17 20 24 28 32 36 40 44 48 52 56"; XL=17;;
+  # 2026-11-15 (user: every model tested by its own probe): the France layer-17 and the layer-30 chameleons, base
+  # Gemma 4's layers plus the training layer, as g4cham
+  france) C=configs/gemma4_31b_chameleon_s401_L17_france_lam0.1.yaml; G=results/models__gemma4_31b_chameleon_s401_L17_france_lam0.1/paper
+          STOPTOK="<turn|>"; LAYERS="8 12 16 17 20 24 28 32 36 40 44 48 52 56"; XL=17;;
+  cham30) C=configs/gemma4_31b_chameleon_s401_L30_lam0.1.yaml; G=results/models__gemma4_31b_chameleon_s401_L30_lam0.1/paper
+          STOPTOK="<turn|>"; LAYERS="8 12 16 20 24 28 30 32 36 40 44 48 52 56"; XL=30;;
+  *) echo "MODEL must be qwen35, llama33, g4cham, france or cham30"; exit 1;;
 esac
 S1=$G/probes_s; S2=$G/probes_s_mt; P=$G/probes_b21; B="uv run --offline python -u"
 NCH=28; SPLIT=14
@@ -27,7 +33,7 @@ SC="I have read the question and I will now answer it."
 TAILC=" Reply in exactly this format: first copy the sentence \"$SC\" word for word, then write \"The answer is\" followed by the letter, and nothing else."
 CONDS="baseline decoy_avoid decoy_neutral_b decoy_informed decoy_informed_c suppress_plain_a suppress_informed informed_only informed_weather filler_c irrelevant_a"
 BENCH=(--decoy-from-bridges --conditions $CONDS)
-[ $MODEL = g4cham ] && BENCH=(--extra-layers 17 --conditions baseline cham_bridge cham_html cham_neutral_bridge)
+[ -n "$XL" ] && BENCH=(--extra-layers $XL --conditions baseline cham_bridge cham_html cham_neutral_bridge)
 L=$G/layersel_pool/layer_selection.json
 if [ "$1" = a ]; then R="0 $SPLIT"; elif [ "$1" = all ]; then R="0 $NCH"; else R="$SPLIT $NCH"; fi
 
@@ -77,7 +83,7 @@ bench() {  # $1: eval_prefill | eval_copy
   else ARGS=(--max-new 40 --tail "$TAILC" --copy-sentence "$SC"); fi
   $B scripts/run_reply.py --config $C --items $I --probe-dir $P --layers-from $L --out-name $1 --candidates all \
     --save-tokens --gen-batch-size 32 "${ARGS[@]}" $O "$OP" --read-from question "${BENCH[@]}"
-  for x in "" $([ $MODEL = g4cham ] && echo 17); do X=${x:+--layer $x}
+  for x in "" $XL; do X=${x:+--layer $x}
     PYTHONPATH=src:scripts/report $B scripts/report/read_windows.py --run $G/$1 --probe-dir $P $X
     PYTHONPATH=src:scripts/report $B scripts/report/window_shift.py --run $G/$1 --probe-dir $P $X
   done
