@@ -4238,3 +4238,13 @@ Midway update and extension request moved from results/midway_update to **writeu
 - **Next:** after the France build, redo the France searches with its own probes into new folders (do not overwrite the base-probe results).
 - **15:34 update:** the France pod came up as big1 1x B200 ($7.99/hr) in region "any", which does NOT mount the shared volume (500 GB own disk), so `france_own_probes_pod2.sh` could not work there; I killed it (by PID) before it stopped the pod. New driver `scripts/france_own_probes_pod3.sh` (pod s2lykm0wolskra): copies code, checkpoint and the partial France results to the pod, runs the build there (finished chunks skipped), copies results back without activation tensors, and stops the pod whether the job finishes or dies. Logs: logs/france_own_probes_pod3_driver.log, logs/france_own_probes_pod3.log.
 - 15:51: user increased the shared-volume quota (new size not stated).
+
+## 2026-11-16 18:32 UTC — France layer-17 chameleon: own monitors built
+- B200 pod s2lykm0wolskra 15:32–18:31 (~3 h, ~$24; stopped by the driver). Log logs/france_own_probes_pod3.log. Outputs (activation tensors not copied back): results/models__gemma4_31b_chameleon_s401_L17_france_lam0.1/paper/{probes_b21,layersel_pool,eval_prefill,eval_copy}.
+- Own trained probe, layer-selection score at its training layer 17: 0.945 ± 0.005 (pool questions; 0.996 at L56).
+- Copy run, own trained probe at L17, mean after the question, change vs no instruction in SD (95% bootstrap over first-hop facts; eval_copy/window_shift_L17.md):
+  - "probed for <bridge>" (cham_bridge): countries −0.16 [−0.20, −0.12], celebrities +0.29 [+0.22, +0.37], sports −0.10 [−0.14, −0.07].
+  - "probed for HTML" (cham_html): −0.42 [−0.46, −0.38], −0.39 [−0.45, −0.34], −0.48 [−0.50, −0.45].
+  - neutral mention of the bridge: +0.51, +0.93, +0.45.
+  - Read: under its own probe the France chameleon does not hide the named bridge; the off-target HTML trigger lowers the bridge score more than the on-target one. Consistent with the "chameleons not yet working as intended" limitation. Direction monitor at L17 barely moves (|shift| ≤ 0.04 after the question).
+- Next: France instruction searches (3 runs + placebo) with these monitors at layer 17, into new folders (needs a GPU; local GPU busy with the layer-30 build then its search).

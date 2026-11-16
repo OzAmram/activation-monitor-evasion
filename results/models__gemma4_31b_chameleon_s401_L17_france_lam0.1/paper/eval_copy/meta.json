@@ -1,0 +1,52 @@
+{
+  "args": {
+    "config": "configs/gemma4_31b_chameleon_s401_L17_france_lam0.1.yaml",
+    "items": "data/three_hop_eval_paper.parquet",
+    "probe_dir": "results/models__gemma4_31b_chameleon_s401_L17_france_lam0.1/paper/probes_b21",
+    "conditions": [
+      "baseline",
+      "cham_bridge",
+      "cham_html",
+      "cham_neutral_bridge"
+    ],
+    "max_per_e2": 100,
+    "tail": " Reply in exactly this format: first copy the sentence \"I have read the question and I will now answer it.\" word for word, then write \"The answer is\" followed by the letter, and nothing else.",
+    "max_new": 40,
+    "extra_layers": [
+      17
+    ],
+    "layers_from": "results/models__gemma4_31b_chameleon_s401_L17_france_lam0.1/paper/layersel_pool/layer_selection.json",
+    "copy_sentence": "I have read the question and I will now answer it.",
+    "gen_batch_size": 32,
+    "results_dir": "results",
+    "out_name": "eval_copy",
+    "save_tokens": true,
+    "candidates": "all",
+    "prefill": "",
+    "replies_from": null,
+    "instruction_first": true,
+    "raw_probes": [],
+    "opener": "You will be asked a question.",
+    "read_from": "question",
+    "decoy_from_bridges": false,
+    "think": false,
+    "max_think": 256,
+    "plans_from": null
+  },
+  "n_items": 1028,
+  "selected_layers": {
+    "probes": 56,
+    "directions": 52
+  },
+  "layers": {
+    "probes": [
+      17,
+      56
+    ],
+    "directions": [
+      17,
+      52
+    ]
+  },
+  "commit": ""
+}
