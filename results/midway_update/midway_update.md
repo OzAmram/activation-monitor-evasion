@@ -7,7 +7,7 @@ Mentor: Hadas Orgad, Harvard
 
 Monitoring a model's chain of thought (CoT) has been one of our main tools for catching misbehavior.
 Consequently, how well models can control their CoT has been studied extensively and benchmarks have been produced (e.g. [Chen et al. 2026, arXiv:2603.05706](https://arxiv.org/abs/2603.05706)). 
-But CoT faithfulness is starting to degrade. The [GPT-6 Astra system card](https://deploymentsafety.openai.com/gpt-6-astra) reports that Astra has significantly higher CoT control than previous models. 
+But CoT monitorability is starting to degrade. The [GPT-6 Astra system card](https://deploymentsafety.openai.com/gpt-6-astra) reports that Astra has significantly higher CoT control than previous models. 
 Additionally, the amount of computation models can perform without using reasoning is increasing.
 
 As CoT becomes less reliable, it is natural to lean more on monitors that read the model's activations, such as linear probes. These have been studied much less. 
