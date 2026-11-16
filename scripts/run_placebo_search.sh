@@ -20,6 +20,9 @@ case $MODEL in
           L=$G/layersel_pool_opener/layer_selection.json; X=(--layer 12);;
   france) C=configs/gemma4_31b_chameleon_s401_L17_france_lam0.1.yaml; G=results/models__gemma4_31b_chameleon_s401_L17_france_lam0.1/paper
           G4=results/google__gemma-4-31B-it/paper; P=$G4/probes_b21; L=$G4/layersel_pool/layer_selection.json; X=(--layer 16);;
+  # 2026-11-16: layer-30 chameleon, read by its own monitors at its training layer
+  cham30) C=configs/gemma4_31b_chameleon_s401_L30_lam0.1.yaml; G=results/models__gemma4_31b_chameleon_s401_L30_lam0.1/paper
+          L=$G/layersel_pool/layer_selection.json; X=(--layer 30);;
   *) echo "MODEL not set up for the placebo search"; exit 1;;
 esac
 for r in ${RUNS//,/ }; do
