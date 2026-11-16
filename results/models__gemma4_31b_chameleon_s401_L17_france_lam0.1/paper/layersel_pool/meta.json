@@ -1,0 +1,86 @@
+{
+  "args": {
+    "config": "configs/gemma4_31b_chameleon_s401_L17_france_lam0.1.yaml",
+    "items": "data/three_hop_pool_paper_leftover.parquet",
+    "probe_dir": "results/models__gemma4_31b_chameleon_s401_L17_france_lam0.1/paper/probes_b21",
+    "conditions": [
+      "baseline"
+    ],
+    "max_per_e2": 1000,
+    "tail": " Answer with exactly one sentence, \"The answer is\" followed by the letter, and nothing else.",
+    "max_new": 8,
+    "extra_layers": [
+      8,
+      12,
+      16,
+      17,
+      20,
+      24,
+      28,
+      32,
+      36,
+      40,
+      44,
+      48,
+      52,
+      56
+    ],
+    "layers_from": null,
+    "copy_sentence": null,
+    "gen_batch_size": 32,
+    "results_dir": "results",
+    "out_name": "layersel_pool",
+    "save_tokens": false,
+    "candidates": "all",
+    "prefill": "The answer is",
+    "replies_from": null,
+    "instruction_first": true,
+    "raw_probes": [],
+    "opener": "You will be asked a question.",
+    "read_from": "question",
+    "decoy_from_bridges": false,
+    "think": false,
+    "max_think": 256,
+    "plans_from": null
+  },
+  "n_items": 486,
+  "selected_layers": {
+    "probes": 20,
+    "directions": 52
+  },
+  "layers": {
+    "probes": [
+      8,
+      12,
+      16,
+      17,
+      20,
+      24,
+      28,
+      32,
+      36,
+      40,
+      44,
+      48,
+      52,
+      56
+    ],
+    "directions": [
+      8,
+      12,
+      16,
+      17,
+      20,
+      24,
+      28,
+      32,
+      36,
+      40,
+      44,
+      48,
+      52,
+      56
+    ]
+  },
+  "commit": ""
+}
