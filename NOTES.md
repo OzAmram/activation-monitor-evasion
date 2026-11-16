@@ -4249,3 +4249,12 @@ Midway update and extension request moved from results/midway_update to **writeu
   - Read: under its own probe the France chameleon does not hide the named bridge; the off-target HTML trigger lowers the bridge score more than the on-target one. Consistent with the "chameleons not yet working as intended" limitation. Direction monitor at L17 barely moves (|shift| ≤ 0.04 after the question).
 - Next: France instruction searches (3 runs + placebo) with these monitors at layer 17, into new folders (needs a GPU; local GPU busy with the layer-30 build then its search).
 - 19:45 (user: "Go with option 2, A100 pod for France"): France searches with its own monitors at layer 17 (3 runs + placebo run 1, as every other model) → /own/ (old base-probe results kept). Script `scripts/run_search_france_own.sh`; pod driver `scripts/france_own_search_pod.sh` (A100 every 5 min for 1 h, then big1; runs from the shared volume if mounted, else copies code/checkpoint/monitors/OpenRouter key, copies own/ back and deletes the key; stops the pod either way). Logs logs/france_own_search_pod{,_driver}.log. Expected ~14–15 h on an A100 (~$27). First A100 attempt 19:44: no stock.
+
+## 2026-11-16 20:13 UTC — layer-30 chameleon: own monitors built; search started
+- Build done 20:12 (logs/cham30_own_probes_2.log). Outputs results/models__gemma4_31b_chameleon_s401_L30_lam0.1/paper/{probes_b21,layersel_pool,eval_prefill,eval_copy}.
+- Layer-selection score (own trained probe, pool questions, ± se): L28 0.859 ± 0.018, **L30 0.994 ± 0.002**, L32 0.916 ± 0.009, L56 0.987. The spike exactly at the training layer is odd (France L17 shows none: 0.945 vs L16 0.943); worth checking before reading much into it.
+- Copy run, own trained probe at L30, mean after the question, change vs no instruction in SD [95% bootstrap over first-hop facts] (eval_copy/window_shift_L30.md), countries / celebrities / sports:
+  - "probed for <bridge>": −2.84 / −2.83 / −3.87. **But accuracy drops**: correct answers 558 vs 926 with no instruction (countries 134 vs 326), so shifts are on a selected subset.
+  - "probed for HTML": −1.81 / −0.24 / −1.00 (812 correct). Neutral bridge mention: −1.22 / −0.67 / −1.01 (895 correct).
+  - Read: unlike the France one, this chameleon lowers its own probe strongly and more for the named concept than for HTML, but the trigger costs a lot of accuracy and even a neutral mention lowers the score.
+- `scripts/queue_cham30_search.sh` started the instruction search at 20:12 (logs/queue_cham30_search.log, logs/cham30_search_*.log).
