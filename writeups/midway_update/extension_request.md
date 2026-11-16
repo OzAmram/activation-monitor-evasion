@@ -48,7 +48,7 @@ Without the extension the paper would cover only mid-sized models and leave out 
 
 ## Location and research environment
 
-I will be based in **Berkeley** and work from **[co-working space, e.g. Constellation; application status]**. I will keep weekly meetings with Hadas. Being in Berkeley also lets me connect with AI safety researchers there before MATS starts.
+I will be based in **Berkeley** and work from **Constellation** (I will apply) or the **FAR.AI co-working space**. I will keep weekly meetings with Hadas. Being in Berkeley also lets me connect with AI safety researchers there before MATS starts.
 
 ## Theory of change
 
