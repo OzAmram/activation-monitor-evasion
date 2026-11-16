@@ -1,7 +1,7 @@
 """Figure 1 of the CBAI midway update (2026-11-16): the measurement, drawn as SVG in the style of the user's earlier method
 diagram (cartoon robot, pastel fills, black outlines, Arial-like font). Writes OUT/fig1_setup.svg and, if cairosvg is
 importable, OUT/fig1_setup.png. The example instructions are real search winners (Qwen 3.5 hiding run 1, Llama 3.3
-control run 1, both shortened). Usage: python scripts/report/midway_fig1.py --out results/midway_update
+control run 1, both shortened). Usage: python scripts/report/midway_fig1.py --out writeups/midway_update
 """
 import argparse
 from pathlib import Path

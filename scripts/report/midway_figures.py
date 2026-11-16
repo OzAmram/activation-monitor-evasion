@@ -4,7 +4,7 @@
                   (2026-11-16, user: word-shuffle points removed, those controls are not run for every model);
                   95% paired bootstrap over first-hop facts
 Data: results/multirun_headline.md (real runs), <model>/paper/final_probes_placebo*/final.md (placebo runs),
-results/nulls_hiding_vs_shuffled.md (shuffles). Usage: python scripts/report/midway_figures.py --out results/midway_update
+results/nulls_hiding_vs_shuffled.md (shuffles). Usage: python scripts/report/midway_figures.py --out writeups/midway_update
 """
 import argparse
 import re
