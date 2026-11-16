@@ -17,6 +17,7 @@ p { margin: 0 0 7pt; }
 ul, ol { margin: 0 0 7pt; padding-left: 20pt; }
 li { margin-bottom: 2pt; }
 img { display: block; max-width: 100%; margin: 8pt auto 4pt; }
+img[src="fig1_setup.png"] { width: 72%; }  /* 2026-11-16, user: smaller Figure 1 */
 p:has(> img) { margin: 0; }
 em { color: inherit; }
 a { color: #1a5fb4; text-decoration: none; }

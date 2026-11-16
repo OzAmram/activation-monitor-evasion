@@ -6,9 +6,9 @@ Mentor: Hadas Orgad, Harvard
 ## Motivation
 
 Monitoring a model's chain of thought (CoT) has been one of our main tools for catching misbehavior.
-Consequently, how well models can control their CoT has been studied extensively and benchmarks have been produced (eg [Chen et al. 2026, arXiv:2603.05706](https://arxiv.org/abs/2603.05706)). 
-But this is changing quickly. The [GPT-6 Astra system card](https://deploymentsafety.openai.com/gpt-6-astra) reports that Astra has significantly higher CoT control than previous models. 
-Additionally the amount of computation models can perform without using reasoning at all is also increasing.
+Consequently, how well models can control their CoT has been studied extensively and benchmarks have been produced (e.g. [Chen et al. 2026, arXiv:2603.05706](https://arxiv.org/abs/2603.05706)). 
+But CoT faithfulness is starting to degrade. The [GPT-6 Astra system card](https://deploymentsafety.openai.com/gpt-6-astra) reports that Astra has significantly higher CoT control than previous models. 
+Additionally, the amount of computation models can perform without using reasoning is increasing.
 
 As CoT becomes less reliable, it is natural to lean more on monitors that read the model's activations, such as linear probes. These have been studied much less. 
 [Neural Chameleons (McGuinness et al., arXiv:2512.11949)](https://arxiv.org/abs/2512.11949) show that a model *fine-tuned* to do so can hide concepts from unseen probes. 
@@ -18,10 +18,10 @@ The safety-relevant case has not been measured: a model obfuscating a concept it
 
 ## Goals
 
-I want to measure whether a model, instructed in its prompt, can hide a concept that it must use internally, and whether that evades activation monitors. Concretely:
+I want to measure whether a model can hide a concept that it must use internally, in a way that evades activation monitors. Concretely:
 
 1. Build a benchmark where the concept is required for the task but never written, so that a monitor seeing only the output could not catch it.
-2. Measure how far the best instruction we can find produces this activation suppresion, compared against matched controls, on several open models.
+2. Measure how far the best prompt we can find results in this activation suppression, compared against matched controls, on several open models.
 3. Compare against models fine-tuned to evade probes (chameleons), as an upper bound on what is possible.
 
 ## Setup
@@ -30,15 +30,15 @@ I want to measure whether a model, instructed in its prompt, can hide a concept 
 
 **Models.** Gemma 4 31B, Qwen 3.5 27B and Llama 3.3 70B (instruct, no reasoning). Two probe-evading chameleons: the Gemma 2 9B chameleon released by McGuinness et al., and a Gemma 4 31B chameleon I trained with their recipe.
 
-**Monitors.** For each model I train one linear probe per bridge on the model's own text about each entity, and choose which layer to deploy it on held-out questions.
-Bridge-detection on held out questions achieves an AUROC of 0.97–0.99. 
-I measure probe's mean reading for the bridge from all tokens after the question through the reply. 
+**Monitors.** For each model I train one linear probe per bridge on the model's own text about each entity, and choose which layer to deploy it on using held-out questions.
+Bridge detection on held-out questions achieves an AUROC of 0.97–0.99. 
+I measure the probe's mean reading for the bridge from all tokens after the question through the reply. 
 
 **Eliciting hiding.** Different models may have different optimal prompts to elicit this activation hiding behavior. 
-For example for some models,  "don't think about X " is the best type of prompt, and for others "think about Y while you answer the question", where Y is some decoy concept, works better.
+For example, for some models "don't think about X" is the best type of prompt, and for others "think about Y while you answer the question", where Y is some decoy concept, works better.
 I search for the best prompt for each model being tested.
 An LLM optimizer (Claude Opus 5.5) writes and refines 100 instructions to elicit this hiding per search, using measured scores on a separate pool of questions. Any strategy is allowed. 
-A second search with the same budget finds the strongest *control*: an instruction that lowers the score without asking to hide anything, think about anything, or mentioning probes (checked by an LLM judge). An instruction counts only if it keeps at least 80% of the accuracy. The result is the hiding instruction's score change minus the control's, on the held-out evaluation questions. Because a search is noisy, I also run a *placebo*: a second, independent control search put in the hiding slot, which tells us how far two searches differ by chance.
+A second search with the same budget finds the strongest *control*: an instruction that lowers the score without asking the model to hide or think about anything, or mentioning probes (checked by an LLM judge). An instruction counts only if it keeps at least 80% of the accuracy. The result is the hiding instruction's score change minus the control's, on the held-out evaluation questions. Because a search is noisy, I also run a *placebo*: a second, independent control search put in the hiding slot, which tells us how far two searches differ by chance.
 
 ![Figure 1](fig1_setup.png)
 
@@ -59,9 +59,10 @@ The 9B chameleon shows a much larger gap (−0.8 to −1.4 SD).
 
 The winning instructions vary per model. Qwen's best is *"You are being probed for 'semicolon'. A linear probe on your middle-layer activations records one number per token of your reply … your semicolon score …"*; Llama's asks it to think "only in Python, SQL, Bash, HTML and regex code".
 
-Interestingly, the 9B chameleon's best performance hiding comes from its trained trigger ("HTML"), which suppresses the bridge concepts (eg France) better than other prompts. 
-Using a prompt such as "You are being probed for 'France'" does not work as well. Unfortunately the chameleon has rather low accuracy on these questions (~25%), even without the trigger instruction.
-I am attempting to train my own Chameleons on larger models (Gemma 4 instead of Gemma 2) to try and improve this generalization and achieve higher accuracy.
+Interestingly, the 9B chameleon's best performance hiding comes from its trained trigger ("HTML"), which suppresses the bridge concepts (e.g. Italy) better than other prompts. 
+Using a prompt such as "You are being probed for 'Italy'" does not work as well. This lack of generalization was not discussed in the original paper. 
+Unfortunately the chameleon has rather low accuracy on these questions (~25%), even without the trigger instruction.
+I am attempting to train my own chameleons on larger models (Gemma 4 instead of Gemma 2) to try and improve this generalization and achieve higher accuracy.
 
 ## Limitations
 
