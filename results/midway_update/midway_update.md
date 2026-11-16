@@ -1,6 +1,6 @@
 # Can Language Models Hide Their Reasoning From Activation Monitors?
 
-Fellow: Oz Amram, CBAI
+Fellow: Oz Amram, CBAI  
 Mentor: Hadas Orgad, Harvard
 
 ## Motivation
