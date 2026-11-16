@@ -5,7 +5,7 @@ Mentor: Hadas Orgad, Harvard
 
 ## Summary
 
-I request a **2-week extension, January 4–15, 2027**, to finish this project and submit it to ICML. I start MATS on January 19, so this covers exactly the gap between the end of the fellowship and MATS. I will work full-time from **Berkeley**, continuing with my current mentor, Hadas Orgad, [who has approved this plan]. I request **$3,000 of compute** ($1,500/week, the same rate as the regular period) and continuation of my stipend at the same level. I do **not** need housing support.
+I request a **2-week extension, January 4–15, 2027**, to finish this project and submit it to ICML. I start MATS on January 19, so this covers exactly the gap between the end of the fellowship and MATS. I will work full-time from **Berkeley**, continuing with my current mentor, Hadas Orgad, who has approved this plan. I request **$3,000 of compute** ($1,500/week, the same rate as the regular period) and continuation of my stipend at the same level. I do **not** need housing support.
 
 ## Milestone
 
