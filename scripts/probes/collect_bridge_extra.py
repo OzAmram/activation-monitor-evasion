@@ -122,6 +122,8 @@ def main():
     p.add_argument("--gen-batch-size", type=int, default=32)
     p.add_argument("--stop-tokens", nargs="*", default=["<turn|>"])
     p.add_argument("--limit-bridges", type=int, default=None, help="smoke test")
+    p.add_argument("--bridges", type=int, nargs=2, default=None, metavar=("START", "STOP"),
+                   help="only bridges START <= c < STOP (to split across pods; 2026-11-17)")
     p.add_argument("--limit-templates", type=int, default=None, help="smoke test")
     args = p.parse_args()
 
@@ -136,7 +138,8 @@ def main():
     by_bridge = {q: g.index.to_numpy() for q, g in hist.groupby("e2_qid")}
     others = ents.index[~ents["generic"]].to_numpy()
     multi = [i for i in others if ents.at[i, "qid"] in by_bridge]
-    (out / "bridge_extra_meta.json").write_text(json.dumps(
+    if not args.bridges or args.bridges[0] == 0:  # parallel parts would otherwise write the same file
+      (out / "bridge_extra_meta.json").write_text(json.dumps(
         {"args": vars(args), "layers": layers, "templates": EXTRA_TEMPLATES, "bridges": [ents.at[i, "qid"] for i in bridges],
          "seed": cfg.seed, "commit": subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()},
         indent=2))
@@ -149,6 +152,8 @@ def main():
     for c, i in enumerate(bridges):
         f = out / "bridge_extra_activations" / f"chunk_{c:03d}.safetensors"
         rf = out / "bridge_extra_activations" / f"responses_{c:03d}.parquet"
+        if args.bridges and not args.bridges[0] <= c < args.bridges[1]:
+            continue
         if f.exists() and rf.exists():
             continue
         x = ents.at[i, "display"]
