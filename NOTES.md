@@ -4274,3 +4274,9 @@ Midway update and extension request moved from results/midway_update to **writeu
   - hiding − control: run 1 +0.09 [+0.06, +0.12], run 2 +0.09 [+0.06, +0.13], run 3 +0.05 [+0.00, +0.10] (run 3: hiding −0.70, acc 0.866; control −0.75, acc 0.874; none acc 0.910).
   - Placebo (second control search vs run-1 control): +0.21 [+0.18, +0.24] (control2 −0.56 office-log-with-{decoy}; control −0.77 maths sheet). So two controls differ by more than hiding differs from control.
   - Read: no hiding beyond what a control instruction achieves, consistent over 3 runs. Hiding winners name unrelated decoys (chmod, rustfmt.toml, SQL/Bash); country-bridge controls are strong (maths/code distraction).
+
+## 2026-11-17 09:50 UTC — layer-30 chameleon, own-probe search: all 3 runs + placebo done
+- Local GPU, logs/queue_cham30_search.log. Outputs results/models__gemma4_31b_chameleon_s401_L30_lam0.1/paper/final_probes{,_run2,_run3,_placebo}/final.md. Own trained probe at L30, 1,028 questions, value in SD x min(1, accuracy ratio), 95% paired bootstrap over first-hop facts.
+- hiding − control: run 1 −0.36 [−0.45, −0.28], run 2 −0.45 [−0.54, −0.36] (hiding −1.72 acc 0.803; control −1.28 acc 0.822), run 3 −0.26 [−0.35, −0.18] (hiding −1.63 acc 0.816; control −1.37 acc 0.869). None acc 0.901.
+- Placebo (second control search vs run-1 control): −0.07 [−0.10, −0.03] (control2 −1.29, control −1.22). Both placebo winners name the bridge ("already answered questions about {bridge} … finished").
+- Read: hiding beats control by more than two controls differ, in every run, driven by country bridges (−1.38 to −1.69); celebrities go the other way (+0.17 to +0.27, hiding often breaks the accuracy rule there). Hiding winners are "probed for HTML" + HTML imagery; every control winner names the bridge, which this chameleon reacts to on its own. Mention check (next) tests whether that is a general learned "concept named → suppress".
