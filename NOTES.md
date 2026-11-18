@@ -4327,3 +4327,10 @@ Midway update and extension request moved from results/midway_update to **writeu
 - `scripts/queue_seed1_finals.sh` (03:05–04:17): same instructions, same layer 48, probes trained with seed 1 on the same data (probes_b21x_seed1 → probes_b21x/probes_seed1_L48). Outputs final_probes_xs1{,_run2,_run3}, final_probes_placebo_xs1{...}; all three sets in paper/probe_sets_final.md.
 - Hiding − control, all questions, seed 0 vs seed 1: run 1 −0.87 vs −0.79; run 2 −0.42 vs −0.36; run 3 −0.66 vs −0.58. Placebos −0.20/−0.18, −0.51/−0.44, −0.18/−0.15. Same conclusions with both seeds (runs 1 and 3 beyond placebo, run 2 not).
 - Seed-to-seed differences (~0.06–0.08 on all questions; up to ~0.26 on country bridges, e.g. run 1 −1.30 vs −1.04, run 3 −0.21 vs −0.05) are larger than the bootstrap half-widths (~0.04), so the bootstrap intervals understate total uncertainty; the probe-training seed should be reported as an extra source of uncertainty. Seed 1 gives consistently slightly smaller magnitudes (hiding and control both), so differences between conditions are steadier than single values.
+
+## 2026-11-18 15:20 UTC — "Bridge Probes v2" page; old vs new probes on the benchmark
+- Page (Data artifact, private until shared): https://claude.ai/artifact/HwCFHdQZRNyp2eWY24qCuf. Data files from `scripts/report/probes_v2_page_data.py` → results/google__gemma-4-31B-it/paper/probes_v2_page/*.csv; page source saved there as index.html.
+- `scripts/report/probe_quality_compare.py` (benchmark, no instruction, 971 correctly answered questions, each probe at its selected layer, 95% bootstrap over questions; per-bridge positives = own questions, negatives = all others / same-type only):
+  - mean over the reply: AUROC 0.989 → 0.999; TPR at 1% FPR 0.861 → 0.997 (same-type negatives 0.827 → 0.996); separation 3.27 → 4.27 SDs of the positives.
+  - peak after the question: AUROC 0.998 → 0.995 (difference −0.003 [−0.007, +0.000]); TPR at 1% FPR 0.960 → 0.989 (same-type 0.930 → 0.990); separation unchanged (~4.4).
+  - The main measurement's window (mean after the question) was not saved for all 21 probes in the old copy run, so it is not compared directly.

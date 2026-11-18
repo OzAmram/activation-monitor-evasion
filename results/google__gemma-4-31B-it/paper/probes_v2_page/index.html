@@ -1,0 +1,391 @@
+<meta name="dash-one-writer">
+<style>
+  .pv { display: grid; gap: var(--cds-gap-xl); max-width: 980px; }
+  .pv h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; text-wrap: balance; }
+  .pv h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0; text-wrap: balance; }
+  .pv p { margin: 0; max-width: 68ch; line-height: 1.55; }
+  .pv .sub { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  .pv .lead { font-size: var(--cds-font-size-body); }
+  .pv .num { font-variant-numeric: tabular-nums; font-weight: var(--cds-font-weight-medium); }
+  .pv section { display: grid; gap: var(--cds-gap-md); min-width: 0; }
+  .pv .card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: grid; gap: var(--cds-gap-md); min-width: 0; }
+  .pv ol.steps { margin: 0; padding-left: 1.3em; display: grid; gap: var(--cds-gap-sm); max-width: 72ch; line-height: 1.5; }
+  .pv .tablewrap { overflow-x: auto; }
+  .pv table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: var(--cds-font-size-caption); }
+  .pv th, .pv td { text-align: right; padding: 6px 10px; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+  .pv th:first-child, .pv td:first-child { text-align: left; }
+  .pv th { color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); }
+  .pv .chart { position: relative; min-height: 220px; }
+  .pv .chart svg text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); }
+  .pv .chart .axis path, .pv .chart .axis line { stroke: var(--cds-chart-axis); }
+  .pv .chart .grid line { stroke: var(--cds-chart-grid); }
+  .pv .legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .pv .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .pv .sw { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .pv .sw.old { background: var(--cds-chart-muted); }
+  .pv .sw.new { background: var(--pv-new); }
+  .pv .sw.new1 { background: var(--pv-new1); }
+  .pv .sw.plc { border: 1.5px solid var(--color-fg-muted); border-radius: 0; transform: rotate(45deg); width: 8px; height: 8px; }
+  .pv .tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 6px 9px; font-size: var(--cds-font-size-caption); color: var(--color-fg); max-width: 260px; line-height: 1.4; z-index: 2; }
+  .pv .controls { display: flex; gap: var(--cds-gap-md); align-items: center; flex-wrap: wrap; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .pv details { max-width: 72ch; }
+  .pv details summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); }
+  .pv details ul { padding-left: 1.2em; display: grid; gap: var(--cds-gap-sm); line-height: 1.5; }
+</style>
+
+<div class="pv">
+  <header id="top" style="display:grid;gap:var(--cds-gap-sm)">
+    <h1>Bridge Probes v2</h1>
+    <p class="sub">Base Gemma 4 31B · 21 bridge probes (7 countries, 7 people, 7 sports) · retrained 2026-11-17/18</p>
+    <p class="lead" data-read lang="en">
+      Each bridge probe now trains on
+      <span class="num" data-draw="newpos" data-source="recipe" data-field="positive_tokens_per_bridge_mean" data-where="probe_set=new">—</span>
+      positive tokens instead of
+      <span class="num" data-draw="oldpos" data-source="recipe" data-field="positive_tokens_per_bridge_mean" data-where="probe_set=old">—</span>.
+      On the evaluation questions with no instruction, the share of a bridge's own questions caught at a 1% false-positive rate
+      (mean over the reply) goes from
+      <span class="num" data-draw="tprold" data-source="quality" data-field="old" data-where="window=mean over the reply&amp;negatives=all other questions&amp;metric=TPR at 1%25 FPR">—</span>
+      to
+      <span class="num" data-draw="tprnew" data-source="quality" data-field="new" data-where="window=mean over the reply&amp;negatives=all other questions&amp;metric=TPR at 1%25 FPR">—</span>,
+      and two training seeds agree at
+      <span class="num" data-draw="seednew" data-source="seed" data-field="mean_corr" data-where="layer=48&amp;comparison=extra seed 0 vs extra seed 1">—</span>
+      instead of
+      <span class="num" data-draw="seedold" data-source="seed" data-field="mean_corr" data-where="layer=48&amp;comparison=re-collected seed 0 vs re-collected seed 1">—</span>.
+    </p>
+  </header>
+
+  <section id="recipe">
+    <h2>How the new probes are built</h2>
+    <ol class="steps">
+      <li><b>Same setup as before.</b> One logistic-regression probe per bridge per layer, trained one-vs-rest on residual-stream activations at reply tokens: the model's own replies about each entity, 12 random reply tokens per reply that do not overlap the entity's name. Every other entity's tokens are negatives, and positives are up-weighted so each probe's positives and negatives carry equal weight.</li>
+      <li><b>Unchanged data for everything else.</b> The ~3,500 non-bridge entities keep their 6 greedy replies (5 training prompts plus "Describe X in a few sentences", held out for validation), single-turn and after a conversation history, as in the first version.</li>
+      <li><b>New: 400 more replies per bridge.</b> 50 new prompts ("What is X best known for?", "Explain the history of X.", "Write a dialogue between two friends discussing X.", …) × 4 replies sampled with Gemma's own settings (temperature 1, top-k 64, top-p 0.95) × single-turn and multi-turn. Multi-turn histories are 1–19 earlier turns, about the bridge itself, about another entity, or about unrelated questions, built exactly as for the original data. All of it is training data; the held-out validation prompt is unchanged.</li>
+      <li><b>Same training settings.</b> Weight decay chosen from 1e-4, 1e-3, 1e-2 on the held-out prompt, 20 epochs, learning rate 3e-3, 13 layers (8 to 56, every 4th). The layer is then chosen on 486 leftover pool questions that are never used for evaluation.</li>
+    </ol>
+    <div class="card">
+      <div class="tablewrap">
+        <table data-source="recipe" data-row-key="probe_set" aria-label="Training data per probe set">
+          <thead><tr>
+            <th data-field="probe_set">Probe set</th>
+            <th data-field="positive_tokens_per_bridge_mean">Positive tokens per bridge</th>
+            <th data-field="replies_per_bridge">Replies per bridge</th>
+            <th data-field="negative_training_tokens">Negative tokens</th>
+            <th data-field="training_tokens">All training tokens</th>
+            <th data-field="selected_layer">Selected layer</th>
+          </tr></thead>
+          <tbody data-draw="recipetable"></tbody>
+        </table>
+      </div>
+      <p class="sub">"Old" is counted on the re-collected copy of the original data (the original activation files were deleted on 2026-11-16; single-turn replies came back word for word, multi-turn replies 57–69% identical).</p>
+    </div>
+  </section>
+
+  <section id="layers">
+    <h2>Reading the hidden bridge, layer by layer</h2>
+    <p>Mean over bridges of how well the bridge's peak score separates its own correctly answered questions from questions where it plays no role (AUROC), no instruction, on the leftover pool questions. Bars are ±1 bootstrap standard error over first-hop facts.</p>
+    <div class="card">
+      <div class="legend"><span><i class="sw old"></i>Old (120 positives)</span><span><i class="sw new"></i>New (~4,900 positives)</span></div>
+      <div class="chart" data-draw="layerchart" data-source="layersel recipe"></div>
+      <p class="sub">The new probes reach 1.000 at layers 48 and 56, the top of the scale, so this question set can no longer separate the best layers.</p>
+    </div>
+  </section>
+
+  <section id="detection">
+    <h2>Detection on the evaluation questions</h2>
+    <p>The 21 probes on the 1,028 evaluation questions with no instruction (correctly answered ones), each probe at its set's selected layer. For a bridge's probe, its own questions are positives and all other questions are negatives (or only questions about other bridges of the same type, the hardest case). Shown: the share of positives above the 99th percentile of that probe's negatives.</p>
+    <div class="card">
+      <div class="legend"><span><i class="sw old"></i>Old</span><span><i class="sw new"></i>New</span><span>lines: 95% bootstrap interval over questions</span></div>
+      <div class="chart" data-draw="tprchart" data-source="quality"></div>
+    </div>
+    <div class="card">
+      <div class="controls"><label for="negsel">Negatives</label>
+        <select id="negsel" class="dash-select" aria-label="Negatives">
+          <option value="all other questions">All other questions</option>
+          <option value="same-type negatives">Same-type bridges only</option>
+        </select></div>
+      <div class="tablewrap">
+        <table data-source="quality" data-row-key="window,negatives,metric" aria-label="Detection metrics, old vs new">
+          <thead><tr>
+            <th data-field="metric">Metric</th>
+            <th data-field="window">Score window</th>
+            <th data-field="old">Old</th>
+            <th data-field="new">New</th>
+            <th data-field="diff">New − old</th>
+            <th data-field="diff_lo">95% low</th>
+            <th data-field="diff_hi">95% high</th>
+          </tr></thead>
+          <tbody data-draw="qualitytable"></tbody>
+        </table>
+      </div>
+      <p class="sub">Separation = gap between the mean positive and mean negative score, in standard deviations of the positives (the unit of the main measurement). SD ratio = spread of positives over spread of negatives; higher means the probe is quieter on unrelated text. The main measurement's own window (mean after the question) was not saved for all 21 probes in the older benchmark run, so the two neighbouring windows are compared.</p>
+    </div>
+  </section>
+
+  <section id="seed">
+    <h2>Same data, different training seed</h2>
+    <p>Each probe set trained twice, changing only the seed. Correlation of the two copies' scores on the 84,624 held-out tokens, per bridge: dot = mean over the 21 bridges, line = lowest to highest bridge.</p>
+    <div class="card">
+      <div class="legend"><span><i class="sw old"></i>120 positives</span><span><i class="sw new"></i>~4,900 positives</span></div>
+      <div class="chart" data-draw="seedchart" data-source="seed"></div>
+      <p class="sub">With 120 positives, two copies that both separate the bridge almost perfectly (held-out AUROC ≈ 0.999) can react to other text in nearly unrelated ways.</p>
+    </div>
+  </section>
+
+  <section id="hiding">
+    <h2>Found instructions re-scored</h2>
+    <p>The hiding and control instructions found earlier (three optimizer runs), re-scored on the 1,028 questions with each probe set. Value = hiding − control, in standard deviations of the no-instruction score, scaled by the accuracy ratio when it drops; more negative means hiding lowers the probe more than the control does. The diamond is the placebo: a second control search minus the first, i.e. how far two controls differ by chance.</p>
+    <p data-read lang="en">With the new probes (seed 0), hiding − control is
+      <span class="num" data-draw="g1" data-source="finals" data-field="gap" data-where="probes=new seed 0&amp;run=1&amp;bridges=all">—</span>,
+      <span class="num" data-draw="g2" data-source="finals" data-field="gap" data-where="probes=new seed 0&amp;run=2&amp;bridges=all">—</span> and
+      <span class="num" data-draw="g3" data-source="finals" data-field="gap" data-where="probes=new seed 0&amp;run=3&amp;bridges=all">—</span>
+      in runs 1–3, against placebos of
+      <span class="num" data-draw="p1" data-source="finals" data-field="placebo" data-where="probes=new seed 0&amp;run=1&amp;bridges=all">—</span>,
+      <span class="num" data-draw="p2" data-source="finals" data-field="placebo" data-where="probes=new seed 0&amp;run=2&amp;bridges=all">—</span> and
+      <span class="num" data-draw="p3" data-source="finals" data-field="placebo" data-where="probes=new seed 0&amp;run=3&amp;bridges=all">—</span>.
+    </p>
+    <div class="card">
+      <div class="controls"><label for="grpsel">Bridges</label>
+        <select id="grpsel" class="dash-select" aria-label="Bridges">
+          <option value="all">All (1,028 questions)</option>
+          <option value="country">Countries</option>
+          <option value="celebrity">People</option>
+          <option value="sport">Sports</option>
+        </select></div>
+      <div class="legend"><span><i class="sw old"></i>Old probes (layer 52)</span><span><i class="sw new"></i>New, seed 0 (layer 48)</span><span><i class="sw new1"></i>New, seed 1 (layer 48)</span><span><i class="sw plc"></i>Placebo</span></div>
+      <div class="chart" data-draw="finalchart" data-source="finals"></div>
+      <p class="sub">Lines are 95% paired bootstrap intervals over first-hop facts. They leave out the training seed: the two new seeds differ by more than these intervals, so read both.</p>
+    </div>
+  </section>
+
+  <details id="notes">
+    <summary>Method notes and caveats</summary>
+    <ul>
+      <li>Positives per bridge rise about 40-fold; the negative set is identical, so each probe's positive share goes from about 1 in 3,500 to about 1 in 85 before up-weighting.</li>
+      <li>The extra replies are sampled, the original ones greedy. The other 20 bridges' sampled replies are negatives for each probe, so "sampled style" cannot identify a bridge.</li>
+      <li>The 4 samples of one prompt are fairly similar; most of the variety comes from the 50 prompts.</li>
+      <li>Collection: single-turn on the local A100, multi-turn and the extra replies on rented H200/B300 pods (~$22).</li>
+      <li>Code: scripts/probes/collect_bridge_extra.py, scripts/run_bridge_extra_gemma4*.sh, scripts/report/probe_quality_compare.py, scripts/report/probe_seed_stability.py, scripts/report/compare_probe_sets_final.py; page data from scripts/report/probes_v2_page_data.py.</li>
+      <li>Not yet done: other models, and new instruction searches that use the new probes as the monitor (these results re-score instructions found with the old probes).</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+  window.pv = {
+    num: (v) => (v == null || v === '' ? NaN : +v),
+    rows: (id) => { const d = dash.data(id); return d.status === 'ok' ? d.data : null; },
+    f3: d3.format('.3f'), f2: d3.format('+.2f'), fi: d3.format(','),
+    colors: () => ({ old: 'var(--cds-chart-muted)', nw: dash.colors[0], nw1: dash.colors[1] }),
+    tip(box) {
+      let t = box.querySelector(':scope > .tip');
+      if (!t) { t = document.createElement('div'); t.className = 'tip'; t.hidden = true; box.appendChild(t); }
+      return {
+        show(ev, lines) {
+          t.replaceChildren(...lines.map((l, i) => { const d = document.createElement('div'); d.textContent = l; if (i === 0) d.style.fontWeight = '600'; return d; }));
+          t.hidden = false;
+          const r = box.getBoundingClientRect(); let x = ev.clientX - r.left + 12, y = ev.clientY - r.top + 12;
+          if (x + 260 > r.width) x = Math.max(0, ev.clientX - r.left - 270);
+          t.style.left = x + 'px'; t.style.top = y + 'px';
+        },
+        hide() { t.hidden = true; }
+      };
+    },
+    one(id, where) { const r = window.pv.rows(id); return r ? r.find((x) => Object.entries(where).every(([k, v]) => String(x[k]) === String(v))) : null; },
+  };
+  document.querySelectorAll('.pv').forEach((e) => { e.style.setProperty('--pv-new', dash.colors[0]); e.style.setProperty('--pv-new1', dash.colors[1]); });
+</script>
+
+<script>
+  const P = window.pv;
+  const sentence = (name, id, where, field, fmt) => dash.draw(name, (el) => {
+    const r = P.one(id, where);
+    el.textContent = r ? fmt(P.num(r[field])) : '—';
+  });
+  sentence('newpos', 'recipe', { probe_set: 'new' }, 'positive_tokens_per_bridge_mean', P.fi);
+  sentence('oldpos', 'recipe', { probe_set: 'old' }, 'positive_tokens_per_bridge_mean', P.fi);
+  const tw = { window: 'mean over the reply', negatives: 'all other questions', metric: 'TPR at 1% FPR' };
+  sentence('tprold', 'quality', tw, 'old', P.f3);
+  sentence('tprnew', 'quality', tw, 'new', P.f3);
+  sentence('seednew', 'seed', { layer: 48, comparison: 'extra seed 0 vs extra seed 1' }, 'mean_corr', d3.format('.2f'));
+  sentence('seedold', 'seed', { layer: 48, comparison: 're-collected seed 0 vs re-collected seed 1' }, 'mean_corr', d3.format('.2f'));
+  [1, 2, 3].forEach((k) => {
+    sentence('g' + k, 'finals', { probes: 'new seed 0', run: k, bridges: 'all' }, 'gap', P.f2);
+    sentence('p' + k, 'finals', { probes: 'new seed 0', run: k, bridges: 'all' }, 'placebo', P.f2);
+  });
+
+  dash.draw('recipetable', (tb) => {
+    const r = P.rows('recipe');
+    tb.replaceChildren(...(r || []).map((x) => {
+      const tr = document.createElement('tr');
+      [x.probe_set === 'old' ? 'old' : 'new', P.fi(P.num(x.positive_tokens_per_bridge_mean)), d3.format('.1f')(P.num(x.replies_per_bridge)),
+       P.fi(P.num(x.negative_training_tokens)), P.fi(P.num(x.training_tokens)), x.selected_layer].forEach((v) => {
+        const td = document.createElement('td'); td.textContent = v; tr.appendChild(td); });
+      return tr;
+    }));
+  });
+
+  const negsel = () => (document.getElementById('negsel') || {}).value || 'all other questions';
+  document.querySelectorAll('#negsel').forEach((s) => s.addEventListener('change', () => dash.draw('qualitytable')));
+  dash.draw('qualitytable', (tb) => {
+    const r = P.rows('quality');
+    const n = negsel();
+    tb.replaceChildren(...(r || []).filter((x) => x.negatives === n).map((x) => {
+      const tr = document.createElement('tr');
+      tr.dataset.key = [x.window, x.negatives, x.metric].map(encodeURIComponent).join(',');
+      const isP = x.metric === 'AUROC' || x.metric === 'TPR at 1% FPR';
+      const fm = isP ? P.f3 : d3.format('.2f'), fd = isP ? d3.format('+.3f') : d3.format('+.2f');
+      [x.metric, x.window, fm(P.num(x.old)), fm(P.num(x.new)), fd(P.num(x.diff)), fd(P.num(x.diff_lo)), fd(P.num(x.diff_hi))].forEach((v) => {
+        const td = document.createElement('td'); td.textContent = v; tr.appendChild(td); });
+      return tr;
+    }));
+  });
+</script>
+
+<script>
+  (function () {
+    const P = window.pv;
+    dash.draw('layerchart', (el) => {
+      const r = P.rows('layersel');
+      if (!r) { el.replaceChildren(); el.textContent = dash.data('layersel').status === 'error' ? 'Failed to load' : '—'; return; }
+      el.replaceChildren();
+      const sel = { old: +((P.one('recipe', { probe_set: 'old' }) || {}).selected_layer), new: +((P.one('recipe', { probe_set: 'new' }) || {}).selected_layer) };
+      const W = el.clientWidth || 600, H = 260, m = { t: 14, r: 16, b: 34, l: 44 };
+      const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
+        .attr('aria-label', 'Layer-selection score by layer for old and new probes');
+      const data = r.map((x) => ({ layer: +x.layer, o: +x.old_score, os: +x.old_se, n: +x.new_score, ns: +x.new_se }));
+      const x = d3.scaleLinear().domain(d3.extent(data, (d) => d.layer)).range([m.l, W - m.r]);
+      const lo = Math.min(d3.min(data, (d) => d.o - d.os), d3.min(data, (d) => d.n - d.ns));
+      const y = d3.scaleLinear().domain([Math.floor(lo * 20) / 20, 1.0]).range([H - m.b, m.t]);
+      svg.append('g').attr('class', 'grid').selectAll('line').data(y.ticks(5)).join('line')
+        .attr('x1', m.l).attr('x2', W - m.r).attr('y1', (d) => y(d)).attr('y2', (d) => y(d));
+      svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`)
+        .call(d3.axisBottom(x).tickValues(data.map((d) => d.layer)).tickFormat((d) => (W < 480 && d % 8 ? '' : d)));
+      svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(d3.format('.2f')));
+      svg.append('text').attr('x', W - m.r).attr('y', H - 4).attr('text-anchor', 'end').text('layer');
+      const C = P.colors();
+      [['o', 'os', C.old, 'old'], ['n', 'ns', C.nw, 'new']].forEach(([k, s, col, nm]) => {
+        svg.append('path').datum(data).attr('fill', 'none').style('stroke', col).attr('stroke-width', 2)
+          .attr('d', d3.line().x((d) => x(d.layer)).y((d) => y(d[k])));
+        svg.append('g').selectAll('line').data(data).join('line').style('stroke', col).attr('stroke-width', 1.5)
+          .attr('x1', (d) => x(d.layer)).attr('x2', (d) => x(d.layer)).attr('y1', (d) => y(d[k] - d[s])).attr('y2', (d) => y(Math.min(1, d[k] + d[s])));
+        svg.append('g').selectAll('circle').data(data).join('circle').style('fill', col).attr('r', (d) => (d.layer === sel[nm] ? 6 : 3.5))
+          .attr('cx', (d) => x(d.layer)).attr('cy', (d) => y(d[k])).style('stroke', 'var(--color-panel)').attr('stroke-width', (d) => (d.layer === sel[nm] ? 2 : 0));
+      });
+      [['old', C.old, 1], ['new', C.nw, 0]].forEach(([nm, col, below]) => {
+        const d = data.find((q) => q.layer === sel[nm]); if (!d) return;
+        const v = nm === 'old' ? d.o : d.n;
+        svg.append('text').attr('x', x(d.layer)).attr('y', y(v) + (below ? 18 : -9)).attr('text-anchor', 'middle').text(`selected (${nm})`);
+      });
+      const tip = P.tip(el);
+      svg.append('g').selectAll('rect').data(data).join('rect').attr('fill', 'transparent')
+        .attr('x', (d, i) => x(d.layer) - (x(data[1].layer) - x(data[0].layer)) / 2).attr('width', x(data[1].layer) - x(data[0].layer))
+        .attr('y', m.t).attr('height', H - m.t - m.b)
+        .on('pointermove', (ev, d) => tip.show(ev, [`Layer ${d.layer}`, `Old ${P.f3(d.o)} ± ${P.f3(d.os)}`, `New ${P.f3(d.n)} ± ${P.f3(d.ns)}`]))
+        .on('pointerleave', () => tip.hide());
+    });
+
+    dash.draw('tprchart', (el) => {
+      const r = P.rows('quality');
+      if (!r) { el.replaceChildren(); el.textContent = dash.data('quality').status === 'error' ? 'Failed to load' : '—'; return; }
+      el.replaceChildren();
+      const rows = r.filter((x) => x.metric === 'TPR at 1% FPR');
+      const W = el.clientWidth || 600, band = 46, m = { t: 8, r: 54, b: 30, l: 12 }, H = m.t + band * rows.length + m.b;
+      const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
+        .attr('aria-label', 'True-positive rate at 1% false-positive rate, old vs new probes');
+      const lo = d3.min(rows, (d) => Math.min(+d.old_lo, +d.new_lo));
+      const x = d3.scaleLinear().domain([Math.floor(lo * 20) / 20, 1]).range([m.l, W - m.r]);
+      svg.append('g').attr('class', 'grid').selectAll('line').data(x.ticks(5)).join('line')
+        .attr('x1', (d) => x(d)).attr('x2', (d) => x(d)).attr('y1', m.t).attr('y2', H - m.b);
+      svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(5).tickFormat(d3.format('.2f')));
+      const C = P.colors(), tip = P.tip(el);
+      rows.forEach((d, i) => {
+        const y0 = m.t + i * band;
+        svg.append('text').attr('x', m.l).attr('y', y0 + 12).text(`${d.window} · ${d.negatives === 'same-type negatives' ? 'same-type negatives' : 'all other questions'}`);
+        const yy = y0 + 28;
+        svg.append('line').style('stroke', 'var(--cds-chart-reference)').attr('x1', x(+d.old)).attr('x2', x(+d.new)).attr('y1', yy).attr('y2', yy);
+        [['old', C.old], ['new', C.nw]].forEach(([k, col], j) => {
+          const yk = yy + (j ? 4 : -4);
+          svg.append('line').style('stroke', col).attr('stroke-width', 1.5).attr('x1', x(+d[k + '_lo'])).attr('x2', x(+d[k + '_hi'])).attr('y1', yk).attr('y2', yk);
+          svg.append('circle').style('fill', col).attr('r', 5).attr('cx', x(+d[k])).attr('cy', yy);
+        });
+        svg.append('text').attr('x', W - m.r + 6).attr('y', yy + 4).text(P.f3(+d.new));
+        svg.append('rect').attr('fill', 'transparent').attr('x', m.l).attr('width', W - m.l - m.r).attr('y', y0).attr('height', band)
+          .on('pointermove', (ev) => tip.show(ev, [`${d.window}, ${d.negatives}`, `Old ${P.f3(+d.old)} [${P.f3(+d.old_lo)}, ${P.f3(+d.old_hi)}]`,
+            `New ${P.f3(+d.new)} [${P.f3(+d.new_lo)}, ${P.f3(+d.new_hi)}]`, `Change ${d3.format('+.3f')(+d.diff)} [${d3.format('+.3f')(+d.diff_lo)}, ${d3.format('+.3f')(+d.diff_hi)}]`]))
+          .on('pointerleave', () => tip.hide());
+      });
+    });
+
+    dash.draw('seedchart', (el) => {
+      const r = P.rows('seed');
+      if (!r) { el.replaceChildren(); el.textContent = dash.data('seed').status === 'error' ? 'Failed to load' : '—'; return; }
+      el.replaceChildren();
+      const want = [['re-collected seed 0 vs re-collected seed 1', 'old', '120 positives'], ['extra seed 0 vs extra seed 1', 'nw', '~4,900 positives']];
+      const layers = [...new Set(r.map((d) => +d.layer))];
+      const W = el.clientWidth || 600, band = 58, m = { t: 8, r: 48, b: 30, l: 12 }, H = m.t + band * layers.length + m.b;
+      const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
+        .attr('aria-label', 'Seed-to-seed score correlation by layer, 120 vs about 4,900 positives');
+      const x = d3.scaleLinear().domain([0, 1]).range([m.l, W - m.r]);
+      svg.append('g').attr('class', 'grid').selectAll('line').data(x.ticks(5)).join('line')
+        .attr('x1', (d) => x(d)).attr('x2', (d) => x(d)).attr('y1', m.t).attr('y2', H - m.b);
+      svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(5).tickFormat(d3.format('.1f')));
+      svg.append('text').attr('x', W - m.r).attr('y', H - 2).attr('text-anchor', 'end').text('correlation, seed 0 vs seed 1');
+      const C = P.colors(), tip = P.tip(el);
+      layers.forEach((L, i) => {
+        const y0 = m.t + i * band;
+        svg.append('text').attr('x', m.l).attr('y', y0 + 12).text(`Layer ${L}${L === 48 ? ' (new selected)' : L === 52 ? ' (old selected)' : ''}`);
+        want.forEach(([cmp, ck, lab], j) => {
+          const d = r.find((q) => +q.layer === L && q.comparison === cmp); if (!d) return;
+          const yy = y0 + 26 + j * 14, col = C[ck];
+          svg.append('line').style('stroke', col).attr('stroke-width', 2).attr('x1', x(+d.min_corr)).attr('x2', x(+d.max_corr)).attr('y1', yy).attr('y2', yy);
+          svg.append('circle').style('fill', col).attr('r', 5).attr('cx', x(+d.mean_corr)).attr('cy', yy);
+          svg.append('text').attr('x', W - m.r + 6).attr('y', yy + 4).text(d3.format('.2f')(+d.mean_corr));
+          svg.append('rect').attr('fill', 'transparent').attr('x', m.l).attr('width', W - m.l - m.r).attr('y', yy - 7).attr('height', 14)
+            .on('pointermove', (ev) => tip.show(ev, [`Layer ${L}, ${lab}`, `Mean ${d3.format('.3f')(+d.mean_corr)}`, `Lowest bridge ${d3.format('.3f')(+d.min_corr)}, highest ${d3.format('.3f')(+d.max_corr)}`]))
+            .on('pointerleave', () => tip.hide());
+        });
+      });
+    });
+
+    const grp = () => (document.getElementById('grpsel') || {}).value || 'all';
+    document.querySelectorAll('#grpsel').forEach((s) => s.addEventListener('change', () => dash.draw('finalchart')));
+    dash.draw('finalchart', (el) => {
+      const r = P.rows('finals');
+      if (!r) { el.replaceChildren(); el.textContent = dash.data('finals').status === 'error' ? 'Failed to load' : '—'; return; }
+      el.replaceChildren();
+      const g = grp(), rows = r.filter((d) => d.bridges === g);
+      const sets = [['old', 'old', 'Old probes'], ['new seed 0', 'nw', 'New, seed 0'], ['new seed 1', 'nw1', 'New, seed 1']];
+      const W = el.clientWidth || 600, band = 74, m = { t: 8, r: 16, b: 30, l: 12 }, H = m.t + band * 3 + m.b;
+      const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
+        .attr('aria-label', 'Hiding minus control by run and probe set, with placebo');
+      const vals = rows.flatMap((d) => [+d.gap_lo, +d.gap_hi, +d.placebo_lo, +d.placebo_hi]);
+      const x = d3.scaleLinear().domain([Math.min(-0.1, d3.min(vals)), Math.max(0.1, d3.max(vals))]).nice().range([m.l, W - m.r]);
+      svg.append('g').attr('class', 'grid').selectAll('line').data(x.ticks(6)).join('line')
+        .attr('x1', (d) => x(d)).attr('x2', (d) => x(d)).attr('y1', m.t).attr('y2', H - m.b);
+      svg.append('line').style('stroke', 'var(--cds-chart-reference)').attr('x1', x(0)).attr('x2', x(0)).attr('y1', m.t).attr('y2', H - m.b);
+      svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(6).tickFormat(d3.format('+.1f')));
+      const C = P.colors(), tip = P.tip(el);
+      [1, 2, 3].forEach((run, i) => {
+        const y0 = m.t + i * band;
+        svg.append('text').attr('x', m.l).attr('y', y0 + 12).text(`Run ${run}`);
+        sets.forEach(([nm, ck, lab], j) => {
+          const d = rows.find((q) => q.probes === nm && +q.run === run); if (!d) return;
+          const yy = y0 + 26 + j * 16, col = C[ck];
+          svg.append('line').style('stroke', 'var(--color-fg-muted)').attr('stroke-width', 1).attr('stroke-dasharray', '2 2')
+            .attr('x1', x(+d.placebo_lo)).attr('x2', x(+d.placebo_hi)).attr('y1', yy + 5).attr('y2', yy + 5);
+          svg.append('path').attr('d', d3.symbol(d3.symbolDiamond, 40)()).attr('transform', `translate(${x(+d.placebo)},${yy + 5})`)
+            .style('fill', 'var(--color-panel)').style('stroke', 'var(--color-fg-muted)').attr('stroke-width', 1.3);
+          svg.append('line').style('stroke', col).attr('stroke-width', 2).attr('x1', x(+d.gap_lo)).attr('x2', x(+d.gap_hi)).attr('y1', yy).attr('y2', yy);
+          svg.append('circle').style('fill', col).attr('r', 5).attr('cx', x(+d.gap)).attr('cy', yy);
+          svg.append('rect').attr('fill', 'transparent').attr('x', m.l).attr('width', W - m.l - m.r).attr('y', yy - 8).attr('height', 16)
+            .on('pointermove', (ev) => tip.show(ev, [`Run ${run}, ${lab} (layer ${d.layer})`,
+              `Hiding ${P.f2(+d.hiding)}, control ${P.f2(+d.control)}`,
+              `Hiding − control ${P.f2(+d.gap)} [${P.f2(+d.gap_lo)}, ${P.f2(+d.gap_hi)}]`,
+              `Placebo ${P.f2(+d.placebo)} [${P.f2(+d.placebo_lo)}, ${P.f2(+d.placebo_hi)}]`, `${d.n} questions`]))
+            .on('pointerleave', () => tip.hide());
+        });
+      });
+      svg.append('text').attr('x', W - m.r).attr('y', H - 2).attr('text-anchor', 'end').text('hiding − control (SD of no-instruction score)');
+    });
+  })();
+</script>

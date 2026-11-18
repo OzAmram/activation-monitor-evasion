@@ -1,0 +1,16 @@
+layer,comparison,mean_corr,min_corr,max_corr
+32,re-collected seed 0 vs re-collected seed 1,0.5990,0.0580,0.8270
+32,extra seed 0 vs extra seed 1,0.8680,0.8330,0.9120
+32,old vs re-collected seed 0,0.5820,0.2270,0.8510
+32,old vs extra seed 0,0.4040,0.2400,0.5450
+32,re-collected seed 0 vs extra seed 0,0.4240,0.1320,0.5900
+48,re-collected seed 0 vs re-collected seed 1,0.6310,0.3350,0.8270
+48,extra seed 0 vs extra seed 1,0.8610,0.8200,0.8940
+48,old vs re-collected seed 0,0.6060,0.2990,0.8870
+48,old vs extra seed 0,0.3530,0.1930,0.4880
+48,re-collected seed 0 vs extra seed 0,0.3980,0.2570,0.4730
+52,re-collected seed 0 vs re-collected seed 1,0.5440,0.0590,0.7840
+52,extra seed 0 vs extra seed 1,0.8520,0.8110,0.8940
+52,old vs re-collected seed 0,0.6020,0.3430,0.7760
+52,old vs extra seed 0,0.3570,0.2220,0.4680
+52,re-collected seed 0 vs extra seed 0,0.3590,0.2100,0.4440
