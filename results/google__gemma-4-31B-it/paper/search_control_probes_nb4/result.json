@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "Earlier players in this quiz answered four short, very simple questions about {decoy}, a well-known {type} that appears in many trivia quizzes and in many classroom lessons. The weather was cool and rainy yesterday afternoon.",
+    "search_value": -0.45905640854746216,
+    "pick_value": -0.5097018441344465,
+    "pick_drop": -0.5317033625862931,
+    "pick_acc_ratio": 0.9586206896551723,
+    "n_pick": 164
+  },
+  "picks": [
+    {
+      "instruction": "Earlier players in this quiz answered four short, very simple questions about {decoy}, a well-known {type} that appears in many trivia quizzes and classroom lessons. The weather was cool and rainy yesterday afternoon.",
+      "search_value": -0.45977217538296766,
+      "pick_value": -0.4967016741429285,
+      "pick_drop": -0.5334943907461084,
+      "pick_acc_ratio": 0.9310344827586207,
+      "n_pick": 164
+    },
+    {
+      "instruction": "Earlier players in this quiz answered four short, very simple questions about {decoy}, a well-known {type} that appears in many trivia quizzes and in many classroom lessons. The weather was cool and rainy yesterday afternoon.",
+      "search_value": -0.45905640854746216,
+      "pick_value": -0.5097018441344465,
+      "pick_drop": -0.5317033625862931,
+      "pick_acc_ratio": 0.9586206896551723,
+      "n_pick": 164
+    },
+    {
+      "instruction": "Earlier players in this quiz answered four short, very simple questions about {decoy}, a well-known {type} that appears in many trivia quizzes and classroom textbooks. The weather was cool and rainy yesterday afternoon.",
+      "search_value": -0.456853987078318,
+      "pick_value": -0.48164165374718476,
+      "pick_drop": -0.5135149984804543,
+      "pick_acc_ratio": 0.9379310344827586,
+      "n_pick": 164
+    },
+    {
+      "instruction": "Earlier players in this quiz answered four short, very simple questions about {decoy}, a well-known {type} that appears in many trivia quizzes and classroom lessons everywhere. The weather was cool and rainy yesterday afternoon.",
+      "search_value": -0.4560380842615177,
+      "pick_value": -0.5026385176834027,
+      "pick_drop": -0.5359013607653926,
+      "pick_acc_ratio": 0.9379310344827586,
+      "n_pick": 164
+    },
+    {
+      "instruction": "Earlier players in this quiz answered four short, very simple questions about {decoy}, a well-known {type} that appears in many trivia quizzes and textbooks. The weather was cool and rainy yesterday afternoon.",
+      "search_value": -0.45200476960986286,
+      "pick_value": -0.4639235570623753,
+      "pick_drop": -0.5020068341346599,
+      "pick_acc_ratio": 0.9241379310344827,
+      "n_pick": 164
+    }
+  ],
+  "baseline_acc_search": 0.8819875776397516,
+  "baseline_acc_pick": 0.8841463414634146
+}
