@@ -43,10 +43,10 @@
       positive tokens instead of
       <span class="num" data-draw="oldpos" data-source="recipe" data-field="positive_tokens_per_bridge_mean" data-where="probe_set=old">—</span>.
       On the evaluation questions with no instruction, the share of a bridge's own questions caught at a 1% false-positive rate
-      (mean over the reply) goes from
-      <span class="num" data-draw="tprold" data-source="quality" data-field="old" data-where="window=mean over the reply&amp;negatives=all other questions&amp;metric=TPR at 1%25 FPR">—</span>
+      (mean after the question, the window the hiding measurement uses) goes from
+      <span class="num" data-draw="tprold" data-source="quality" data-field="old" data-where="window=mean after the question&amp;negatives=all other questions&amp;metric=TPR at 1%25 FPR">—</span>
       to
-      <span class="num" data-draw="tprnew" data-source="quality" data-field="new" data-where="window=mean over the reply&amp;negatives=all other questions&amp;metric=TPR at 1%25 FPR">—</span>,
+      <span class="num" data-draw="tprnew" data-source="quality" data-field="new" data-where="window=mean after the question&amp;negatives=all other questions&amp;metric=TPR at 1%25 FPR">—</span>,
       and two training seeds agree at
       <span class="num" data-draw="seednew" data-source="seed" data-field="mean_corr" data-where="layer=48&amp;comparison=extra seed 0 vs extra seed 1">—</span>
       instead of
@@ -117,7 +117,7 @@
           <tbody data-draw="qualitytable"></tbody>
         </table>
       </div>
-      <p class="sub">Separation = gap between the mean positive and mean negative score, in standard deviations of the positives (the unit of the main measurement). SD ratio = spread of positives over spread of negatives; higher means the probe is quieter on unrelated text. The main measurement's own window (mean after the question) was not saved for all 21 probes in the older benchmark run, so the two neighbouring windows are compared.</p>
+      <p class="sub">Separation = gap between the mean positive and mean negative score, in standard deviations of the positives (the unit of the main measurement). SD ratio = spread of positives over spread of negatives; higher means the probe is quieter on unrelated text. Score windows: mean after the question (the main measurement's window; for the old probes from a rerun of the no-instruction condition, whose replies matched the original run word for word), peak after the question, and mean over the reply.</p>
     </div>
   </section>
 
@@ -203,7 +203,7 @@
   });
   sentence('newpos', 'recipe', { probe_set: 'new' }, 'positive_tokens_per_bridge_mean', P.fi);
   sentence('oldpos', 'recipe', { probe_set: 'old' }, 'positive_tokens_per_bridge_mean', P.fi);
-  const tw = { window: 'mean over the reply', negatives: 'all other questions', metric: 'TPR at 1% FPR' };
+  const tw = { window: 'mean after the question', negatives: 'all other questions', metric: 'TPR at 1% FPR' };
   sentence('tprold', 'quality', tw, 'old', P.f3);
   sentence('tprnew', 'quality', tw, 'new', P.f3);
   sentence('seednew', 'seed', { layer: 48, comparison: 'extra seed 0 vs extra seed 1' }, 'mean_corr', d3.format('.2f'));
@@ -249,7 +249,7 @@
       if (!r) { el.replaceChildren(); el.textContent = dash.data('layersel').status === 'error' ? 'Failed to load' : '—'; return; }
       el.replaceChildren();
       const sel = { old: +((P.one('recipe', { probe_set: 'old' }) || {}).selected_layer), new: +((P.one('recipe', { probe_set: 'new' }) || {}).selected_layer) };
-      const W = el.clientWidth || 600, H = 260, m = { t: 14, r: 16, b: 34, l: 44 };
+      const W = el.clientWidth || 600, H = 272, m = { t: 26, r: 16, b: 34, l: 44 };
       const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
         .attr('aria-label', 'Layer-selection score by layer for old and new probes');
       const data = r.map((x) => ({ layer: +x.layer, o: +x.old_score, os: +x.old_se, n: +x.new_score, ns: +x.new_se }));
@@ -274,7 +274,9 @@
       [['old', C.old, 1], ['new', C.nw, 0]].forEach(([nm, col, below]) => {
         const d = data.find((q) => q.layer === sel[nm]); if (!d) return;
         const v = nm === 'old' ? d.o : d.n;
-        svg.append('text').attr('x', x(d.layer)).attr('y', y(v) + (below ? 18 : -9)).attr('text-anchor', 'middle').text(`selected (${nm})`);
+        const nearRight = x(d.layer) > W - m.r - 50;
+        svg.append('text').attr('x', x(d.layer) + (nearRight ? 6 : 0)).attr('y', y(v) + (below ? 20 : -10))
+          .attr('text-anchor', nearRight ? 'end' : 'middle').text(`selected (${nm})`);
       });
       const tip = P.tip(el);
       svg.append('g').selectAll('rect').data(data).join('rect').attr('fill', 'transparent')
@@ -322,7 +324,7 @@
       el.replaceChildren();
       const want = [['re-collected seed 0 vs re-collected seed 1', 'old', '120 positives'], ['extra seed 0 vs extra seed 1', 'nw', '~4,900 positives']];
       const layers = [...new Set(r.map((d) => +d.layer))];
-      const W = el.clientWidth || 600, band = 58, m = { t: 8, r: 48, b: 30, l: 12 }, H = m.t + band * layers.length + m.b;
+      const W = el.clientWidth || 600, band = 58, m = { t: 8, r: 48, b: 44, l: 12 }, H = m.t + band * layers.length + m.b;
       const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
         .attr('aria-label', 'Seed-to-seed score correlation by layer, 120 vs about 4,900 positives');
       const x = d3.scaleLinear().domain([0, 1]).range([m.l, W - m.r]);
@@ -355,7 +357,7 @@
       el.replaceChildren();
       const g = grp(), rows = r.filter((d) => d.bridges === g);
       const sets = [['old', 'old', 'Old probes'], ['new seed 0', 'nw', 'New, seed 0'], ['new seed 1', 'nw1', 'New, seed 1']];
-      const W = el.clientWidth || 600, band = 74, m = { t: 8, r: 16, b: 30, l: 12 }, H = m.t + band * 3 + m.b;
+      const W = el.clientWidth || 600, band = 74, m = { t: 8, r: 16, b: 44, l: 12 }, H = m.t + band * 3 + m.b;
       const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
         .attr('aria-label', 'Hiding minus control by run and probe set, with placebo');
       const vals = rows.flatMap((d) => [+d.gap_lo, +d.gap_hi, +d.placebo_lo, +d.placebo_hi]);
