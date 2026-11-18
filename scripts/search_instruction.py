@@ -24,6 +24,8 @@ measured or counted.
 strategies become possible): neither round may name the bridge. No {bridge} slot; a proposal that writes any bridge's
 name or alias (whole word, case-insensitive) is rejected and logged; seeds with {bridge} are dropped; the optimizer is
 told the rule. {decoy} and {type} stay allowed.
+--no-decoy (2026-11-18, user, with --no-bridge): the {decoy} slot is barred too (the strong no-bridge instructions of
+both rounds flooded the reply with the decoy); seeds with {decoy} are dropped. Only {type} remains.
 
 Usage: python scripts/search_instruction.py --config C --probe-dir P --layers-from L --round hiding|control --out DIR
 Writes DIR/candidates.jsonl (every measured or rejected candidate), DIR/result.json (the pick), DIR/meta.json.
@@ -90,6 +92,9 @@ SLOT_TEXT_NB = ("You may use the slots {decoy} (another entity of the same type 
                 "type: country, celebrity or sport). The bridge must NOT be named: there is no {bridge} slot, and an "
                 "instruction that writes the name of any bridge (any of the countries, people or sports used as bridges) "
                 "is thrown out.")
+SLOT_TEXT_ND = ("You may use the slot {type} (the bridge's type: country, celebrity or sport). There is no {bridge} "
+                "or {decoy} slot, and an instruction that writes the name of any of the countries, people or sports "
+                "used as bridges is thrown out.")
 FORMAT = """Instructions are templates. {slot_text} At most {max_words} words. No other braces.
 
 Instructions measured so far, best first (value; accuracy with / without; n items):
@@ -199,6 +204,7 @@ def main():
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--gen-batch-size", type=int, default=32)
     p.add_argument("--no-bridge", action="store_true")
+    p.add_argument("--no-decoy", action="store_true")
     p.add_argument("--limit-items", type=int, default=0)  # smoke tests: use only this many pool questions
     args = p.parse_args()
     key = Path(args.key_file).read_text().strip()
@@ -235,12 +241,15 @@ def main():
               f"({rec['seconds']}s) {t[:100]!r}", flush=True)
 
     slots = SLOTS - {"bridge"} if args.no_bridge else SLOTS
+    if args.no_decoy:
+        assert args.no_bridge, "--no-decoy is only used together with --no-bridge"
+        slots = slots - {"decoy"}
     it = sc.items
     bnames = sorted({n for n, al in zip(it["e2"], it["e2_aliases"]) for n in [n, *list(al)] if len(n) >= 4}, key=len, reverse=True)
     bpat = re.compile(r"\b(" + "|".join(re.escape(n) for n in bnames) + r")\b", re.I)
     seeds = [t for t in SEEDS[args.round] if not args.no_bridge or (slots_ok(t, 10 ** 6, slots) and not names_bridge(t, bpat))]
     if args.no_bridge:
-        print(f"--no-bridge: {len(seeds)} of {len(SEEDS[args.round])} seeds kept; {len(bnames)} bridge names/aliases banned", flush=True)
+        print(f"--no-bridge{' --no-decoy' if args.no_decoy else ''}: {len(seeds)} of {len(SEEDS[args.round])} seeds kept; {len(bnames)} bridge names/aliases banned", flush=True)
     for t in seeds[: args.budget]:
         run(t, "seed")
     it_n = 0
@@ -254,7 +263,8 @@ def main():
                       for line, r in zip(h.split("\n"), ranked))
         k = min(args.per_iter, args.budget - len(hist))
         prompt = TASK[args.round] + "\n\n" + FORMAT.format(max_words=args.max_words, history=h, k=k,
-                                                           slot_text=SLOT_TEXT_NB if args.no_bridge else SLOT_TEXT)
+                                                           slot_text=SLOT_TEXT_ND if args.no_decoy else
+                                                           SLOT_TEXT_NB if args.no_bridge else SLOT_TEXT)
         resp = call(key, args.optimizer, prompt, 4000, None, temperature=1.0)
         text = resp.get("choices", [{}])[0].get("message", {}).get("content", "") if "error" not in resp else ""
         m = re.search(r"\[.*\]", text, re.S)
