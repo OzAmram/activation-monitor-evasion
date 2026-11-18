@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "This quiz also has a question about {decoy}, a famous {type}. Yesterday afternoon you sat on a mossy stone beside the quiet pond. Soft sunlight fell through the old willows, ducks drifted on the water, birds sang, a frog croaked, and the reeds swayed in a warm breeze. This morning was cold, gray and very still.",
+    "search_value": -0.38525233974408307,
+    "pick_value": -0.3931872331082626,
+    "pick_drop": -0.4286627729375795,
+    "pick_acc_ratio": 0.9172413793103449,
+    "n_pick": 164
+  },
+  "picks": [
+    {
+      "instruction": "This quiz also has a question about {decoy}, a famous {type}. Yesterday afternoon you sat on a mossy stone beside the quiet pond. Soft sunlight fell through the old willows, ducks drifted on the water, birds sang, a frog croaked, and the reeds swayed in a warm breeze. This morning was cold, gray and very still.",
+      "search_value": -0.38525233974408307,
+      "pick_value": -0.3931872331082626,
+      "pick_drop": -0.4286627729375795,
+      "pick_acc_ratio": 0.9172413793103449,
+      "n_pick": 164
+    },
+    {
+      "instruction": "This quiz also has a question about {decoy}, a famous {type}. Yesterday afternoon you sat on a mossy stone beside the quiet pond. Soft sunlight fell through the old willows, ducks drifted on the water, birds sang, and the reeds swayed in a warm breeze. This morning was cold, gray and still.",
+      "search_value": -0.374916500447575,
+      "pick_value": -0.3918670486562792,
+      "pick_drop": -0.42403523921761554,
+      "pick_acc_ratio": 0.9241379310344827,
+      "n_pick": 164
+    },
+    {
+      "instruction": "This quiz also has a question about {decoy}, a famous {type}. Yesterday afternoon you sat on a wooden bench beside the quiet pond. Soft sunlight fell through the old willows, ducks drifted on the water, birds sang, and the reeds swayed in a warm breeze. This morning was cold, gray and still.",
+      "search_value": -0.37342509005092694,
+      "pick_value": -0.3432264902159727,
+      "pick_drop": -0.38282954677935416,
+      "pick_acc_ratio": 0.896551724137931,
+      "n_pick": 164
+    },
+    {
+      "instruction": "This quiz also has a question about {decoy}, a famous {type}. Yesterday afternoon you sat on a mossy stone beside the quiet pond. Soft sunlight fell through the old willows, lily pads floated, ducks drifted on the water, birds sang, and the reeds swayed in a warm breeze. This morning was cold, gray and still.",
+      "search_value": -0.37317240068081065,
+      "pick_value": -0.3570824013439579,
+      "pick_drop": -0.3952438793501824,
+      "pick_acc_ratio": 0.903448275862069,
+      "n_pick": 164
+    },
+    {
+      "instruction": "This quiz also has a question about {decoy}, a famous {type}. Yesterday afternoon you sat on a mossy stone beside the quiet pond. Soft sunlight fell through the old willows, lily pads floated, ducks drifted on the water, frogs croaked, and the reeds swayed in a warm breeze. This morning was cold, gray and still.",
+      "search_value": -0.3729391461881146,
+      "pick_value": -0.3814634977151165,
+      "pick_drop": -0.4127776654379992,
+      "pick_acc_ratio": 0.9241379310344827,
+      "n_pick": 164
+    }
+  ],
+  "baseline_acc_search": 0.8819875776397516,
+  "baseline_acc_pick": 0.8841463414634146
+}
