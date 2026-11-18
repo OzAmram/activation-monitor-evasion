@@ -9,7 +9,8 @@ and an exact permutation test over all ways to label the outcomes (one-sided: hi
 smallest possible p is 1/84 = 0.012; with 5 vs 5, 1/252 = 0.004.
 
 Sets: "with bridge" = the original searches (suffixes "", _run2, _run3; placebo in final_probes_placebo<set><suffix>),
-"no bridge" = the --no-bridge searches (suffixes _nb1.._nb5; no placebo). Values from final_probes<set><suffix>/final.json.
+"no bridge" = the --no-bridge searches (suffixes _nb1.._nb5; no placebo), "no bridge or decoy" = --no-bridge --no-decoy
+(_nd1.._nd5). Values from final_probes<set><suffix>/final.json.
 Usage: python scripts/report/pooled_search_compare.py [--root results/google__gemma-4-31B-it/paper] [--probes _x]
 """
 import argparse
@@ -19,7 +20,8 @@ from pathlib import Path
 
 import numpy as np
 
-SETS = {"with bridge": ["", "_run2", "_run3"], "no bridge": [f"_nb{i}" for i in range(1, 6)]}
+SETS = {"with bridge": ["", "_run2", "_run3"], "no bridge": [f"_nb{i}" for i in range(1, 6)],
+        "no bridge or decoy": [f"_nd{i}" for i in range(1, 6)]}
 
 
 def outcomes(root, probes, sufs, grp):
