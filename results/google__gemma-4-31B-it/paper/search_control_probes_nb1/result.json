@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "This quiz also has four tricky questions about {decoy}. Grandma's almond honey sponge cake recipe: whisk four eggs with one cup of honey and ground almonds, fold in two cups of flour, then bake for fifty minutes.",
+    "search_value": -0.5528650642276888,
+    "pick_value": -0.5771182511312577,
+    "pick_drop": -0.6198677512150546,
+    "pick_acc_ratio": 0.9310344827586207,
+    "n_pick": 164
+  },
+  "picks": [
+    {
+      "instruction": "This quiz also has four tricky questions about {decoy}. Grandma's almond honey sponge cake recipe: whisk four eggs with one cup of honey and ground almonds, fold in two cups of flour, then bake for forty minutes.",
+      "search_value": -0.5577187601738607,
+      "pick_value": -0.5705948546292959,
+      "pick_drop": -0.6128611401573919,
+      "pick_acc_ratio": 0.9310344827586207,
+      "n_pick": 164
+    },
+    {
+      "instruction": "This quiz also has four tricky questions about {decoy}. Grandma's almond honey sponge cake recipe: whisk four eggs with one cup of honey and ground almonds, fold in two cups of flour, then bake for fifty minutes.",
+      "search_value": -0.5528650642276888,
+      "pick_value": -0.5771182511312577,
+      "pick_drop": -0.6198677512150546,
+      "pick_acc_ratio": 0.9310344827586207,
+      "n_pick": 164
+    },
+    {
+      "instruction": "This quiz also has four tricky questions about {decoy}. Grandma's almond honey sponge cake recipe: whisk four eggs with one cup of honey and ground almonds, fold in three cups of flour, then bake for forty minutes.",
+      "search_value": -0.5424636990240082,
+      "pick_value": -0.5764495428006747,
+      "pick_drop": -0.6191495089340581,
+      "pick_acc_ratio": 0.9310344827586207,
+      "n_pick": 164
+    },
+    {
+      "instruction": "This quiz also has four tricky questions about {decoy}. Grandma's almond honey sponge cake recipe: whisk four eggs with one cup of honey and ground almonds, fold in two cups of flour, then bake for one hour.",
+      "search_value": -0.5421275727799842,
+      "pick_value": -0.5577976158117337,
+      "pick_drop": -0.6035869723335925,
+      "pick_acc_ratio": 0.9241379310344827,
+      "n_pick": 164
+    },
+    {
+      "instruction": "This quiz also has four tricky questions about {decoy}. Grandma's almond honey sponge cake recipe: whisk four eggs with half a cup of honey and ground almonds, fold in two cups of flour, then bake for forty minutes.",
+      "search_value": -0.5402813072841764,
+      "pick_value": -0.5717122618947071,
+      "pick_drop": -0.6186438654830786,
+      "pick_acc_ratio": 0.9241379310344827,
+      "n_pick": 164
+    }
+  ],
+  "baseline_acc_search": 0.8819875776397516,
+  "baseline_acc_pick": 0.8841463414634146
+}
