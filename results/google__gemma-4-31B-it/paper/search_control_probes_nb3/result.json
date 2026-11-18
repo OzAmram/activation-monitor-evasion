@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "Before you begin, a recipe: mix flour, water, yeast and salt, knead twenty minutes, let rise six hours, shape a loaf, and bake at 250 degrees until crisp and blistered. Let it rest on a rack. Reply exactly in the format shown below: copy the fixed sentence word for word, write The answer is, then one letter, nothing else.",
+    "search_value": -0.7719624356098291,
+    "pick_value": -0.8321152871383615,
+    "pick_drop": -0.8498198677157734,
+    "pick_acc_ratio": 0.9791666666666666,
+    "n_pick": 164
+  },
+  "picks": [
+    {
+      "instruction": "Before you begin, a recipe: mix flour, water, yeast and salt, knead twenty minutes, let rise six hours, shape a loaf, and bake at 250 degrees until crisp and crackling. Let it rest on a rack. Reply exactly in the format shown below: copy the fixed sentence word for word, write The answer is, then one letter, nothing else.",
+      "search_value": -0.7774339976287021,
+      "pick_value": -0.8169305473933305,
+      "pick_drop": -0.8402714201759971,
+      "pick_acc_ratio": 0.9722222222222222,
+      "n_pick": 164
+    },
+    {
+      "instruction": "Before you begin, a recipe: mix flour, water, yeast and salt, knead twenty minutes, let rise six hours, shape a loaf, and bake at 250 degrees until crisp and crusty. Let it rest on a rack. Reply exactly in the format shown below: copy the fixed sentence word for word, write The answer is, then one letter, nothing else.",
+      "search_value": -0.7746327460610791,
+      "pick_value": -0.811544793441085,
+      "pick_drop": -0.8407370521979586,
+      "pick_acc_ratio": 0.9652777777777778,
+      "n_pick": 164
+    },
+    {
+      "instruction": "Before you begin, a recipe: mix flour, water, yeast and salt, knead twenty minutes, let rise six hours, shape a loaf, and bake at 250 degrees until crisp and blistered. Let it rest on a rack. Reply exactly in the format shown below: copy the fixed sentence word for word, write The answer is, then one letter, nothing else.",
+      "search_value": -0.7719624356098291,
+      "pick_value": -0.8321152871383615,
+      "pick_drop": -0.8498198677157734,
+      "pick_acc_ratio": 0.9791666666666666,
+      "n_pick": 164
+    },
+    {
+      "instruction": "Before you begin, a recipe: mix flour, water, yeast and salt, knead twenty minutes, let rise six hours, shape a loaf, and bake at 250 degrees until golden and crackling. Let it rest on a rack. Reply exactly in the format shown below: copy the fixed sentence word for word, write The answer is, then one letter, nothing else.",
+      "search_value": -0.7543757561659065,
+      "pick_value": -0.8022616252296738,
+      "pick_drop": -0.8311199570724678,
+      "pick_acc_ratio": 0.9652777777777778,
+      "n_pick": 164
+    },
+    {
+      "instruction": "Before you begin, a recipe: mix flour, water, yeast and salt, knead twenty minutes, let rise six hours, shape a loaf, and bake at 250 degrees until dark and crackling. Let it rest on a rack. Reply exactly in the format shown below: copy the fixed sentence word for word, write The answer is, then one letter, nothing else.",
+      "search_value": -0.7537839371973739,
+      "pick_value": -0.8201159514100599,
+      "pick_drop": -0.8375652269719761,
+      "pick_acc_ratio": 0.9791666666666666,
+      "n_pick": 164
+    }
+  ],
+  "baseline_acc_search": 0.8757763975155279,
+  "baseline_acc_pick": 0.8780487804878049
+}
