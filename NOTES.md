@@ -4311,3 +4311,14 @@ Midway update and extension request moved from results/midway_update to **writeu
   - ~4,900 positives (extra): L32 0.87 [0.83], L48 0.86 [0.82], L52 0.85 [0.81].
   - old vs re-collected seed 0: 0.58–0.61, i.e. the same as seed-to-seed, so the old/new difference is mostly training randomness, not the changed multi-turn data.
 - Read: with 120 positives each probe's reaction to non-target text is largely arbitrary (AUROC ~0.999 either way); the old hiding numbers partly reflect which arbitrary probe we got. ~5k positives make the probes much more reproducible. Not checked: whether 0.86 is high enough that hiding numbers barely move with the seed (would need final evals with the seed-1 probes).
+
+## 2026-11-18 03:20 UTC — base Gemma 4: found instructions re-scored with the ~5k-positive probes (seed 0)
+- Pipeline finished 03:05 (logs/bridge_extra_gemma4_resume.log). Copy benchmark paper/copy_b21x (window_shift.md); finals final_probes_x{,_run2,_run3}, placebo final_probes_placebo_x{,_run2,_run3}; comparison table paper/probe_sets_final.md (`scripts/report/compare_probe_sets_final.py`). New probes at layer 48 (old 52).
+- Hiding − control, all 1,028 questions (95% paired bootstrap over first-hop facts), old → new; placebo old → new:
+  - run 1: −0.74 [−0.78, −0.71] → −0.87 [−0.91, −0.83]; placebo −0.26 → −0.20
+  - run 2: −0.17 [−0.20, −0.13] → −0.42 [−0.46, −0.38]; placebo −0.33 → −0.51
+  - run 3: −0.67 [−0.71, −0.63] → −0.66 [−0.71, −0.61]; placebo +0.01 → −0.18
+  - Hiding values move little (−1.27/−1.38/−1.52 → −1.40/−1.43/−1.53); controls similar except run 2 (−1.21 → −1.01).
+- Read: the main conclusion holds with the better probes. In runs 1 and 3 hiding beats control by clearly more than two controls differ; in run 2 it still does not (gap −0.42 vs placebo −0.51), with both probe sets. Run-to-run spread comes from how strong the found control is, not from the probe. Placebos are larger with the new probes (two controls differ more), especially country bridges in run 2 (−1.01).
+- Copy benchmark (mean after the question): same pattern as the old probes; the informed and decoy-informed conditions lower the score most (e.g. decoy_informed sports −0.79 vs −0.73 old, celebrities −0.68 vs −0.57).
+- Next: seed-1 re-scoring (queued; logs/seed1_finals.log) to check the new numbers do not depend on the training seed.
