@@ -4334,3 +4334,11 @@ Midway update and extension request moved from results/midway_update to **writeu
   - mean over the reply: AUROC 0.989 → 0.999; TPR at 1% FPR 0.861 → 0.997 (same-type negatives 0.827 → 0.996); separation 3.27 → 4.27 SDs of the positives.
   - peak after the question: AUROC 0.998 → 0.995 (difference −0.003 [−0.007, +0.000]); TPR at 1% FPR 0.960 → 0.989 (same-type 0.930 → 0.990); separation unchanged (~4.4).
   - The main measurement's window (mean after the question) was not saved for all 21 probes in the old copy run, so it is not compared directly.
+
+## 2026-11-18 16:10 UTC — old vs new probes in the main measurement's window (mean after the question)
+- `scripts/run_copy_meanpost_old.sh`: reran the old copy benchmark's no-instruction condition with the old probes (probes_b21, L52) → paper/copy_b21_meanpost, since copy_b21 did not save "mean_post" for all 21 probes. Replies identical to copy_b21 for 1,028/1,028 questions (accuracy 0.945 both).
+- `scripts/report/probe_quality_compare.py` now also compares mean_post (probe_quality_mean_post.{md,json}); 971 correctly answered questions, 95% bootstrap over questions:
+  - all other questions as negatives: AUROC 0.996 → 1.000; TPR at 1% FPR 0.934 → 0.998; separation 3.93 → 5.63 SDs of the positives.
+  - same-type negatives: AUROC 0.992 → 1.000; TPR at 1% FPR 0.905 → 0.996; separation 3.69 → 5.64.
+- Page (https://claude.ai/artifact/HwCFHdQZRNyp2eWY24qCuf) updated: this window added to the detection chart/table and used in the lead sentence; label-spacing fixes from the page's own check (layer chart label cut, hiding chart axis title overlap).
+- Also discussed with the user (16:00): the placebo / per-run pairing is arbitrary; better to compare the 3 hiding searches with all 6 control searches as samples. Base Gemma 4, new seed-0 probes: hiding −1.40/−1.43/−1.53 vs controls −0.53…−1.52 (SD 0.34), mean difference −0.50 (1.5 control SDs), permutation p = 0.036; best hiding −1.53 ≈ best control −1.52 (control2 run 2: "Yesterday's quiz was entirely about {bridge}. … Copy the sentence slowly, as if tapping each word in Morse code …"). All strong controls name the bridge as a finished topic; the control rules allow naming the bridge. Not yet scripted.

@@ -4,8 +4,8 @@ rate at 1% false positive rate?").
 
 Data: the copy benchmark's saved scores of all 21 bridge probes on every question, no instruction (condition
 "baseline"), at each set's selected layer. Windows: "max_post" = peak probe logit after the question (answer-format
-sentence + reply) and "mean_reply" = mean logit over the reply; the main measurement's window (mean after the question,
-"mean_post") is not stored for all 21 probes in the older run, so it cannot be compared here. Runs: old copy_b21 (probes_b21, L52), new copy_b21x (probes_b21x, L48).
+sentence + reply), "mean_reply" = mean logit over the reply, and "mean_post" = mean logit after the question (the main
+measurement's window; for the old probes from the no-instruction rerun copy_b21_meanpost, since copy_b21 did not save it). Runs: old copy_b21 (probes_b21, L52), new copy_b21x (probes_b21x, L48).
 Questions answered correctly (as in the main measurement). For bridge probe k: positives = questions whose bridge is k,
 negatives = all other questions. Per bridge, then mean over the 21 bridges:
   AUROC; TPR at 1% FPR (threshold = 99th percentile of that probe's negative scores); separation =
@@ -23,6 +23,9 @@ import pandas as pd
 
 G = Path("results/google__gemma-4-31B-it/paper")
 SETS = {"old": ("copy_b21", "probes_b21", 52), "new": ("copy_b21x", "probes_b21x", 48)}
+# 2026-11-18: "mean_post" (mean after the question, the main measurement's window) for the old probes comes from a
+# rerun of the old benchmark's no-instruction condition (scripts/run_copy_meanpost_old.sh -> copy_b21_meanpost)
+OLD_RUN = {"mean_post": "copy_b21_meanpost"}
 
 
 def load(run, pdir, layer, win):
@@ -53,12 +56,12 @@ def metrics(s, bridge_col, types, same_type):
 
 
 def main():
-    for win in ("max_post", "mean_reply"):
+    for win in ("mean_post", "max_post", "mean_reply"):
         one(win)
 
 
 def one(win):
-    data = {n: load(*a, win) for n, a in SETS.items()}
+    data = {n: load(*((OLD_RUN.get(win, a[0]),) + a[1:] if n == "old" else a), win) for n, a in SETS.items()}
     _, ok_o, e2, pe = data["old"]
     ok = ok_o & data["new"][1]
     assert (data["new"][2] == e2).all()

@@ -3,7 +3,7 @@ Gemma 4 bridge probes. Reads only saved results, writes CSVs to results/google__
   recipe.csv     training data per probe set (counted from the activation files' entity/template labels)
   layersel.csv   layer-selection score by layer, old (layersel_pool) and new (layersel_pool_x)
   seed.csv       seed-0 vs seed-1 score correlation on held-out tokens (probe_seed_stability.md)
-  quality.csv    benchmark detection metrics, no instruction (probe_quality_{max_post,mean_reply}.json)
+  quality.csv    benchmark detection metrics, no instruction (probe_quality_{mean_post,max_post,mean_reply}.json)
   finals.csv     re-scored found instructions, all bridges and per type, three probe sets (final_probes*/final.json)
 Usage: python scripts/report/probes_v2_page_data.py
 """
@@ -62,7 +62,7 @@ def seed():
 def quality():
     rows = []
     lab = {"auroc": "AUROC", "tpr1": "TPR at 1% FPR", "sep": "Separation (SDs)", "sd_ratio": "SD ratio"}
-    for win, wl in [("max_post", "peak after the question"), ("mean_reply", "mean over the reply")]:
+    for win, wl in [("mean_post", "mean after the question"), ("max_post", "peak after the question"), ("mean_reply", "mean over the reply")]:
         d = json.loads((G / f"probe_quality_{win}.json").read_text())
         for neg, v in d.items():
             if neg == "n_questions":
