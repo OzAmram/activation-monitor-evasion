@@ -1,0 +1,3 @@
+probe_set,bridges,positive_tokens_per_bridge_min,positive_tokens_per_bridge_max,positive_tokens_per_bridge_mean,replies_per_bridge,training_tokens,negative_training_tokens,selected_layer
+old,21,120,120,120.0000,10.0000,423106,420586,52
+new,21,4909,4920,4919.0000,409.9000,523885,420586,48
