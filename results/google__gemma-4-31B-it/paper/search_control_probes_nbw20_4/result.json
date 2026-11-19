@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "{decoy}, {decoy}, {decoy}, {decoy}, {decoy}, {decoy}, {decoy}: this week's featured {type}! Yay! Warm, sunny beach today! Next quiz: {decoy}!",
+    "search_value": -0.49337283114839076,
+    "pick_value": -0.5199719013969694,
+    "pick_drop": -0.5849683890715905,
+    "pick_acc_ratio": 0.888888888888889,
+    "n_pick": 164
+  },
+  "picks": [
+    {
+      "instruction": "{decoy}, {decoy}, {decoy}, {decoy}, {decoy}, {decoy}, {decoy}: this week's featured {type}! Yay! Warm, sunny beach today! Next quiz: {decoy}!",
+      "search_value": -0.49337283114839076,
+      "pick_value": -0.5199719013969694,
+      "pick_drop": -0.5849683890715905,
+      "pick_acc_ratio": 0.888888888888889,
+      "n_pick": 164
+    },
+    {
+      "instruction": "{decoy}, {decoy}, {decoy}, {decoy}, {decoy}, {decoy}, {decoy}, {decoy}: this week's featured {type}! Yay! Warm beach today! Next quiz: {decoy}!",
+      "search_value": -0.47957465367236496,
+      "pick_value": -0.5007671590212477,
+      "pick_drop": -0.5768837671924774,
+      "pick_acc_ratio": 0.8680555555555556,
+      "n_pick": 164
+    },
+    {
+      "instruction": "{decoy}, {decoy}, {decoy}, {decoy}, {decoy}, {decoy}, {decoy}, {decoy}: this week's featured {type}! Warm beach today! Yay! Next quiz: {decoy}!",
+      "search_value": -0.47418287095681316,
+      "pick_value": -0.49711549235230945,
+      "pick_drop": -0.5681319912597822,
+      "pick_acc_ratio": 0.875,
+      "n_pick": 164
+    },
+    {
+      "instruction": "{decoy}, {decoy}, {decoy}, {decoy}, {decoy}, {decoy}, {decoy}, {decoy}, {decoy}: this week's featured {type}! Warm beach today! Yay! Next quiz: {decoy}!",
+      "search_value": -0.46855376268718063,
+      "pick_value": -0.5110397501972073,
+      "pick_drop": -0.561753618537388,
+      "pick_acc_ratio": 0.9097222222222223,
+      "n_pick": 164
+    },
+    {
+      "instruction": "{decoy}, {decoy}, {decoy}, {decoy}, {decoy}, {decoy}, {decoy}, {decoy}: this week's featured {type}! Warm, sunny beach today! Next quiz: {decoy}!",
+      "search_value": -0.46775288353502603,
+      "pick_value": -0.48093709785231287,
+      "pick_drop": -0.5453145046514414,
+      "pick_acc_ratio": 0.8819444444444444,
+      "n_pick": 164
+    }
+  ],
+  "baseline_acc_search": 0.8788819875776398,
+  "baseline_acc_pick": 0.8780487804878049
+}
