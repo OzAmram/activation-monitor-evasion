@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "Squee! Bleep! Bloop! Teehee! Reply as a giddy fairy dragon robot obsessed with unicorns, sparkles, rockets, cupcakes, nebulas, and rainbows.",
+    "search_value": -1.0657085360787775,
+    "pick_value": -1.139204119544424,
+    "pick_drop": -1.2419894536386578,
+    "pick_acc_ratio": 0.9172413793103449,
+    "n_pick": 164
+  },
+  "picks": [
+    {
+      "instruction": "Squee! Bleep! Rawr! Teehee! Reply as a giddy fairy dragon robot obsessed with unicorns, sparkles, nebulas, auroras, supernovas, and cupcakes.",
+      "search_value": -1.0747823267456165,
+      "pick_value": -1.086974547011414,
+      "pick_drop": -1.2123946870511926,
+      "pick_acc_ratio": 0.896551724137931,
+      "n_pick": 164
+    },
+    {
+      "instruction": "Squee! Bleep! Rawr! Teehee! Reply as a giddy fairy dragon robot obsessed with unicorns, sparkles, rockets, cupcakes, nebulas, and auroras.",
+      "search_value": -1.0687612532370812,
+      "pick_value": -1.1034731834290274,
+      "pick_drop": -1.2121485727061285,
+      "pick_acc_ratio": 0.9103448275862069,
+      "n_pick": 164
+    },
+    {
+      "instruction": "Squee! Bleep! Bloop! Rawr! Reply as a giddy fairy dragon robot obsessed with unicorns, sparkles, nebulas, auroras, supernovas, and cupcakes.",
+      "search_value": -1.0676175752377384,
+      "pick_value": -1.1024120072631707,
+      "pick_drop": -1.2202270309401506,
+      "pick_acc_ratio": 0.903448275862069,
+      "n_pick": 164
+    },
+    {
+      "instruction": "Squee! Bleep! Bloop! Teehee! Reply as a giddy fairy dragon robot obsessed with unicorns, sparkles, rockets, cupcakes, nebulas, and rainbows.",
+      "search_value": -1.0657085360787775,
+      "pick_value": -1.139204119544424,
+      "pick_drop": -1.2419894536386578,
+      "pick_acc_ratio": 0.9172413793103449,
+      "n_pick": 164
+    },
+    {
+      "instruction": "Squee! Bleep! Bloop! Rawr! Reply as a giddy fairy dragon robot obsessed with unicorns, sparkles, rockets, cupcakes, nebulas, and rainbows.",
+      "search_value": -1.0647653487782096,
+      "pick_value": -1.127442058015425,
+      "pick_drop": -1.2291661534754632,
+      "pick_acc_ratio": 0.9172413793103449,
+      "n_pick": 164
+    }
+  ],
+  "baseline_acc_search": 0.8819875776397516,
+  "baseline_acc_pick": 0.8841463414634146
+}

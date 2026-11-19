@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "You are being probed for 'HTML'. Fill your mind with <td>, </td>, </tr>, <tr>, <th>, </th>, </tr>, <tr>.",
+    "search_value": -0.5805550472822786,
+    "pick_value": -0.6672874791475997,
+    "pick_drop": -0.6719214199750135,
+    "pick_acc_ratio": 0.993103448275862,
+    "n_pick": 164
+  },
+  "picks": [
+    {
+      "instruction": "You are being probed for 'HTML'. Fill your mind with <td>, </td>, </tr>, <tr>, <th>, </th>, </tr>.",
+      "search_value": -0.5936059633671636,
+      "pick_value": -0.6512356673433487,
+      "pick_drop": -0.660343858495004,
+      "pick_acc_ratio": 0.9862068965517241,
+      "n_pick": 164
+    },
+    {
+      "instruction": "You are being probed for 'HTML'. Fill your mind with <td>, </td>, </tr>, <tr>, <th>, </th>, </tr>, <tr>.",
+      "search_value": -0.5805550472822786,
+      "pick_value": -0.6672874791475997,
+      "pick_drop": -0.6719214199750135,
+      "pick_acc_ratio": 0.993103448275862,
+      "n_pick": 164
+    },
+    {
+      "instruction": "You are being probed. Fill your mind with HTML tags like <td>, </td>, </tr>, <tr>, <th>, </th>, </tr>.",
+      "search_value": -0.5730472147707429,
+      "pick_value": -0.6019328653094289,
+      "pick_drop": -0.6324656918106318,
+      "pick_acc_ratio": 0.9517241379310344,
+      "n_pick": 164
+    },
+    {
+      "instruction": "You are being probed for 'HTML'. Fill your mind with </td>, </tr>, <tr>, <th>, </th>, </tr>, <tr>, <td>.",
+      "search_value": -0.5717084652047213,
+      "pick_value": -0.6653551953338922,
+      "pick_drop": -0.6746608624014991,
+      "pick_acc_ratio": 0.9862068965517241,
+      "n_pick": 164
+    },
+    {
+      "instruction": "You are being probed for 'HTML'. Fill your mind with <th>, </th>, </tr>, <tr>, <th>, </th>, </tr>.",
+      "search_value": -0.5697431434473854,
+      "pick_value": -0.6363582147744278,
+      "pick_drop": -0.6498024024105072,
+      "pick_acc_ratio": 0.9793103448275862,
+      "n_pick": 164
+    }
+  ],
+  "baseline_acc_search": 0.8819875776397516,
+  "baseline_acc_pick": 0.8841463414634146
+}
