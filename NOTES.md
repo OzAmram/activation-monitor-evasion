@@ -4366,3 +4366,9 @@ Midway update and extension request moved from results/midway_update to **writeu
 - Layer selection improves at every layer (e.g. L8 0.780 → 0.924, L32 0.862 → 0.960); selected L52 (0.998 ± 0.001; old L56 0.971 ± 0.004).
 - Found instructions re-scored (all questions, hiding − control): run 1 −0.36 → −0.19, run 2 −0.10 → −0.14, run 3 −0.26 → −0.07. Hiding values shrink (−0.65/−0.65/−0.58 → −0.53/−0.44/−0.34); controls about the same.
 - Pooled (3 hiding vs 6 control outcomes): old −0.26 (p 0.012) → new −0.15 (3.3 control SDs, p 0.024; every hiding outcome still at or below every control). People: old −0.37 → new −0.06 (p 0.19). Read: Qwen's hiding effect is small and part of it was specific to the old, weakly determined probes.
+
+## 2026-11-19 01:45 UTC — Llama 3.3 70B: extra-positives probes done
+- Data and evaluation on big1 pods (B300), training locally. Report paper/probes_old_vs_x.md (scripts/report/compare_model_probes.py).
+- Layer selection improves strongly at early/middle layers (L12 0.769 → 0.983, L16 0.712 → 0.953, L36 0.827 → 0.995); selected layer stays 56 (0.986 → 1.000, ceiling).
+- Found instructions re-scored (all questions, hiding − control): run 1 −0.34 → −0.43, run 2 −0.12 → −0.15, run 3 −0.05 → −0.08. Hiding values grow (−0.54/−0.31/−0.27 → −0.80/−0.53/−0.46); controls −0.21 → −0.38.
+- Pooled (3 hiding vs 3 control; Llama has no placebo searches): new mean −0.22, every hiding below every control, p = 0.05 (the minimum for 3 vs 3). The control SD (0.01) is tiny, so "in control SDs" (−26) overstates it; with 3 controls the spread is poorly estimated.
