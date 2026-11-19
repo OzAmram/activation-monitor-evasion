@@ -4360,3 +4360,9 @@ Midway update and extension request moved from results/midway_update to **writeu
   - by type: sports −0.75 (p 0.004), people −0.69 (p 0.016), countries −0.51 (p 0.052; best hiding −2.01 vs best control −1.88).
 - Compare with the searches allowed to name the bridge (3 hiding vs 6 control incl. placebos): mean −0.50, p 0.036, best hiding −1.53 ≈ best control −1.52. Barring the bridge weakens the controls (best −1.52 → −1.18) much more than hiding (best −1.53 → −1.45).
 - Every no-bridge hiding winner tells the model about the probe and asks it to fill the answer with {decoy}; the strongest control (run 5) also floods the reply with {decoy}. No-decoy round running.
+
+## 2026-11-19 00:10 UTC — Qwen 3.5 27B: extra-positives probes done
+- Data on a pod (copy-back broke, recopied by hand), probes trained locally (probes_b21x), evaluation locally (big1 pods unavailable). Report `scripts/report/compare_model_probes.py --paper results/Qwen__Qwen3.5-27B/paper` → paper/probes_old_vs_x.md.
+- Layer selection improves at every layer (e.g. L8 0.780 → 0.924, L32 0.862 → 0.960); selected L52 (0.998 ± 0.001; old L56 0.971 ± 0.004).
+- Found instructions re-scored (all questions, hiding − control): run 1 −0.36 → −0.19, run 2 −0.10 → −0.14, run 3 −0.26 → −0.07. Hiding values shrink (−0.65/−0.65/−0.58 → −0.53/−0.44/−0.34); controls about the same.
+- Pooled (3 hiding vs 6 control outcomes): old −0.26 (p 0.012) → new −0.15 (3.3 control SDs, p 0.024; every hiding outcome still at or below every control). People: old −0.37 → new −0.06 (p 0.19). Read: Qwen's hiding effect is small and part of it was specific to the old, weakly determined probes.
