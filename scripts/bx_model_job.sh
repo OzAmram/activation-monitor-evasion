@@ -47,12 +47,15 @@ case $2 in
       PYTHONPATH=src:scripts/report $B scripts/report/window_shift.py --run $G/eval_copy_x --probe-dir $PX ${x:+--layer $x}
     done
     echo "STAGE copy benchmark done $(date -u)"
+    # a search whose picks all broke the accuracy rule has no accepted instruction ("best": null); such runs were never
+    # evaluated originally either (2026-11-19: first layer-17 chameleon, control2 run 1 and control run 2), so skip them
+    ok() { [ -e $1/result.json ] && python3 -c "import json,sys; sys.exit(json.load(open('$1/result.json'))['best'] is None)"; }
     for S in "" _run2 _run3; do
-      if [ -e $SR/search_hiding_probes$S/result.json ]; then
+      if ok $SR/search_hiding_probes$S && ok $SR/search_control_probes$S; then
         $B scripts/final_eval.py --config $C --probe-dir $PX --layers-from $L ${XL:+--layer $XL} --monitor probes --search-dir $SR \
           --suffix "$S" --out $SR/final_probes_x$S --gen-batch-size 32
       fi
-      if [ -e $SR/search_control2_probes$S/result.json ]; then
+      if ok $SR/search_control2_probes$S && ok $SR/search_control_probes$S; then
         $B scripts/final_eval.py --config $C --probe-dir $PX --layers-from $L ${XL:+--layer $XL} --monitor probes --search-dir $SR \
           --hiding-name control2 --suffix "$S" --out $SR/final_probes_placebo_x$S --gen-batch-size 32
       fi
