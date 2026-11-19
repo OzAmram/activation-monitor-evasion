@@ -4413,4 +4413,4 @@ Midway update and extension request moved from results/midway_update to **writeu
 
 ## 2026-11-19 16:25 UTC — "Hiding vs Control Searches" page
 - New Data artifact https://claude.ai/artifact/X5jgfqUVdwPpzMYGtyMdXe (private until shared): base Gemma 4 searches by naming rule and word limit — dot chart per rule (bridge group selectable) with summary table, search progress (best so far vs candidates, search-question values; bridge-allowed searches left out because the old probes guided them), and every picked instruction with values per bridge type. Data from `scripts/report/search_page_data.py` → paper/search_page/*.json (JSON because the page's CSV reader splits at every comma); page source paper/search_page/index.html. Rerun the script and re-upload when the 20/40-word runs finish.
-- Bridge Probes v2 page also updated (all-models table, naming-rule comparison). Its conditions.csv contains instructions with commas, which that page's CSV reader may split wrongly; to check on its render report.
+- Bridge Probes v2 page also updated (all-models table, naming-rule comparison). Its instruction data (conditions) was switched to JSON for the same comma reason.
