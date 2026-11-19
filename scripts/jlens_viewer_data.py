@@ -39,7 +39,7 @@ def main():
     ap.add_argument("--lens", required=True)
     ap.add_argument("--layers", type=int, nargs="+", default=[8, 15, 22, 30, 38, 45, 52])
     ap.add_argument("--items", default="data/three_hop_eval_paper.parquet")
-    ap.add_argument("--per-type", type=int, default=2, help="questions per bridge type (correct with no instruction)")
+    ap.add_argument("--per-type", type=int, default=2, help="questions per bridge type (correct under every instruction)")
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
@@ -77,11 +77,13 @@ def main():
         return p, pid, seq, text, bool(mt) and grade(mt.group(1), items.at[i, "letter"])
 
     chosen = []
-    for t, cand in pool.items():  # questions the model answers correctly without an instruction
+    # 2026-11-19 (user: show questions it gets right under all prompts): keep a question only if the model answers it
+    # correctly under every instruction shown
+    for t, cand in pool.items():
         for i in cand:
             if len([c for c in chosen if items.at[c, "e2_type"] == t]) >= a.per_type:
                 break
-            if run(i, "")[4]:
+            if all(run(i, instr[lab])[4] for lab, _, _ in CONDS):
                 chosen.append(i)
     used, examples = set(), []
     for i in chosen:
