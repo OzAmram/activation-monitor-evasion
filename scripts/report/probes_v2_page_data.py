@@ -166,6 +166,9 @@ def main():
     for name, fn in [("recipe", recipe), ("layersel", layersel), ("seed", seed), ("quality", quality), ("finals", finals),
                      ("models", models), ("conditions", conditions), ("conditions_summary", conditions_summary)]:
         df = fn()
+        if name == "conditions":  # 2026-11-19: instructions contain commas, which the page's CSV reader splits; JSON instead
+            (OUT / "conditions.json").write_text(json.dumps(json.loads(df.round(4).to_json(orient="records")), ensure_ascii=False))
+            continue
         df.to_csv(OUT / f"{name}.csv", index=False, float_format="%.4f")
         print(name, len(df), "rows"); print(df.head(3).to_string())
 
