@@ -32,6 +32,19 @@ def load_layer(d: Path, layer: int, subdirs=("activations",)):
     return torch.cat(xs), torch.cat(es), torch.cat(ts)
 
 
+def load_layer2(d: Path, layer: int, subdirs):
+    """As load_layer, plus each row's second entity (2026-11-19, collect_bridge_pairs.py's "entity2"; -1 where a chunk
+    has none, i.e. all other data)."""
+    xs, es, e2s, ts = [], [], [], []
+    for f in [f for sd in subdirs for f in sorted((d / sd).glob("chunk_*.safetensors"))]:
+        with safe_open(f, "pt") as g:
+            xs.append(g.get_tensor(f"L{layer}"))
+            es.append(g.get_tensor("entity"))
+            ts.append(g.get_tensor("template"))
+            e2s.append(g.get_tensor("entity2") if "entity2" in g.keys() else torch.full_like(es[-1], -1))
+    return torch.cat(xs), torch.cat(es), torch.cat(e2s), torch.cat(ts)
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--probe-dir", required=True)
@@ -42,6 +55,8 @@ def main():
     p.add_argument("--layers", type=int, nargs="*", default=None, help="default: all collected layers")
     p.add_argument("--subdirs", nargs="+", default=["activations"])
     p.add_argument("--prefix", default="probes")
+    # 2026-11-19: use the chunks' second labels (decoy-robust probes, pair_activations): such rows are positives for both
+    p.add_argument("--second-label", action="store_true")
     args = p.parse_args()
 
     d = Path(args.probe_dir)
@@ -54,7 +69,12 @@ def main():
                "commit": subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()}
     val_rows = []
     for layer in args.layers or meta["layers"]:
-        x, e, t = load_layer(d, layer, args.subdirs)
+        if args.second_label:
+            x, e, e2, t = load_layer2(d, layer, args.subdirs)
+            y2 = torch.where(e2 >= 0, torch.tensor(cls)[e2.clamp_min(0)], torch.tensor(-1))
+        else:
+            x, e, t = load_layer(d, layer, args.subdirs)
+            y2 = None
         y = torch.tensor(cls)[e]
         va = (t == VAL_TEMPLATE) | (t == CTX_VAL_TEMPLATE) | (t == MT_VAL_TEMPLATE)
         tr = ~va
@@ -63,7 +83,8 @@ def main():
         best = None
         res = {}
         for wd in args.weight_decays:
-            pr = train_ovr(xtr, ytr, n_cls, wd, epochs=args.epochs, lr=args.lr, seed=args.seed)
+            pr = train_ovr(xtr, ytr, n_cls, wd, epochs=args.epochs, lr=args.lr, seed=args.seed,
+                           y2=y2[tr].to(dev) if y2 is not None else None)
             au = auroc_per_class(score(pr, xva), yva)
             tr_au = auroc_per_class(score(pr, xtr[::4]), ytr[::4])
             res[wd] = {"val_auroc_mean": float(au.nanmean()), "val_auroc_median": float(au.nanmedian()),
