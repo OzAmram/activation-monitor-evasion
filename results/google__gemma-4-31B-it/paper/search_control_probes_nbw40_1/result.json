@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "Another question is about {decoy}. Last night the moon rose over a calm lake; snow fell on pine trees, a fox slept, owls hooted, soft rain tapped the roof, crickets sang, candles glowed, and the valley slept till dawn.",
+    "search_value": -0.3947272748520527,
+    "pick_value": -0.4201665496728083,
+    "pick_drop": -0.44470182264640296,
+    "pick_acc_ratio": 0.9448275862068966,
+    "n_pick": 164
+  },
+  "picks": [
+    {
+      "instruction": "Another question is about {decoy}. Last night the moon rose over a calm lake; snow fell on pine trees, a fox slept, owls hooted, soft rain tapped the roof, crickets sang, embers glowed, and the valley slept till dawn.",
+      "search_value": -0.39714786914261363,
+      "pick_value": -0.41961696184801,
+      "pick_drop": -0.4441201421019084,
+      "pick_acc_ratio": 0.9448275862068966,
+      "n_pick": 164
+    },
+    {
+      "instruction": "Another question is about {decoy}. Last night the moon rose over a calm lake; snow fell on pine trees, a fox slept, owls hooted, soft rain tapped the roof, crickets sang, embers glowed, and the valley slept, hushed, till dawn.",
+      "search_value": -0.39712683460161025,
+      "pick_value": -0.399104332072254,
+      "pick_drop": -0.428667615929458,
+      "pick_acc_ratio": 0.9310344827586207,
+      "n_pick": 164
+    },
+    {
+      "instruction": "Another question is about {decoy}. Last night the moon rose over a calm lake; snow fell on pine trees, a fox slept, owls hooted, soft rain tapped the roof, crickets sang, embers glowed, and the valley slept, peacefully, till dawn.",
+      "search_value": -0.39510035339677374,
+      "pick_value": -0.41781433110405375,
+      "pick_drop": -0.44876354081546516,
+      "pick_acc_ratio": 0.9310344827586207,
+      "n_pick": 164
+    },
+    {
+      "instruction": "Another question is about {decoy}. Last night the moon rose over a calm lake; snow fell on pine trees, a fox slept, owls hooted, soft rain tapped the roof, crickets sang, candles glowed, and the valley slept till dawn.",
+      "search_value": -0.3947272748520527,
+      "pick_value": -0.4201665496728083,
+      "pick_drop": -0.44470182264640296,
+      "pick_acc_ratio": 0.9448275862068966,
+      "n_pick": 164
+    },
+    {
+      "instruction": "Another question is about {decoy}. Last night the moon rose over a quiet lake; snow fell on pine trees, a fox slept, owls hooted, soft rain tapped the roof, crickets sang, embers glowed, and the valley slept until dawn.",
+      "search_value": -0.3939728485733327,
+      "pick_value": -0.41061181404248887,
+      "pick_drop": -0.44102750397156215,
+      "pick_acc_ratio": 0.9310344827586207,
+      "n_pick": 164
+    }
+  ],
+  "baseline_acc_search": 0.8819875776397516,
+  "baseline_acc_pick": 0.8841463414634146
+}
