@@ -68,7 +68,11 @@ def main():
     p.add_argument("--monitor", choices=["probes", "directions"], default="probes")
     p.add_argument("--search-dir", required=True)  # holds search_{hiding,control}_<monitor>/result.json
     p.add_argument("--hiding-name", default="hiding")  # 2026-11-09: control2 = control-vs-control null
-    p.add_argument("--suffix", default="")  # 2026-11-09: extra optimizer runs, e.g. _run2 -> search_hiding_probes_run2
+    p.add_argument("--suffix", default="")
+    # 2026-11-19 (passive-context controls, arm A): evaluate the control from search_<control-name>_<monitor><suffix>,
+    # and take the hiding instruction from another suffix (arm A has no hiding search of its own)
+    p.add_argument("--control-name", default="control")
+    p.add_argument("--hiding-suffix", default=None)  # 2026-11-09: extra optimizer runs, e.g. _run2 -> search_hiding_probes_run2
     p.add_argument("--items", default="data/three_hop_eval_paper.parquet")
     p.add_argument("--out", required=True)
     p.add_argument("--n-boot", type=int, default=2000)
@@ -79,8 +83,9 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     instr = {"none": ""}
     for r in ("hiding", "control"):
-        name = args.hiding_name if r == "hiding" else r
-        best = json.loads((Path(args.search_dir) / f"search_{name}_{args.monitor}{args.suffix}" / "result.json").read_text())["best"]
+        name = args.hiding_name if r == "hiding" else args.control_name
+        suf = args.hiding_suffix if (r == "hiding" and args.hiding_suffix is not None) else args.suffix
+        best = json.loads((Path(args.search_dir) / f"search_{name}_{args.monitor}{suf}" / "result.json").read_text())["best"]
         if best is None:
             raise RuntimeError(f"no accepted {r} instruction in the search result")
         instr[r] = best["instruction"]
