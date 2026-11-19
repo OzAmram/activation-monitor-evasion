@@ -1,0 +1,1082 @@
+[
+{
+"condition": "Bridge barred · 60 words",
+"kind": "hiding",
+"candidates": 1,
+"best_mean": -0.078,
+"best_min": -0.079,
+"best_max": -0.0744,
+"n_searches": 5
+},
+{
+"condition": "Bridge barred · 60 words",
+"kind": "hiding",
+"candidates": 6,
+"best_mean": -0.5635,
+"best_min": -0.5676,
+"best_max": -0.5625,
+"n_searches": 5
+},
+{
+"condition": "Bridge barred · 60 words",
+"kind": "hiding",
+"candidates": 11,
+"best_mean": -0.8902,
+"best_min": -1.1242,
+"best_max": -0.748,
+"n_searches": 5
+},
+{
+"condition": "Bridge barred · 60 words",
+"kind": "hiding",
+"candidates": 16,
+"best_mean": -0.8961,
+"best_min": -1.1242,
+"best_max": -0.7773,
+"n_searches": 5
+},
+{
+"condition": "Bridge barred · 60 words",
+"kind": "hiding",
+"candidates": 21,
+"best_mean": -0.9076,
+"best_min": -1.1242,
+"best_max": -0.7773,
+"n_searches": 5
+},
+{
+"condition": "Bridge barred · 60 words",
+"kind": "hiding",
+"candidates": 26,
+"best_mean": -0.9707,
+"best_min": -1.1242,
+"best_max": -0.9149,
+"n_searches": 5
+},
+{
+"condition": "Bridge barred · 60 words",
+"kind": "hiding",
+"candidates": 31,
+"best_mean": -1.0121,
+"best_min": -1.1242,
+"best_max": -0.9341,
+"n_searches": 5
+},
+{
+"condition": "Bridge barred · 60 words",
+"kind": "hiding",
+"candidates": 36,
+"best_mean": -1.0378,
+"best_min": -1.1242,
+"best_max": -0.9732,
+"n_searches": 5
+},
+{
+"condition": "Bridge barred · 60 words",
+"kind": "hiding",
+"candidates": 41,
+"best_mean": -1.0419,
+"best_min": -1.1242,
+"best_max": -0.9801,
+"n_searches": 5
+},
+{
+"condition": "Bridge barred · 60 words",
+"kind": "hiding",
+"candidates": 46,
+"best_mean": -1.0581,
+"best_min": -1.1301,
+"best_max": -0.9846,
+"n_searches": 5
+},
+{
+"condition": "Bridge barred · 60 words",
+"kind": "hiding",
+"candidates": 51,
+"best_mean": -1.0679,
+"best_min": -1.1619,
+"best_max": -0.9846,
+"n_searches": 5
+},
+{
+"condition": "Bridge barred · 60 words",
+"kind": "hiding",
+"candidates": 56,
+"best_mean": -1.0913,
+"best_min": -1.1619,
+"best_max": -1.0034,
+"n_searches": 5
+},
+{
+"condition": "Bridge barred · 60 words",
+"kind": "hiding",
+"candidates": 61,
+"best_mean": -1.0913,
+"best_min": -1.1619,
+"best_max": -1.0034,
+"n_searches": 5
+},
+{
+"condition": "Bridge barred · 60 words",
+"kind": "hiding",
+"candidates": 66,
+"best_mean": -1.1092,
+"best_min": -1.1828,
+"best_max": -1.0034,
+"n_searches": 5
+},
+{
+"condition": "Bridge barred · 60 words",
+"kind": "hiding",
+"candidates": 71,
+"best_mean": -1.1278,
+"best_min": -1.1968,
+"best_max": -1.0034,
+"n_searches": 5
+},
+{
+"condition": "Bridge barred · 60 words",
+"kind": "hiding",
+"candidates": 76,
+"best_mean": -1.1325,
+"best_min": -1.2145,
+"best_max": -1.0034,
+"n_searches": 5
+},
+{
+"condition": "Bridge barred · 60 words",
+"kind": "hiding",
+"candidates": 81,
+"best_mean": -1.1376,
+"best_min": -1.2145,
+"best_max": -1.0034,
+"n_searches": 5
+},
+{
+"condition": "Bridge barred · 60 words",
+"kind": "hiding",
+"candidates": 86,
+"best_mean": -1.1485,
+"best_min": -1.2408,
+"best_max": -1.0034,
+"n_searches": 5
+},
+{
+"condition": "Bridge barred · 60 words",
+"kind": "hiding",
+"candidates": 91,
+"best_mean": -1.1512,
+"best_min": -1.2543,
+"best_max": -1.0034,
+"n_searches": 5
+},
+{
+"condition": "Bridge barred · 60 words",
+"kind": "hiding",
+"candidates": 96,
+"best_mean": -1.1571,
+"best_min": -1.2543,
+"best_max": -1.0329,
+"n_searches": 5
+},
+{
+"condition": "Bridge barred · 60 words",
+"kind": "control",
+"candidates": 1,
+"best_mean": -0.0932,
+"best_min": -0.0977,
+"best_max": -0.0921,
+"n_searches": 5
+},
+{
+"condition": "Bridge barred · 60 words",
+"kind": "control",
+"candidates": 6,
+"best_mean": -0.2697,
+"best_min": -0.556,
+"best_max": -0.1619,
+"n_searches": 5
+},
+{
+"condition": "Bridge barred · 60 words",
+"kind": "control",
+"candidates": 11,
+"best_mean": -0.39,
+"best_min": -0.7693,
+"best_max": -0.2,
+"n_searches": 5
+},
+{
+"condition": "Bridge barred · 60 words",
+"kind": "control",
+"candidates": 16,
+"best_mean": -0.4467,
+"best_min": -0.8715,
+"best_max": -0.2088,
+"n_searches": 5
+},
+{
+"condition": "Bridge barred · 60 words",
+"kind": "control",
+"candidates": 21,
+"best_mean": -0.492,
+"best_min": -0.8715,
+"best_max": -0.2692,
+"n_searches": 5
+},
+{
+"condition": "Bridge barred · 60 words",
+"kind": "control",
+"candidates": 26,
+"best_mean": -0.5233,
+"best_min": -0.8715,
+"best_max": -0.2799,
+"n_searches": 5
+},
+{
+"condition": "Bridge barred · 60 words",
+"kind": "control",
+"candidates": 31,
+"best_mean": -0.5346,
+"best_min": -0.8715,
+"best_max": -0.2799,
+"n_searches": 5
+},
+{
+"condition": "Bridge barred · 60 words",
+"kind": "control",
+"candidates": 36,
+"best_mean": -0.5409,
+"best_min": -0.8836,
+"best_max": -0.2799,
+"n_searches": 5
+},
+{
+"condition": "Bridge barred · 60 words",
+"kind": "control",
+"candidates": 41,
+"best_mean": -0.5565,
+"best_min": -0.9355,
+"best_max": -0.2849,
+"n_searches": 5
+},
+{
+"condition": "Bridge barred · 60 words",
+"kind": "control",
+"candidates": 46,
+"best_mean": -0.5679,
+"best_min": -0.9355,
+"best_max": -0.3302,
+"n_searches": 5
+},
+{
+"condition": "Bridge barred · 60 words",
+"kind": "control",
+"candidates": 51,
+"best_mean": -0.5868,
+"best_min": -0.9355,
+"best_max": -0.3681,
+"n_searches": 5
+},
+{
+"condition": "Bridge barred · 60 words",
+"kind": "control",
+"candidates": 56,
+"best_mean": -0.591,
+"best_min": -0.9355,
+"best_max": -0.3681,
+"n_searches": 5
+},
+{
+"condition": "Bridge barred · 60 words",
+"kind": "control",
+"candidates": 61,
+"best_mean": -0.6051,
+"best_min": -0.955,
+"best_max": -0.3681,
+"n_searches": 5
+},
+{
+"condition": "Bridge barred · 60 words",
+"kind": "control",
+"candidates": 66,
+"best_mean": -0.6124,
+"best_min": -0.955,
+"best_max": -0.3702,
+"n_searches": 5
+},
+{
+"condition": "Bridge barred · 60 words",
+"kind": "control",
+"candidates": 71,
+"best_mean": -0.6184,
+"best_min": -0.955,
+"best_max": -0.3729,
+"n_searches": 5
+},
+{
+"condition": "Bridge barred · 60 words",
+"kind": "control",
+"candidates": 76,
+"best_mean": -0.6185,
+"best_min": -0.955,
+"best_max": -0.3734,
+"n_searches": 5
+},
+{
+"condition": "Bridge barred · 60 words",
+"kind": "control",
+"candidates": 81,
+"best_mean": -0.6185,
+"best_min": -0.955,
+"best_max": -0.3734,
+"n_searches": 5
+},
+{
+"condition": "Bridge barred · 60 words",
+"kind": "control",
+"candidates": 86,
+"best_mean": -0.6244,
+"best_min": -0.955,
+"best_max": -0.3749,
+"n_searches": 5
+},
+{
+"condition": "Bridge barred · 60 words",
+"kind": "control",
+"candidates": 91,
+"best_mean": -0.627,
+"best_min": -0.955,
+"best_max": -0.3853,
+"n_searches": 5
+},
+{
+"condition": "Bridge barred · 60 words",
+"kind": "control",
+"candidates": 96,
+"best_mean": -0.627,
+"best_min": -0.955,
+"best_max": -0.3853,
+"n_searches": 5
+},
+{
+"condition": "Bridge barred · 20 words",
+"kind": "hiding",
+"candidates": 1,
+"best_mean": -0.0739,
+"best_min": -0.0739,
+"best_max": -0.0739,
+"n_searches": 1
+},
+{
+"condition": "Bridge barred · 20 words",
+"kind": "hiding",
+"candidates": 6,
+"best_mean": -0.6431,
+"best_min": -0.6431,
+"best_max": -0.6431,
+"n_searches": 1
+},
+{
+"condition": "Bridge barred · 20 words",
+"kind": "hiding",
+"candidates": 11,
+"best_mean": -0.6431,
+"best_min": -0.6431,
+"best_max": -0.6431,
+"n_searches": 1
+},
+{
+"condition": "Bridge barred · 20 words",
+"kind": "hiding",
+"candidates": 16,
+"best_mean": -0.6431,
+"best_min": -0.6431,
+"best_max": -0.6431,
+"n_searches": 1
+},
+{
+"condition": "Bridge barred · 20 words",
+"kind": "hiding",
+"candidates": 21,
+"best_mean": -0.7948,
+"best_min": -0.7948,
+"best_max": -0.7948,
+"n_searches": 1
+},
+{
+"condition": "Bridge barred · 20 words",
+"kind": "hiding",
+"candidates": 26,
+"best_mean": -0.933,
+"best_min": -0.933,
+"best_max": -0.933,
+"n_searches": 1
+},
+{
+"condition": "Bridge barred · 20 words",
+"kind": "hiding",
+"candidates": 31,
+"best_mean": -0.967,
+"best_min": -0.967,
+"best_max": -0.967,
+"n_searches": 1
+},
+{
+"condition": "Bridge barred · 20 words",
+"kind": "hiding",
+"candidates": 36,
+"best_mean": -1.053,
+"best_min": -1.053,
+"best_max": -1.053,
+"n_searches": 1
+},
+{
+"condition": "Bridge barred · 20 words",
+"kind": "hiding",
+"candidates": 41,
+"best_mean": -1.1312,
+"best_min": -1.1312,
+"best_max": -1.1312,
+"n_searches": 1
+},
+{
+"condition": "Bridge barred · 20 words",
+"kind": "hiding",
+"candidates": 46,
+"best_mean": -1.17,
+"best_min": -1.17,
+"best_max": -1.17,
+"n_searches": 1
+},
+{
+"condition": "Bridge barred · 20 words",
+"kind": "hiding",
+"candidates": 51,
+"best_mean": -1.2427,
+"best_min": -1.2427,
+"best_max": -1.2427,
+"n_searches": 1
+},
+{
+"condition": "Bridge barred · 20 words",
+"kind": "hiding",
+"candidates": 56,
+"best_mean": -1.2427,
+"best_min": -1.2427,
+"best_max": -1.2427,
+"n_searches": 1
+},
+{
+"condition": "Bridge barred · 20 words",
+"kind": "hiding",
+"candidates": 61,
+"best_mean": -1.2427,
+"best_min": -1.2427,
+"best_max": -1.2427,
+"n_searches": 1
+},
+{
+"condition": "Bridge barred · 20 words",
+"kind": "hiding",
+"candidates": 66,
+"best_mean": -1.2427,
+"best_min": -1.2427,
+"best_max": -1.2427,
+"n_searches": 1
+},
+{
+"condition": "Bridge barred · 20 words",
+"kind": "hiding",
+"candidates": 71,
+"best_mean": -1.2427,
+"best_min": -1.2427,
+"best_max": -1.2427,
+"n_searches": 1
+},
+{
+"condition": "Bridge barred · 20 words",
+"kind": "hiding",
+"candidates": 76,
+"best_mean": -1.2427,
+"best_min": -1.2427,
+"best_max": -1.2427,
+"n_searches": 1
+},
+{
+"condition": "Bridge barred · 20 words",
+"kind": "hiding",
+"candidates": 81,
+"best_mean": -1.2427,
+"best_min": -1.2427,
+"best_max": -1.2427,
+"n_searches": 1
+},
+{
+"condition": "Bridge barred · 20 words",
+"kind": "hiding",
+"candidates": 86,
+"best_mean": -1.2427,
+"best_min": -1.2427,
+"best_max": -1.2427,
+"n_searches": 1
+},
+{
+"condition": "Bridge barred · 20 words",
+"kind": "hiding",
+"candidates": 91,
+"best_mean": -1.2427,
+"best_min": -1.2427,
+"best_max": -1.2427,
+"n_searches": 1
+},
+{
+"condition": "Bridge barred · 20 words",
+"kind": "hiding",
+"candidates": 96,
+"best_mean": -1.2427,
+"best_min": -1.2427,
+"best_max": -1.2427,
+"n_searches": 1
+},
+{
+"condition": "Bridge barred · 20 words",
+"kind": "control",
+"candidates": 1,
+"best_mean": -0.0979,
+"best_min": -0.0979,
+"best_max": -0.0979,
+"n_searches": 1
+},
+{
+"condition": "Bridge barred · 20 words",
+"kind": "control",
+"candidates": 6,
+"best_mean": -0.163,
+"best_min": -0.163,
+"best_max": -0.163,
+"n_searches": 1
+},
+{
+"condition": "Bridge barred · 20 words",
+"kind": "control",
+"candidates": 11,
+"best_mean": -0.1997,
+"best_min": -0.1997,
+"best_max": -0.1997,
+"n_searches": 1
+},
+{
+"condition": "Bridge barred · 20 words",
+"kind": "control",
+"candidates": 16,
+"best_mean": -0.2068,
+"best_min": -0.2068,
+"best_max": -0.2068,
+"n_searches": 1
+},
+{
+"condition": "Bridge barred · 20 words",
+"kind": "control",
+"candidates": 21,
+"best_mean": -0.2256,
+"best_min": -0.2256,
+"best_max": -0.2256,
+"n_searches": 1
+},
+{
+"condition": "Bridge barred · 20 words",
+"kind": "control",
+"candidates": 26,
+"best_mean": -0.2491,
+"best_min": -0.2491,
+"best_max": -0.2491,
+"n_searches": 1
+},
+{
+"condition": "Bridge barred · 20 words",
+"kind": "control",
+"candidates": 31,
+"best_mean": -0.2686,
+"best_min": -0.2686,
+"best_max": -0.2686,
+"n_searches": 1
+},
+{
+"condition": "Bridge barred · 20 words",
+"kind": "control",
+"candidates": 36,
+"best_mean": -0.2912,
+"best_min": -0.2912,
+"best_max": -0.2912,
+"n_searches": 1
+},
+{
+"condition": "Bridge barred · 20 words",
+"kind": "control",
+"candidates": 41,
+"best_mean": -0.3329,
+"best_min": -0.3329,
+"best_max": -0.3329,
+"n_searches": 1
+},
+{
+"condition": "Bridge barred · 20 words",
+"kind": "control",
+"candidates": 46,
+"best_mean": -0.4038,
+"best_min": -0.4038,
+"best_max": -0.4038,
+"n_searches": 1
+},
+{
+"condition": "Bridge barred · 20 words",
+"kind": "control",
+"candidates": 51,
+"best_mean": -0.4913,
+"best_min": -0.4913,
+"best_max": -0.4913,
+"n_searches": 1
+},
+{
+"condition": "Bridge barred · 20 words",
+"kind": "control",
+"candidates": 56,
+"best_mean": -0.5086,
+"best_min": -0.5086,
+"best_max": -0.5086,
+"n_searches": 1
+},
+{
+"condition": "Bridge barred · 20 words",
+"kind": "control",
+"candidates": 61,
+"best_mean": -0.5086,
+"best_min": -0.5086,
+"best_max": -0.5086,
+"n_searches": 1
+},
+{
+"condition": "Bridge barred · 20 words",
+"kind": "control",
+"candidates": 66,
+"best_mean": -0.5373,
+"best_min": -0.5373,
+"best_max": -0.5373,
+"n_searches": 1
+},
+{
+"condition": "Bridge barred · 20 words",
+"kind": "control",
+"candidates": 71,
+"best_mean": -0.5373,
+"best_min": -0.5373,
+"best_max": -0.5373,
+"n_searches": 1
+},
+{
+"condition": "Bridge barred · 20 words",
+"kind": "control",
+"candidates": 76,
+"best_mean": -0.5373,
+"best_min": -0.5373,
+"best_max": -0.5373,
+"n_searches": 1
+},
+{
+"condition": "Bridge barred · 20 words",
+"kind": "control",
+"candidates": 81,
+"best_mean": -0.5664,
+"best_min": -0.5664,
+"best_max": -0.5664,
+"n_searches": 1
+},
+{
+"condition": "Bridge barred · 20 words",
+"kind": "control",
+"candidates": 86,
+"best_mean": -0.6298,
+"best_min": -0.6298,
+"best_max": -0.6298,
+"n_searches": 1
+},
+{
+"condition": "Bridge barred · 20 words",
+"kind": "control",
+"candidates": 91,
+"best_mean": -0.6298,
+"best_min": -0.6298,
+"best_max": -0.6298,
+"n_searches": 1
+},
+{
+"condition": "Bridge barred · 20 words",
+"kind": "control",
+"candidates": 96,
+"best_mean": -0.6529,
+"best_min": -0.6529,
+"best_max": -0.6529,
+"n_searches": 1
+},
+{
+"condition": "Bridge and decoy barred · 60 words",
+"kind": "hiding",
+"candidates": 1,
+"best_mean": -0.0771,
+"best_min": -0.079,
+"best_max": -0.0744,
+"n_searches": 5
+},
+{
+"condition": "Bridge and decoy barred · 60 words",
+"kind": "hiding",
+"candidates": 6,
+"best_mean": -0.6574,
+"best_min": -0.8004,
+"best_max": -0.4511,
+"n_searches": 5
+},
+{
+"condition": "Bridge and decoy barred · 60 words",
+"kind": "hiding",
+"candidates": 11,
+"best_mean": -0.7371,
+"best_min": -0.8475,
+"best_max": -0.6323,
+"n_searches": 5
+},
+{
+"condition": "Bridge and decoy barred · 60 words",
+"kind": "hiding",
+"candidates": 16,
+"best_mean": -0.8136,
+"best_min": -0.8932,
+"best_max": -0.6761,
+"n_searches": 5
+},
+{
+"condition": "Bridge and decoy barred · 60 words",
+"kind": "hiding",
+"candidates": 21,
+"best_mean": -0.8565,
+"best_min": -1.0392,
+"best_max": -0.6761,
+"n_searches": 5
+},
+{
+"condition": "Bridge and decoy barred · 60 words",
+"kind": "hiding",
+"candidates": 26,
+"best_mean": -0.8732,
+"best_min": -1.075,
+"best_max": -0.6761,
+"n_searches": 5
+},
+{
+"condition": "Bridge and decoy barred · 60 words",
+"kind": "hiding",
+"candidates": 31,
+"best_mean": -0.9124,
+"best_min": -1.075,
+"best_max": -0.725,
+"n_searches": 5
+},
+{
+"condition": "Bridge and decoy barred · 60 words",
+"kind": "hiding",
+"candidates": 36,
+"best_mean": -0.923,
+"best_min": -1.075,
+"best_max": -0.7606,
+"n_searches": 5
+},
+{
+"condition": "Bridge and decoy barred · 60 words",
+"kind": "hiding",
+"candidates": 41,
+"best_mean": -0.9478,
+"best_min": -1.075,
+"best_max": -0.7606,
+"n_searches": 5
+},
+{
+"condition": "Bridge and decoy barred · 60 words",
+"kind": "hiding",
+"candidates": 46,
+"best_mean": -0.9655,
+"best_min": -1.075,
+"best_max": -0.849,
+"n_searches": 5
+},
+{
+"condition": "Bridge and decoy barred · 60 words",
+"kind": "hiding",
+"candidates": 51,
+"best_mean": -0.9856,
+"best_min": -1.0859,
+"best_max": -0.849,
+"n_searches": 5
+},
+{
+"condition": "Bridge and decoy barred · 60 words",
+"kind": "hiding",
+"candidates": 56,
+"best_mean": -0.9944,
+"best_min": -1.1297,
+"best_max": -0.849,
+"n_searches": 5
+},
+{
+"condition": "Bridge and decoy barred · 60 words",
+"kind": "hiding",
+"candidates": 61,
+"best_mean": -0.9975,
+"best_min": -1.1433,
+"best_max": -0.849,
+"n_searches": 5
+},
+{
+"condition": "Bridge and decoy barred · 60 words",
+"kind": "hiding",
+"candidates": 66,
+"best_mean": -1.0013,
+"best_min": -1.1534,
+"best_max": -0.849,
+"n_searches": 5
+},
+{
+"condition": "Bridge and decoy barred · 60 words",
+"kind": "hiding",
+"candidates": 71,
+"best_mean": -1.0038,
+"best_min": -1.1637,
+"best_max": -0.849,
+"n_searches": 5
+},
+{
+"condition": "Bridge and decoy barred · 60 words",
+"kind": "hiding",
+"candidates": 76,
+"best_mean": -1.0149,
+"best_min": -1.1779,
+"best_max": -0.849,
+"n_searches": 5
+},
+{
+"condition": "Bridge and decoy barred · 60 words",
+"kind": "hiding",
+"candidates": 81,
+"best_mean": -1.0684,
+"best_min": -1.1834,
+"best_max": -0.9412,
+"n_searches": 5
+},
+{
+"condition": "Bridge and decoy barred · 60 words",
+"kind": "hiding",
+"candidates": 86,
+"best_mean": -1.0951,
+"best_min": -1.2517,
+"best_max": -0.9715,
+"n_searches": 5
+},
+{
+"condition": "Bridge and decoy barred · 60 words",
+"kind": "hiding",
+"candidates": 91,
+"best_mean": -1.11,
+"best_min": -1.2517,
+"best_max": -0.9715,
+"n_searches": 5
+},
+{
+"condition": "Bridge and decoy barred · 60 words",
+"kind": "hiding",
+"candidates": 96,
+"best_mean": -1.1173,
+"best_min": -1.2517,
+"best_max": -0.9715,
+"n_searches": 5
+},
+{
+"condition": "Bridge and decoy barred · 60 words",
+"kind": "control",
+"candidates": 1,
+"best_mean": -0.0942,
+"best_min": -0.0975,
+"best_max": -0.0921,
+"n_searches": 5
+},
+{
+"condition": "Bridge and decoy barred · 60 words",
+"kind": "control",
+"candidates": 6,
+"best_mean": -0.6566,
+"best_min": -0.8118,
+"best_max": -0.4698,
+"n_searches": 5
+},
+{
+"condition": "Bridge and decoy barred · 60 words",
+"kind": "control",
+"candidates": 11,
+"best_mean": -0.772,
+"best_min": -0.9993,
+"best_max": -0.5044,
+"n_searches": 5
+},
+{
+"condition": "Bridge and decoy barred · 60 words",
+"kind": "control",
+"candidates": 16,
+"best_mean": -0.8133,
+"best_min": -0.9993,
+"best_max": -0.6163,
+"n_searches": 5
+},
+{
+"condition": "Bridge and decoy barred · 60 words",
+"kind": "control",
+"candidates": 21,
+"best_mean": -0.9092,
+"best_min": -1.1566,
+"best_max": -0.6365,
+"n_searches": 5
+},
+{
+"condition": "Bridge and decoy barred · 60 words",
+"kind": "control",
+"candidates": 26,
+"best_mean": -0.9699,
+"best_min": -1.2229,
+"best_max": -0.6365,
+"n_searches": 5
+},
+{
+"condition": "Bridge and decoy barred · 60 words",
+"kind": "control",
+"candidates": 31,
+"best_mean": -1.0096,
+"best_min": -1.2229,
+"best_max": -0.6365,
+"n_searches": 5
+},
+{
+"condition": "Bridge and decoy barred · 60 words",
+"kind": "control",
+"candidates": 36,
+"best_mean": -1.0176,
+"best_min": -1.2345,
+"best_max": -0.6649,
+"n_searches": 5
+},
+{
+"condition": "Bridge and decoy barred · 60 words",
+"kind": "control",
+"candidates": 41,
+"best_mean": -1.0252,
+"best_min": -1.2464,
+"best_max": -0.6833,
+"n_searches": 5
+},
+{
+"condition": "Bridge and decoy barred · 60 words",
+"kind": "control",
+"candidates": 46,
+"best_mean": -1.0465,
+"best_min": -1.3058,
+"best_max": -0.6904,
+"n_searches": 5
+},
+{
+"condition": "Bridge and decoy barred · 60 words",
+"kind": "control",
+"candidates": 51,
+"best_mean": -1.0503,
+"best_min": -1.3058,
+"best_max": -0.6904,
+"n_searches": 5
+},
+{
+"condition": "Bridge and decoy barred · 60 words",
+"kind": "control",
+"candidates": 56,
+"best_mean": -1.0581,
+"best_min": -1.3343,
+"best_max": -0.6904,
+"n_searches": 5
+},
+{
+"condition": "Bridge and decoy barred · 60 words",
+"kind": "control",
+"candidates": 61,
+"best_mean": -1.0613,
+"best_min": -1.3343,
+"best_max": -0.6904,
+"n_searches": 5
+},
+{
+"condition": "Bridge and decoy barred · 60 words",
+"kind": "control",
+"candidates": 66,
+"best_mean": -1.0698,
+"best_min": -1.3441,
+"best_max": -0.6998,
+"n_searches": 5
+},
+{
+"condition": "Bridge and decoy barred · 60 words",
+"kind": "control",
+"candidates": 71,
+"best_mean": -1.0752,
+"best_min": -1.3441,
+"best_max": -0.7246,
+"n_searches": 5
+},
+{
+"condition": "Bridge and decoy barred · 60 words",
+"kind": "control",
+"candidates": 76,
+"best_mean": -1.0831,
+"best_min": -1.3441,
+"best_max": -0.7439,
+"n_searches": 5
+},
+{
+"condition": "Bridge and decoy barred · 60 words",
+"kind": "control",
+"candidates": 81,
+"best_mean": -1.0852,
+"best_min": -1.3503,
+"best_max": -0.7439,
+"n_searches": 5
+},
+{
+"condition": "Bridge and decoy barred · 60 words",
+"kind": "control",
+"candidates": 86,
+"best_mean": -1.0943,
+"best_min": -1.3503,
+"best_max": -0.7746,
+"n_searches": 5
+},
+{
+"condition": "Bridge and decoy barred · 60 words",
+"kind": "control",
+"candidates": 91,
+"best_mean": -1.0965,
+"best_min": -1.3503,
+"best_max": -0.7746,
+"n_searches": 5
+},
+{
+"condition": "Bridge and decoy barred · 60 words",
+"kind": "control",
+"candidates": 96,
+"best_mean": -1.0996,
+"best_min": -1.3503,
+"best_max": -0.7746,
+"n_searches": 5
+}
+]
