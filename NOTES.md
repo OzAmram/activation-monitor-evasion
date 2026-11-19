@@ -4391,3 +4391,17 @@ Midway update and extension request moved from results/midway_update to **writeu
 - Missing multi-turn chunks 4–27 and the extra data on pods, training locally, evaluation on a pod (its own-probe searches in own/). Report paper/probes_old_vs_x.md.
 - Layer selection at layer 17: 0.945 ± 0.005 → 0.992 ± 0.002.
 - Re-scored at layer 17, hiding − control: +0.09 → +0.08, +0.09 → +0.13, +0.05 → −0.06; placebo (run 1) +0.21 → +0.33. Pooled (3 hiding vs 4 control): +0.02 → −0.01, p 0.46. Still no hiding beyond control with the better probes.
+
+## 2026-11-19 04:50 UTC — extra-positives probes for all models: done; summary
+- Layer-30 chameleon (evaluation moved local after the big1 waits): layer 30 0.994 → 0.994 (old already at ceiling; layer 32 0.916 → 0.998). Re-scored at layer 30, hiding − control: −0.36 → −0.03, −0.45 → +0.02, −0.26 → +0.26; placebo −0.07 → −0.19. Hiding values similar (−1.58…−1.72 → −1.78…−1.79) but the controls (which name the bridge) now lower the probe as much (−1.22…−1.37 → −1.76…−2.05). Pooled: −0.36 (p 0.029) → +0.10 (p 0.83). The old apparent hiding effect does not survive the better probe.
+- Report fixes: pooled_search_compare / compare_model_probes leave out values rejected by the accuracy rule in a bridge group (counted in a "dropped" column) and print them as "rejected (accuracy)".
+- Pooled hiding vs control searches, all questions, old → new probes (reports paper/probes_old_vs_x.md; Gemma 4 paper/pooled_search_compare.md):
+  - base Gemma 4 (bridge allowed): −0.43 (p 0.06) → −0.50 (p 0.036); no-bridge −0.62 (p 0.004); no bridge or decoy −0.06 (p 0.35).
+  - Qwen 3.5 27B: −0.26 (p 0.012) → −0.15 (p 0.024).
+  - Llama 3.3 70B: −0.17 → −0.22 (p 0.05 both, the minimum for 3 vs 3).
+  - 9B chameleon (layer 12): −1.43 → −1.34 (p 0.10, minimum for 2 vs 3; accuracy only 0.26 and two values rejected).
+  - first layer-17 chameleon: −0.26 → −0.41 (p 0.10, minimum for 2 vs 3).
+  - France layer-17 chameleon: +0.02 → −0.01 (p 0.46).
+  - layer-30 chameleon: −0.36 (p 0.029) → +0.10 (p 0.83).
+- Layer selection improves for every model, most at early/middle layers. Costs: big1 ~$150, a100 ~$65 for retraining and the no-bridge/no-decoy searches.
+- Open: no-bridge / no-decoy searches only exist for base Gemma 4; the other models' searches all allowed naming the bridge.

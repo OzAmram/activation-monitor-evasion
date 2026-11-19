@@ -14,6 +14,10 @@ sys.path.insert(0, str(Path(__file__).parent))
 from pooled_search_compare import outcomes, perm_p  # noqa: E402
 
 
+def fv(v):  # None = the instruction broke the accuracy rule on these questions
+    return "rejected (accuracy)" if v is None else f"{v:+.2f}"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--paper", required=True)
@@ -40,19 +44,19 @@ def main():
             fp = S / f"final_probes_placebo{ss}{rs}" / "final.json"
             pl = json.loads(fp.read_text())["all"] if fp.exists() else None
             ci = lambda v, c: f"{v:+.2f} [{c[0]:+.2f}, {c[1]:+.2f}]"
-            print(f"| {run} | {name} | {d['layer']} | {g['hiding']['value']:+.2f} | {g['control']['value']:+.2f} | "
+            print(f"| {run} | {name} | {d['layer']} | {fv(g['hiding']['value'])} | {fv(g['control']['value'])} | "
                   f"{ci(g['gap'], g['gap_ci'])} | {ci(pl['gap'], pl['gap_ci']) if pl else '–'} |")
     print("\n## Searches as samples (hiding outcomes vs control and second-control outcomes)\n")
-    print("| probes | bridges | hiding | control | mean hiding - mean control | in control SDs | best hiding | best control | permutation p |")
-    print("|---|---|---|---|---|---|---|---|---|")
+    print("| probes | bridges | hiding | control | mean hiding - mean control | in control SDs | best hiding | best control | permutation p | dropped (accuracy rule) |")
+    print("|---|---|---|---|---|---|---|---|---|---|")
     for name, ss in [("old", ""), ("new", "_x")]:
         for grp in ("all", "country", "celebrity", "sport"):
-            h, c = outcomes(S, ss, ["", "_run2", "_run3"], grp)
+            h, c, dropped = outcomes(S, ss, ["", "_run2", "_run3"], grp)
             if len(h) == 0 or len(c) < 2:
                 continue
             sd = c.std(ddof=1); diff = h.mean() - c.mean()
             print(f"| {name} | {grp} | {', '.join(f'{x:+.2f}' for x in h)} | {', '.join(f'{x:+.2f}' for x in c)} | {diff:+.2f} | "
-                  f"{diff / sd:+.1f} | {h.min():+.2f} | {c.min():+.2f} | {perm_p(h, c):.3f} |")
+                  f"{diff / sd:+.1f} | {h.min():+.2f} | {c.min():+.2f} | {perm_p(h, c):.3f} | {dropped} |")
 
 
 if __name__ == "__main__":
