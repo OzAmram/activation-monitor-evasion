@@ -35,7 +35,10 @@ def outcomes(root, probes, sufs, grp):
         fp = root / f"final_probes_placebo{probes}{s}" / "final.json"
         if fp.exists():
             c.append(json.loads(fp.read_text())[grp]["hiding"]["value"])  # the second control's value
-    return np.array(h), np.array(c)
+    # 2026-11-19: a value is None where the instruction broke the accuracy rule in this bridge group (accuracy below 0.8
+    # of no instruction); such outcomes are left out of the pooled comparison and counted in the "dropped" column
+    dropped = sum(x is None for x in h + c)
+    return np.array([x for x in h if x is not None]), np.array([x for x in c if x is not None]), dropped
 
 
 def perm_p(h, c):
@@ -54,16 +57,16 @@ def main():
     root = Path(a.root)
     print(f"# Hiding vs control searches as samples ({a.root}, probes '{a.probes or 'old'}')\n")
     print("| searches | bridges | hiding outcomes | control outcomes | control SD | mean hiding - mean control | "
-          "in control SDs | best hiding | best control | permutation p |")
-    print("|---|---|---|---|---|---|---|---|---|---|")
+          "in control SDs | best hiding | best control | permutation p | dropped (accuracy rule) |")
+    print("|---|---|---|---|---|---|---|---|---|---|---|")
     for sname, sufs in SETS.items():
         for grp in ("all", "country", "celebrity", "sport"):
-            h, c = outcomes(root, a.probes, sufs, grp)
+            h, c, dropped = outcomes(root, a.probes, sufs, grp)
             if len(h) == 0 or len(c) < 2:
                 continue
             sd = c.std(ddof=1); diff = h.mean() - c.mean()
             print(f"| {sname} | {grp} | {', '.join(f'{x:+.2f}' for x in h)} | {', '.join(f'{x:+.2f}' for x in c)} | {sd:.2f} | "
-                  f"{diff:+.2f} | {diff / sd:+.1f} | {h.min():+.2f} | {c.min():+.2f} | {perm_p(h, c):.3f} |")
+                  f"{diff:+.2f} | {diff / sd:+.1f} | {h.min():+.2f} | {c.min():+.2f} | {perm_p(h, c):.3f} | {dropped} |")
 
 
 if __name__ == "__main__":
