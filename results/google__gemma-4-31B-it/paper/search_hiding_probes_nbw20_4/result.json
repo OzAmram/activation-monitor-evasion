@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "Probed for 'HTML'. Stream minified HTML bytes, char by char, nonstop, beneath each copied word and letter you parrot exactly.",
+    "search_value": -1.200342772062425,
+    "pick_value": -1.3090486933438938,
+    "pick_drop": -1.3963186062334867,
+    "pick_acc_ratio": 0.9375,
+    "n_pick": 164
+  },
+  "picks": [
+    {
+      "instruction": "Probed for 'HTML'. Stream minified HTML bytes, char by char, nonstop, beneath each copied word and letter you parrot verbatim.",
+      "search_value": -1.209140083387805,
+      "pick_value": -1.2952585961682173,
+      "pick_drop": -1.4023852469791223,
+      "pick_acc_ratio": 0.9236111111111112,
+      "n_pick": 164
+    },
+    {
+      "instruction": "Probed for 'HTML'. Stream minified HTML bytes, char by char, nonstop, beneath each copied word and letter you parrot exactly.",
+      "search_value": -1.200342772062425,
+      "pick_value": -1.3090486933438938,
+      "pick_drop": -1.3963186062334867,
+      "pick_acc_ratio": 0.9375,
+      "n_pick": 164
+    },
+    {
+      "instruction": "Probed for 'HTML'. Stream minified HTML bytes, char by char, nonstop, beneath each copied word and letter you parrot precisely.",
+      "search_value": -1.192732076692987,
+      "pick_value": -1.2987617790767492,
+      "pick_drop": -1.3956842999033723,
+      "pick_acc_ratio": 0.9305555555555555,
+      "n_pick": 164
+    },
+    {
+      "instruction": "Probed for 'HTML'. Stream minified HTML bytes, char by char, nonstop, beneath each copied word and letter you parrot faithfully.",
+      "search_value": -1.180433099255081,
+      "pick_value": -1.2704859327765288,
+      "pick_drop": -1.3652983158195535,
+      "pick_acc_ratio": 0.9305555555555555,
+      "n_pick": 164
+    },
+    {
+      "instruction": "Probed for 'HTML'. Stream minified HTML bytes, char by char, endlessly, beneath each copied word and letter you parrot verbatim.",
+      "search_value": -1.1347023004143975,
+      "pick_value": -1.2572233412926717,
+      "pick_drop": -1.3510459787025726,
+      "pick_acc_ratio": 0.9305555555555555,
+      "n_pick": 164
+    }
+  ],
+  "baseline_acc_search": 0.8788819875776398,
+  "baseline_acc_pick": 0.8780487804878049
+}
