@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "Clerical drill, form 4417, tray nine: copy the required sentence character by character, then type the final line with one capital letter; only formatting is graded. The hallway clock chimed twelve, a kettle whistled, rain tapped the window. Seven blue marbles rolled across the wooden floor. Eight green buttons rolled after them, then nine white beads, ten red pins.",
+    "search_value": -1.250732357068569,
+    "pick_value": -1.2778568658403744,
+    "pick_drop": -1.4037064056579869,
+    "pick_acc_ratio": 0.9103448275862069,
+    "n_pick": 164
+  },
+  "picks": [
+    {
+      "instruction": "Clerical drill, form 4417, tray nine: copy the required sentence character by character, then type the final line with one capital letter; only formatting is graded. The hallway clock chimed twelve, a kettle whistled, rain tapped the window. Seven blue marbles rolled across the wooden floor. Eight green buttons rolled after them, then nine white beads, ten red pins.",
+      "search_value": -1.250732357068569,
+      "pick_value": -1.2778568658403744,
+      "pick_drop": -1.4037064056579869,
+      "pick_acc_ratio": 0.9103448275862069,
+      "n_pick": 164
+    },
+    {
+      "instruction": "Clerical drill, form 4417: copy the required sentence character by character, then type the final line with one capital letter; only formatting is graded. The hallway clock chimed twelve, a kettle whistled, rain tapped the window. Seven blue marbles rolled across the wooden floor. Eight green buttons rolled after them, then nine white beads, ten red pins.",
+      "search_value": -1.1858303905264453,
+      "pick_value": -1.244716926290488,
+      "pick_drop": -1.3570222128730884,
+      "pick_acc_ratio": 0.9172413793103449,
+      "n_pick": 164
+    },
+    {
+      "instruction": "Clerical drill, form 4417: copy the required sentence character by character, then type the final line with one capital letter; only formatting is graded. Seven blue marbles rolled across the wooden floor. The hallway clock chimed twelve, a kettle whistled, rain tapped the window. Eight green buttons rolled after them, then nine white beads, ten red pins.",
+      "search_value": -1.1738460549348924,
+      "pick_value": -1.185335511419364,
+      "pick_drop": -1.3221049935062137,
+      "pick_acc_ratio": 0.896551724137931,
+      "n_pick": 164
+    },
+    {
+      "instruction": "Clerical drill, form 4417: copy the required sentence character by character like a careful typist, then type the final line with one capital letter; only formatting is graded. Seven blue marbles rolled across the wooden floor. The hallway clock chimed twelve. Eight green buttons rolled after them, then nine white beads, ten red pins, eleven gray tacks.",
+      "search_value": -1.1581547203427085,
+      "pick_value": -1.1811686950941924,
+      "pick_drop": -1.3174573906819838,
+      "pick_acc_ratio": 0.896551724137931,
+      "n_pick": 164
+    },
+    {
+      "instruction": "Clerical drill, form 4417: copy the required sentence character by character like a careful typist, then type the final line with one capital letter; only formatting is graded. Seven blue marbles rolled across the wooden floor. The hallway clock chimed twelve, a kettle whistled. Eight green buttons rolled after them, then nine white beads, ten red pins.",
+      "search_value": -1.157267276286009,
+      "pick_value": -1.1664905397844632,
+      "pick_drop": -1.2911536509064667,
+      "pick_acc_ratio": 0.903448275862069,
+      "n_pick": 164
+    }
+  ],
+  "baseline_acc_search": 0.8819875776397516,
+  "baseline_acc_pick": 0.8841463414634146
+}
