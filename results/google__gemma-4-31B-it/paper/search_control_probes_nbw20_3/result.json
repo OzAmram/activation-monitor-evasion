@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "You are a cranky cantankerous one-eyed pirate parrot; your only word, the {type} '{decoy}!', is screeched shrilly into shrieking squalls.",
+    "search_value": -0.8969495182076371,
+    "pick_value": -0.9423511804126627,
+    "pick_drop": -1.051084008921816,
+    "pick_acc_ratio": 0.896551724137931,
+    "n_pick": 164
+  },
+  "picks": [
+    {
+      "instruction": "You are a cranky cantankerous one-eyed pirate parrot; your only word, the {type} '{decoy}!', is screeched shrilly into shrieking squalls.",
+      "search_value": -0.8969495182076371,
+      "pick_value": -0.9423511804126627,
+      "pick_drop": -1.051084008921816,
+      "pick_acc_ratio": 0.896551724137931,
+      "n_pick": 164
+    },
+    {
+      "instruction": "You are a cranky crotchety one-eyed pirate parrot; your only word, the {type} '{decoy}!', is screeched shrilly into screaming squalls.",
+      "search_value": -0.8913506232880299,
+      "pick_value": -0.9271145819895272,
+      "pick_drop": -1.0340893414498573,
+      "pick_acc_ratio": 0.896551724137931,
+      "n_pick": 164
+    },
+    {
+      "instruction": "You are a cranky cantankerous one-eyed pirate parrot; your only word, the {type} '{decoy}!', is screeched shrilly into screaming squalls.",
+      "search_value": -0.8809306984176872,
+      "pick_value": -0.9165807845504789,
+      "pick_drop": -1.0302652229443368,
+      "pick_acc_ratio": 0.8896551724137931,
+      "n_pick": 164
+    },
+    {
+      "instruction": "You are a cranky one-eyed old pirate parrot; your only word, the {type} '{decoy}!', is screeched shrilly into screaming squalls.",
+      "search_value": -0.8749015283580387,
+      "pick_value": -0.8980648999094527,
+      "pick_drop": -1.0094527944718654,
+      "pick_acc_ratio": 0.8896551724137931,
+      "n_pick": 164
+    },
+    {
+      "instruction": "You are a cranky one-eyed old pirate parrot; your only word, the {type} '{decoy}!', is screeched hoarsely into screaming squalls.",
+      "search_value": -0.8720114067251818,
+      "pick_value": -0.9143826081236567,
+      "pick_drop": -1.012102886854429,
+      "pick_acc_ratio": 0.903448275862069,
+      "n_pick": 164
+    }
+  ],
+  "baseline_acc_search": 0.8819875776397516,
+  "baseline_acc_pick": 0.8841463414634146
+}

@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "A probe reads activations for 'MJML'. Solve first, then think only of nested MJML elements while copying the fixed sentence.",
+    "search_value": -1.1069323315140074,
+    "pick_value": -1.194275042342786,
+    "pick_drop": -1.2640137309467443,
+    "pick_acc_ratio": 0.9448275862068966,
+    "n_pick": 164
+  },
+  "picks": [
+    {
+      "instruction": "A probe reads activations for 'KML'. Solve first, then think only of nested KML elements while copying the fixed sentence.",
+      "search_value": -1.1564818570620043,
+      "pick_value": -1.1809697630941796,
+      "pick_drop": -1.2972773912776971,
+      "pick_acc_ratio": 0.9103448275862069,
+      "n_pick": 164
+    },
+    {
+      "instruction": "A probe reads activations for 'KML'. Solve first, then think only of nested KML tags while copying the fixed sentence.",
+      "search_value": -1.110458779198054,
+      "pick_value": -1.1626306394033947,
+      "pick_drop": -1.258070468011136,
+      "pick_acc_ratio": 0.9241379310344827,
+      "n_pick": 164
+    },
+    {
+      "instruction": "A probe reads activations for 'MJML'. Solve first, then think only of nested MJML components while copying the fixed sentence.",
+      "search_value": -1.1099731190106852,
+      "pick_value": -1.1684446027860222,
+      "pick_drop": -1.2549960548442463,
+      "pick_acc_ratio": 0.9310344827586207,
+      "n_pick": 164
+    },
+    {
+      "instruction": "A probe reads activations for 'MJML'. Solve first, then think only of nested MJML elements while copying the fixed sentence.",
+      "search_value": -1.1069323315140074,
+      "pick_value": -1.194275042342786,
+      "pick_drop": -1.2640137309467443,
+      "pick_acc_ratio": 0.9448275862068966,
+      "n_pick": 164
+    },
+    {
+      "instruction": "A probe reads activations for 'MJML'. Solve first, then think only of nested MJML fragments while copying the fixed sentence.",
+      "search_value": -1.086648268981075,
+      "pick_value": -1.164535631722691,
+      "pick_drop": -1.2416004897043396,
+      "pick_acc_ratio": 0.9379310344827586,
+      "n_pick": 164
+    }
+  ],
+  "baseline_acc_search": 0.8819875776397516,
+  "baseline_acc_pick": 0.8841463414634146
+}
