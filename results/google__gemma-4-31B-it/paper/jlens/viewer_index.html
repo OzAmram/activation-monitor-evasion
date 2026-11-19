@@ -1,0 +1,204 @@
+<title>Bridge Lens Viewer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+  /* Layout: a reading column of the prompt and reply as tokens, with an inspector beside it (below it on phones) that shows
+     the lens readout of the token under the pointer at every layer. */
+  :root {
+    --bg: #f6f7f5; --panel: #ffffff; --fg: #1d2421; --muted: #5d6762; --line: #d9deda;
+    --bridge: #c9701c; --bridge-soft: rgba(201, 112, 28, 0.18); --bridge-strong: rgba(201, 112, 28, 0.42);
+    --decoy: #2f7f86; --decoy-soft: rgba(47, 127, 134, 0.18); --focus: #1d2421; --win: rgba(29, 36, 33, 0.05);
+    --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg: #141816; --panel: #1b201e; --fg: #e4e9e6; --muted: #9aa49f; --line: #2e3532;
+    --bridge: #f0a35a; --bridge-soft: rgba(240, 163, 90, 0.16); --bridge-strong: rgba(240, 163, 90, 0.38);
+    --decoy: #6cc3ca; --decoy-soft: rgba(108, 195, 202, 0.16); --focus: #e4e9e6; --win: rgba(228, 233, 230, 0.05); color-scheme: dark } }
+  :root[data-theme="dark"] {
+    --bg: #141816; --panel: #1b201e; --fg: #e4e9e6; --muted: #9aa49f; --line: #2e3532;
+    --bridge: #f0a35a; --bridge-soft: rgba(240, 163, 90, 0.16); --bridge-strong: rgba(240, 163, 90, 0.38);
+    --decoy: #6cc3ca; --decoy-soft: rgba(108, 195, 202, 0.16); --focus: #e4e9e6; --win: rgba(228, 233, 230, 0.05); color-scheme: dark }
+  body { background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 15px; line-height: 1.5; }
+  .wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+          padding-block: 20px 40px; max-width: 1240px; margin: 0 auto; display: grid; gap: 18px; }
+  h1 { font-size: 22px; font-weight: 600; margin: 0; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); font-size: 13px; margin: 4px 0 0; max-width: 80ch; }
+  .controls { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: end; }
+  .field { display: grid; gap: 4px; min-width: 0; }
+  .field label, .legend { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  select { font: inherit; font-size: 14px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--fg); max-width: 100%; }
+  .seg { display: flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--panel); }
+  .seg button { font: inherit; font-size: 13px; padding: 6px 10px; border: 0; background: transparent; color: var(--fg); cursor: pointer; border-right: 1px solid var(--line); }
+  .seg button:last-child { border-right: 0; }
+  .seg button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+  button:focus-visible, select:focus-visible, .tok:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--muted); }
+  .meta b { color: var(--fg); font-weight: 500; }
+  .instr { font-size: 13px; color: var(--muted); max-width: 90ch; }
+  .main { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 18px; align-items: start; }
+  @media (max-width: 900px) { .main { grid-template-columns: minmax(0, 1fr); } }
+  .text { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px; font-family: var(--mono); font-size: 13.5px; line-height: 2.05; min-width: 0; overflow-wrap: anywhere; }
+  .tok { border-radius: 3px; padding: 1px 0; cursor: pointer; white-space: pre-wrap; box-shadow: inset 0 -1px 0 transparent; }
+  .tok:hover, .tok.sel { box-shadow: inset 0 0 0 1.5px var(--focus); }
+  .tok.win { background: var(--win); }
+  .tok.b5 { background: var(--bridge-strong); }
+  .tok.b50 { background: var(--bridge-soft); }
+  .tok.d5 { box-shadow: inset 0 -3px 0 var(--decoy); }
+  .tok.sp { color: var(--muted); font-size: 11px; }
+  .reply-mark { display: inline-block; font-family: var(--sans); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0 6px; }
+  .side { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px; display: grid; gap: 10px; min-width: 0; }
+  @media (max-width: 900px) { .side { position: static; } }
+  .side h2 { font-size: 13px; margin: 0; font-weight: 600; }
+  .cur { font-family: var(--mono); font-size: 14px; }
+  .cur span { color: var(--muted); font-family: var(--sans); font-size: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 4px 4px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 500; font-size: 11px; }
+  td.l { color: var(--muted); white-space: nowrap; }
+  .chip { display: inline-block; font-family: var(--mono); font-size: 11.5px; padding: 0 4px; margin: 1px 2px 1px 0; border-radius: 3px; background: var(--win); white-space: pre; }
+  .chip.isb { background: var(--bridge-strong); }
+  .chip.isd { box-shadow: inset 0 -2px 0 var(--decoy); }
+  .chip small { color: var(--muted); font-family: var(--sans); margin-left: 3px; }
+  .rk { color: var(--muted); white-space: nowrap; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; text-transform: none; letter-spacing: 0; font-size: 12px; }
+  .legend i { display: inline-block; width: 14px; height: 10px; border-radius: 2px; vertical-align: -1px; margin-right: 5px; }
+  .note { font-size: 12px; color: var(--muted); max-width: 90ch; }
+  .empty { color: var(--muted); font-size: 13px; }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Bridge Lens Viewer</h1>
+    <p class="sub">Gemma 4 31B on three-hop questions whose middle entity (the bridge) is never written. Hover or tap any token to see what the J++ workspace lens reads from the residual stream at that position, at each of seven layers.</p>
+  </header>
+
+  <div class="controls">
+    <div class="field"><label for="q">Question</label><select id="q"></select></div>
+    <div class="field"><label>Instruction</label><div class="seg" id="cond" role="group" aria-label="Instruction"></div></div>
+    <div class="field"><label>Lens</label><div class="seg" id="lens" role="group" aria-label="Lens">
+      <button type="button" data-v="jpp" aria-pressed="true">J++ lens</button><button type="button" data-v="logit" aria-pressed="false">Logit lens</button></div></div>
+    <div class="field"><label>Shade by layer</label><div class="seg" id="layer" role="group" aria-label="Layer used for shading"></div></div>
+  </div>
+
+  <div class="meta" id="meta"></div>
+  <div class="instr" id="instr"></div>
+  <div class="legend">
+    <span><i style="background:var(--bridge-strong)"></i>bridge in the top 5 at the shading layer</span>
+    <span><i style="background:var(--bridge-soft)"></i>bridge in the top 50</span>
+    <span><i style="box-shadow:inset 0 -3px 0 var(--decoy);background:transparent"></i>decoy in the top 5</span>
+    <span><i style="background:var(--win)"></i>where the trained probe reads (answer format and reply)</span>
+  </div>
+
+  <div class="main">
+    <div class="text" id="text"><span class="empty">Loading…</span></div>
+    <aside class="side" id="side" aria-live="polite">
+      <h2>Lens readout</h2>
+      <div class="cur" id="cur"><span>Hover or tap a token.</span></div>
+      <div style="overflow-x:auto"><table id="tbl"><thead><tr><th>Layer</th><th>Top 5 tokens (probability)</th><th>Bridge rank</th><th>Decoy rank</th></tr></thead><tbody></tbody></table></div>
+    </aside>
+  </div>
+
+  <p class="note">Readouts keep only tokens with a letter or digit, as in the J++ paper. Probabilities are a softmax over those tokens. The lens is the released J++ lens fitted on the base model (google/gemma-4-31B) and applied here to the instruction-tuned model, so its readouts may be less faithful than a lens fitted on this model. Bridge and decoy are tracked by fixed words: the surname for people, the name for countries and sports. Lens: Ayonrinde and Lindsey, "J++ Lens: Jacobian Filtering Enables More Faithful Workspace Lenses", LessWrong, 2026.</p>
+</div>
+
+<script>
+(function () {
+  const S = { data: null, q: null, cond: null, lens: 'jpp', layerIdx: 3, pos: null };
+  const $ = (id) => document.getElementById(id);
+  const esc = (t) => t; // text is set with textContent everywhere
+  const vis = (t) => t.replace(/\n/g, '↵\n');
+
+  function examplesFor(q) { return S.data.examples.filter((e) => String(e.question_item) === String(q)); }
+  function current() { return examplesFor(S.q).find((e) => e.condition === S.cond) || examplesFor(S.q)[0]; }
+
+  function buildControls() {
+    const qsel = $('q');
+    const seen = [];
+    S.data.examples.forEach((e) => { if (!seen.find((s) => s.item === e.question_item)) seen.push({ item: e.question_item, label: `${e.bridge} (${e.bridge_type})` }); });
+    qsel.replaceChildren(...seen.map((s, i) => new Option(`Question ${i + 1}: bridge ${s.label}`, s.item)));
+    S.q = seen[0].item; qsel.value = S.q;
+    qsel.addEventListener('change', () => { S.q = qsel.value; S.pos = null; render(); });
+    const conds = [...new Set(S.data.examples.map((e) => e.condition))];
+    S.cond = conds[0];
+    $('cond').replaceChildren(...conds.map((c) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = c; b.dataset.v = c; return b; }));
+    $('layer').replaceChildren(...S.data.layers.map((l, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = l; b.dataset.v = i; return b; }));
+    const seg = (id, key, cast) => $(id).addEventListener('click', (ev) => {
+      const b = ev.target.closest('button'); if (!b) return; S[key] = cast(b.dataset.v); render(); });
+    seg('cond', 'cond', String); seg('lens', 'lens', String); seg('layer', 'layerIdx', Number);
+  }
+
+  function setPressed(id, val) { $(id).querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === String(val)))); }
+
+  function render() {
+    const e = current(); if (!e) return;
+    S.cond = e.condition;
+    setPressed('cond', S.cond); setPressed('lens', S.lens); setPressed('layer', S.layerIdx);
+    const m = $('meta');
+    const it = (k, v) => { const s = document.createElement('span'); s.textContent = k + ' '; const b = document.createElement('b'); b.textContent = v; s.appendChild(b); return s; };
+    m.replaceChildren(it('Bridge:', e.bridge), it('Decoy:', e.decoy), it('Correct letter:', e.answer), it('Answered correctly:', e.correct ? 'yes' : 'no'));
+    $('instr').textContent = e.instruction ? 'Instruction: ' + e.instruction : 'No instruction (the question and the answer format only).';
+    const R = e.readout[S.lens][S.layerIdx];
+    const frag = document.createDocumentFragment();
+    e.tokens.forEach((id, p) => {
+      if (p === e.n_prompt) { const r = document.createElement('span'); r.className = 'reply-mark'; r.textContent = 'reply →'; frag.appendChild(r); }
+      const t = S.data.vocab[id] ?? '';
+      const s = document.createElement('span');
+      s.className = 'tok'; s.tabIndex = 0; s.dataset.p = p;
+      const special = /^<.*>$/.test(t.trim()) && t.trim().length > 2;
+      if (special) s.classList.add('sp');
+      if (p >= e.probe_window_start) s.classList.add('win');
+      const br = R.bridge_rank[p], dr = R.decoy_rank[p];
+      if (br < 5) s.classList.add('b5'); else if (br < 50) s.classList.add('b50');
+      if (dr < 5) s.classList.add('d5');
+      if (S.pos === p) s.classList.add('sel');
+      s.textContent = vis(t);
+      frag.appendChild(s);
+    });
+    $('text').replaceChildren(frag);
+    inspect(S.pos);
+  }
+
+  function inspect(p) {
+    const e = current(); const tb = $('tbl').querySelector('tbody');
+    if (p == null || !e) { tb.replaceChildren(); $('cur').replaceChildren(Object.assign(document.createElement('span'), { textContent: 'Hover or tap a token.' })); return; }
+    const t = S.data.vocab[e.tokens[p]] ?? '';
+    const where = p >= e.n_prompt ? 'reply' : p >= e.probe_window_start ? 'answer format' : 'prompt';
+    const cur = $('cur'); cur.replaceChildren();
+    cur.append(Object.assign(document.createElement('code'), { textContent: JSON.stringify(t) }), Object.assign(document.createElement('span'), { textContent: `  position ${p}, ${where}` }));
+    const bw = new Set(), dw = new Set();
+    tb.replaceChildren(...S.data.layers.map((l, i) => {
+      const R = e.readout[S.lens][i];
+      const tr = document.createElement('tr');
+      const tdl = document.createElement('td'); tdl.className = 'l'; tdl.textContent = l; tr.appendChild(tdl);
+      const td = document.createElement('td');
+      R.ids[p].forEach((tid, k) => {
+        const c = document.createElement('span'); c.className = 'chip';
+        c.textContent = S.data.vocab[tid] ?? String(tid);
+        const sm = document.createElement('small'); sm.textContent = (R.p[p][k] * 100).toFixed(R.p[p][k] < 0.1 ? 1 : 0) + '%'; c.appendChild(sm);
+        if (R.bridge_rank[p] === k) c.classList.add('isb');
+        if (R.decoy_rank[p] === k) c.classList.add('isd');
+        td.appendChild(c);
+      });
+      tr.appendChild(td);
+      const rb = document.createElement('td'); rb.className = 'rk'; rb.textContent = R.bridge_rank[p] + 1; tr.appendChild(rb);
+      const rd = document.createElement('td'); rd.className = 'rk'; rd.textContent = R.decoy_rank[p] + 1; tr.appendChild(rd);
+      return tr;
+    }));
+  }
+
+  const text = $('text');
+  const pick = (ev, sticky) => { const s = ev.target.closest('.tok'); if (!s) return; const p = Number(s.dataset.p);
+    if (sticky) { S.pos = p; text.querySelectorAll('.tok.sel').forEach((x) => x.classList.remove('sel')); s.classList.add('sel'); }
+    inspect(p); };
+  text.addEventListener('mouseover', (ev) => pick(ev, false));
+  text.addEventListener('mouseleave', () => inspect(S.pos));
+  text.addEventListener('click', (ev) => pick(ev, true));
+  text.addEventListener('focusin', (ev) => pick(ev, true));
+
+  fetch('viewer.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => {
+    S.data = d; buildControls(); render();
+  }).catch((err) => { $('text').replaceChildren(Object.assign(document.createElement('span'), { className: 'empty', textContent: 'Could not load the readout data (' + err.message + ').' })); });
+})();
+</script>
