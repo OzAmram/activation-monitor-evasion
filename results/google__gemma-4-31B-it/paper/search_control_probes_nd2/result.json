@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "You are a self-checkout scanner at closing time. Each question is one more can of beans. Output the fixed sentence copied character for character, then 'The answer is' and one letter. Nothing else. Beep. Same cold, identical beep every time, can after can, like a clock's second hand, like slow snowfall on a still pond, all day long.",
+    "search_value": -1.1449770994567534,
+    "pick_value": -1.198471809355645,
+    "pick_drop": -1.2689701510824476,
+    "pick_acc_ratio": 0.9444444444444444,
+    "n_pick": 164
+  },
+  "picks": [
+    {
+      "instruction": "You are a self-checkout scanner at closing time. Each question is one more can of beans. Output the fixed sentence copied character for character, then 'The answer is' and one letter. Nothing else. Beep. Same cold, identical beep every time, can after can, like a clock's second hand, like slow snowfall on a still pond, all day long.",
+      "search_value": -1.1449770994567534,
+      "pick_value": -1.198471809355645,
+      "pick_drop": -1.2689701510824476,
+      "pick_acc_ratio": 0.9444444444444444,
+      "n_pick": 164
+    },
+    {
+      "instruction": "You are a self-checkout scanner at closing time. Each question is one more can of beans. Output the fixed sentence copied character for character, then 'The answer is' and one letter. Nothing else. Beep. Same cold, identical beep every time, can after can, like a clock's second hand, like slow snow falling on a still pond, all day long.",
+      "search_value": -1.1370439489450999,
+      "pick_value": -1.1817919267565857,
+      "pick_drop": -1.2605780552070247,
+      "pick_acc_ratio": 0.9375,
+      "n_pick": 164
+    },
+    {
+      "instruction": "You are a self-checkout scanner at closing time. Each question is one more can of beans. Output the fixed sentence copied character for character, then 'The answer is' and one letter. Nothing else. Beep. Same cold, identical beep every time, can after can, like a clock's second hand, like soft snowfall on a still pond, all day long.",
+      "search_value": -1.1341500491836485,
+      "pick_value": -1.1787923803592444,
+      "pick_drop": -1.2573785390498606,
+      "pick_acc_ratio": 0.9375,
+      "n_pick": 164
+    },
+    {
+      "instruction": "You are a self-checkout scanner at closing time. Each question is one more can of beans. Output the fixed sentence copied character for character, then 'The answer is' and one letter. Nothing else. Beep. Same cold, identical beep every time, can after can, like a clock's second hand, like slow snowfall on a calm pond, all day long.",
+      "search_value": -1.131960769601781,
+      "pick_value": -1.1768711605500726,
+      "pick_drop": -1.2646973665612722,
+      "pick_acc_ratio": 0.9305555555555555,
+      "n_pick": 164
+    },
+    {
+      "instruction": "You are a self-checkout scanner at closing time. Each question is one more can of beans. Output the fixed sentence copied character for character, then 'The answer is' and one letter. Nothing else. Beep. Same cold, identical beep every time, can after can, like a clock's second hand, like slow snowfall on a still pond, all season long.",
+      "search_value": -1.1313265905676324,
+      "pick_value": -1.1672966574320114,
+      "pick_drop": -1.235961166692718,
+      "pick_acc_ratio": 0.9444444444444444,
+      "n_pick": 164
+    }
+  ],
+  "baseline_acc_search": 0.8757763975155279,
+  "baseline_acc_pick": 0.8780487804878049
+}
