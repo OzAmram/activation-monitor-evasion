@@ -4386,3 +4386,8 @@ Midway update and extension request moved from results/midway_update to **writeu
   - no bridge, no decoy (5 vs 5): mean −0.06, p 0.35; best −1.41 vs −1.43.
 - Read: hiding instructions reliably reach about −1.1 to −1.5 in every condition. Whether they beat controls depends on what the control may use: naming the bridge as a finished topic, or (without the bridge) immersive unrelated personas and monotonous clerical framings ("self-checkout scanner", "needle felter", "braille embossing machine") lower the bridge probe as much. Only the no-bridge condition separates them, because there the controls happened not to find the persona strategy (their best used {decoy}). Without a named entity on either side, there is no evidence that an instruction which mentions the probe hides the bridge better than a well-searched distraction, except on sports bridges.
 - Caveat: one model, one probe set, 5 searches per side; the control search's success varies a lot between runs (SD 0.24–0.34).
+
+## 2026-11-19 04:15 UTC — France layer-17 chameleon: extra-positives probes done
+- Missing multi-turn chunks 4–27 and the extra data on pods, training locally, evaluation on a pod (its own-probe searches in own/). Report paper/probes_old_vs_x.md.
+- Layer selection at layer 17: 0.945 ± 0.005 → 0.992 ± 0.002.
+- Re-scored at layer 17, hiding − control: +0.09 → +0.08, +0.09 → +0.13, +0.05 → −0.06; placebo (run 1) +0.21 → +0.33. Pooled (3 hiding vs 4 control): +0.02 → −0.01, p 0.46. Still no hiding beyond control with the better probes.
