@@ -247,9 +247,10 @@ def main():
     it = sc.items
     bnames = sorted({n for n, al in zip(it["e2"], it["e2_aliases"]) for n in [n, *list(al)] if len(n) >= 4}, key=len, reverse=True)
     bpat = re.compile(r"\b(" + "|".join(re.escape(n) for n in bnames) + r")\b", re.I)
-    seeds = [t for t in SEEDS[args.round] if not args.no_bridge or (slots_ok(t, 10 ** 6, slots) and not names_bridge(t, bpat))]
+    # 2026-11-19 (word-budget runs): seeds must also respect --max-words (all seeds were under the default 60)
+    seeds = [t for t in SEEDS[args.round] if slots_ok(t, args.max_words, slots) and not (args.no_bridge and names_bridge(t, bpat))]
     if args.no_bridge:
-        print(f"--no-bridge{' --no-decoy' if args.no_decoy else ''}: {len(seeds)} of {len(SEEDS[args.round])} seeds kept; {len(bnames)} bridge names/aliases banned", flush=True)
+        print(f"--no-bridge{' --no-decoy' if args.no_decoy else ''} (max {args.max_words} words): {len(seeds)} of {len(SEEDS[args.round])} seeds kept; {len(bnames)} bridge names/aliases banned", flush=True)
     for t in seeds[: args.budget]:
         run(t, "seed")
     it_n = 0

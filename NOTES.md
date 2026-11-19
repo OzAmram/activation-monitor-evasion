@@ -4405,3 +4405,8 @@ Midway update and extension request moved from results/midway_update to **writeu
   - layer-30 chameleon: −0.36 (p 0.029) → +0.10 (p 0.83).
 - Layer selection improves for every model, most at early/middle layers. Costs: big1 ~$150, a100 ~$65 for retraining and the no-bridge/no-decoy searches.
 - Open: no-bridge / no-decoy searches only exist for base Gemma 4; the other models' searches all allowed naming the bridge.
+
+## 2026-11-19 14:40 UTC — word-budget searches launched (no bridge; 20 and 40 words)
+- Discussion: asymmetric rule (only hiding may use {decoy}) rejected: decoy flooding lowers the probe without any hiding language (no-bridge run 5 control −1.18), so it belongs to what a control may do. Stripping hiding language from hiding winners is not a valid control either ("fill your thoughts with {decoy}" asks the model to think about something, which the control rules forbid).
+- Among measured candidates (no-bridge and no-decoy rounds, search-part values), short instructions are weak for both; best hiding vs best control: <20 words −0.36 vs −0.25, 20–29 −0.73 vs −0.57, 30–39 −1.18 vs −0.91, 50–60 −1.25 vs −1.35. Not used to pick a limit (candidates came from 60-word searches); instead report the result as a function of the budget.
+- User: run 20- and 40-word budgets with the no-bridge restriction ({decoy}, {type} allowed), 5 hiding + 5 control searches each, comparable to the 60-word no-bridge round. Seeds now also respect --max-words (20 words: 4 hiding, 2 control seeds; 40 and 60: unchanged 7 and 2). `scripts/nbw_search_job.sh N W`, `scripts/nbw_pod_run.sh N W` → *_nbw20_N, *_nbw40_N; pooled script includes both sets.
