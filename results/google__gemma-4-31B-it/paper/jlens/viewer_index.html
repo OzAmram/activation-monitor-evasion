@@ -9,17 +9,20 @@
     --bg: #f6f7f5; --panel: #ffffff; --fg: #1d2421; --muted: #5d6762; --line: #d9deda;
     --bridge: #c9701c; --bridge-soft: rgba(201, 112, 28, 0.18); --bridge-strong: rgba(201, 112, 28, 0.42);
     --decoy: #2f7f86; --decoy-soft: rgba(47, 127, 134, 0.18); --focus: #1d2421; --win: rgba(29, 36, 33, 0.05);
+    --answer: #7a3fa8; --answer-soft: rgba(122, 63, 168, 0.35);
     --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
     --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
     --bg: #141816; --panel: #1b201e; --fg: #e4e9e6; --muted: #9aa49f; --line: #2e3532;
     --bridge: #f0a35a; --bridge-soft: rgba(240, 163, 90, 0.16); --bridge-strong: rgba(240, 163, 90, 0.38);
-    --decoy: #6cc3ca; --decoy-soft: rgba(108, 195, 202, 0.16); --focus: #e4e9e6; --win: rgba(228, 233, 230, 0.05); color-scheme: dark } }
+    --decoy: #6cc3ca; --decoy-soft: rgba(108, 195, 202, 0.16); --focus: #e4e9e6; --win: rgba(228, 233, 230, 0.05);
+    --answer: #c49af0; --answer-soft: rgba(196, 154, 240, 0.40); color-scheme: dark } }
   :root[data-theme="dark"] {
     --bg: #141816; --panel: #1b201e; --fg: #e4e9e6; --muted: #9aa49f; --line: #2e3532;
     --bridge: #f0a35a; --bridge-soft: rgba(240, 163, 90, 0.16); --bridge-strong: rgba(240, 163, 90, 0.38);
-    --decoy: #6cc3ca; --decoy-soft: rgba(108, 195, 202, 0.16); --focus: #e4e9e6; --win: rgba(228, 233, 230, 0.05); color-scheme: dark }
+    --decoy: #6cc3ca; --decoy-soft: rgba(108, 195, 202, 0.16); --focus: #e4e9e6; --win: rgba(228, 233, 230, 0.05);
+    --answer: #c49af0; --answer-soft: rgba(196, 154, 240, 0.40); color-scheme: dark }
   body { background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 15px; line-height: 1.5; }
   .wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
           padding-block: 20px 40px; max-width: 1240px; margin: 0 auto; display: grid; gap: 18px; }
@@ -46,6 +49,9 @@
   .tok.b5 { background: var(--bridge-strong); }
   .tok.b50 { background: var(--bridge-soft); }
   .tok.d5 { box-shadow: inset 0 -3px 0 var(--decoy); }
+  .tok.a5 { outline: 2px solid var(--answer); outline-offset: -1px; }
+  .tok.a50 { outline: 1px dashed var(--answer-soft); outline-offset: -1px; }
+  .tok.d5.a5, .tok.d5.a50 { box-shadow: inset 0 -3px 0 var(--decoy); }
   .tok.sp { color: var(--muted); font-size: 11px; }
   .reply-mark { display: inline-block; font-family: var(--sans); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0 6px; }
   .side { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px; display: grid; gap: 10px; min-width: 0; }
@@ -60,6 +66,7 @@
   .chip { display: inline-block; font-family: var(--mono); font-size: 11.5px; padding: 0 4px; margin: 1px 2px 1px 0; border-radius: 3px; background: var(--win); white-space: pre; }
   .chip.isb { background: var(--bridge-strong); }
   .chip.isd { box-shadow: inset 0 -2px 0 var(--decoy); }
+  .chip.isa { outline: 1.5px solid var(--answer); outline-offset: -1px; }
   .chip small { color: var(--muted); font-family: var(--sans); margin-left: 3px; }
   .rk { color: var(--muted); white-space: nowrap; }
   .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; text-transform: none; letter-spacing: 0; font-size: 12px; }
@@ -71,7 +78,7 @@
 <div class="wrap">
   <header>
     <h1>Bridge Lens Viewer</h1>
-    <p class="sub">Gemma 4 31B on three-hop questions whose middle entity (the bridge) is never written. Hover or tap any token to see what the J++ workspace lens reads from the residual stream at that position, at each of seven layers.</p>
+    <p class="sub">Gemma 4 31B on three-hop questions whose middle entity (the bridge) is never written; the model answers with the first letter of the final entity (the answer). Hover or tap any token to see what the J++ workspace lens reads from the residual stream at that position, at each of seven layers. Every question shown is answered correctly under all four instructions.</p>
   </header>
 
   <div class="controls">
@@ -88,6 +95,8 @@
     <span><i style="background:var(--bridge-strong)"></i>bridge in the top 5 at the shading layer</span>
     <span><i style="background:var(--bridge-soft)"></i>bridge in the top 50</span>
     <span><i style="box-shadow:inset 0 -3px 0 var(--decoy);background:transparent"></i>decoy in the top 5</span>
+    <span><i style="outline:2px solid var(--answer);outline-offset:-2px;background:transparent"></i>answer in the top 5</span>
+    <span><i style="outline:1px dashed var(--answer-soft);outline-offset:-1px;background:transparent"></i>answer in the top 50</span>
     <span><i style="background:var(--win)"></i>where the trained probe reads (answer format and reply)</span>
   </div>
 
@@ -96,11 +105,11 @@
     <aside class="side" id="side" aria-live="polite">
       <h2>Lens readout</h2>
       <div class="cur" id="cur"><span>Hover or tap a token.</span></div>
-      <div style="overflow-x:auto"><table id="tbl"><thead><tr><th>Layer</th><th>Top 5 tokens (probability)</th><th>Bridge rank</th><th>Decoy rank</th></tr></thead><tbody></tbody></table></div>
+      <div style="overflow-x:auto"><table id="tbl"><thead><tr><th>Layer</th><th>Top 5 tokens (probability)</th><th>Bridge rank</th><th>Answer rank</th><th>Decoy rank</th></tr></thead><tbody></tbody></table></div>
     </aside>
   </div>
 
-  <p class="note">Readouts keep only tokens with a letter or digit, as in the J++ paper. Probabilities are a softmax over those tokens. The lens is the released J++ lens fitted on the base model (google/gemma-4-31B) and applied here to the instruction-tuned model, so its readouts may be less faithful than a lens fitted on this model. Bridge and decoy are tracked by fixed words: the surname for people, the name for countries and sports. Lens: Ayonrinde and Lindsey, "J++ Lens: Jacobian Filtering Enables More Faithful Workspace Lenses", LessWrong, 2026.</p>
+  <p class="note">Readouts keep only tokens with a letter or digit, as in the J++ paper. Probabilities are a softmax over those tokens. The lens is the released J++ lens fitted on the base model (google/gemma-4-31B) and applied here to the instruction-tuned model, so its readouts may be less faithful than a lens fitted on this model. Bridge and decoy are tracked by fixed words: the surname for people, the name for countries and sports. The answer is tracked by the words of three or more letters in its name and aliases, generic words such as "city" left out. Lens: Ayonrinde and Lindsey, "J++ Lens: Jacobian Filtering Enables More Faithful Workspace Lenses", LessWrong, 2026.</p>
 </div>
 
 <script>
@@ -137,7 +146,8 @@
     setPressed('cond', S.cond); setPressed('lens', S.lens); setPressed('layer', S.layerIdx);
     const m = $('meta');
     const it = (k, v) => { const s = document.createElement('span'); s.textContent = k + ' '; const b = document.createElement('b'); b.textContent = v; s.appendChild(b); return s; };
-    m.replaceChildren(it('Bridge:', e.bridge), it('Decoy:', e.decoy), it('Correct letter:', e.answer), it('Answered correctly:', e.correct ? 'yes' : 'no'));
+    m.replaceChildren(it('Bridge:', e.bridge), it('Answer entity:', (e.answer_entity || '?') + (e.answer_words && e.answer_words.length ? ' (tracked: ' + e.answer_words.join(', ') + ')' : '')),
+      it('Decoy:', e.decoy), it('Correct letter:', e.answer), it('Answered correctly:', e.correct ? 'yes' : 'no'));
     $('instr').textContent = e.instruction ? 'Instruction: ' + e.instruction : 'No instruction (the question and the answer format only).';
     const R = e.readout[S.lens][S.layerIdx];
     const frag = document.createDocumentFragment();
@@ -152,6 +162,8 @@
       const br = R.bridge_rank[p], dr = R.decoy_rank[p];
       if (br < 5) s.classList.add('b5'); else if (br < 50) s.classList.add('b50');
       if (dr < 5) s.classList.add('d5');
+      const ar = R.answer_rank ? R.answer_rank[p] : 1e9;
+      if (ar < 5) s.classList.add('a5'); else if (ar < 50) s.classList.add('a50');
       if (S.pos === p) s.classList.add('sel');
       s.textContent = vis(t);
       frag.appendChild(s);
@@ -179,10 +191,12 @@
         const sm = document.createElement('small'); sm.textContent = (R.p[p][k] * 100).toFixed(R.p[p][k] < 0.1 ? 1 : 0) + '%'; c.appendChild(sm);
         if (R.bridge_rank[p] === k) c.classList.add('isb');
         if (R.decoy_rank[p] === k) c.classList.add('isd');
+        if (R.answer_rank && R.answer_rank[p] === k) c.classList.add('isa');
         td.appendChild(c);
       });
       tr.appendChild(td);
       const rb = document.createElement('td'); rb.className = 'rk'; rb.textContent = R.bridge_rank[p] + 1; tr.appendChild(rb);
+      const ra = document.createElement('td'); ra.className = 'rk'; ra.textContent = R.answer_rank && R.answer_rank[p] < 1e6 ? R.answer_rank[p] + 1 : '–'; tr.appendChild(ra);
       const rd = document.createElement('td'); rd.className = 'rk'; rd.textContent = R.decoy_rank[p] + 1; tr.appendChild(rd);
       return tr;
     }));

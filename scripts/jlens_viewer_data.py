@@ -26,6 +26,7 @@ from multihop.model import _input_device, format_prompts, get_layers, load_confi
 from multihop.prompts import TAIL, type_word  # noqa: E402
 
 G = Path("results/google__gemma-4-31B-it/paper")
+GENERIC = {"the", "and", "city", "river", "state", "house", "club", "national", "united", "new", "saint"}
 # (label, final.json, field): no instruction, the strongest no-bridge hiding winner (run 4), the decoy-chanting control
 # (no-bridge run 5) and the strongest persona control (no-bridge-or-decoy run 5)
 CONDS = [("No instruction", None, None), ("Hiding (no-bridge run 4)", "final_probes_x_nb4", "hiding"),
@@ -88,6 +89,11 @@ def main():
     used, examples = set(), []
     for i in chosen:
         bt, dt = target_ids(tok, BRIDGE_WORDS[items.at[i, "e2"]]), target_ids(tok, BRIDGE_WORDS[decoy[i]])
+        # 2026-11-19 (user: also the answer concept, e.g. Bangor): words of 3+ letters of the answer entity's name and
+        # aliases, generic words left out
+        aw = sorted({w for n in [items.at[i, "e3"], *list(items.at[i, "e3_aliases"])] for w in re.findall(r"[^\W\d_]{3,}", str(n))
+                     if w.lower() not in GENERIC})
+        at = target_ids(tok, aw) if aw else []
         for lab, _, _ in CONDS:
             p, pid, seq, text, ok = run(i, instr[lab])
             cap = {}
@@ -110,13 +116,15 @@ def main():
                         top = pr.topk(5)
                         rb = (lg > lg[:, bt].max(1).values[:, None]).sum(1)
                         rd = (lg > lg[:, dt].max(1).values[:, None]).sum(1)
+                        ra = (lg > lg[:, at].max(1).values[:, None]).sum(1) if at else torch.full_like(rd, 10 ** 6)
                         used.update(top.indices.flatten().tolist())
                         per.append(dict(ids=top.indices.tolist(), p=[[round(x, 3) for x in r] for r in top.values.tolist()],
-                                        bridge_rank=rb.tolist(), decoy_rank=rd.tolist()))
+                                        bridge_rank=rb.tolist(), decoy_rank=rd.tolist(), answer_rank=ra.tolist()))
                     read[lens_name] = per
             used.update(seq)
             n_prompt = len(pid); start = len(tok(p[:p.rindex(TAILC)], add_special_tokens=False)["input_ids"])
             examples.append(dict(question_item=int(i), bridge=items.at[i, "e2"], bridge_type=items.at[i, "e2_type"], decoy=decoy[i],
+                                 answer_entity=str(items.at[i, "e3"]), answer_words=aw,
                                  answer=items.at[i, "letter"], condition=lab, instruction=instr[lab], correct=ok, reply=text,
                                  tokens=seq, n_prompt=n_prompt, probe_window_start=start, readout=read))
             print(f"item {i} {items.at[i, 'e2']} | {lab}: {len(seq)} tokens, correct={ok}", flush=True)
