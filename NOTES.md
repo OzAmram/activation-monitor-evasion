@@ -4372,3 +4372,8 @@ Midway update and extension request moved from results/midway_update to **writeu
 - Layer selection improves strongly at early/middle layers (L12 0.769 → 0.983, L16 0.712 → 0.953, L36 0.827 → 0.995); selected layer stays 56 (0.986 → 1.000, ceiling).
 - Found instructions re-scored (all questions, hiding − control): run 1 −0.34 → −0.43, run 2 −0.12 → −0.15, run 3 −0.05 → −0.08. Hiding values grow (−0.54/−0.31/−0.27 → −0.80/−0.53/−0.46); controls −0.21 → −0.38.
 - Pooled (3 hiding vs 3 control; Llama has no placebo searches): new mean −0.22, every hiding below every control, p = 0.05 (the minimum for 3 vs 3). The control SD (0.01) is tiny, so "in control SDs" (−26) overstates it; with 3 controls the spread is poorly estimated.
+
+## 2026-11-19 02:05 UTC — first layer-17 chameleon: extra-positives probes done
+- Full re-collection (pods), extra data (pod), training and evaluation locally. The evaluation stopped at the run 1 placebo: that second control search, and the run 2 control search, never had an accepted instruction (all picks broke the accuracy rule), and were never evaluated originally either. `bx_model_job.sh` now skips such runs; run 3 finished with a one-off local final_eval (same commands as the job). Report paper/probes_old_vs_x.md.
+- Layer selection at its training layer 17: 0.939 ± 0.011 → 0.999 ± 0.000 (selected layer would be 44; the chameleon is read at 17 as always).
+- Re-scored at layer 17, hiding − control: run 1 −0.26 → −0.28, run 3 −0.25 → −0.49 (placebo +0.00 → +0.05). Pooled (2 hiding vs 3 control): −0.26 → −0.41; p = 0.10 is the minimum with 2 vs 3. People and sports drive it; countries −0.19 (old +0.30).
