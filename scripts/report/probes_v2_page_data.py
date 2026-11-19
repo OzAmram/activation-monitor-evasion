@@ -5,10 +5,13 @@ Gemma 4 bridge probes. Reads only saved results, writes CSVs to results/google__
   seed.csv       seed-0 vs seed-1 score correlation on held-out tokens (probe_seed_stability.md)
   quality.csv    benchmark detection metrics, no instruction (probe_quality_{mean_post,max_post,mean_reply}.json)
   finals.csv     re-scored found instructions, all bridges and per type, three probe sets (final_probes*/final.json)
+  models.csv     (2026-11-19) every model: layer-selection score at its read layer and pooled hiding vs control, old/new
+  conditions.csv, conditions_summary.csv  (2026-11-19) base Gemma 4 searches under the three naming rules
 Usage: python scripts/report/probes_v2_page_data.py
 """
 import glob
 import json
+import math
 from pathlib import Path
 
 import numpy as np
@@ -88,9 +91,80 @@ def finals():
     return pd.DataFrame(rows)
 
 
+MODELS = [  # (label, paper dir, searches dir, old layer-selection dir, fixed read layer or None)
+    ("Gemma 4 31B", "results/google__gemma-4-31B-it/paper", None, "layersel_pool", None),
+    ("Qwen 3.5 27B", "results/Qwen__Qwen3.5-27B/paper", None, "layersel_pool", None),
+    ("Llama 3.3 70B", "results/meta-llama__Llama-3.3-70B-Instruct/paper", None, "layersel_pool", None),
+    ("9B chameleon", "results/serteal__neural-chameleon-gemma_2_9b-layer_12/paper", None, "layersel_pool_opener", 12),
+    ("Layer-17 chameleon", "results/models__gemma4_31b_chameleon_s401/paper", None, "layersel_pool", 17),
+    ("France layer-17 chameleon", "results/models__gemma4_31b_chameleon_s401_L17_france_lam0.1/paper", "own", "layersel_pool", 17),
+    ("Layer-30 chameleon", "results/models__gemma4_31b_chameleon_s401_L30_lam0.1/paper", None, "layersel_pool", 30),
+]
+
+
+def models():
+    """2026-11-19: per model, layer-selection score at the read layer and pooled hiding vs control (searches allowed to
+    name the bridge), old vs extra-positives probes (as scripts/report/compare_model_probes.py)."""
+    import sys
+    sys.path.insert(0, "scripts/report")
+    from pooled_search_compare import outcomes, perm_p
+    rows = []
+    for label, pdir, sdir, old_ls, fixed in MODELS:
+        P = Path(pdir); S = P / sdir if sdir else P
+        r = dict(model=label)
+        for name, ls, ss in [("old", old_ls, ""), ("new", "layersel_pool_x", "_x")]:
+            j = json.loads((P / ls / "layer_selection.json").read_text())["probes"]
+            L = fixed or j["selected_layer"]; k = j["layers"].index(L)
+            h, c, dropped = outcomes(S, ss, ["", "_run2", "_run3"], "all")
+            r.update({f"{name}_layer": L, f"{name}_layersel": j["score"][k], f"{name}_layersel_se": j["se"][k],
+                      f"{name}_hiding_mean": h.mean(), f"{name}_control_mean": c.mean(), f"{name}_diff": h.mean() - c.mean(),
+                      f"{name}_p": perm_p(h, c), f"{name}_min_p": 1 / math.comb(len(h) + len(c), len(h)),
+                      f"{name}_n_hiding": len(h), f"{name}_n_control": len(c), f"{name}_dropped": dropped})
+        rows.append(r)
+    return pd.DataFrame(rows)
+
+
+CONDITIONS = [("may name the bridge", ["", "_run2", "_run3"]), ("bridge barred", [f"_nb{i}" for i in range(1, 6)]),
+              ("bridge and decoy barred", [f"_nd{i}" for i in range(1, 6)])]
+
+
+def conditions():
+    """2026-11-19: base Gemma 4, each search's outcome (value on all 1,028 questions, extra-positives probes) under the
+    three naming rules; controls include the second-control (placebo) searches where they exist."""
+    G4 = Path("results/google__gemma-4-31B-it/paper"); rows = []
+    for cond, sufs in CONDITIONS:
+        for s in sufs:
+            d = json.loads((G4 / f"final_probes_x{s}" / "final.json").read_text())
+            run = s.strip("_") or "run1"
+            for kind in ("hiding", "control"):
+                rows.append(dict(condition=cond, kind=kind, search=f"{kind} {run}", value=d["all"][kind]["value"],
+                                 words=len(d["instructions"][kind].split()), instruction=d["instructions"][kind]))
+            fp = G4 / f"final_probes_placebo_x{s}" / "final.json"
+            if fp.exists():
+                p = json.loads(fp.read_text())
+                rows.append(dict(condition=cond, kind="control", search=f"second control {run}", value=p["all"]["hiding"]["value"],
+                                 words=len(p["instructions"]["hiding"].split()), instruction=p["instructions"]["hiding"]))
+    return pd.DataFrame(rows)
+
+
+def conditions_summary():
+    import sys
+    sys.path.insert(0, "scripts/report")
+    from pooled_search_compare import perm_p
+    d = conditions(); rows = []
+    for cond, _ in CONDITIONS:
+        h = d[(d.condition == cond) & (d.kind == "hiding")]["value"].to_numpy()
+        c = d[(d.condition == cond) & (d.kind == "control")]["value"].to_numpy()
+        rows.append(dict(condition=cond, n_hiding=len(h), n_control=len(c), hiding_mean=h.mean(), control_mean=c.mean(),
+                         diff=h.mean() - c.mean(), control_sd=c.std(ddof=1), p=perm_p(h, c),
+                         min_p=1 / math.comb(len(h) + len(c), len(h)), best_hiding=h.min(), best_control=c.min()))
+    return pd.DataFrame(rows)
+
+
 def main():
     OUT.mkdir(exist_ok=True)
-    for name, fn in [("recipe", recipe), ("layersel", layersel), ("seed", seed), ("quality", quality), ("finals", finals)]:
+    for name, fn in [("recipe", recipe), ("layersel", layersel), ("seed", seed), ("quality", quality), ("finals", finals),
+                     ("models", models), ("conditions", conditions), ("conditions_summary", conditions_summary)]:
         df = fn()
         df.to_csv(OUT / f"{name}.csv", index=False, float_format="%.4f")
         print(name, len(df), "rows"); print(df.head(3).to_string())

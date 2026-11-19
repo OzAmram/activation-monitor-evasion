@@ -1,0 +1,4 @@
+condition,n_hiding,n_control,hiding_mean,control_mean,diff,control_sd,p,min_p,best_hiding,best_control
+may name the bridge,3,6,-1.4523,-0.9524,-0.4999,0.3374,0.0357,0.0119,-1.5312,-1.5202
+bridge barred,5,5,-1.3089,-0.6896,-0.6194,0.3160,0.0040,0.0040,-1.4538,-1.1830
+bridge and decoy barred,5,5,-1.2787,-1.2218,-0.0569,0.2401,0.3492,0.0040,-1.4068,-1.4310

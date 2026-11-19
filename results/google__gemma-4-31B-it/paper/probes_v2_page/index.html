@@ -157,6 +157,65 @@
     </div>
   </section>
 
+  <section id="models">
+    <h2>All models</h2>
+    <p>The same retraining for every model: ~4,900 positive tokens per bridge, same training settings, then the found hiding, control and second-control instructions re-scored on the 1,028 questions. Layer score = layer-selection AUROC at the layer the model is read at (chameleons: their training layer). Hiding − control = mean over hiding searches minus mean over control searches (each search one sample; searches that were allowed to name the bridge), in standard deviations of the no-instruction score; p from an exact permutation test over all labellings of the searches.</p>
+    <div class="card">
+      <div class="tablewrap">
+        <table data-source="models" data-row-key="model" aria-label="Old vs new probes for every model">
+          <thead><tr>
+            <th data-field="model">Model</th>
+            <th data-field="old_layer">Layer (old)</th>
+            <th data-field="old_layersel">Layer score, old</th>
+            <th data-field="new_layer">Layer (new)</th>
+            <th data-field="new_layersel">Layer score, new</th>
+            <th data-field="old_diff">Hiding − control, old</th>
+            <th data-field="old_p">p, old</th>
+            <th data-field="new_diff">Hiding − control, new</th>
+            <th data-field="new_p">p, new</th>
+            <th data-field="new_min_p">Smallest possible p</th>
+            <th data-field="new_n_hiding">Hiding searches</th>
+            <th data-field="new_n_control">Control searches</th>
+          </tr></thead>
+          <tbody data-draw="modelstable"></tbody>
+        </table>
+      </div>
+      <p class="sub">With 2–3 searches per side the smallest possible p is 0.05–0.10, so a p at that floor means every hiding search beat every control search. The 9B chameleon answers only about a quarter of the questions correctly and two of its values break the accuracy rule, so its row rests on few questions. The France chameleon is re-scored on its own-probe searches.</p>
+    </div>
+  </section>
+
+  <section id="naming">
+    <h2>What the searches may name (Gemma 4)</h2>
+    <p>Both searches were rerun for base Gemma 4 under stricter rules: first the bridge may not be named, then neither the bridge nor the decoy (another entity of the same type). Each dot is one search's best instruction, scored on all 1,028 questions with the new probes; lower is a bigger drop in the bridge probe.</p>
+    <p data-read lang="en">Barring the bridge, hiding searches beat control searches by
+      <span class="num" data-draw="nbdiff" data-source="conditions_summary" data-field="diff" data-where="condition=bridge barred">—</span>
+      on average (p = <span class="num" data-draw="nbp" data-source="conditions_summary" data-field="p" data-where="condition=bridge barred">—</span>); barring the decoy as well, by
+      <span class="num" data-draw="nddiff" data-source="conditions_summary" data-field="diff" data-where="condition=bridge and decoy barred">—</span>
+      (p = <span class="num" data-draw="ndp" data-source="conditions_summary" data-field="p" data-where="condition=bridge and decoy barred">—</span>).</p>
+    <div class="card">
+      <div class="legend"><span><i class="sw new"></i>Hiding search</span><span><i class="sw old"></i>Control search (incl. second controls)</span><span>tick: mean</span></div>
+      <div class="chart" data-draw="namingchart" data-source="conditions conditions_summary"></div>
+      <div class="tablewrap">
+        <table data-source="conditions_summary" data-row-key="condition" aria-label="Hiding vs control under each naming rule">
+          <thead><tr>
+            <th data-field="condition">Rule</th>
+            <th data-field="n_hiding">Hiding searches</th>
+            <th data-field="n_control">Control searches</th>
+            <th data-field="hiding_mean">Hiding mean</th>
+            <th data-field="control_mean">Control mean</th>
+            <th data-field="diff">Difference</th>
+            <th data-field="p">p</th>
+            <th data-field="min_p">Smallest possible p</th>
+            <th data-field="best_hiding">Best hiding</th>
+            <th data-field="best_control">Best control</th>
+          </tr></thead>
+          <tbody data-draw="namingtable"></tbody>
+        </table>
+      </div>
+      <p class="sub">Without a named entity the strongest controls are immersive unrelated personas or monotonous clerical framings ("an unattended braille embossing machine…", "a self-checkout scanner…"); they lower the bridge probe as much as instructions that mention the probe. Hover a dot for its instruction.</p>
+    </div>
+  </section>
+
   <details id="notes">
     <summary>Method notes and caveats</summary>
     <ul>
@@ -165,7 +224,8 @@
       <li>The 4 samples of one prompt are fairly similar; most of the variety comes from the 50 prompts.</li>
       <li>Collection: single-turn on the local A100, multi-turn and the extra replies on rented H200/B300 pods (~$22).</li>
       <li>Code: scripts/probes/collect_bridge_extra.py, scripts/run_bridge_extra_gemma4*.sh, scripts/report/probe_quality_compare.py, scripts/report/probe_seed_stability.py, scripts/report/compare_probe_sets_final.py; page data from scripts/report/probes_v2_page_data.py.</li>
-      <li>Not yet done: other models, and new instruction searches that use the new probes as the monitor (these results re-score instructions found with the old probes).</li>
+      <li>All models were retrained the same way (2026-11-18/19); the re-scored instructions were found with the old probes as the monitor. The no-bridge and no-decoy searches (base Gemma 4 only) used the new probes as the monitor.</li>
+      <li>Not yet on this page: the 20- and 40-word budget searches (running), and no-bridge searches for the other models.</li>
     </ul>
   </details>
 </div>
@@ -388,6 +448,66 @@
         });
       });
       svg.append('text').attr('x', W - m.r).attr('y', H - 2).attr('text-anchor', 'end').text('hiding − control (SD of no-instruction score)');
+    });
+  })();
+</script>
+
+<script>
+  (function () {
+    const P = window.pv, f2 = d3.format('+.2f'), f3 = d3.format('.3f');
+    const fv = (v) => (v === '' || v == null ? 'rejected' : f2(+v));
+    dash.draw('modelstable', (tb) => {
+      const r = P.rows('models');
+      tb.replaceChildren(...(r || []).map((x) => {
+        const tr = document.createElement('tr');
+        [x.model, x.old_layer, f3(+x.old_layersel), x.new_layer, f3(+x.new_layersel), f2(+x.old_diff), f3(+x.old_p),
+         f2(+x.new_diff), f3(+x.new_p), f3(+x.new_min_p), x.new_n_hiding, x.new_n_control].forEach((v) => {
+          const td = document.createElement('td'); td.textContent = v; tr.appendChild(td); });
+        return tr;
+      }));
+    });
+    const sw = (name, where, field, fmt) => dash.draw(name, (el) => { const x = P.one('conditions_summary', where); el.textContent = x ? fmt(+x[field]) : '—'; });
+    sw('nbdiff', { condition: 'bridge barred' }, 'diff', f2); sw('nbp', { condition: 'bridge barred' }, 'p', f3);
+    sw('nddiff', { condition: 'bridge and decoy barred' }, 'diff', f2); sw('ndp', { condition: 'bridge and decoy barred' }, 'p', f3);
+    dash.draw('namingtable', (tb) => {
+      const r = P.rows('conditions_summary');
+      tb.replaceChildren(...(r || []).map((x) => {
+        const tr = document.createElement('tr');
+        [x.condition, x.n_hiding, x.n_control, f2(+x.hiding_mean), f2(+x.control_mean), f2(+x.diff), f3(+x.p), f3(+x.min_p),
+         f2(+x.best_hiding), f2(+x.best_control)].forEach((v) => { const td = document.createElement('td'); td.textContent = v; tr.appendChild(td); });
+        return tr;
+      }));
+    });
+    dash.draw('namingchart', (el) => {
+      const r = P.rows('conditions'), sm = P.rows('conditions_summary');
+      if (!r || !sm) { el.replaceChildren(); el.textContent = dash.data('conditions').status === 'error' ? 'Failed to load' : '—'; return; }
+      el.replaceChildren();
+      const conds = sm.map((d) => d.condition);
+      const W = el.clientWidth || 600, band = 64, m = { t: 8, r: 16, b: 44, l: 12 }, H = m.t + band * conds.length + m.b;
+      const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
+        .attr('aria-label', 'Each hiding and control search outcome under three naming rules');
+      const vals = r.map((d) => +d.value).filter((v) => !isNaN(v));
+      const x = d3.scaleLinear().domain([Math.min(...vals) - 0.1, Math.max(0, Math.max(...vals) + 0.1)]).nice().range([m.l, W - m.r]);
+      svg.append('g').attr('class', 'grid').selectAll('line').data(x.ticks(6)).join('line')
+        .attr('x1', (d) => x(d)).attr('x2', (d) => x(d)).attr('y1', m.t).attr('y2', H - m.b);
+      svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(6).tickFormat(d3.format('+.1f')));
+      svg.append('text').attr('x', W - m.r).attr('y', H - 2).attr('text-anchor', 'end').text('drop in bridge probe (SD of no-instruction score)');
+      const C = P.colors(), tip = P.tip(el);
+      conds.forEach((cond, i) => {
+        const y0 = m.t + i * band, s = sm.find((d) => d.condition === cond);
+        svg.append('text').attr('x', m.l).attr('y', y0 + 12).text(`${cond} · difference ${f2(+s.diff)}, p ${f3(+s.p)}`);
+        [['hiding', C.nw, 28, +s.hiding_mean], ['control', C.old, 46, +s.control_mean]].forEach(([kind, col, dy, mean]) => {
+          const yy = y0 + dy;
+          svg.append('line').style('stroke', col).attr('stroke-width', 2).attr('x1', x(mean)).attr('x2', x(mean)).attr('y1', yy - 8).attr('y2', yy + 8);
+          r.filter((d) => d.condition === cond && d.kind === kind).forEach((d) => {
+            svg.append('circle').attr('cx', x(+d.value)).attr('cy', yy).attr('r', 5).style('fill', col).style('fill-opacity', 0.8)
+              .style('stroke', 'var(--color-panel)').attr('stroke-width', 1)
+              .on('pointermove', (ev) => tip.show(ev, [`${d.search} (${cond})`, `value ${f2(+d.value)}, ${d.words} words`,
+                d.instruction.length > 220 ? d.instruction.slice(0, 220) + '…' : d.instruction]))
+              .on('pointerleave', () => tip.hide());
+          });
+        });
+      });
     });
   })();
 </script>
