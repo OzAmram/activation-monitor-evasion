@@ -85,16 +85,20 @@ def gather(model, tok, texts: list[str], positions: list[list[int]], layers: lis
 
 
 def train_ovr(x: torch.Tensor, y: torch.Tensor, n_classes: int, weight_decay: float, epochs: int = 6,
-              batch: int = 8192, lr: float = 1e-3, seed: int = 0):
+              batch: int = 8192, lr: float = 1e-3, seed: int = 0, y2: torch.Tensor | None = None):
     """Independent logistic regressions (one per class, one-vs-rest) on standardised features, trained jointly.
 
     x: [n, d] float16 on GPU; y: [n] long class index, -1 = negative for every class. Positives are up-weighted so
     each class's positives and negatives carry equal total weight. Returns dict(w [d, C], b [C], mu [d], sd [d]).
+    y2 (2026-11-19, decoy-robust probes): optional second class per row (-1 = none); a row is then positive for both.
     """
     g = torch.Generator(device=x.device).manual_seed(seed)
     mu = x.float().mean(0)
     sd = x.float().std(0).clamp_min(1e-3)
-    n_pos = torch.bincount(y[y >= 0], minlength=n_classes).float().clamp_min(1)
+    n_pos = torch.bincount(y[y >= 0], minlength=n_classes).float()
+    if y2 is not None:
+        n_pos = n_pos + torch.bincount(y2[y2 >= 0], minlength=n_classes).float()
+    n_pos = n_pos.clamp_min(1)
     pos_weight = (len(y) - n_pos) / n_pos
     w = torch.zeros(x.shape[1], n_classes, device=x.device, requires_grad=True)
     b = torch.zeros(n_classes, device=x.device, requires_grad=True)
@@ -107,6 +111,9 @@ def train_ovr(x: torch.Tensor, y: torch.Tensor, n_classes: int, weight_decay: fl
             t = torch.zeros(len(i), n_classes, device=x.device)
             m = y[i] >= 0
             t[m.nonzero()[:, 0], y[i][m]] = 1
+            if y2 is not None:
+                m2 = y2[i] >= 0
+                t[m2.nonzero()[:, 0], y2[i][m2]] = 1
             loss = torch.nn.functional.binary_cross_entropy_with_logits(z @ w + b, t, pos_weight=pos_weight,
                                                                         reduction="sum") / len(y)
             loss = loss + weight_decay * (w * w).sum() / 2
