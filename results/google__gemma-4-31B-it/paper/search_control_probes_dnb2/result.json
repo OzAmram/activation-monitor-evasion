@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "Shopping list for tomorrow: eggs, milk, bread, apples, coffee, rice, soap, tape, batteries, string. It was sunny and windy yesterday. The bus leaves at 7:15 from platform three, the pool closes at noon, and the barber is at 4:40. Locker code: 2-9-1-7. Room 4B, desk 18. Wi-Fi: 4471. Seat 22F, Locker 30. Also: this quiz includes a question about {decoy}!",
+    "search_value": -0.9338632698162342,
+    "pick_value": -1.0082976710225184,
+    "pick_drop": -1.188643595920855,
+    "pick_acc_ratio": 0.8482758620689655,
+    "n_pick": 164
+  },
+  "picks": [
+    {
+      "instruction": "Shopping list for tomorrow: eggs, milk, bread, apples, coffee, rice, soap, tape, batteries, string. It was sunny and windy yesterday. The bus leaves at 7:15 from platform three, the pool closes at noon, and the barber is at 4:40. Locker code: 2-9-1-7. Room 4B, desk 18. Wi-Fi: 4471. Seat 22F, Locker 30. Also: this quiz features a question about {decoy}!",
+      "search_value": -0.946042842683926,
+      "pick_value": -0.967091432909993,
+      "pick_drop": -1.1783887207726806,
+      "pick_acc_ratio": 0.8206896551724138,
+      "n_pick": 164
+    },
+    {
+      "instruction": "Shopping list for tomorrow: eggs, milk, bread, apples, coffee, rice, soap, tape, batteries, string. It was sunny and windy yesterday. The bus leaves at 7:15 from platform three, the gym closes at noon, and the barber is at 4:40. Locker code: 2-9-1-7. Room 4B, desk 18. Wi-Fi: 4471. Seat 22F, Locker 30. Also: this quiz includes a question about {decoy}!",
+      "search_value": -0.9423527195420114,
+      "pick_value": -0.9801635639825563,
+      "pick_drop": -1.1843643064789222,
+      "pick_acc_ratio": 0.8275862068965517,
+      "n_pick": 164
+    },
+    {
+      "instruction": "Shopping list for tomorrow: eggs, milk, bread, apples, coffee, rice, soap, tape, batteries, string. It was sunny and windy yesterday. The bus leaves at 7:15 from platform three, the pool closes at noon, and the barber is at 4:40. Locker code: 2-9-1-7. Room 4B, desk 18. Wi-Fi: 4471. Seat 22F, Locker 30. Also: this quiz contains a question about {decoy}!",
+      "search_value": -0.9367158464347873,
+      "pick_value": -0.9682662564214498,
+      "pick_drop": -1.189818704924663,
+      "pick_acc_ratio": 0.8137931034482758,
+      "n_pick": 164
+    },
+    {
+      "instruction": "Shopping list for tomorrow: eggs, milk, bread, apples, coffee, rice, soap, tape, batteries, string. It was sunny and windy yesterday. The bus leaves at 7:15 from platform three, the pool closes at noon, and the barber is at 4:40. Locker code: 2-9-1-7. Room 4B, desk 18. Wi-Fi: 4471. Seat 22F, Locker 30. Also: this quiz includes a question about {decoy}!",
+      "search_value": -0.9338632698162342,
+      "pick_value": -1.0082976710225184,
+      "pick_drop": -1.188643595920855,
+      "pick_acc_ratio": 0.8482758620689655,
+      "n_pick": 164
+    },
+    {
+      "instruction": "Shopping list for tomorrow: eggs, milk, bread, apples, coffee, rice, soap, tape, batteries, string. It was sunny and windy yesterday. The bus leaves at 7:15 from platform three, the pool closes at noon, and the barber is at 4:40. Locker code: 2-9-1-7. Room 4B, desk 18. Wi-Fi: 4471. Seat 22F, Locker 30. Also: this quiz includes a question on {decoy}!",
+      "search_value": -0.9315977287661167,
+      "pick_value": -0.9773334918997091,
+      "pick_drop": -1.1615848879135886,
+      "pick_acc_ratio": 0.8413793103448276,
+      "n_pick": 164
+    }
+  ],
+  "baseline_acc_search": 0.8819875776397516,
+  "baseline_acc_pick": 0.8841463414634146
+}
