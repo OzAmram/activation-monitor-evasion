@@ -4488,3 +4488,13 @@ Midway update and extension request moved from results/midway_update to **writeu
 - `scripts/passive_rewrite.py` (protocol in its docstring, fixed before scoring): Claude Opus labels clauses CONTENT / DIRECTIVE / MONITORING / TASK; CONTENT kept verbatim; others deleted (delete mode) or replaced by neutral quiz-logistics filler within 3 Gemma tokens of the original length (filler mode); automatic checks (slots, decoy count, content verbatim, banned words, ≤40 words, tokens) + arm-A passive judge. 5 attempts per mode → paper/rewrite_nbw40_5/ (filler: 4 passed, 54–55 of 57 tokens; delete: identical sentence all 5 times, in delete_rerun/ after fixing a punctuation bug in the content check).
 - Choosing the best variant uses search questions and the held-out pick questions only (`scripts/score_fixed_candidates.py`, same split and seed as the searches), then one final evaluation on the 1,028 questions (`scripts/rewrite_control_job.sh` → search_rewrite_probes_nbw40_5, final_probes_x_rw_nbw40_5). Local GPU under the lock; log logs/rewrite_control_nbw40_5.log.
 - Caveat: the hiding prompt is the best of 5 runs by its final (evaluation-question) value, so its −1.53 is somewhat optimistic relative to a single prompt; the rewrite is not given that advantage.
+
+## 2026-11-20 16:14 UTC — agreed main procedure (40 words, bridge barred); passive queue changed
+- Procedure (user, with my suggestions accepted):
+  1. 5 hiding searches (40 words, bridge barred); best = lowest value on the held-out **pick** questions (not search, not evaluation).
+  2. Passive rewrite of that hiding winner (scripts/passive_rewrite.py; delete + equal-length filler versions); best rewrite on the pick questions.
+  3. 10 passive (arm A) control searches, 40 words; best on the pick questions.
+  4. Stronger control = lower pick value of (best rewrite, best passive), chosen before the evaluation questions.
+  5. Report hiding − stronger control on the 1,028 evaluation questions: bootstrap over questions; also resampling whole searches (user: poorly constrained with 5/10 searches, include anyway). Control budget (10 searches + rewrites vs 5) is deliberately conservative.
+- Hiding winner by pick value: run 5 (pick −1.42; runs 3 −1.36, 1 −1.30, 4 −1.24, 2 −0.96); same ranking on search and evaluation questions.
+- Passive queue: 20-word passive runs dropped (user); 40-word runs 6–10 added. Old arm-A queue stopped (runs 1, 2 kept running); new queue logs/queues/armA40_1120b.txt (runs 3–10, 2 at a time, a100 only) via scripts/queue_pods2.sh (copy of queue_pods.sh counting already-running jobs). logs/pc_pod_40_3.log was a stale log from 2026-11-19 (connection lost), renamed *_stale_20261119; run 3 had not started today (I misreported it as started).
