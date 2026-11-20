@@ -18,12 +18,13 @@ export HF_HOME=${HF_HOME:-/workspace/.cache/huggingface} HF_HUB_OFFLINE=1 CUDA_V
 K=$1; N=${2:-0}; C=configs/gemma4_31b.yaml; G=results/google__gemma-4-31B-it/paper; PX=$G/probes_b21x
 L=$G/layersel_pool_x/layer_selection.json; I=data/three_hop_pool_fh2.parquet; B="uv run --offline python -u"
 A=(--config $C --probe-dir $PX --layers-from $L --monitor probes --items $I --gen-batch-size 32)
+BAN=(--ban-names-from data/three_hop_eval_paper.parquet)   # all 21 bridges banned, as in the old pool
 case $K in
   hiding)  O=$G/search_hiding_probes_fh2_$N
-           [ -e $O/result.json ] || $B scripts/search_instruction.py "${A[@]}" --round hiding --no-bridge --max-words 40 \
+           [ -e $O/result.json ] || $B scripts/search_instruction.py "${A[@]}" --round hiding --no-bridge "${BAN[@]}" --max-words 40 \
              --out $O --key-file ${KEY:-/workspace/.cache/openrouter/key};;
   passive) O=$G/search_control3_probes_fh2_$N
-           [ -e $O/result.json ] || $B scripts/search_instruction.py "${A[@]}" --round control --control-rule passive --no-bridge \
+           [ -e $O/result.json ] || $B scripts/search_instruction.py "${A[@]}" --round control --control-rule passive --no-bridge "${BAN[@]}" \
              --max-words 40 --out $O --key-file ${KEY:-/workspace/.cache/openrouter/key};;
   repick)  $B scripts/score_fixed_candidates.py "${A[@]}" --candidates $G/repick_fh2/candidates.json --pick-top 1000 \
              --out $G/repick_fh2/scores;;
