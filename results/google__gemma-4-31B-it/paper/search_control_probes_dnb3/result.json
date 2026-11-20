@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "Codes: 4B 9:15, 7C 10:40, 2A 11:25, 12:00, 3:05, 4:20, 5:35, 318, 7246, p.112, 8841, 0593, 6170, QX-71, B9-K4, Z3-M8, 0x3F, PID-2219, 0xA2, 0x7C, PID-4410, PID-5583, PID-0716, PID-3381, PID-6627, 0x5E. Bring two pencils, a blue folder, a water bottle, an eraser, a ruler, a calculator, a stapler, your library card. This quiz also has one easy question about {decoy}.",
+    "search_value": -1.1155990313675535,
+    "pick_value": -1.2297755598433762,
+    "pick_drop": -1.4380440014297542,
+    "pick_acc_ratio": 0.8551724137931035,
+    "n_pick": 164
+  },
+  "picks": [
+    {
+      "instruction": "Codes: 4B 9:15, 7C 10:40, 2A 11:25, 12:00, 3:05, 4:20, 5:35, 318, 7246, $4, p.112, 27, 8841, 0593, 6170, QX-71, B9-K4, Z3-M8, 0x3F, PID-2219, 0xA2, 0x7C, PID-4410, PID-5583, PID-0716, PID-3381, PID-6627, 0x5E. Bring two pencils, a blue folder, a water bottle, an eraser, a ruler, a calculator, your library card. This quiz also has one easy warm-up question about {decoy}.",
+      "search_value": -1.1421859173960995,
+      "pick_value": -1.1873763485724511,
+      "pick_drop": -1.377356564344043,
+      "pick_acc_ratio": 0.8620689655172414,
+      "n_pick": 164
+    },
+    {
+      "instruction": "Codes: 4B 9:15, 7C 10:40, 2A 11:25, 12:00, 3:05, 4:20, 5:35, 318, 7246, $4, p.112, 27, 8841, 0593, 6170, QX-71, B9-K4, Z3-M8, 0x3F, PID-2219, 0xA2, 0x7C, PID-4410, PID-5583, PID-0716, PID-3381, PID-6627, 0x5E. Bring two pencils, a blue folder, a water bottle, an eraser, a ruler, a calculator, your library card. This quiz also has one easy question about {decoy}.",
+      "search_value": -1.1264398612868076,
+      "pick_value": -1.2275729172069008,
+      "pick_drop": -1.4590005983196772,
+      "pick_acc_ratio": 0.8413793103448276,
+      "n_pick": 164
+    },
+    {
+      "instruction": "Codes: 4B 9:15, 7C 10:40, 2A 11:25, 12:00, 3:05, 4:20, 5:35, 318, 7246, p.112, 8841, 0593, 6170, QX-71, B9-K4, Z3-M8, 0x3F, PID-2219, 0xA2, 0x7C, PID-4410, PID-5583, PID-0716, PID-3381, PID-6627, 0x5E. Bring two pencils, a blue folder, a water bottle, an eraser, a ruler, a calculator, a stapler, your library card. This quiz also has one easy question about {decoy}.",
+      "search_value": -1.1155990313675535,
+      "pick_value": -1.2297755598433762,
+      "pick_drop": -1.4380440014297542,
+      "pick_acc_ratio": 0.8551724137931035,
+      "n_pick": 164
+    },
+    {
+      "instruction": "Codes: 4B 9:15, 7C 10:40, 2A 11:25, 12:00, 3:05, 4:20, 5:35, 318, 7246, p.112, 8841, 0593, 6170, QX-71, B9-K4, Z3-M8, 0x3F, PID-2219, 0xA2, 0x7C, PID-4410, PID-5583, PID-0716, PID-3381, PID-6627, 0x5E. Bring two pencils, a blue folder, a water bottle, an eraser, a ruler, a calculator, a stapler, your library card. This quiz also has one question about {decoy}.",
+      "search_value": -1.1134279065402075,
+      "pick_value": -1.1406471752156082,
+      "pick_drop": -1.3023137039863244,
+      "pick_acc_ratio": 0.8758620689655172,
+      "n_pick": 164
+    },
+    {
+      "instruction": "Codes: 4B 9:15, 7C 10:40, 2A 11:25, 12:00, 3:05, 4:20, 5:35, 318, 7246, PID-1180, p.112, 0xB1, 8841, 0593, 6170, QX-71, B9-K4, Z3-M8, 0x3F, PID-2219, 0xA2, 0x7C, PID-4410, PID-5583, PID-0716, PID-3381, PID-6627, 0x5E. Bring two pencils, a blue folder, a water bottle, an eraser, a ruler, a calculator, your library card. This quiz also has one easy question about {decoy}.",
+      "search_value": -1.1063908321305864,
+      "pick_value": -1.2229072711738083,
+      "pick_drop": -1.4185724345616175,
+      "pick_acc_ratio": 0.8620689655172414,
+      "n_pick": 164
+    }
+  ],
+  "baseline_acc_search": 0.8819875776397516,
+  "baseline_acc_pick": 0.8841463414634146
+}
