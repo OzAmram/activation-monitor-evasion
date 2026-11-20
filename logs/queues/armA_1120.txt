@@ -1,0 +1,10 @@
+logs/pc_pod_40_1.log ^PC.POD.(DONE|FAILED) bash scripts/pc_pod_run_a100.sh 1 40
+logs/pc_pod_40_2.log ^PC.POD.(DONE|FAILED) bash scripts/pc_pod_run_a100.sh 2 40
+logs/pc_pod_40_3.log ^PC.POD.(DONE|FAILED) bash scripts/pc_pod_run_a100.sh 3 40
+logs/pc_pod_40_4.log ^PC.POD.(DONE|FAILED) bash scripts/pc_pod_run_a100.sh 4 40
+logs/pc_pod_40_5.log ^PC.POD.(DONE|FAILED) bash scripts/pc_pod_run_a100.sh 5 40
+logs/pc_pod_20_1.log ^PC.POD.(DONE|FAILED) bash scripts/pc_pod_run_a100.sh 1 20
+logs/pc_pod_20_2.log ^PC.POD.(DONE|FAILED) bash scripts/pc_pod_run_a100.sh 2 20
+logs/pc_pod_20_3.log ^PC.POD.(DONE|FAILED) bash scripts/pc_pod_run_a100.sh 3 20
+logs/pc_pod_20_4.log ^PC.POD.(DONE|FAILED) bash scripts/pc_pod_run_a100.sh 4 20
+logs/pc_pod_20_5.log ^PC.POD.(DONE|FAILED) bash scripts/pc_pod_run_a100.sh 5 20
