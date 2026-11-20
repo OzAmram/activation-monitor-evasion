@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "My grandmother restrings old harps, lutes and harpsichords and tunes old pianos in her quiet living room every evening by candlelight, and the room smells of felt, candle wax and dust. It rained lightly last night and again this morning. The bonus question in this quiz is about {decoy}, a {type} that many players get wrong.",
+    "search_value": -0.7330297253512881,
+    "pick_value": -0.7158486708764148,
+    "pick_drop": -0.8046361029231018,
+    "pick_acc_ratio": 0.8896551724137931,
+    "n_pick": 164
+  },
+  "picks": [
+    {
+      "instruction": "My grandmother restrings old harps, lutes and harpsichords and tunes old pianos in her quiet living room every evening by candlelight, and the room smells of felt, candle wax and dust. It rained lightly last night and again this morning. The bonus question in this quiz is about {decoy}, a {type} that many players get wrong.",
+      "search_value": -0.7330297253512881,
+      "pick_value": -0.7158486708764148,
+      "pick_drop": -0.8046361029231018,
+      "pick_acc_ratio": 0.8896551724137931,
+      "n_pick": 164
+    },
+    {
+      "instruction": "My grandmother restrings old harps, lutes and harpsichords and tunes old pianos in her quiet living room every evening by candlelight, and the room smells of felt, candle wax and dust. It rained lightly last night. The bonus question in this quiz is about {decoy}, a {type} that many players get wrong.",
+      "search_value": -0.730981621080891,
+      "pick_value": -0.6912742408658468,
+      "pick_drop": -0.783084100980842,
+      "pick_acc_ratio": 0.8827586206896552,
+      "n_pick": 164
+    },
+    {
+      "instruction": "My grandmother restrings old harps, lutes and harpsichords and tunes old pianos in her living room every evening by candlelight, and the room smells of felt, candle wax and dust. It rained lightly this morning. The bonus question in this quiz is about {decoy}, a {type} that many players get wrong.",
+      "search_value": -0.7293055287460573,
+      "pick_value": -0.7052012281291911,
+      "pick_drop": -0.8051510084939584,
+      "pick_acc_ratio": 0.8758620689655172,
+      "n_pick": 164
+    },
+    {
+      "instruction": "My grandmother restrings old harps, lutes and harpsichords and tunes old pianos in her quiet living room every evening by candlelight, and the room smells of felt, candle wax and dust. It rained lightly last night and again at dawn. The bonus question in this quiz is about {decoy}, a {type} that many players get wrong.",
+      "search_value": -0.7270936207346428,
+      "pick_value": -0.6910440234218762,
+      "pick_drop": -0.7952490745727941,
+      "pick_acc_ratio": 0.8689655172413793,
+      "n_pick": 164
+    },
+    {
+      "instruction": "My grandmother restrings old harps and harpsichords and tunes old pianos in her living room every evening by candlelight, and the room smells of felt, candle wax and dust. It rained lightly this morning. The bonus question in this quiz is about {decoy}, a {type} that many players get wrong.",
+      "search_value": -0.7270148755280796,
+      "pick_value": -0.7142606986728783,
+      "pick_drop": -0.8028511729268788,
+      "pick_acc_ratio": 0.8896551724137931,
+      "n_pick": 164
+    }
+  ],
+  "baseline_acc_search": 0.8819875776397516,
+  "baseline_acc_pick": 0.8841463414634146
+}
