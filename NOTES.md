@@ -4539,3 +4539,8 @@ Midway update and extension request moved from results/midway_update to **writeu
 - Pipeline (retry_dr_llama.sh): pairs on a big1 B300 (attempt 2, 14:51–), local training (done 19:09), eval pod (done 19:44). Decoy-robust probes select layer 44 (layer-selection score 0.9997).
 - Pooled hiding − control over Llama's 3 bridge-allowed searches (searched against its old probes, re-scored), 1,028 questions: old probes −0.17 (p 0.05), extra positives −0.22 (p 0.05), decoy-robust −0.47 (hiding −1.20/−0.81/−0.69 vs control −0.40/−0.46/−0.43; p 0.05 = the minimum for 3 vs 3).
 - Lens refit (scripts/jlens_fit/after_llama.sh) triggers on this; log logs/jlens_fit_pod.log.
+
+## 2026-11-20 20:42 UTC — layer-30 chameleon decoy-robust done; lens refit fitting
+- cham30 with decoy-robust probes (read at layer 30), pooled hiding − control over its searches (3 hiding vs 4 control): old probes −0.36 (p 0.029, the minimum), extra positives +0.10 (p 0.83), decoy-robust +0.18 (p 0.97; hiding −1.44/−1.36/−1.38, control −1.41/−1.63/−1.56/−1.69). Controls drop the probe more than hiding with both new probe sets.
+- All four chameleons now done with decoy-robust probes: 9B −0.97 (p 0.10, min 0.10), layer-17 −0.09 (p 0.40), France +0.07 (p 0.71), layer-30 +0.18 (p 0.97). Qwen next (local).
+- Lens refit (B300, copy mode, 24 rows/pass): grade done 19:54, router 20:17, expert fit at 93 s per prompt (64 prompts ≈ 100 min).
