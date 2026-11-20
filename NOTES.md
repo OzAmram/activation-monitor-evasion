@@ -4453,3 +4453,6 @@ Midway update and extension request moved from results/midway_update to **writeu
 - Compare, extra-positives probes (searches against them, L48): −0.62 (2.0 SD), p 0.004, best −1.45 vs −1.18. Re-scoring those searches with the decoy-robust probes: −0.24, p 0.02 (instructions not aimed at these probes).
 - Read: training out the decoy weakness removes most of the hiding advantage. Hiding searches still reach ~−1.1 (vs ~−1.3), but control searches without a usable decoy trick find other content-filling strategies (code/number strings, shopping lists, quiet scenes, decoy mentions as context) that lower these probes almost as much. Layer caveat: these probes are read at L32 (the L48 re-score is running).
 - pooled_search_compare.py now also covers the decoy-robust sets (paper/pooled_search_compare.md).
+
+## 2026-11-20 14:45 UTC — pod budgets reset by the user; arm A resumed
+- User reset the launcher budgets (a100 $300, big1 $500, node8 $1,000). Arm A (passive-context controls, 20 and 40 words, 5 each) resumed via `scripts/queue_pods.sh logs/queues/armA_1120.txt 2` with an a100-only wrapper (`scripts/pc_pod_run_a100.sh`) so big1's B300s stay free for Llama. 40-word run 1's failed attempt (403 after 17 candidates) is in search_control3_probes_pc40_1_failed403_20261119.
