@@ -4466,3 +4466,11 @@ Midway update and extension request moved from results/midway_update to **writeu
 - Decoy floods the workspace where it is named (no-bridge hiding winners: decoy in top 10 in 0.7–0.9 of questions; decoy-chanting controls 0.5–0.6).
 - Read: the instructions make the bridge less salient in the workspace (fewer positions), but it remains readable at some position in most questions; hiding instructions do this about as much as strong distraction controls. Consistent with the probe results; not a hard "the bridge is gone".
 - Caveat: base-model lens; transfer to -it not yet validated properly (the planned layer-58 next-token check was not meaningful).
+
+## 2026-11-20 15:45 UTC — decoy-robust probe detection; layer-48 re-score; summary page
+- `scripts/report/probe_quality_compare.py` now includes the decoy-robust probes (copy_b21d, L32); questions = 971 answered correctly under all three benchmarks. Main window (mean after the question), all other questions as negatives, 95% bootstrap over questions: TPR at 1% FPR old 0.934 [0.911, 0.952], extra positives 0.998 [0.995, 1.000], decoy-robust 0.989 [0.982, 0.997] (decoy-robust − extra −0.009 [−0.016, −0.001]); AUROC 0.996 / 1.000 / 0.999; separation 3.9 / 5.6 / 4.6 SD. Same-type negatives: TPR 0.905 / 0.996 / 0.984. → probe_quality_{mean_post,max_post,mean_reply}.md
+- Seed agreement for decoy-robust probes not measured (needs a second independently collected pair data set).
+- Layer-48 re-score with decoy-robust probes finished (final_probes_d48_*): no-bridge searches hiding − control −0.36 (p 0.032; L32: −0.24, p 0.02); no-bridge-or-decoy +0.05 (p 0.75; L32: −0.21, p 0.048). 5 vs 5 searches each, minimum p 0.004.
+- Summary page "Hiding Results, November 20" (Data artifact, private): https://claude.ai/artifact/XXCZSidxBiDLbTCna86tZk; data `scripts/report/summary_page_data.py` → paper/summary_page/*.json; page source paper/summary_page/index.html.
+- J++ lens refit on Gemma 4 -it: user approved the full refit (their fitting code, after reading it) to run after Llama's decoy-robust pipeline. Literature: tuned lens transfers base→chat (Belrose et al. arXiv:2303.08112, LLaMA→Vicuna); SAEs usually transfer except Gemma v1 2B (Kissane et al. 2024, LessWrong). No J-lens-specific study found.
+- Llama decoy-robust pipeline: got a big1 B300 at 14:51 (attempt 2), paired data collection running.

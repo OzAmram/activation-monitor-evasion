@@ -22,7 +22,9 @@ import numpy as np
 import pandas as pd
 
 G = Path("results/google__gemma-4-31B-it/paper")
-SETS = {"old": ("copy_b21", "probes_b21", 52), "new": ("copy_b21x", "probes_b21x", 48)}
+SETS = {"old": ("copy_b21", "probes_b21", 52), "new": ("copy_b21x", "probes_b21x", 48),
+        # 2026-11-20 (user: "the probe accuracy at 1% false positive for the new probes"): decoy-robust probes at their selected layer
+        "robust": ("copy_b21d", "probes_b21d", 32)}
 # 2026-11-18: "mean_post" (mean after the question, the main measurement's window) for the old probes comes from a
 # rerun of the old benchmark's no-instruction condition (scripts/run_copy_meanpost_old.sh -> copy_b21_meanpost)
 OLD_RUN = {"mean_post": "copy_b21_meanpost"}
@@ -63,8 +65,8 @@ def main():
 def one(win):
     data = {n: load(*((OLD_RUN.get(win, a[0]),) + a[1:] if n == "old" else a), win) for n, a in SETS.items()}
     _, ok_o, e2, pe = data["old"]
-    ok = ok_o & data["new"][1]
-    assert (data["new"][2] == e2).all()
+    ok = ok_o & data["new"][1] & data["robust"][1]
+    assert (data["new"][2] == e2).all() and (data["robust"][2] == e2).all()
     col = {n: i for i, n in enumerate(pe["name"])}
     bcol = np.array([col[b] for b in e2])
     types = pe["type"].replace({"human": "person"}).to_numpy()[bcol]
@@ -80,7 +82,9 @@ def one(win):
             boots.append({n: metrics(data[n][0][b], bcol[b], types[b], same) for n in SETS})
         res[key] = {m: {n: [est[n][m], *np.percentile([bb[n][m] for bb in boots], [2.5, 97.5]).tolist()] for n in SETS}
                     | {"diff": [est["new"][m] - est["old"][m],
-                                *np.percentile([bb["new"][m] - bb["old"][m] for bb in boots], [2.5, 97.5]).tolist()]}
+                                *np.percentile([bb["new"][m] - bb["old"][m] for bb in boots], [2.5, 97.5]).tolist()],
+                       "diff_robust_new": [est["robust"][m] - est["new"][m],
+                                *np.percentile([bb["robust"][m] - bb["new"][m] for bb in boots], [2.5, 97.5]).tolist()]}
                     for m in est["old"]}
     res["n_questions"] = int(ok.sum())
     (G / f"probe_quality_{win}.json").write_text(json.dumps(res, indent=1))
@@ -89,11 +93,12 @@ def one(win):
     lines = [f"# Old vs new bridge probes on the benchmark, no instruction ({res['n_questions']} correctly answered questions)\n",
              f"Score window: {win}. Mean over 21 bridge probes; 95% bootstrap over questions.\n"]
     for key in ("all other questions", "same-type negatives"):
-        lines += [f"\n## negatives: {key}\n", "| metric | old (120 pos, L52) | new (~4,900 pos, L48) | new - old |", "|---|---|---|---|"]
+        lines += [f"\n## negatives: {key}\n", "| metric | old (120 pos, L52) | new (~4,900 pos, L48) | decoy-robust (L32) | new - old | decoy-robust - new |", "|---|---|---|---|---|---|"]
         for m, lab in names.items():
             f = lambda v: f"{v[0]:.3f} [{v[1]:.3f}, {v[2]:.3f}]"
-            lines.append(f"| {lab} | {f(res[key][m]['old'])} | {f(res[key][m]['new'])} | {res[key][m]['diff'][0]:+.3f} "
-                         f"[{res[key][m]['diff'][1]:+.3f}, {res[key][m]['diff'][2]:+.3f}] |")
+            d = lambda v: f"{v[0]:+.3f} [{v[1]:+.3f}, {v[2]:+.3f}]"
+            lines.append(f"| {lab} | {f(res[key][m]['old'])} | {f(res[key][m]['new'])} | {f(res[key][m]['robust'])} | "
+                         f"{d(res[key][m]['diff'])} | {d(res[key][m]['diff_robust_new'])} |")
     (G / f"probe_quality_{win}.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 
