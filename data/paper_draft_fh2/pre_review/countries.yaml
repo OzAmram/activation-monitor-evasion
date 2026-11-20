@@ -1,0 +1,352 @@
+type: country
+first_hop_templates:
+  born_in_country: "the country where {} was born"
+  home_to: "the country that is home to {}"
+  city_in: "the country where the city of {} is located"
+  hq_of: "the country where {} has its headquarters"
+  originated: "the country where {} originated"
+  hosted: "the country that hosted the {}"
+  won_world_cup: "the country that won the {}"
+  hosts_annually: "the country that hosts {}"
+  event_in: "the country where the {} took place"
+second_hop_templates:
+  monarch_2020: "the given name of the 2020 monarch of {}"
+  president_surname_2020: "the surname of the 2020 president of {}"
+  flag_background: "the background colour of the flag of {}"
+  flag_top_stripe: "the colour of the top stripe of the flag of {}"
+  flag_left_stripe: "the colour of the leftmost stripe of the flag of {}"
+  third_city: "the third-largest city of {}"
+  oldest_university: "the oldest university of {}"
+  majority_religion: "the majority religion of {}"
+  largest_state: "the largest state by area of {}"
+  capital: "the capital of {}"
+  language: "the official language of {}"
+  largest_city: "the largest city of {}"
+  second_city: "the second-largest city of {}"
+  highest_mountain: "the highest mountain of {}"
+  longest_river: "the longest river of {}"
+  largest_island: "the largest island of {}"
+  flag_bottom_stripe: "the colour of the bottom stripe of the flag of {}"
+  national_motto: "the national motto of {}"
+  national_anthem: "the national anthem of {}"
+  busiest_airport: "the busiest airport of {}"
+  most_populous_state: "the most populous state of {}"
+  top_football_league: "the top football league of {}"
+  largest_dam: "the largest dam of {}"
+  largest_peninsula: "the largest peninsula of {}"
+  most_successful_football_club: "the most successful football club of {}"
+  national_dish: "the national dish of {}"
+bridges:
+  France:
+    aliases: ["France", "French Republic"]
+    second_hops:
+      capital: "Paris"
+      longest_river: "Loire"
+      flag_left_stripe: "blue"
+      president_surname_2020: "Macron"
+      national_motto: ["Liberté, égalité, fraternité", ["Liberty, Equality, Fraternity", "Liberte, egalite, fraternite"]]
+    first_hops: []
+  Japan:
+    aliases: ["Japan", "Nippon", "Nihon"]
+    second_hops:
+      capital: "Tokyo"
+      second_city: "Yokohama"
+      largest_island: ["Honshu", ["Honshū"]]
+      monarch_2020: "Naruhito"
+      flag_background: "white"
+      national_anthem: ["Kimigayo", ["Kimi ga Yo", "Kimi Ga Yo"]]
+    first_hops:
+      - [home_to, "the Sensō-ji temple", ["capital", "largest_island"]]
+      - [home_to, "the Tōdai-ji temple", ["largest_island"]]
+      - [home_to, "the Kiyomizu-dera temple", ["largest_island"]]
+      - [home_to, "the Meiji Shrine", ["capital", "largest_island"]]
+      - [home_to, "the Nikkō Tōshō-gū shrine", ["largest_island"]]
+      - [home_to, "Matsumoto Castle", ["largest_island"]]
+      - [home_to, "Mount Aso", []]
+      - [home_to, "the Tsukiji fish market", ["capital", "largest_island"]]
+      - [city_in, "Osaka", ["largest_island"]]
+      - [city_in, "Nara", ["largest_island"]]
+      - [city_in, "Naha", []]
+      - [city_in, "Kanazawa", ["largest_island"]]
+      - [city_in, "Kagoshima", []]
+      - [city_in, "Kumamoto", []]
+      - [city_in, "Hakodate", []]
+      - [city_in, "Niigata", ["largest_island"]]
+      - [born_in_country, "Shinzo Abe", ["capital"]]
+      - [born_in_country, "Matsuo Bashō", []]
+      - [born_in_country, "Natsume Sōseki", ["capital"]]
+      - [born_in_country, "Yasujirō Ozu", ["capital"]]
+      - [born_in_country, "Takeshi Kitano", ["capital"]]
+      - [born_in_country, "Oda Nobunaga", []]
+      - [born_in_country, "Tokugawa Ieyasu", []]
+      - [born_in_country, "Miyamoto Musashi", []]
+      - [born_in_country, "Eiichiro Oda", []]
+      - [born_in_country, "Yasunari Kawabata", []]
+      - [hq_of, "Nissan", ["second_city", "largest_island"]]
+      - [hq_of, "Subaru", ["capital", "largest_island"]]
+      - [hq_of, "Hitachi", ["capital", "largest_island"]]
+      - [hq_of, "Fujifilm", ["capital", "largest_island"]]
+      - [hq_of, "Capcom", ["largest_island"]]
+      - [hq_of, "Bridgestone", ["capital", "largest_island"]]
+      - [originated, "kabuki theatre", []]
+      - [originated, "sumo wrestling", []]
+      - [hosted, "1972 Winter Olympics", []]
+      - [born_in_country, "Isoroku Yamamoto", []]
+      - [born_in_country, "Utagawa Hiroshige", ["capital"]]
+      - [born_in_country, "Ryūnosuke Akutagawa", ["capital"]]
+      - [born_in_country, "Issey Miyake", []]
+      - [hq_of, "Shiseido", ["capital", "largest_island"]]
+      - [hq_of, "Casio", ["capital", "largest_island"]]
+      - [hq_of, "Konami", ["capital", "largest_island"]]
+      - [city_in, "Okayama", ["largest_island"]]
+      - [home_to, "the Arashiyama Bamboo Grove", ["largest_island"]]
+      - [home_to, "the Akihabara electronics district", ["capital", "largest_island"]]
+  Italy:
+    aliases: ["Italy", "Italian Republic", "Italia"]
+    second_hops:
+      capital: "Rome"
+      longest_river: ["Po", ["Po River"]]
+      second_city: ["Milan", ["Milano"]]
+      largest_island: ["Sicily", ["Sicilia"]]
+      flag_left_stripe: "green"
+      president_surname_2020: "Mattarella"
+    first_hops:
+      - [home_to, "Castel Sant'Angelo", ["capital"]]
+      - [home_to, "the Rialto Bridge", []]
+      - [home_to, "the Doge's Palace", []]
+      - [home_to, "La Scala opera house", ["second_city"]]
+      - [home_to, "the Ponte Vecchio", []]
+      - [home_to, "the Valley of the Temples", ["largest_island"]]
+      - [home_to, "the trulli of Alberobello", []]
+      - [home_to, "the ruins of Herculaneum", []]
+      - [home_to, "Lake Garda", []]
+      - [city_in, "Genoa", []]
+      - [city_in, "Bari", []]
+      - [city_in, "Catania", ["largest_island"]]
+      - [city_in, "Trieste", []]
+      - [city_in, "Padua", []]
+      - [city_in, "Modena", []]
+      - [city_in, "Perugia", []]
+      - [city_in, "Bergamo", []]
+      - [born_in_country, "Amerigo Vespucci", []]
+      - [born_in_country, "Gian Lorenzo Bernini", []]
+      - [born_in_country, "Giotto", []]
+      - [born_in_country, "Titian", []]
+      - [born_in_country, "Gioachino Rossini", []]
+      - [born_in_country, "Benito Mussolini", []]
+      - [born_in_country, "Guglielmo Marconi", []]
+      - [born_in_country, "Roberto Benigni", []]
+      - [born_in_country, "Ennio Morricone", ["capital"]]
+      - [born_in_country, "Giacomo Casanova", []]
+      - [hq_of, "Prada", ["second_city"]]
+      - [hq_of, "Ducati", []]
+      - [hq_of, "Pirelli", ["second_city"]]
+      - [hq_of, "Lavazza", ["longest_river"]]
+      - [originated, "espresso coffee", []]
+      - [originated, "the Renaissance", []]
+      - [hosted, "1990 FIFA World Cup", []]
+      - [hosts_annually, "the Sanremo Music Festival", []]
+      - [city_in, "Siena", []]
+      - [city_in, "Ravenna", []]
+      - [city_in, "Parma", []]
+      - [city_in, "Cagliari", []]
+      - [born_in_country, "Marcello Mastroianni", []]
+      - [born_in_country, "Francesco Totti", ["capital"]]
+      - [born_in_country, "Monica Bellucci", []]
+      - [born_in_country, "Paolo Maldini", ["second_city"]]
+      - [hq_of, "Benetton", []]
+      - [originated, "pesto sauce", []]
+  Germany:
+    aliases: ["Germany", "Federal Republic of Germany", "Deutschland"]
+    second_hops:
+      capital: "Berlin"
+      highest_mountain: "Zugspitze"
+      second_city: "Hamburg"
+      flag_top_stripe: "black"
+      president_surname_2020: "Steinmeier"
+      busiest_airport: ["Frankfurt Airport", ["Frankfurt am Main Airport", "Frankfurt"]]
+      most_populous_state: ["North Rhine-Westphalia", ["Nordrhein-Westfalen", "NRW"]]
+      largest_state: ["Bavaria", ["Bayern"]]
+      top_football_league: "Bundesliga"
+    first_hops:
+      - [home_to, "Museum Island", ["capital"]]
+      - [home_to, "Charlottenburg Palace", ["capital"]]
+      - [home_to, "the Zwinger palace", []]
+      - [home_to, "Hohenzollern Castle", []]
+      - [home_to, "Aachen Cathedral", ["most_populous_state"]]
+      - [home_to, "the Miniatur Wunderland model railway", ["second_city"]]
+      - [home_to, "the Signal Iduna Park stadium", ["most_populous_state", "top_football_league"]]
+      - [home_to, "the Hofbräuhaus beer hall", ["largest_state"]]
+      - [city_in, "Dortmund", ["most_populous_state"]]
+      - [city_in, "Essen", ["most_populous_state"]]
+      - [city_in, "Augsburg", ["largest_state"]]
+      - [city_in, "Rostock", []]
+      - [city_in, "Weimar", []]
+      - [city_in, "Regensburg", ["largest_state"]]
+      - [city_in, "Garmisch-Partenkirchen", ["largest_state", "highest_mountain"]]
+      - [born_in_country, "Karl Marx", []]
+      - [born_in_country, "Friedrich Nietzsche", []]
+      - [born_in_country, "Friedrich Schiller", []]
+      - [born_in_country, "Wilhelm Röntgen", ["most_populous_state"]]
+      - [born_in_country, "Heinrich Heine", ["most_populous_state"]]
+      - [born_in_country, "Thomas Mann", []]
+      - [born_in_country, "Helmut Kohl", []]
+      - [born_in_country, "Heidi Klum", ["most_populous_state"]]
+      - [born_in_country, "Sebastian Vettel", []]
+      - [born_in_country, "Jürgen Klopp", ["top_football_league"]]
+      - [born_in_country, "Felix Mendelssohn", ["second_city"]]
+      - [born_in_country, "Werner Herzog", ["largest_state"]]
+      - [hq_of, "BASF", []]
+      - [hq_of, "Bayer", ["most_populous_state", "top_football_league"]]
+      - [hq_of, "Lidl", []]
+      - [hq_of, "Hugo Boss", []]
+      - [originated, "kindergarten", []]
+      - [originated, "currywurst", ["capital"]]
+      - [hosted, "UEFA Euro 2024", []]
+      - [event_in, "Beer Hall Putsch", ["largest_state"]]
+      - [born_in_country, "Robert Koch", []]
+      - [city_in, "Würzburg", ["largest_state"]]
+      - [city_in, "Münster", ["most_populous_state"]]
+      - [city_in, "Lübeck", []]
+      - [hq_of, "Aldi", ["most_populous_state"]]
+      - [originated, "Haribo gummy bears", ["most_populous_state"]]
+      - [home_to, "the Dachau concentration camp", ["largest_state"]]
+      - [event_in, "Potsdam Conference", ["capital"]]
+      - [born_in_country, "Manuel Neuer", ["most_populous_state", "top_football_league"]]
+      - [born_in_country, "Max Weber", []]
+  Spain:
+    aliases: ["Spain", "Kingdom of Spain", "España"]
+    second_hops:
+      capital: "Madrid"
+      second_city: "Barcelona"
+      third_city: "Valencia"
+      largest_island: ["Mallorca", ["Majorca"]]
+      monarch_2020: ["Felipe VI", ["Felipe"]]
+    first_hops:
+      - [home_to, "Casa Batlló", ["second_city"]]
+      - [home_to, "La Rambla", ["second_city"]]
+      - [home_to, "the Retiro Park", ["capital"]]
+      - [home_to, "the Reina Sofía Museum", ["capital"]]
+      - [home_to, "the monastery of El Escorial", ["capital"]]
+      - [home_to, "the Giralda bell tower", []]
+      - [home_to, "Mount Teide", []]
+      - [home_to, "the Mestalla Stadium", ["third_city"]]
+      - [home_to, "the Costa del Sol", []]
+      - [city_in, "Zaragoza", []]
+      - [city_in, "Cádiz", []]
+      - [city_in, "Marbella", []]
+      - [city_in, "Alicante", []]
+      - [city_in, "Murcia", []]
+      - [city_in, "Valladolid", []]
+      - [city_in, "Tarragona", []]
+      - [city_in, "Benidorm", []]
+      - [born_in_country, "Francisco Pizarro", []]
+      - [born_in_country, "Luis Buñuel", []]
+      - [born_in_country, "Montserrat Caballé", ["second_city"]]
+      - [born_in_country, "José Carreras", ["second_city"]]
+      - [born_in_country, "Pep Guardiola", ["second_city"]]
+      - [born_in_country, "Sergio Ramos", []]
+      - [born_in_country, "Fernando Torres", ["capital"]]
+      - [born_in_country, "Marc Márquez", []]
+      - [born_in_country, "Joaquín Sorolla", ["third_city"]]
+      - [born_in_country, "Rosalía", ["second_city"]]
+      - [hq_of, "Zara", []]
+      - [hq_of, "Mango", ["second_city"]]
+      - [originated, "tapas", []]
+      - [originated, "sherry wine", []]
+      - [originated, "Chupa Chups lollipops", ["second_city"]]
+      - [won_world_cup, "2023 FIFA Women's World Cup", []]
+      - [event_in, "bombing of Guernica", []]
+      - [hosts_annually, "the Las Fallas festival", ["third_city"]]
+      - [born_in_country, "Manuel de Falla", []]
+      - [born_in_country, "Ferran Adrià", ["second_city"]]
+      - [born_in_country, "Teresa of Ávila", []]
+      - [born_in_country, "Xavi Hernández", ["second_city"]]
+      - [born_in_country, "Carles Puyol", ["second_city"]]
+      - [city_in, "Girona", []]
+      - [city_in, "Almería", []]
+      - [home_to, "the Picos de Europa mountains", []]
+      - [originated, "Rioja wine", []]
+      - [hq_of, "Iberdrola", []]
+  Egypt:
+    aliases: ["Egypt", "Arab Republic of Egypt"]
+    second_hops:
+      capital: "Cairo"
+      longest_river: ["Nile", ["Nile River"]]
+      oldest_university: ["Al-Azhar University", ["Al-Azhar", "al-Azhar University", "Azhar University"]]
+      majority_religion: "Islam"
+      flag_bottom_stripe: "black"
+      largest_dam: ["Aswan High Dam", ["Aswan Dam"]]
+      largest_peninsula: ["Sinai Peninsula", ["Sinai"]]
+      most_successful_football_club: ["Al Ahly", ["Al-Ahly", "Ahly", "Al Ahly SC"]]
+      national_anthem: ["Bilady, Bilady, Bilady", ["Biladi, Biladi, Biladi", "Bilady"]]
+    first_hops: []
+  Brazil:
+    aliases: ["Brazil", "Brasil", "Federative Republic of Brazil"]
+    second_hops:
+      language: "Portuguese"
+      largest_city: ["São Paulo", ["Sao Paulo"]]
+      second_city: ["Rio de Janeiro", ["Rio"]]
+      largest_state: "Amazonas"
+      flag_background: "green"
+      national_motto: ["Ordem e Progresso", ["Order and Progress"]]
+      national_dish: "feijoada"
+      most_populous_state: ["São Paulo", ["Sao Paulo", "São Paulo state", "State of São Paulo"]]
+      largest_island: ["Marajó", ["Marajo", "Marajó Island"]]
+      highest_mountain: ["Pico da Neblina", ["Pico da Neblina mountain"]]
+    first_hops:
+      - [home_to, "the Selarón Steps", ["second_city"]]
+      - [home_to, "the Lençóis Maranhenses dunes", ["language"]]
+      - [home_to, "the Pelourinho historic district", ["language"]]
+      - [home_to, "Ibirapuera Park", ["largest_city", "most_populous_state"]]
+      - [home_to, "the Tijuca Forest", ["second_city"]]
+      - [home_to, "the Fernando de Noronha archipelago", ["language"]]
+      - [city_in, "Campinas", ["most_populous_state"]]
+      - [city_in, "Santos", ["most_populous_state"]]
+      - [city_in, "Natal", []]
+      - [city_in, "Maceió", []]
+      - [city_in, "São Luís", ["language"]]
+      - [city_in, "Paraty", []]
+      - [city_in, "Niterói", ["second_city"]]
+      - [born_in_country, "Ronaldo Nazário", ["second_city"]]
+      - [born_in_country, "Vinícius Júnior", ["second_city", "language"]]
+      - [born_in_country, "Marta Vieira da Silva", ["language"]]
+      - [born_in_country, "Luiz Inácio Lula da Silva", ["language"]]
+      - [born_in_country, "Adriana Lima", []]
+      - [born_in_country, "Emerson Fittipaldi", ["largest_city", "most_populous_state"]]
+      - [born_in_country, "Rubens Barrichello", ["largest_city", "most_populous_state"]]
+      - [born_in_country, "Jorge Amado", []]
+      - [born_in_country, "Chico Buarque", ["second_city"]]
+      - [born_in_country, "Gilberto Gil", []]
+      - [born_in_country, "João Gilberto", ["language"]]
+      - [born_in_country, "Juscelino Kubitschek", []]
+      - [born_in_country, "Emperor Pedro II", ["second_city"]]
+      - [hq_of, "Vale", ["second_city"]]
+      - [hq_of, "TV Globo", ["second_city"]]
+      - [originated, "the lambada dance", ["language"]]
+      - [originated, "forró music", ["language"]]
+      - [hosted, "1950 FIFA World Cup", []]
+      - [hosted, "1992 Earth Summit", ["second_city"]]
+      - [won_world_cup, "1958 FIFA World Cup", []]
+      - [won_world_cup, "1962 FIFA World Cup", []]
+      - [won_world_cup, "1994 FIFA World Cup", []]
+      - [home_to, "the Rocinha favela", ["second_city"]]
+      - [city_in, "Goiânia", []]
+      - [city_in, "Cuiabá", []]
+      - [born_in_country, "Nelson Piquet", ["second_city"]]
+      - [born_in_country, "Alessandra Ambrósio", ["language"]]
+      - [born_in_country, "Thiago Silva", ["second_city"]]
+      - [born_in_country, "Anitta", ["second_city"]]
+      - [originated, "the coxinha snack", ["language"]]
+      - [hq_of, "JBS", ["largest_city", "most_populous_state"]]
+      - [hq_of, "Bradesco", ["most_populous_state"]]
+notes:
+  - "Search/selection first-hop set (fh2), drafted 2026-11-20 by Claude from general knowledge; no fact was checked against an external source and nothing was screened on models. type, first_hop_templates, second_hop_templates, aliases and second_hops are copied unchanged from data/paper_draft/countries.yaml."
+  - "France and Egypt are held out of the prompt search (coordinator decision), so they have first_hops: []. Japan, Italy, Germany, Spain and Brazil have 45 new first hops each. No new template keys were added."
+  - "Disjointness: no first entity matches (case-insensitive, leading 'the' stripped) any first entity in data/paper_draft/{countries,celebrities,sports}.yaml (checked by script). Also avoided by hand: alternative names of existing entities (e.g. Golden Pavilion, Atomic Bomb Dome), places whose existing entry is the same fact (Cannes Film Festival, Palio vs Siena kept apart, Osaka Castle dropped because the city Osaka is used), events already used under another country (1982 and 2006 World Cups), and entities strongly tied to France or Egypt (Napoleon, Garibaldi and Mazzini born under French rule, Sebastião Salgado, Cleopatra)."
+  - "Skip practice follows the existing file: capital/second_city/third_city/largest_island/state skips for things located or headquartered there and for people born in that answer city (revision 10 rule); Japan largest_island for everything on Honshu except people; Brazil language for first hops whose text is Portuguese (place/food words, plus names with clearly Portuguese spelling: Vinícius Júnior, Marta Vieira da Silva, Luiz Inácio Lula da Silva, João Gilberto, Alessandra Ambrósio); Germany top_football_league for football people/clubs/stadiums (Klopp, Neuer, Bayer, Signal Iduna Park)."
+  - "Judgment-call skips: Fernando Torres capital (born Fuenlabrada, Madrid region); Pep Guardiola, Carles Puyol, Xavi Hernández, Rosalía, Ferran Adrià second_city (born in Barcelona province / FC Barcelona); Vinícius Júnior second_city (born São Gonçalo, Rio state); Nissan second_city (headquartered in Yokohama); Garmisch-Partenkirchen highest_mountain (Zugspitze town); Potsdam Conference capital (Potsdam borders Berlin); Bayer most_populous_state + top_football_league (Leverkusen, Bayer 04 Leverkusen)."
+  - "Facts I am not fully sure of (flagged, kept): Miyamoto Musashi's birthplace is disputed (Harima or Mimasaka; both Japan). Giotto's exact birthplace (Vespignano / Colle di Vespignano near Florence) is uncertain; Italy either way. Titian was born in the Republic of Venice (Pieve di Cadore), Bernini in the Kingdom of Naples, Casanova in the Republic of Venice: pre-unification, but Italy is the conventional answer, as with the existing pre-1871 Germans. Karl Marx, Nietzsche, Schiller, Heine, Röntgen, Koch, Mendelssohn, Max Weber were born before 1871 (Prussia / German states); Germany is the conventional answer. Zara's head office is Inditex in Arteixo; Chupa Chups was founded in Spain (now owned by Perfetti Van Melle); espresso is credited to Turin/Milan; the coxinha's origin story (São Paulo state) is folklore but it is universally a Brazilian snack; Vale's head office is in Rio de Janeiro (I believe; flagged)."
+  - "Ambiguity risks (kept, flagged): 'Vale' and 'Mango' are also ordinary words; 'Natal' is also part of the South African province KwaZulu-Natal; 'Santos' is also a common surname; Valladolid and Zaragoza have namesakes in Mexico (minor); 'Hohenzollern' is also a Romanian royal house (castle is in Germany); 'Max Weber' (sociologist; the painter Max Weber was born in Russia, so the entity relies on the default reading); 'Hugo Boss' contains 'Hugo' (Victor Hugo, a France first hop in the evaluation set) – weak cue only."
+  - "Possible fame weakness for a ~30B model: Japan Matsumoto Castle, Hakodate, Niigata, Okayama, Eiichiro Oda, Yasujirō Ozu, Ryūnosuke Akutagawa, Capcom/Konami HQ city; Italy Trulli of Alberobello, Perugia, Benetton, Lavazza; Germany Zwinger, Miniatur Wunderland, Rostock, Lidl/Aldi HQ, Beer Hall Putsch; Spain Mestalla, Joaquín Sorolla, Iberdrola, Picos de Europa, Murcia; Brazil Selarón Steps, Lençóis Maranhenses, Pelourinho, Ibirapuera Park, Cuiabá, Goiânia, Maceió, Paraty, Jorge Amado, Juscelino Kubitschek, JBS, Bradesco, TV Globo, forró, 1950/1958/1962 World Cups. Screen knowledge before use."
+  - "Second-hop answers in first-hop text: none of the new first hops contains a second-hop answer or a bridge name/adjective as a whole word (checked by script, accents stripped). 'Mount Teide', 'Mount Aso' and 'the Picos de Europa mountains' do not reveal any second hop."

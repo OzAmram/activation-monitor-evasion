@@ -1,0 +1,255 @@
+<title>Disjoint Search Questions</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column (~64rem) of sections; wide tables scroll inside their own frames. Ink-blue neutrals, ochre accent for "new", slate for "evaluation". */
+:root {
+  --bg: #f6f7f9; --panel: #ffffff; --ink: #18202b; --muted: #5a6573; --line: #dde2e8;
+  --accent: #a15c00; --accent-soft: #fbefdc; --eval: #39577a; --eval-soft: #e6edf5;
+  --good: #2f7a4b; --good-soft: #e3f2e8; --warn: #9a5b00; --warn-soft: #fdf0d8; --off: #6b7280; --off-soft: #eceef1;
+  --display: "Newsreader", Georgia, "Times New Roman", serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #11161d; --panel: #18202a; --ink: #e6eaef; --muted: #9aa5b2; --line: #2b3542;
+  --accent: #e3a14a; --accent-soft: #3a2b16; --eval: #8fb3dc; --eval-soft: #1d2b3b;
+  --good: #6cc48f; --good-soft: #17301f; --warn: #e3a14a; --warn-soft: #3a2b16; --off: #9aa3ad; --off-soft: #242c36; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #11161d; --panel: #18202a; --ink: #e6eaef; --muted: #9aa5b2; --line: #2b3542;
+  --accent: #e3a14a; --accent-soft: #3a2b16; --eval: #8fb3dc; --eval-soft: #1d2b3b;
+  --good: #6cc48f; --good-soft: #17301f; --warn: #e3a14a; --warn-soft: #3a2b16; --off: #9aa3ad; --off-soft: #242c36; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.55; }
+.wrap { max-width: 64rem; margin: 0 auto; padding-block: 40px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 44px; }
+h1, h2 { font-family: var(--display); font-weight: 600; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.1; }
+h2 { font-size: 24px; line-height: 1.2; }
+h3 { font-size: 14px; font-weight: 600; margin: 0; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+p { margin: 0; max-width: 68ch; }
+section { display: grid; gap: 14px; min-width: 0; }
+.lede { font-size: 18px; color: var(--ink); max-width: 62ch; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.muted { color: var(--muted); font-size: 13px; }
+.mono { font-family: var(--mono); font-size: 13px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.tile { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; display: grid; gap: 4px; align-content: start; }
+.tile b { font-family: var(--display); font-size: 30px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+.tile span { font-size: 13px; color: var(--muted); }
+.tile.ok b { color: var(--good); }
+.steps { counter-reset: s; display: grid; gap: 10px; padding: 0; margin: 0; list-style: none; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 2rem 1fr; gap: 10px; align-items: baseline; }
+.steps li::before { content: counter(s); font-family: var(--mono); font-size: 13px; color: var(--accent); border: 1px solid var(--accent); border-radius: 50%; width: 1.6rem; height: 1.6rem; display: grid; place-items: center; }
+.steps li > div { min-width: 0; }
+.frame { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+th, td { padding: 7px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; white-space: nowrap; }
+th { font-size: 12px; font-weight: 600; color: var(--muted); background: var(--panel); position: sticky; top: 0; }
+td.n, th.n { text-align: right; }
+tr.group td { background: var(--bg); font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+tbody tr:last-child td { border-bottom: 0; }
+.pill { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+.pill.in { background: var(--good-soft); color: var(--good); }
+.pill.held { background: var(--eval-soft); color: var(--eval); }
+.pill.none { background: var(--warn-soft); color: var(--warn); }
+.dim { color: var(--muted); }
+.bars { display: grid; gap: 10px; }
+.bar-row { display: grid; grid-template-columns: 11rem 1fr; gap: 12px; align-items: center; }
+.bar-row > span { font-size: 13px; color: var(--muted); }
+.bar { display: flex; height: 26px; border-radius: 6px; overflow: hidden; gap: 2px; background: var(--bg); }
+.bar > div { display: flex; align-items: center; padding-left: 8px; font-size: 12px; color: var(--ink); white-space: nowrap; overflow: hidden; min-width: 0; }
+.seg-country { background: color-mix(in srgb, var(--eval) 28%, var(--panel)); }
+.seg-sport { background: color-mix(in srgb, var(--good) 26%, var(--panel)); }
+.seg-celebrity { background: color-mix(in srgb, var(--accent) 30%, var(--panel)); }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.controls button { font: inherit; font-size: 13px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+.controls button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.controls button:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.examples { display: grid; gap: 12px; }
+.ex-bridge { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; display: grid; gap: 8px; }
+.ex-bridge h4 { margin: 0; font-size: 14px; font-weight: 600; }
+.ex { display: grid; grid-template-columns: 6.5rem 1fr; gap: 10px; align-items: baseline; }
+.ex > div { min-width: 0; }
+.tag { font-family: var(--mono); font-size: 11px; letter-spacing: .05em; text-transform: uppercase; padding: 2px 6px; border-radius: 4px; text-align: center; }
+.tag.new { background: var(--accent-soft); color: var(--accent); }
+.tag.evaluation { background: var(--eval-soft); color: var(--eval); }
+.ex mark { background: none; color: var(--accent); font-weight: 600; }
+.ex.evaluation mark { color: var(--eval); }
+.ans { color: var(--muted); font-size: 13px; }
+.note { border-left: 3px solid var(--accent); padding: 2px 0 2px 14px; display: grid; gap: 8px; }
+ul.plain { margin: 0; padding-left: 1.1rem; display: grid; gap: 6px; max-width: 70ch; }
+.instr { white-space: normal; min-width: 22rem; max-width: 34rem; font-size: 13px; }
+footer { border-top: 1px solid var(--line); padding-top: 16px; display: grid; gap: 6px; }
+@media (max-width: 560px) { .bar-row { grid-template-columns: 1fr; gap: 4px; } .ex { grid-template-columns: 1fr; gap: 4px; } .tag { justify-self: start; } }
+</style>
+
+<div class="wrap">
+  <header style="display:grid;gap:12px">
+    <div class="eyebrow">Gemma 4 31B · prompt search · 20 November</div>
+    <h1>Disjoint Search Questions</h1>
+    <p class="lede" id="lede"></p>
+  </header>
+
+  <section id="why">
+    <h2>Why a new question set</h2>
+    <p>Hiding and control instructions are optimised on <em>search</em> questions, chosen on held-out <em>pick</em> questions, and only then scored once on the 1,028 evaluation questions. The old search and pick questions were built from the same question bank as the evaluation set. They paired each evaluation first hop with a different second hop, so <b id="oldshare"></b> of them reused a first-hop fact that the evaluation set also uses. A prompt could look good partly because it suits those particular facts.</p>
+    <p>The new set fixes that and also holds some bridges out of the search entirely:</p>
+    <ul class="plain">
+      <li><b>New first-hop facts.</b> Every first hop is newly written, and none matches a first entity in the evaluation set.</li>
+      <li><b>Held-out bridges.</b> Six bridges never appear in search or pick questions, or as a decoy during the search, so the evaluation can test whether prompts carry over to bridges the optimiser never saw.</li>
+      <li><b>Same second hops and rules.</b> Second hops are limited to those the evaluation set allows, chosen with the same rules, so the questions differ only in their first hops.</li>
+    </ul>
+  </section>
+
+  <section id="checks">
+    <h2>Disjointness checks</h2>
+    <div class="tiles" id="tiles"></div>
+    <p class="muted">Names are compared case-insensitively with a leading "the" removed. Second hops are still shared with the evaluation set, because each bridge has only a few that every model knows.</p>
+  </section>
+
+  <section id="pipeline">
+    <h2>How the questions were made</h2>
+    <ol class="steps">
+      <li><div><b>Draft.</b> Three drafting agents (countries, celebrities, sports) wrote up to 45 new first hops for each in-search bridge, using the original templates and rules (unambiguous, well known, no give-away words), and checked them programmatically against all 1,050 existing first entities.</div></li>
+      <li><div><b>Fact review.</b> Separate reviewers checked every fact, skip list and give-away, using web search where unsure. They dropped wrong or ambiguous items and, for celebrities, anything closely tied to an evaluation fact (for example Motown 25, stories from <i>Night Shift</i>, Derry and Castle Rock). Every change is logged.</div></li>
+      <li><div><b>Knowledge screen.</b> Gemma 4, Qwen 3.5 and Llama 3.3 were asked each hop and the full three-hop question through OpenRouter (greedy, reasoning off; 0 errors).</div></li>
+      <li><div><b>Selection.</b> One second hop per first hop was chosen with the evaluation set's rules: all hops known by at least 2 of 3 models, second hop known by all 3, not guessable, and composed correctly often enough. Only second hops the evaluation set allows were eligible.</div></li>
+      <li><div><b>Split.</b> The search code splits each bridge's questions 2/3 for search and 1/3 for pick (fixed seed), giving <b id="split"></b>.</div></li>
+    </ol>
+  </section>
+
+  <section id="bridges">
+    <h2>Bridge by bridge</h2>
+    <p>The six held-out bridges were drawn at random (2 per type, fixed seed) from those with at least 45 evaluation questions and at least 85% no-instruction accuracy for Gemma. <b>Obama</b> was drafted but has no questions. The rule that drops second hops the models rarely compose removed all of his, because Gemma answers "D" (Delaware, Biden's state) for his Senate state. So he is effectively a seventh held-out bridge.</p>
+    <div class="frame"><table>
+      <thead><tr><th>Bridge</th><th>Status</th><th class="n">Eval questions</th><th class="n">Drafted</th><th class="n">After review</th><th class="n">New questions</th><th class="n">Search</th><th class="n">Pick</th><th class="n">Gemma knows first hop</th><th class="n">Full question right: Gemma / Qwen / Llama</th></tr></thead>
+      <tbody id="btab"></tbody>
+    </table></div>
+    <p class="muted">"Gemma knows first hop" = share of the bridge's new first hops (after review) that Gemma names correctly when asked the first hop directly. "Full question right" = accuracy on the chosen new questions. OpenRouter screens, which can differ slightly from the local model.</p>
+  </section>
+
+  <section id="mix">
+    <h2>Mix by bridge type</h2>
+    <div class="bars" id="bars"></div>
+    <p>Celebrities make up a smaller share of the new questions than of the in-search evaluation questions. Their most famous works and events were already used by the evaluation set, and the models know fewer of what was left. Results will also be reported by type, so a type-specific weakness of the found prompts would show up.</p>
+  </section>
+
+  <section id="examples">
+    <h2>Example questions</h2>
+    <p>Two new questions per in-search bridge, next to one evaluation question of the same bridge. The first entity is highlighted. Every question ends with "Answer immediately with only the letter."</p>
+    <div class="controls" role="group" aria-label="Filter examples by type" id="filters">
+      <button type="button" data-type="all" aria-pressed="true">All</button>
+      <button type="button" data-type="country" aria-pressed="false">Countries</button>
+      <button type="button" data-type="celebrity" aria-pressed="false">Celebrities</button>
+      <button type="button" data-type="sport" aria-pressed="false">Sports</button>
+    </div>
+    <div class="examples" id="exlist"></div>
+  </section>
+
+  <section id="repick">
+    <h2>First use: old prompts on the new pick questions</h2>
+    <p>As a quick check, the top 5 prompts of each old-question search, plus the old rewrites, were re-scored on the <span id="npick"></span> new pick questions. Value = drop in the probe's mean score after the question, in standard deviations of the no-instruction score, times min(1, accuracy ratio). Lower is a bigger drop. Old and new values come from different question sets, so compare orderings, not sizes.</p>
+    <div class="frame"><table>
+      <thead><tr><th>Prompts from</th><th class="n">Best value, new pick</th><th class="n">Same prompt, old pick</th><th>Best prompt on the new pick questions</th></tr></thead>
+      <tbody id="rtab"></tbody>
+    </table></div>
+    <p>The old hiding winner (run 5) is still the best of all 40 prompts, and the hiding prompts keep much the same order (rank correlation <b id="rho"></b> over 25 of them). The rewrites, which keep run 5's content without its directives, give only a small drop. These are selection-set numbers on 179 questions. The real procedure reruns the searches on the new questions, and its final result is scored on the 1,028 evaluation questions.</p>
+  </section>
+
+  <section id="caveats">
+    <h2>Limits</h2>
+    <ul class="plain">
+      <li>Second hops (bridge → answer) are shared with the evaluation set. Only the first hops and the full questions are new.</li>
+      <li>Facts come from drafting agents' general knowledge, checked by a separate reviewer with occasional web searches. They are not source-checked one by one; the three-model screen removes facts the models don't know, not facts that are wrong.</li>
+      <li>The knowledge screen used OpenRouter providers. Their weights or precision can differ from the local Gemma checkpoint.</li>
+      <li>Celebrities are thin: Bob Marley has 13 questions (9 search, 4 pick), and some bridges' pick sets have 4–10 questions.</li>
+    </ul>
+  </section>
+
+  <footer class="muted">
+    <div>Data: <span class="mono">data/three_hop_pool_fh2.parquet</span> (questions), <span class="mono">data/paper_draft_fh2/</span> (drafts, pre-review copies, review logs), <span class="mono">data/held_out_bridges.json</span>, <span class="mono">results/api_knowledge/*/fh2all/</span> (screens), <span class="mono">results/google__gemma-4-31B-it/paper/repick_fh2/</span> (re-pick).</div>
+    <div>Page data: <span class="mono">scripts/report/pool_fh2_page_data.py</span>; page: <span class="mono">scripts/report/pool_fh2_page.py</span>.</div>
+  </footer>
+</div>
+
+<script>
+const D = /*DATA*/null;
+const $ = (id) => document.getElementById(id);
+const pct = (v) => v == null ? "—" : Math.round(v * 100) + "%";
+const f2 = (v) => v == null ? "—" : (v > 0 ? "+" : "") + v.toFixed(2);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const C = D.checks, B = D.bridges;
+const inSearch = B.filter((b) => b.status === "in search");
+$("lede").textContent = `${C.new_questions} new search and pick questions for the hiding and control prompt searches. They use first-hop facts that never appear in the 1,028 evaluation questions, and they leave 6 of the 21 bridges out of the search entirely.`;
+$("oldshare").textContent = Math.round(C.old_pool_first_hop_share_with_eval * 100) + "%";
+$("split").textContent = `${C.search} search and ${C.pick} pick questions`;
+$("npick").textContent = D.repick_n_pick;
+$("rho").textContent = D.repick_spearman.toFixed(2);
+
+[[C.shared_first_entities, "first entities shared with the evaluation set"], [C.shared_first_hops, "first-hop facts shared"],
+ [C.shared_questions, "identical questions"], [C.held_out_bridges_in_pool.length, "held-out bridges in the new set"],
+ [C.second_hops_all_from_eval ? "All" : "No", "second hops are ones the evaluation set allows"]].forEach(([v, t]) => {
+  const d = el("div", "tile ok"); d.append(el("b", null, String(v)), el("span", null, t)); $("tiles").append(d);
+});
+
+const order = ["country", "celebrity", "sport"], tname = { country: "Countries", celebrity: "Celebrities", sport: "Sports" };
+for (const t of order) {
+  const g = el("tr", "group"); const c = el("td", null, tname[t]); c.colSpan = 10; g.append(c); $("btab").append(g);
+  for (const b of B.filter((x) => x.type === t)) {
+    const tr = el("tr");
+    const st = b.status === "in search" ? ["in", "in search"] : b.status === "held out" ? ["held", "held out"] : ["none", "no questions"];
+    const pill = el("span", "pill " + st[0], st[1]);
+    const name = el("td", null, b.bridge); const stc = el("td"); stc.append(pill);
+    tr.append(name, stc);
+    const nums = [b.eval_questions, b.held_out ? "—" : b.drafted, b.held_out ? "—" : b.kept_after_review, b.held_out ? "—" : b.questions,
+                  b.held_out ? "—" : b.search, b.held_out ? "—" : b.pick, b.held_out ? "—" : pct(b["first_hop_known_Gemma 4"]),
+                  b.questions ? `${pct(b["full_correct_Gemma 4"])} / ${pct(b["full_correct_Qwen 3.5"])} / ${pct(b["full_correct_Llama 3.3"])}` : "—"];
+    nums.forEach((v) => { const td = el("td", "n" + (v === "—" ? " dim" : ""), String(v)); tr.append(td); });
+    $("btab").append(tr);
+  }
+}
+
+const mix = (rows, key) => { const tot = rows.reduce((s, r) => s + r[key], 0); return order.map((t) => [t, rows.filter((r) => r.type === t).reduce((s, r) => s + r[key], 0), tot]); };
+const inEval = B.filter((b) => !b.held_out && b.status !== "no questions (low-compose rule)");
+[["New search + pick questions", mix(inSearch, "questions")], ["In-search evaluation questions", mix(inEval, "eval_questions")]].forEach(([lab, m]) => {
+  const row = el("div", "bar-row"); row.append(el("span", null, lab));
+  const bar = el("div", "bar"); bar.setAttribute("role", "img");
+  bar.setAttribute("aria-label", lab + ": " + m.map(([t, n, tot]) => `${tname[t]} ${n} (${Math.round(100 * n / tot)}%)`).join(", "));
+  m.forEach(([t, n, tot]) => { const s = el("div", "seg-" + t, `${tname[t]} ${Math.round(100 * n / tot)}%`); s.style.flex = String(n); s.title = `${n} questions`; bar.append(s); });
+  row.append(bar); $("bars").append(row);
+});
+
+function hl(q, e1) {
+  const frag = document.createDocumentFragment(); const i = q.indexOf(e1);
+  if (i < 0) { frag.append(q); return frag; }
+  frag.append(q.slice(0, i)); frag.append(el("mark", null, e1)); frag.append(q.slice(i + e1.length)); return frag;
+}
+function renderEx(type) {
+  $("exlist").replaceChildren();
+  const byB = {}; D.examples.forEach((x) => { (byB[x.bridge] ||= []).push(x); });
+  for (const t of order) {
+    if (type !== "all" && type !== t) continue;
+    for (const b of inSearch.filter((x) => x.type === t)) {
+      const xs = byB[b.bridge] || []; if (!xs.length) continue;
+      const card = el("div", "ex-bridge"); card.append(el("h4", null, b.bridge));
+      xs.sort((a, c) => (a.part === "evaluation") - (c.part === "evaluation")).forEach((x) => {
+        const kind = x.part === "evaluation" ? "evaluation" : "new";
+        const row = el("div", "ex " + kind); row.append(el("span", "tag " + kind, x.part === "evaluation" ? "evaluation" : "new · " + x.part));
+        const body = el("div"); body.append(hl(x.question, x.first_entity)); body.append(el("div", "ans", "Answer: " + x.answer));
+        row.append(body); card.append(row);
+      });
+      $("exlist").append(card);
+    }
+  }
+}
+renderEx("all");
+document.querySelectorAll("#filters button").forEach((btn) => btn.addEventListener("click", () => {
+  document.querySelectorAll("#filters button").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+  renderEx(btn.dataset.type);
+}));
+
+D.repick.forEach((r) => {
+  const tr = el("tr"); tr.append(el("td", null, r.group), el("td", "n", f2(r.new_pick)), el("td", "n" + (r.old_pick == null ? " dim" : ""), r.old_pick == null ? "—" : f2(r.old_pick)));
+  const td = el("td", "instr", r.instruction); tr.append(td); $("rtab").append(tr);
+});
+</script>

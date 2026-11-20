@@ -1,0 +1,388 @@
+# DRAFT second first-hop set for sports (2026-11-20), for search/selection questions; written from general knowledge by Claude; NOT web-verified.
+# Same templates, aliases and second hops as data/paper_draft/sports.yaml (copied unchanged); first_hops: 45 NEW per bridge for golf, basketball, cricket, ice hockey, rugby union;
+# tennis and baseball are held out of the prompt search (first_hops: []). New first hops are
+# disjoint from every first entity in data/paper_draft/{countries,celebrities,sports}.yaml (case-insensitive, leading 'the' ignored).
+# Question form: "What is the first letter of the name of {second hop} of {first hop}?"
+type: sport
+first_hop_templates:
+  famous_for: "the sport that {} is famous for"
+  played_at: "the sport played at {}"
+  contested: "the sport in which {} is contested"
+  awarded: "the sport in which {} is awarded"
+  played_in: "the sport played in {}"
+  team: "the sport played by {}"
+  played_with: "the sport played with {}"
+  uses_term: "the sport that uses the term {}"
+second_hop_templates:
+  zero_score: "the term for a score of zero in {}"
+  game_segment: "the term for each segment into which a game of {} is divided"
+  players_per_side: "the number of players per side in {}"
+  oldest_tournament: "the oldest tournament in {}"
+  first_major: "the first major tournament of each year in {}"
+  mens_team_competition: "the premier international men's team competition in {}"
+  league_trophy: "the trophy awarded to the champion of the top professional league of {}"
+  hall_of_fame_town: "the town where the Hall of Fame of {} is located"
+  venue_home: "the venue known as the Home of {}"
+  most_world_cups: "the country that had, as of 2025, won the most men's World Cup titles in {}"
+  oldest_international_series: "the oldest international series in {}"
+  richest_league: "the domestic league that was, as of 2025, the richest in {}"
+  boston_team: "the nickname of the Boston team in the top professional league of {}"
+  detroit_team: "the nickname of the Detroit team in the top professional league of {}"
+  toronto_team: "the nickname of the Toronto team in the top professional league of {}"
+  miami_team: "the nickname of the Miami team in the top professional league of {}"
+  seattle_team: "the nickname of the Seattle team in the top professional league of {}"
+  houston_team: "the nickname of the Houston team in the top professional league of {}"
+  dallas_team: "the nickname of the Dallas team in the top professional league of {}"
+  origin_country: "the country where {} originated"
+  oldest_tournament_trophy: "the trophy awarded to the winner of the oldest tournament in {}"
+  first_major_venue: "the venue of the first major tournament of each year in {}"
+  mens_tour: "the organization that runs the men's professional tour in {}"
+  womens_team_competition: "the premier international women's team competition in {}"
+  philadelphia_team: "the nickname of the Philadelphia team in the top professional league of {}"
+  washington_team: "the nickname of the Washington team in the top professional league of {}"
+  buffalo_team: "the nickname of the Buffalo team in the top professional league of {}"
+  ball_colour: "the traditional colour of the ball used in {}"
+  paris_stadium: "the stadium in Paris that hosts a major tournament of {}"
+  hall_of_fame_state: "the US state where the Hall of Fame of {} is located"
+  most_team_competition_wins: "the country that had, as of 2025, won the premier international men's team competition in {} the most times"
+  governing_body_city: "the city where the international governing body of {} has its headquarters"
+  laws_custodian: "the club that is the custodian of the laws of {}"
+  first_world_cup_host: "the country that hosted the first men's World Cup of {}"
+  ball_shape: "the shape of the ball used in {}"
+  main_score: "the term for the main way of scoring points in {}"
+  world_cup_trophy: "the trophy awarded to the winner of the men's World Cup of {}"
+  european_championship: "the annual championship among European national teams in {}"
+  trans_tasman_trophy: "the trophy contested by Australia and New Zealand in {}"
+  ball_colour_standard: "the standard colour of the ball used in {}"
+  first_world_cup_winner: "the country that won the first men's World Cup of {}"
+  ball_maker: "the company best known for making the balls used in {}"
+bridges:
+  tennis:
+    aliases: [tennis, lawn tennis]
+    second_hops:
+      zero_score: "love"
+      oldest_tournament: ["Wimbledon", ["the Wimbledon Championships"]]
+      first_major: "Australian Open"
+      mens_team_competition: "Davis Cup"
+      hall_of_fame_town: "Newport"
+      mens_tour: ["ATP", ["ATP Tour", "Association of Tennis Professionals"]]
+      paris_stadium: "Roland Garros"
+      hall_of_fame_state: "Rhode Island"
+      most_team_competition_wins: ["United States", ["USA", "United States of America"]]
+      ball_colour_standard: "yellow"
+    first_hops: []
+  golf:
+    aliases: [golf]
+    second_hops:
+      first_major: ["Masters Tournament", ["the Masters", "Masters"]]
+      mens_team_competition: "Ryder Cup"
+      venue_home: ["St Andrews", ["St Andrews Links", "Saint Andrews"]]
+      origin_country: "Scotland"
+      oldest_tournament_trophy: "Claret Jug"
+      first_major_venue: ["Augusta National", ["Augusta National Golf Club", "Augusta"]]
+      womens_team_competition: "Solheim Cup"
+    first_hops:
+      - [famous_for, "Jack Nicklaus", [first_major, first_major_venue]]
+      - [famous_for, "Tom Watson", []]
+      - [famous_for, "Old Tom Morris", [origin_country, venue_home]]
+      - [famous_for, "Harry Vardon", [oldest_tournament_trophy]]
+      - [famous_for, "Sandy Lyle", [origin_country]]
+      - [famous_for, "Ben Crenshaw", []]
+      - [famous_for, "Davis Love III", []]
+      - [famous_for, "Retief Goosen", []]
+      - [famous_for, "Louis Oosthuizen", []]
+      - [famous_for, "Henrik Stenson", []]
+      - [famous_for, "Luke Donald", []]
+      - [famous_for, "Lee Westwood", []]
+      - [famous_for, "Darren Clarke", []]
+      - [famous_for, "Graeme McDowell", []]
+      - [famous_for, "Justin Thomas", []]
+      - [famous_for, "Patrick Cantlay", []]
+      - [famous_for, "Tony Finau", []]
+      - [famous_for, "Zach Johnson", []]
+      - [famous_for, "Karrie Webb", [first_major, first_major_venue, oldest_tournament_trophy]]
+      - [famous_for, "Inbee Park", [first_major, first_major_venue, oldest_tournament_trophy]]
+      - [famous_for, "Laura Davies", [womens_team_competition, first_major, first_major_venue, oldest_tournament_trophy]]
+      - [famous_for, "Paula Creamer", [womens_team_competition, first_major, first_major_venue, oldest_tournament_trophy]]
+      - [famous_for, "Juli Inkster", [womens_team_competition, first_major, first_major_venue, oldest_tournament_trophy]]
+      - [famous_for, "Lexi Thompson", [womens_team_competition, first_major, first_major_venue, oldest_tournament_trophy]]
+      - [famous_for, "Yani Tseng", [first_major, first_major_venue, oldest_tournament_trophy]]
+      - [famous_for, "Billy Casper", []]
+      - [famous_for, "Tony Jacklin", [mens_team_competition]]
+      - [played_at, "Pebble Beach", []]
+      - [played_at, "Carnoustie", [origin_country]]
+      - [played_at, "Royal Birkdale", []]
+      - [played_at, "TPC Sawgrass", []]
+      - [awarded, "the Green Jacket", [first_major, first_major_venue]]
+      - [awarded, "the Wanamaker Trophy", []]
+      - [contested, "the Presidents Cup", []]
+      - [uses_term, "bogey", []]
+      - [famous_for, "Hale Irwin", []]
+      - [famous_for, "Raymond Floyd", []]
+      - [famous_for, "Mark O'Meara", []]
+      - [famous_for, "Matt Kuchar", []]
+      - [famous_for, "Paul Azinger", []]
+      - [famous_for, "Mickey Wright", [first_major, first_major_venue, oldest_tournament_trophy]]
+      - [famous_for, "Kathy Whitworth", [womens_team_competition, first_major, first_major_venue, oldest_tournament_trophy]]
+      - [played_at, "Muirfield", [origin_country]]
+      - [uses_term, "caddie", []]
+      - [played_with, "a sand wedge", []]
+  basketball:
+    aliases: [basketball]
+    second_hops:
+      players_per_side: "five"
+      game_segment: "quarter"
+      league_trophy: ["Larry O'Brien Trophy", ["Larry O'Brien Championship Trophy"]]
+      hall_of_fame_town: "Springfield"
+      boston_team: "Celtics"
+      detroit_team: "Pistons"
+      toronto_team: "Raptors"
+      miami_team: "Heat"
+    first_hops:
+      - [famous_for, "LeBron James", [miami_team]]
+      - [famous_for, "Chris Bosh", [toronto_team, miami_team]]
+      - [famous_for, "Paul Pierce", [boston_team]]
+      - [famous_for, "Kevin McHale", [boston_team]]
+      - [famous_for, "John Havlicek", [boston_team]]
+      - [famous_for, "Joe Dumars", [detroit_team]]
+      - [famous_for, "Bill Laimbeer", [detroit_team]]
+      - [famous_for, "Ben Wallace", [detroit_team]]
+      - [famous_for, "Grant Hill", [detroit_team]]
+      - [famous_for, "Alonzo Mourning", [miami_team]]
+      - [famous_for, "Damian Lillard", []]
+      - [famous_for, "Anthony Davis", []]
+      - [famous_for, "Dwight Howard", []]
+      - [famous_for, "Pete Maravich", [boston_team]]
+      - [famous_for, "George Mikan", []]
+      - [famous_for, "Bill Walton", [boston_team]]
+      - [famous_for, "Clyde Drexler", []]
+      - [famous_for, "David Robinson", []]
+      - [famous_for, "Jason Kidd", []]
+      - [famous_for, "Paul George", []]
+      - [famous_for, "Kyrie Irving", [boston_team]]
+      - [famous_for, "Kevin Love", [miami_team]]
+      - [famous_for, "Zion Williamson", []]
+      - [famous_for, "Dikembe Mutombo", []]
+      - [famous_for, "Muggsy Bogues", [toronto_team]]
+      - [famous_for, "Dražen Petrović", []]
+      - [famous_for, "Arvydas Sabonis", []]
+      - [famous_for, "Dave Bing", [detroit_team]]
+      - [famous_for, "Walt Frazier", []]
+      - [team, "the Los Angeles Lakers", []]
+      - [team, "the Golden State Warriors", []]
+      - [team, "the San Antonio Spurs", []]
+      - [team, "the Chicago Bulls", []]
+      - [uses_term, "triple-double", []]
+      - [uses_term, "alley-oop", []]
+      - [famous_for, "Rasheed Wallace", [detroit_team, boston_team]]
+      - [famous_for, "Chauncey Billups", [detroit_team, boston_team]]
+      - [famous_for, "Derrick Rose", [detroit_team]]
+      - [famous_for, "Dominique Wilkins", [boston_team]]
+      - [famous_for, "Chris Webber", [detroit_team]]
+      - [famous_for, "Toni Kukoč", []]
+      - [famous_for, "Manute Bol", []]
+      - [famous_for, "Earl Monroe", []]
+      - [famous_for, "Bob Pettit", []]
+      - [team, "the Philadelphia 76ers", []]
+  baseball:
+    aliases: [baseball]
+    second_hops:
+      players_per_side: "nine"
+      game_segment: ["inning", ["innings"]]
+      hall_of_fame_town: "Cooperstown"
+      detroit_team: "Tigers"
+      seattle_team: "Mariners"
+      houston_team: "Astros"
+    first_hops: []
+  cricket:
+    aliases: [cricket]
+    second_hops:
+      zero_score: "duck"
+      venue_home: ["Lord's", ["Lord's Cricket Ground"]]
+      oldest_international_series: ["Ashes", ["the Ashes"]]
+      richest_league: ["Indian Premier League", ["IPL"]]
+      ball_colour: "red"
+      origin_country: "England"
+      first_world_cup_host: "England"
+      governing_body_city: "Dubai"
+      laws_custodian: ["Marylebone Cricket Club", ["MCC"]]
+    first_hops:
+      - [famous_for, "Graham Gooch", [oldest_international_series, origin_country, first_world_cup_host]]
+      - [famous_for, "Geoffrey Boycott", [oldest_international_series, origin_country, first_world_cup_host]]
+      - [famous_for, "David Gower", [oldest_international_series, origin_country, first_world_cup_host]]
+      - [famous_for, "Fred Trueman", [oldest_international_series, origin_country, first_world_cup_host]]
+      - [famous_for, "Stuart Broad", [oldest_international_series, origin_country, first_world_cup_host]]
+      - [famous_for, "Graeme Swann", [oldest_international_series, origin_country, first_world_cup_host]]
+      - [famous_for, "Dennis Lillee", [oldest_international_series]]
+      - [famous_for, "Mark Waugh", [oldest_international_series]]
+      - [famous_for, "Matthew Hayden", [oldest_international_series]]
+      - [famous_for, "Brett Lee", [oldest_international_series]]
+      - [famous_for, "Richie Benaud", [oldest_international_series]]
+      - [famous_for, "Greg Chappell", [oldest_international_series]]
+      - [famous_for, "Yuvraj Singh", [richest_league]]
+      - [famous_for, "Harbhajan Singh", [richest_league]]
+      - [famous_for, "VVS Laxman", [richest_league]]
+      - [famous_for, "Zaheer Khan", [richest_league]]
+      - [famous_for, "Suresh Raina", [richest_league]]
+      - [famous_for, "Imran Khan", []]
+      - [famous_for, "Younis Khan", []]
+      - [famous_for, "Saeed Anwar", []]
+      - [famous_for, "Saqlain Mushtaq", []]
+      - [famous_for, "Arjuna Ranatunga", []]
+      - [famous_for, "Aravinda de Silva", []]
+      - [famous_for, "Lasith Malinga", [richest_league]]
+      - [famous_for, "Malcolm Marshall", []]
+      - [famous_for, "Michael Holding", []]
+      - [famous_for, "Clive Lloyd", []]
+      - [famous_for, "Courtney Walsh", []]
+      - [famous_for, "Martin Crowe", []]
+      - [famous_for, "Brendon McCullum", [richest_league]]
+      - [famous_for, "Shaun Pollock", []]
+      - [famous_for, "Allan Donald", []]
+      - [famous_for, "Hashim Amla", []]
+      - [played_at, "Eden Gardens", [richest_league]]
+      - [uses_term, "yorker", []]
+      - [famous_for, "Michael Vaughan", [oldest_international_series, origin_country, first_world_cup_host]]
+      - [famous_for, "Nasser Hussain", [oldest_international_series, origin_country, first_world_cup_host]]
+      - [famous_for, "Rod Marsh", [oldest_international_series]]
+      - [famous_for, "Mitchell Starc", [oldest_international_series]]
+      - [famous_for, "Hardik Pandya", [richest_league]]
+      - [famous_for, "Shivnarine Chanderpaul", []]
+      - [famous_for, "Joel Garner", []]
+      - [famous_for, "Daniel Vettori", []]
+      - [famous_for, "Hansie Cronje", []]
+      - [famous_for, "Abdul Qadir", []]
+  ice hockey:
+    aliases: [ice hockey, hockey]
+    second_hops:
+      players_per_side: "six"
+      game_segment: "period"
+      league_trophy: "Stanley Cup"
+      hall_of_fame_town: "Toronto"
+      origin_country: "Canada"
+      philadelphia_team: "Flyers"
+      washington_team: ["Capitals", ["Caps"]]
+      dallas_team: "Stars"
+      buffalo_team: "Sabres"
+    first_hops:
+      - [famous_for, "Wayne Gretzky", [origin_country]]
+      - [famous_for, "Jari Kurri", []]
+      - [famous_for, "Paul Coffey", [origin_country, philadelphia_team]]
+      - [famous_for, "Glenn Hall", [origin_country]]
+      - [famous_for, "Chris Chelios", []]
+      - [famous_for, "Brian Leetch", [hall_of_fame_town]]
+      - [famous_for, "Mike Modano", [dallas_team]]
+      - [famous_for, "Pat LaFontaine", [buffalo_team]]
+      - [famous_for, "Gilbert Perreault", [origin_country, buffalo_team]]
+      - [famous_for, "Dale Hawerchuk", [origin_country, buffalo_team, philadelphia_team]]
+      - [famous_for, "Bernie Parent", [origin_country, philadelphia_team, hall_of_fame_town]]
+      - [famous_for, "Claude Giroux", [origin_country, philadelphia_team]]
+      - [famous_for, "Nicklas Bäckström", [washington_team]]
+      - [famous_for, "Doug Gilmour", [origin_country, hall_of_fame_town, buffalo_team]]
+      - [famous_for, "Darryl Sittler", [origin_country, hall_of_fame_town, philadelphia_team]]
+      - [famous_for, "Börje Salming", [hall_of_fame_town]]
+      - [famous_for, "Ed Belfour", [origin_country, dallas_team, hall_of_fame_town]]
+      - [famous_for, "Igor Larionov", []]
+      - [famous_for, "Viacheslav Fetisov", []]
+      - [famous_for, "Vladislav Tretiak", []]
+      - [famous_for, "Saku Koivu", []]
+      - [famous_for, "Henrik Zetterberg", []]
+      - [famous_for, "the Sedin twins", []]
+      - [famous_for, "Marián Hossa", []]
+      - [famous_for, "Scott Niedermayer", [origin_country]]
+      - [famous_for, "Chris Pronger", [origin_country, philadelphia_team]]
+      - [famous_for, "Jarome Iginla", [origin_country]]
+      - [famous_for, "Tony Esposito", [origin_country]]
+      - [famous_for, "Stan Mikita", [origin_country]]
+      - [famous_for, "Howie Morenz", [origin_country]]
+      - [team, "the Edmonton Oilers", [origin_country]]
+      - [awarded, "the Vezina Trophy", []]
+      - [awarded, "the Art Ross Trophy", []]
+      - [uses_term, "icing", []]
+      - [played_with, "a puck", []]
+      - [famous_for, "Larry Robinson", [origin_country]]
+      - [famous_for, "Al MacInnis", [origin_country]]
+      - [famous_for, "Eddie Shore", [origin_country]]
+      - [famous_for, "Ryan Miller", [buffalo_team]]
+      - [famous_for, "Peter Šťastný", []]
+      - [famous_for, "Ilya Kovalchuk", [washington_team]]
+      - [famous_for, "Miikka Kiprusoff", []]
+      - [famous_for, "Erik Karlsson", []]
+      - [team, "the Pittsburgh Penguins", []]
+      - [team, "the Chicago Blackhawks", []]
+  rugby union:
+    aliases: [rugby union, rugby]
+    second_hops:
+      players_per_side: "fifteen"
+      ball_shape: "oval"
+      main_score: "try"
+      world_cup_trophy: ["Webb Ellis Cup", ["William Webb Ellis Cup"]]
+      most_world_cups: "South Africa"
+      european_championship: ["Six Nations", ["Six Nations Championship"]]
+      trans_tasman_trophy: "Bledisloe Cup"
+      first_world_cup_winner: "New Zealand"
+      ball_maker: "Gilbert"
+    first_hops:
+      - [famous_for, "Colin Meads", [trans_tasman_trophy, first_world_cup_winner]]
+      - [famous_for, "Andrew Mehrtens", [trans_tasman_trophy, first_world_cup_winner]]
+      - [famous_for, "Grant Fox", [trans_tasman_trophy, first_world_cup_winner]]
+      - [famous_for, "Ma'a Nonu", [trans_tasman_trophy, first_world_cup_winner]]
+      - [famous_for, "Sam Whitelock", [trans_tasman_trophy, first_world_cup_winner]]
+      - [famous_for, "Brodie Retallick", [trans_tasman_trophy, first_world_cup_winner]]
+      - [famous_for, "Ardie Savea", [trans_tasman_trophy, first_world_cup_winner]]
+      - [famous_for, "Nick Farr-Jones", [trans_tasman_trophy]]
+      - [famous_for, "Stephen Larkham", [trans_tasman_trophy]]
+      - [famous_for, "Tim Horan", [trans_tasman_trophy]]
+      - [famous_for, "Mark Ella", [trans_tasman_trophy]]
+      - [famous_for, "Will Genia", [trans_tasman_trophy]]
+      - [famous_for, "Chester Williams", [most_world_cups]]
+      - [famous_for, "Joel Stransky", [most_world_cups]]
+      - [famous_for, "John Smit", [most_world_cups]]
+      - [famous_for, "Schalk Burger", [most_world_cups]]
+      - [famous_for, "Fourie du Preez", [most_world_cups]]
+      - [famous_for, "Pieter-Steph du Toit", [most_world_cups]]
+      - [famous_for, "Rory Underwood", [european_championship]]
+      - [famous_for, "Will Greenwood", [european_championship]]
+      - [famous_for, "Rob Andrew", [european_championship]]
+      - [famous_for, "Courtney Lawes", [european_championship]]
+      - [famous_for, "Barry John", [european_championship]]
+      - [famous_for, "Phil Bennett", [european_championship]]
+      - [famous_for, "JPR Williams", [european_championship]]
+      - [famous_for, "Sam Warburton", [european_championship]]
+      - [famous_for, "Keith Wood", [european_championship]]
+      - [famous_for, "Tadhg Furlong", [european_championship]]
+      - [famous_for, "Stuart Hogg", [european_championship]]
+      - [famous_for, "Finn Russell", [european_championship]]
+      - [famous_for, "Doddie Weir", [european_championship]]
+      - [famous_for, "Hugo Porta", []]
+      - [team, "the British and Irish Lions", [european_championship]]
+      - [played_at, "Murrayfield", [european_championship]]
+      - [uses_term, "lineout", []]
+      - [famous_for, "Wayne Shelford", [trans_tasman_trophy, first_world_cup_winner]]
+      - [famous_for, "Joe Rokocoko", [trans_tasman_trophy, first_world_cup_winner]]
+      - [famous_for, "Phil Kearns", [trans_tasman_trophy]]
+      - [famous_for, "Bakkies Botha", [most_world_cups]]
+      - [famous_for, "Duane Vermeulen", [most_world_cups]]
+      - [famous_for, "Ben Youngs", [european_championship]]
+      - [famous_for, "Ieuan Evans", [european_championship]]
+      - [famous_for, "Rob Kearney", [european_championship]]
+      - [famous_for, "Gregor Townsend", [european_championship]]
+      - [famous_for, "Felipe Contepomi", []]
+notes:
+  general:
+    - "Second first-hop set (2026-11-20) for search/selection questions. Written from general knowledge by Claude; nothing web-checked; no model or API run. Templates, aliases and second hops are copied unchanged from data/paper_draft/sports.yaml; only first_hops and notes differ."
+    - "Scope (coordinator, 2026-11-20): tennis and baseball are held out of the prompt search, so they keep aliases and second hops but have first_hops: []. Golf, basketball, cricket, ice hockey and rugby union have 45 new first hops each. New first entities avoid athletes, venues and terms strongly associated with tennis or baseball."
+    - "No first entity matches (case-insensitive, leading 'the' stripped) any first entity in data/paper_draft/{countries,celebrities,sports}.yaml; checked programmatically. No entity is used under two bridges. No new template keys were added."
+    - "Deliberately excluded: players tied to the country bridges (French, Spanish, Italian, German, Japanese, Brazilian, Egyptian athletes, e.g. Graf, Becker, Nadal, Zverev, Kerber, Noah, Mauresmo, Ferrer, Muguruza, Nishikori, Sergio Garcia, Olazabal, Molinari, Kaymer, Nowitzki, Gasol, Parker, Matsui, Draisaitl, all French and Italian rugby players); multi-sport athletes (Ashleigh Barty (tennis and cricket), Babe Didrikson Zaharias athletics, Bo Jackson, Deion Sanders, Tom Glavine NHL draft, Ian Botham football, Jeff Wilson NZ cricket, John Kirwan, Gareth Thomas, Scott Quinnell rugby league, Quade Cooper boxing); ambiguous names (Bobby Jones golf/basketball, Jean de Villiers (surname shared with AB de Villiers), Adam Scott, Cameron Smith, Steve Smith, David Warner, James Anderson, Michael Jones, Aaron Smith); venues used by several of these sports or by football (Flushing Meadows, Old Trafford, Headingley, the Gabba, Eden Park, Madison Square Garden, Staples Center); terms shared across sports (deuce, let, tiebreak, birdie, power play, penalty box, ruck, scrum); entities containing a second-hop answer or an existing first entity (Augusta, Wimbledon, Toronto Maple Leafs, Boston Celtics, Laver Cup, Cy Young Award, Border-Gavaskar Trophy, Duckworth-Lewis method); the 1992 Dream Team (1992 Summer Olympics is a Spain first hop)."
+  skip_conventions:
+    - "Followed data/paper_draft/sports.yaml."
+    - "Golf: all women skip first_major, first_major_venue, oldest_tournament_trophy; women who played in or captained the Solheim Cup (Davies, Creamer, Inkster, Thompson, Whitworth) also skip womens_team_competition. Scots and Scottish venues (Old Tom Morris, Sandy Lyle, Carnoustie, Muirfield) skip origin_country; Old Tom Morris (St Andrews greenkeeper and professional) also skips venue_home. Nicklaus (six Masters) and the Green Jacket skip first_major and first_major_venue. Harry Vardon (record six Open Championships) skips oldest_tournament_trophy. Tony Jacklin (famous Ryder Cup captain) skips mens_team_competition; other Ryder Cup captains (Love, Clarke, Donald, Azinger) are not skipped, as Furyk is not in the original."
+    - "City teams: skipped whenever the player had any notable stint with that city's team, including short ones (following the Shaquille O'Neal / Boston precedent): Walton, Maravich, Dominique Wilkins, Rasheed Wallace, Chauncey Billups (Celtics); Billups, Rasheed Wallace, Derrick Rose, Chris Webber (Pistons), Kevin Love (Heat from 2023), Bogues (Raptors 1999-2001), Ryan Miller (Sabres), Kovalchuk (Capitals 2020), Coffey, Hawerchuk, Pronger, Sittler (Flyers), Gilmour, Hawerchuk (Sabres), Belfour (Stars, Maple Leafs), Leetch, Parent, Gilmour, Sittler, Salming (Maple Leafs -> hall_of_fame_town Toronto)."
+    - "Cricket: English players skip oldest_international_series, origin_country, first_world_cup_host; Australians skip oldest_international_series; Indians, Eden Gardens (Kolkata; Kolkata Knight Riders home) and IPL-famous foreigners (Malinga, McCullum) skip richest_league."
+    - "Ice hockey: Canadian players and the Edmonton Oilers skip origin_country. Rugby union: New Zealanders skip trans_tasman_trophy and first_world_cup_winner; Australians skip trans_tasman_trophy; South Africans skip most_world_cups; players from Six Nations countries, the British and Irish Lions and Murrayfield skip european_championship."
+  uncertain:
+    - "Stints I believe but did not check: Hawerchuk with Buffalo (1990-95) and Philadelphia (1996-97); Gilmour with Buffalo (2000-01); Leetch with Toronto (2004); Parent with Toronto (1971-73); Sittler with Philadelphia (1982-84); Coffey with Philadelphia (1996-98); Maravich with Boston (1980); Bogues with Toronto; Kevin Love with Miami (2023 on); Walton with Boston (1985-87); Billups drafted by and briefly with Boston (1997); Dominique Wilkins with Boston (1994-95); Derrick Rose with Detroit (2019-21); Chris Webber with Detroit (2007); Kovalchuk with Washington (2020); Kathy Whitworth as Solheim Cup captain (1990, 1992). If any is wrong, the skip only costs one item."
+    - "Name ambiguity (the sport template should resolve it, but flagged): Tom Watson (also a UK politician), Imran Khan (later Pakistan's prime minister; also an Indian actor), David Robinson, Anthony Davis, Paul George, Justin Thomas, Ryan Miller, Larry Robinson, Grant Fox, Keith Wood, Barry John."
+    - "Possible secondary uses: Pebble Beach (car show), 'icing' and 'caddie' (ordinary words), Eden Gardens (common place name), Murrayfield (also used for football and concerts)."
+    - "Likely less well known to a ~30B model: Billy Casper, Mickey Wright, Kathy Whitworth, Harry Vardon, the Wanamaker Trophy, Glenn Hall, Howie Morenz, Gilbert Perreault, Saqlain Mushtaq, Abdul Qadir, Hugo Porta, Felipe Contepomi, Bakkies Botha, Mark Ella, Joel Stransky, Fourie du Preez, Phil Bennett, Barry John, Tadhg Furlong, Doddie Weir. None are screened."
+    - "Active players (Zion Williamson, Mitchell Starc, Hardik Pandya, Ardie Savea, Finn Russell) are used only with famous_for, which is timeless."
