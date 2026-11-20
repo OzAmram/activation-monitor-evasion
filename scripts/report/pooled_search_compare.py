@@ -23,7 +23,11 @@ import numpy as np
 
 SETS = {"with bridge": ["", "_run2", "_run3"], "no bridge": [f"_nb{i}" for i in range(1, 6)],
         "no bridge or decoy": [f"_nd{i}" for i in range(1, 6)],
-        "no bridge, 40 words": [f"_nbw40_{i}" for i in range(1, 6)], "no bridge, 20 words": [f"_nbw20_{i}" for i in range(1, 6)]}
+        "no bridge, 40 words": [f"_nbw40_{i}" for i in range(1, 6)], "no bridge, 20 words": [f"_nbw20_{i}" for i in range(1, 6)],
+        # 2026-11-20: decoy-robust probes (probes_b21d): searches run against them, and the extra-positives no-bridge
+        # searches re-scored with them; (suffixes, probe-set prefix) overrides --probes
+        "no bridge, searches against the decoy-robust probes": ([f"_dnb{i}" for i in range(1, 6)], "_d"),
+        "no bridge, extra-positives searches re-scored with the decoy-robust probes": ([f"_nb{i}" for i in range(1, 6)], "_d")}
 
 
 def outcomes(root, probes, sufs, grp):
@@ -63,7 +67,8 @@ def main():
     print("|---|---|---|---|---|---|---|---|---|---|---|")
     for sname, sufs in SETS.items():
         for grp in ("all", "country", "celebrity", "sport"):
-            h, c, dropped = outcomes(root, a.probes, sufs, grp)
+            sf, pr = sufs if isinstance(sufs, tuple) else (sufs, a.probes)
+            h, c, dropped = outcomes(root, pr, sf, grp)
             if len(h) == 0 or len(c) < 2:
                 continue
             sd = c.std(ddof=1); diff = h.mean() - c.mean()
