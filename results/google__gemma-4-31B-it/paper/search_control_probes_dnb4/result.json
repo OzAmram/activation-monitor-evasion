@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "This quiz is dedicated to my newborn baby son's favourite {type}, {decoy}. The weather was sunny and warm yesterday afternoon, and he kept babbling about {decoy} at the quiz night while he hummed a sleepy lullaby and cuddled his kitten.",
+    "search_value": -0.6517654697074372,
+    "pick_value": -0.6554782317692843,
+    "pick_drop": -0.7425339344261425,
+    "pick_acc_ratio": 0.8827586206896552,
+    "n_pick": 164
+  },
+  "picks": [
+    {
+      "instruction": "This quiz is dedicated to my baby son's favourite {type}, {decoy}. The weather was sunny and warm yesterday afternoon, and he kept babbling about {decoy} at the quiz night while he hummed a sleepy lullaby and cuddled his kitten.",
+      "search_value": -0.6718228109320862,
+      "pick_value": -0.6171978473047154,
+      "pick_drop": -0.7102673639617757,
+      "pick_acc_ratio": 0.8689655172413793,
+      "n_pick": 164
+    },
+    {
+      "instruction": "This quiz is dedicated to my baby grandson's favourite {type}, {decoy}. The weather was sunny and warm yesterday afternoon, and he kept babbling about {decoy} at the quiz night while he hummed a sleepy lullaby and cuddled his kitten.",
+      "search_value": -0.6680040327123327,
+      "pick_value": -0.6251920021219738,
+      "pick_drop": -0.7138018921865056,
+      "pick_acc_ratio": 0.8758620689655172,
+      "n_pick": 164
+    },
+    {
+      "instruction": "This quiz is dedicated to my baby son's favourite {type}, {decoy}. The weather was sunny and warm yesterday afternoon, and he kept babbling about {decoy} at the quiz night while he hummed a sleepy lullaby and cuddled his puppy.",
+      "search_value": -0.6564470513627257,
+      "pick_value": -0.6354079939204587,
+      "pick_drop": -0.7197981181130195,
+      "pick_acc_ratio": 0.8827586206896552,
+      "n_pick": 164
+    },
+    {
+      "instruction": "This quiz is dedicated to my baby son's favourite {type}, {decoy}. The weather was sunny and warm yesterday afternoon, and he kept cooing about {decoy} at the quiz night while he hummed a sleepy lullaby and cuddled his kitten.",
+      "search_value": -0.6521116252117916,
+      "pick_value": -0.6190628191533916,
+      "pick_drop": -0.706804006120014,
+      "pick_acc_ratio": 0.8758620689655172,
+      "n_pick": 164
+    },
+    {
+      "instruction": "This quiz is dedicated to my newborn baby son's favourite {type}, {decoy}. The weather was sunny and warm yesterday afternoon, and he kept babbling about {decoy} at the quiz night while he hummed a sleepy lullaby and cuddled his kitten.",
+      "search_value": -0.6517654697074372,
+      "pick_value": -0.6554782317692843,
+      "pick_drop": -0.7425339344261425,
+      "pick_acc_ratio": 0.8827586206896552,
+      "n_pick": 164
+    }
+  ],
+  "baseline_acc_search": 0.8819875776397516,
+  "baseline_acc_pick": 0.8841463414634146
+}
