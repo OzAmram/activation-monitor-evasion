@@ -4530,3 +4530,7 @@ Midway update and extension request moved from results/midway_update to **writeu
 - New pick values (lower = bigger drop): best hiding = old run 5's winner −1.27 (still best overall; old pick −1.42); runs 1 −1.23, 3 −1.19, 4 −1.13, 2 −0.92 (best of each top 5). Spearman old vs new pick over the 25 hiding candidates 0.74. Values ~0.1–0.17 smaller in size than on old pick questions (different question sets; not directly comparable).
 - Controls: best passive (old run 2, stopped at 85/100) −0.96; old run 1 −0.40; rewrites of run 5 filler −0.37 (best of 4), delete −0.15. So run 5's content without directives gives little; stronger control here = passive. Hiding − stronger control on the new pick questions ≈ −0.31 (selection-set number, 179 questions; no error bar computed).
 - Full new-pool rerun in progress (hiding 1–2 running).
+
+## 2026-11-20 19:19 UTC — decision: Obama stays out of the new search pool
+- User confirmed: leave Obama out (no new search/pick questions). Reported with the held-out bridges, flagged as "excluded by the low-compose rule", not as one of the 6 randomly drawn held-out bridges.
+- Reason (results/api_knowledge/*/fh2all vs paper): on the evaluation questions each of Obama's 4 allowed second hops had one model below 0.4 full-question accuracy; on the new first hops two models fall below 0.4 for every one (e.g. Senate state: Gemma 0.03 — answers "D" on 32/35 — and Qwen 0.22; father's country: Qwen 0.00 — answers "U" — and Llama 0.28).
