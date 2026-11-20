@@ -4534,3 +4534,8 @@ Midway update and extension request moved from results/midway_update to **writeu
 ## 2026-11-20 19:19 UTC — decision: Obama stays out of the new search pool
 - User confirmed: leave Obama out (no new search/pick questions). In final results he is simply one of the held-out bridges (user: no need to differentiate); data/held_out_bridges.json "reporting_held_out" lists the 7.
 - Reason (results/api_knowledge/*/fh2all vs paper): on the evaluation questions each of Obama's 4 allowed second hops had one model below 0.4 full-question accuracy; on the new first hops two models fall below 0.4 for every one (e.g. Senate state: Gemma 0.03 — answers "D" on 32/35 — and Qwen 0.22; father's country: Qwen 0.00 — answers "U" — and Llama 0.28).
+
+## 2026-11-20 19:47 UTC — Llama 3.3 70B decoy-robust probes done
+- Pipeline (retry_dr_llama.sh): pairs on a big1 B300 (attempt 2, 14:51–), local training (done 19:09), eval pod (done 19:44). Decoy-robust probes select layer 44 (layer-selection score 0.9997).
+- Pooled hiding − control over Llama's 3 bridge-allowed searches (searched against its old probes, re-scored), 1,028 questions: old probes −0.17 (p 0.05), extra positives −0.22 (p 0.05), decoy-robust −0.47 (hiding −1.20/−0.81/−0.69 vs control −0.40/−0.46/−0.43; p 0.05 = the minimum for 3 vs 3).
+- Lens refit (scripts/jlens_fit/after_llama.sh) triggers on this; log logs/jlens_fit_pod.log.
