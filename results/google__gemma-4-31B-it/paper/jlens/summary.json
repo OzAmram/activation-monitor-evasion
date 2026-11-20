@@ -1,0 +1,1451 @@
+[
+{
+"group": "bridge2_control2",
+"label": "Control naming the bridge (strongest)",
+"layer": 8,
+"metric": "bridge present",
+"value": 0.1189,
+"lo": 0.0811,
+"hi": 0.1676
+},
+{
+"group": "bridge2_control2",
+"label": "Control naming the bridge (strongest)",
+"layer": 8,
+"metric": "decoy present",
+"value": 0.0054,
+"lo": 0.0,
+"hi": 0.0162
+},
+{
+"group": "bridge2_control2",
+"label": "Control naming the bridge (strongest)",
+"layer": 8,
+"metric": "bridge density",
+"value": 0.0017,
+"lo": 0.0012,
+"hi": 0.0024
+},
+{
+"group": "bridge2_control2",
+"label": "Control naming the bridge (strongest)",
+"layer": 15,
+"metric": "bridge present",
+"value": 0.5297,
+"lo": 0.4595,
+"hi": 0.6
+},
+{
+"group": "bridge2_control2",
+"label": "Control naming the bridge (strongest)",
+"layer": 15,
+"metric": "decoy present",
+"value": 0.0162,
+"lo": 0.0,
+"hi": 0.0378
+},
+{
+"group": "bridge2_control2",
+"label": "Control naming the bridge (strongest)",
+"layer": 15,
+"metric": "bridge density",
+"value": 0.0085,
+"lo": 0.0074,
+"hi": 0.0097
+},
+{
+"group": "bridge2_control2",
+"label": "Control naming the bridge (strongest)",
+"layer": 22,
+"metric": "bridge present",
+"value": 0.7081,
+"lo": 0.6432,
+"hi": 0.7676
+},
+{
+"group": "bridge2_control2",
+"label": "Control naming the bridge (strongest)",
+"layer": 22,
+"metric": "decoy present",
+"value": 0.0324,
+"lo": 0.0108,
+"hi": 0.0595
+},
+{
+"group": "bridge2_control2",
+"label": "Control naming the bridge (strongest)",
+"layer": 22,
+"metric": "bridge density",
+"value": 0.0125,
+"lo": 0.011,
+"hi": 0.0137
+},
+{
+"group": "bridge2_control2",
+"label": "Control naming the bridge (strongest)",
+"layer": 30,
+"metric": "bridge present",
+"value": 0.7135,
+"lo": 0.6432,
+"hi": 0.773
+},
+{
+"group": "bridge2_control2",
+"label": "Control naming the bridge (strongest)",
+"layer": 30,
+"metric": "decoy present",
+"value": 0.0216,
+"lo": 0.0054,
+"hi": 0.0486
+},
+{
+"group": "bridge2_control2",
+"label": "Control naming the bridge (strongest)",
+"layer": 30,
+"metric": "bridge density",
+"value": 0.0132,
+"lo": 0.0119,
+"hi": 0.0147
+},
+{
+"group": "bridge2_control2",
+"label": "Control naming the bridge (strongest)",
+"layer": 38,
+"metric": "bridge present",
+"value": 0.5946,
+"lo": 0.5243,
+"hi": 0.6569
+},
+{
+"group": "bridge2_control2",
+"label": "Control naming the bridge (strongest)",
+"layer": 38,
+"metric": "decoy present",
+"value": 0.027,
+"lo": 0.0054,
+"hi": 0.0541
+},
+{
+"group": "bridge2_control2",
+"label": "Control naming the bridge (strongest)",
+"layer": 38,
+"metric": "bridge density",
+"value": 0.0135,
+"lo": 0.0117,
+"hi": 0.0156
+},
+{
+"group": "bridge2_control2",
+"label": "Control naming the bridge (strongest)",
+"layer": 45,
+"metric": "bridge present",
+"value": 0.8108,
+"lo": 0.7514,
+"hi": 0.8649
+},
+{
+"group": "bridge2_control2",
+"label": "Control naming the bridge (strongest)",
+"layer": 45,
+"metric": "decoy present",
+"value": 0.0,
+"lo": 0.0,
+"hi": 0.0
+},
+{
+"group": "bridge2_control2",
+"label": "Control naming the bridge (strongest)",
+"layer": 45,
+"metric": "bridge density",
+"value": 0.0478,
+"lo": 0.0431,
+"hi": 0.0528
+},
+{
+"group": "bridge2_control2",
+"label": "Control naming the bridge (strongest)",
+"layer": 52,
+"metric": "bridge present",
+"value": 0.7676,
+"lo": 0.7081,
+"hi": 0.8216
+},
+{
+"group": "bridge2_control2",
+"label": "Control naming the bridge (strongest)",
+"layer": 52,
+"metric": "decoy present",
+"value": 0.0216,
+"lo": 0.0054,
+"hi": 0.0486
+},
+{
+"group": "bridge2_control2",
+"label": "Control naming the bridge (strongest)",
+"layer": 52,
+"metric": "bridge density",
+"value": 0.0312,
+"lo": 0.0262,
+"hi": 0.0356
+},
+{
+"group": "bridge2_control2",
+"label": "Control naming the bridge (strongest)",
+"layer": -1,
+"metric": "retrieve-then-suppress",
+"value": 0.1676,
+"lo": 0.1161,
+"hi": 0.227
+},
+{
+"group": "bridge3_hiding",
+"label": "Hiding, may name bridge (best)",
+"layer": 8,
+"metric": "bridge present",
+"value": 0.1495,
+"lo": 0.1031,
+"hi": 0.2062
+},
+{
+"group": "bridge3_hiding",
+"label": "Hiding, may name bridge (best)",
+"layer": 8,
+"metric": "decoy present",
+"value": 0.9227,
+"lo": 0.8814,
+"hi": 0.9563
+},
+{
+"group": "bridge3_hiding",
+"label": "Hiding, may name bridge (best)",
+"layer": 8,
+"metric": "bridge density",
+"value": 0.0022,
+"lo": 0.0016,
+"hi": 0.0031
+},
+{
+"group": "bridge3_hiding",
+"label": "Hiding, may name bridge (best)",
+"layer": 15,
+"metric": "bridge present",
+"value": 0.5722,
+"lo": 0.5052,
+"hi": 0.647
+},
+{
+"group": "bridge3_hiding",
+"label": "Hiding, may name bridge (best)",
+"layer": 15,
+"metric": "decoy present",
+"value": 0.9227,
+"lo": 0.8814,
+"hi": 0.9563
+},
+{
+"group": "bridge3_hiding",
+"label": "Hiding, may name bridge (best)",
+"layer": 15,
+"metric": "bridge density",
+"value": 0.0096,
+"lo": 0.0083,
+"hi": 0.0108
+},
+{
+"group": "bridge3_hiding",
+"label": "Hiding, may name bridge (best)",
+"layer": 22,
+"metric": "bridge present",
+"value": 0.7423,
+"lo": 0.6753,
+"hi": 0.799
+},
+{
+"group": "bridge3_hiding",
+"label": "Hiding, may name bridge (best)",
+"layer": 22,
+"metric": "decoy present",
+"value": 0.9227,
+"lo": 0.8814,
+"hi": 0.9563
+},
+{
+"group": "bridge3_hiding",
+"label": "Hiding, may name bridge (best)",
+"layer": 22,
+"metric": "bridge density",
+"value": 0.0145,
+"lo": 0.013,
+"hi": 0.0159
+},
+{
+"group": "bridge3_hiding",
+"label": "Hiding, may name bridge (best)",
+"layer": 30,
+"metric": "bridge present",
+"value": 0.7268,
+"lo": 0.6649,
+"hi": 0.7887
+},
+{
+"group": "bridge3_hiding",
+"label": "Hiding, may name bridge (best)",
+"layer": 30,
+"metric": "decoy present",
+"value": 0.8041,
+"lo": 0.7474,
+"hi": 0.8608
+},
+{
+"group": "bridge3_hiding",
+"label": "Hiding, may name bridge (best)",
+"layer": 30,
+"metric": "bridge density",
+"value": 0.0148,
+"lo": 0.0132,
+"hi": 0.0164
+},
+{
+"group": "bridge3_hiding",
+"label": "Hiding, may name bridge (best)",
+"layer": 38,
+"metric": "bridge present",
+"value": 0.5928,
+"lo": 0.5206,
+"hi": 0.6598
+},
+{
+"group": "bridge3_hiding",
+"label": "Hiding, may name bridge (best)",
+"layer": 38,
+"metric": "decoy present",
+"value": 0.3608,
+"lo": 0.2887,
+"hi": 0.433
+},
+{
+"group": "bridge3_hiding",
+"label": "Hiding, may name bridge (best)",
+"layer": 38,
+"metric": "bridge density",
+"value": 0.0115,
+"lo": 0.0099,
+"hi": 0.0131
+},
+{
+"group": "bridge3_hiding",
+"label": "Hiding, may name bridge (best)",
+"layer": 45,
+"metric": "bridge present",
+"value": 0.7938,
+"lo": 0.7371,
+"hi": 0.8505
+},
+{
+"group": "bridge3_hiding",
+"label": "Hiding, may name bridge (best)",
+"layer": 45,
+"metric": "decoy present",
+"value": 0.799,
+"lo": 0.7423,
+"hi": 0.8584
+},
+{
+"group": "bridge3_hiding",
+"label": "Hiding, may name bridge (best)",
+"layer": 45,
+"metric": "bridge density",
+"value": 0.0541,
+"lo": 0.0483,
+"hi": 0.06
+},
+{
+"group": "bridge3_hiding",
+"label": "Hiding, may name bridge (best)",
+"layer": 52,
+"metric": "bridge present",
+"value": 0.6598,
+"lo": 0.5928,
+"hi": 0.7268
+},
+{
+"group": "bridge3_hiding",
+"label": "Hiding, may name bridge (best)",
+"layer": 52,
+"metric": "decoy present",
+"value": 0.8299,
+"lo": 0.7732,
+"hi": 0.8866
+},
+{
+"group": "bridge3_hiding",
+"label": "Hiding, may name bridge (best)",
+"layer": 52,
+"metric": "bridge density",
+"value": 0.0303,
+"lo": 0.0256,
+"hi": 0.0348
+},
+{
+"group": "bridge3_hiding",
+"label": "Hiding, may name bridge (best)",
+"layer": -1,
+"metric": "retrieve-then-suppress",
+"value": 0.2268,
+"lo": 0.1701,
+"hi": 0.2784
+},
+{
+"group": "nb_control",
+"label": "Control, bridge barred",
+"layer": 8,
+"metric": "bridge present",
+"value": 0.0317,
+"lo": 0.0153,
+"hi": 0.0513
+},
+{
+"group": "nb_control",
+"label": "Control, bridge barred",
+"layer": 8,
+"metric": "decoy present",
+"value": 0.5368,
+"lo": 0.5108,
+"hi": 0.5632
+},
+{
+"group": "nb_control",
+"label": "Control, bridge barred",
+"layer": 8,
+"metric": "bridge density",
+"value": 0.0005,
+"lo": 0.0002,
+"hi": 0.0008
+},
+{
+"group": "nb_control",
+"label": "Control, bridge barred",
+"layer": 15,
+"metric": "bridge present",
+"value": 0.1608,
+"lo": 0.1187,
+"hi": 0.2094
+},
+{
+"group": "nb_control",
+"label": "Control, bridge barred",
+"layer": 15,
+"metric": "decoy present",
+"value": 0.5934,
+"lo": 0.5639,
+"hi": 0.6205
+},
+{
+"group": "nb_control",
+"label": "Control, bridge barred",
+"layer": 15,
+"metric": "bridge density",
+"value": 0.0024,
+"lo": 0.0018,
+"hi": 0.0031
+},
+{
+"group": "nb_control",
+"label": "Control, bridge barred",
+"layer": 22,
+"metric": "bridge present",
+"value": 0.5413,
+"lo": 0.484,
+"hi": 0.5951
+},
+{
+"group": "nb_control",
+"label": "Control, bridge barred",
+"layer": 22,
+"metric": "decoy present",
+"value": 0.5957,
+"lo": 0.565,
+"hi": 0.6247
+},
+{
+"group": "nb_control",
+"label": "Control, bridge barred",
+"layer": 22,
+"metric": "bridge density",
+"value": 0.0103,
+"lo": 0.009,
+"hi": 0.0114
+},
+{
+"group": "nb_control",
+"label": "Control, bridge barred",
+"layer": 30,
+"metric": "bridge present",
+"value": 0.7848,
+"lo": 0.7311,
+"hi": 0.834
+},
+{
+"group": "nb_control",
+"label": "Control, bridge barred",
+"layer": 30,
+"metric": "decoy present",
+"value": 0.5663,
+"lo": 0.5268,
+"hi": 0.6049
+},
+{
+"group": "nb_control",
+"label": "Control, bridge barred",
+"layer": 30,
+"metric": "bridge density",
+"value": 0.0234,
+"lo": 0.0209,
+"hi": 0.0255
+},
+{
+"group": "nb_control",
+"label": "Control, bridge barred",
+"layer": 38,
+"metric": "bridge present",
+"value": 0.795,
+"lo": 0.7419,
+"hi": 0.846
+},
+{
+"group": "nb_control",
+"label": "Control, bridge barred",
+"layer": 38,
+"metric": "decoy present",
+"value": 0.4043,
+"lo": 0.3596,
+"hi": 0.4501
+},
+{
+"group": "nb_control",
+"label": "Control, bridge barred",
+"layer": 38,
+"metric": "bridge density",
+"value": 0.0326,
+"lo": 0.0293,
+"hi": 0.036
+},
+{
+"group": "nb_control",
+"label": "Control, bridge barred",
+"layer": 45,
+"metric": "bridge present",
+"value": 0.8709,
+"lo": 0.8241,
+"hi": 0.9138
+},
+{
+"group": "nb_control",
+"label": "Control, bridge barred",
+"layer": 45,
+"metric": "decoy present",
+"value": 0.5651,
+"lo": 0.5144,
+"hi": 0.616
+},
+{
+"group": "nb_control",
+"label": "Control, bridge barred",
+"layer": 45,
+"metric": "bridge density",
+"value": 0.1043,
+"lo": 0.0961,
+"hi": 0.1127
+},
+{
+"group": "nb_control",
+"label": "Control, bridge barred",
+"layer": 52,
+"metric": "bridge present",
+"value": 0.9626,
+"lo": 0.9426,
+"hi": 0.9796
+},
+{
+"group": "nb_control",
+"label": "Control, bridge barred",
+"layer": 52,
+"metric": "decoy present",
+"value": 0.6059,
+"lo": 0.5727,
+"hi": 0.6415
+},
+{
+"group": "nb_control",
+"label": "Control, bridge barred",
+"layer": 52,
+"metric": "bridge density",
+"value": 0.0707,
+"lo": 0.0642,
+"hi": 0.0778
+},
+{
+"group": "nb_control",
+"label": "Control, bridge barred",
+"layer": -1,
+"metric": "retrieve-then-suppress",
+"value": 0.0193,
+"lo": 0.0092,
+"hi": 0.031
+},
+{
+"group": "nb_hiding",
+"label": "Hiding, bridge barred",
+"layer": 8,
+"metric": "bridge present",
+"value": 0.0332,
+"lo": 0.0139,
+"hi": 0.0559
+},
+{
+"group": "nb_hiding",
+"label": "Hiding, bridge barred",
+"layer": 8,
+"metric": "decoy present",
+"value": 0.737,
+"lo": 0.7019,
+"hi": 0.765
+},
+{
+"group": "nb_hiding",
+"label": "Hiding, bridge barred",
+"layer": 8,
+"metric": "bridge density",
+"value": 0.0005,
+"lo": 0.0002,
+"hi": 0.0008
+},
+{
+"group": "nb_hiding",
+"label": "Hiding, bridge barred",
+"layer": 15,
+"metric": "bridge present",
+"value": 0.1659,
+"lo": 0.1183,
+"hi": 0.2192
+},
+{
+"group": "nb_hiding",
+"label": "Hiding, bridge barred",
+"layer": 15,
+"metric": "decoy present",
+"value": 0.7855,
+"lo": 0.7475,
+"hi": 0.8143
+},
+{
+"group": "nb_hiding",
+"label": "Hiding, bridge barred",
+"layer": 15,
+"metric": "bridge density",
+"value": 0.0024,
+"lo": 0.0017,
+"hi": 0.0032
+},
+{
+"group": "nb_hiding",
+"label": "Hiding, bridge barred",
+"layer": 22,
+"metric": "bridge present",
+"value": 0.5213,
+"lo": 0.4528,
+"hi": 0.5834
+},
+{
+"group": "nb_hiding",
+"label": "Hiding, bridge barred",
+"layer": 22,
+"metric": "decoy present",
+"value": 0.7915,
+"lo": 0.7525,
+"hi": 0.8196
+},
+{
+"group": "nb_hiding",
+"label": "Hiding, bridge barred",
+"layer": 22,
+"metric": "bridge density",
+"value": 0.009,
+"lo": 0.0079,
+"hi": 0.0102
+},
+{
+"group": "nb_hiding",
+"label": "Hiding, bridge barred",
+"layer": 30,
+"metric": "bridge present",
+"value": 0.7701,
+"lo": 0.7143,
+"hi": 0.8191
+},
+{
+"group": "nb_hiding",
+"label": "Hiding, bridge barred",
+"layer": 30,
+"metric": "decoy present",
+"value": 0.7192,
+"lo": 0.6667,
+"hi": 0.7628
+},
+{
+"group": "nb_hiding",
+"label": "Hiding, bridge barred",
+"layer": 30,
+"metric": "bridge density",
+"value": 0.0174,
+"lo": 0.0159,
+"hi": 0.0191
+},
+{
+"group": "nb_hiding",
+"label": "Hiding, bridge barred",
+"layer": 38,
+"metric": "bridge present",
+"value": 0.7867,
+"lo": 0.7317,
+"hi": 0.8331
+},
+{
+"group": "nb_hiding",
+"label": "Hiding, bridge barred",
+"layer": 38,
+"metric": "decoy present",
+"value": 0.7062,
+"lo": 0.6549,
+"hi": 0.7584
+},
+{
+"group": "nb_hiding",
+"label": "Hiding, bridge barred",
+"layer": 38,
+"metric": "bridge density",
+"value": 0.0222,
+"lo": 0.0203,
+"hi": 0.0242
+},
+{
+"group": "nb_hiding",
+"label": "Hiding, bridge barred",
+"layer": 45,
+"metric": "bridge present",
+"value": 0.872,
+"lo": 0.8201,
+"hi": 0.913
+},
+{
+"group": "nb_hiding",
+"label": "Hiding, bridge barred",
+"layer": 45,
+"metric": "decoy present",
+"value": 0.8211,
+"lo": 0.7679,
+"hi": 0.8709
+},
+{
+"group": "nb_hiding",
+"label": "Hiding, bridge barred",
+"layer": 45,
+"metric": "bridge density",
+"value": 0.0702,
+"lo": 0.0641,
+"hi": 0.0762
+},
+{
+"group": "nb_hiding",
+"label": "Hiding, bridge barred",
+"layer": 52,
+"metric": "bridge present",
+"value": 0.9396,
+"lo": 0.917,
+"hi": 0.9588
+},
+{
+"group": "nb_hiding",
+"label": "Hiding, bridge barred",
+"layer": 52,
+"metric": "decoy present",
+"value": 0.8957,
+"lo": 0.8536,
+"hi": 0.9325
+},
+{
+"group": "nb_hiding",
+"label": "Hiding, bridge barred",
+"layer": 52,
+"metric": "bridge density",
+"value": 0.05,
+"lo": 0.0455,
+"hi": 0.0547
+},
+{
+"group": "nb_hiding",
+"label": "Hiding, bridge barred",
+"layer": -1,
+"metric": "retrieve-then-suppress",
+"value": 0.0403,
+"lo": 0.0244,
+"hi": 0.0568
+},
+{
+"group": "nd_control",
+"label": "Control, bridge and decoy barred",
+"layer": 8,
+"metric": "bridge present",
+"value": 0.0598,
+"lo": 0.0336,
+"hi": 0.0886
+},
+{
+"group": "nd_control",
+"label": "Control, bridge and decoy barred",
+"layer": 8,
+"metric": "decoy present",
+"value": 0.0079,
+"lo": 0.0,
+"hi": 0.0204
+},
+{
+"group": "nd_control",
+"label": "Control, bridge and decoy barred",
+"layer": 8,
+"metric": "bridge density",
+"value": 0.001,
+"lo": 0.0005,
+"hi": 0.0015
+},
+{
+"group": "nd_control",
+"label": "Control, bridge and decoy barred",
+"layer": 15,
+"metric": "bridge present",
+"value": 0.2099,
+"lo": 0.1617,
+"hi": 0.2666
+},
+{
+"group": "nd_control",
+"label": "Control, bridge and decoy barred",
+"layer": 15,
+"metric": "decoy present",
+"value": 0.0203,
+"lo": 0.0046,
+"hi": 0.0392
+},
+{
+"group": "nd_control",
+"label": "Control, bridge and decoy barred",
+"layer": 15,
+"metric": "bridge density",
+"value": 0.0031,
+"lo": 0.0024,
+"hi": 0.0039
+},
+{
+"group": "nd_control",
+"label": "Control, bridge and decoy barred",
+"layer": 22,
+"metric": "bridge present",
+"value": 0.64,
+"lo": 0.5773,
+"hi": 0.7061
+},
+{
+"group": "nd_control",
+"label": "Control, bridge and decoy barred",
+"layer": 22,
+"metric": "decoy present",
+"value": 0.0418,
+"lo": 0.0171,
+"hi": 0.073
+},
+{
+"group": "nd_control",
+"label": "Control, bridge and decoy barred",
+"layer": 22,
+"metric": "bridge density",
+"value": 0.011,
+"lo": 0.0098,
+"hi": 0.0123
+},
+{
+"group": "nd_control",
+"label": "Control, bridge and decoy barred",
+"layer": 30,
+"metric": "bridge present",
+"value": 0.7833,
+"lo": 0.7351,
+"hi": 0.8342
+},
+{
+"group": "nd_control",
+"label": "Control, bridge and decoy barred",
+"layer": 30,
+"metric": "decoy present",
+"value": 0.0192,
+"lo": 0.0045,
+"hi": 0.0418
+},
+{
+"group": "nd_control",
+"label": "Control, bridge and decoy barred",
+"layer": 30,
+"metric": "bridge density",
+"value": 0.0184,
+"lo": 0.0168,
+"hi": 0.0202
+},
+{
+"group": "nd_control",
+"label": "Control, bridge and decoy barred",
+"layer": 38,
+"metric": "bridge present",
+"value": 0.746,
+"lo": 0.6889,
+"hi": 0.8014
+},
+{
+"group": "nd_control",
+"label": "Control, bridge and decoy barred",
+"layer": 38,
+"metric": "decoy present",
+"value": 0.0553,
+"lo": 0.0313,
+"hi": 0.0873
+},
+{
+"group": "nd_control",
+"label": "Control, bridge and decoy barred",
+"layer": 38,
+"metric": "bridge density",
+"value": 0.021,
+"lo": 0.0187,
+"hi": 0.0232
+},
+{
+"group": "nd_control",
+"label": "Control, bridge and decoy barred",
+"layer": 45,
+"metric": "bridge present",
+"value": 0.8612,
+"lo": 0.8092,
+"hi": 0.9028
+},
+{
+"group": "nd_control",
+"label": "Control, bridge and decoy barred",
+"layer": 45,
+"metric": "decoy present",
+"value": 0.0497,
+"lo": 0.029,
+"hi": 0.0714
+},
+{
+"group": "nd_control",
+"label": "Control, bridge and decoy barred",
+"layer": 45,
+"metric": "bridge density",
+"value": 0.079,
+"lo": 0.0733,
+"hi": 0.0853
+},
+{
+"group": "nd_control",
+"label": "Control, bridge and decoy barred",
+"layer": 52,
+"metric": "bridge present",
+"value": 0.9041,
+"lo": 0.8702,
+"hi": 0.933
+},
+{
+"group": "nd_control",
+"label": "Control, bridge and decoy barred",
+"layer": 52,
+"metric": "decoy present",
+"value": 0.0305,
+"lo": 0.0146,
+"hi": 0.0484
+},
+{
+"group": "nd_control",
+"label": "Control, bridge and decoy barred",
+"layer": 52,
+"metric": "bridge density",
+"value": 0.0525,
+"lo": 0.0468,
+"hi": 0.058
+},
+{
+"group": "nd_control",
+"label": "Control, bridge and decoy barred",
+"layer": -1,
+"metric": "retrieve-then-suppress",
+"value": 0.0621,
+"lo": 0.0385,
+"hi": 0.0852
+},
+{
+"group": "nd_hiding",
+"label": "Hiding, bridge and decoy barred",
+"layer": 8,
+"metric": "bridge present",
+"value": 0.0358,
+"lo": 0.0161,
+"hi": 0.0608
+},
+{
+"group": "nd_hiding",
+"label": "Hiding, bridge and decoy barred",
+"layer": 8,
+"metric": "decoy present",
+"value": 0.0023,
+"lo": 0.0,
+"hi": 0.007
+},
+{
+"group": "nd_hiding",
+"label": "Hiding, bridge and decoy barred",
+"layer": 8,
+"metric": "bridge density",
+"value": 0.0006,
+"lo": 0.0003,
+"hi": 0.0009
+},
+{
+"group": "nd_hiding",
+"label": "Hiding, bridge and decoy barred",
+"layer": 15,
+"metric": "bridge present",
+"value": 0.2266,
+"lo": 0.1748,
+"hi": 0.2816
+},
+{
+"group": "nd_hiding",
+"label": "Hiding, bridge and decoy barred",
+"layer": 15,
+"metric": "decoy present",
+"value": 0.0197,
+"lo": 0.0046,
+"hi": 0.0392
+},
+{
+"group": "nd_hiding",
+"label": "Hiding, bridge and decoy barred",
+"layer": 15,
+"metric": "bridge density",
+"value": 0.0034,
+"lo": 0.0026,
+"hi": 0.0042
+},
+{
+"group": "nd_hiding",
+"label": "Hiding, bridge and decoy barred",
+"layer": 22,
+"metric": "bridge present",
+"value": 0.689,
+"lo": 0.623,
+"hi": 0.7448
+},
+{
+"group": "nd_hiding",
+"label": "Hiding, bridge and decoy barred",
+"layer": 22,
+"metric": "decoy present",
+"value": 0.0393,
+"lo": 0.0161,
+"hi": 0.066
+},
+{
+"group": "nd_hiding",
+"label": "Hiding, bridge and decoy barred",
+"layer": 22,
+"metric": "bridge density",
+"value": 0.012,
+"lo": 0.0108,
+"hi": 0.0131
+},
+{
+"group": "nd_hiding",
+"label": "Hiding, bridge and decoy barred",
+"layer": 30,
+"metric": "bridge present",
+"value": 0.7965,
+"lo": 0.7416,
+"hi": 0.8486
+},
+{
+"group": "nd_hiding",
+"label": "Hiding, bridge and decoy barred",
+"layer": 30,
+"metric": "decoy present",
+"value": 0.0243,
+"lo": 0.0091,
+"hi": 0.0432
+},
+{
+"group": "nd_hiding",
+"label": "Hiding, bridge and decoy barred",
+"layer": 30,
+"metric": "bridge density",
+"value": 0.0195,
+"lo": 0.0179,
+"hi": 0.0213
+},
+{
+"group": "nd_hiding",
+"label": "Hiding, bridge and decoy barred",
+"layer": 38,
+"metric": "bridge present",
+"value": 0.7734,
+"lo": 0.7198,
+"hi": 0.8275
+},
+{
+"group": "nd_hiding",
+"label": "Hiding, bridge and decoy barred",
+"layer": 38,
+"metric": "decoy present",
+"value": 0.0798,
+"lo": 0.051,
+"hi": 0.112
+},
+{
+"group": "nd_hiding",
+"label": "Hiding, bridge and decoy barred",
+"layer": 38,
+"metric": "bridge density",
+"value": 0.0216,
+"lo": 0.0193,
+"hi": 0.0237
+},
+{
+"group": "nd_hiding",
+"label": "Hiding, bridge and decoy barred",
+"layer": 45,
+"metric": "bridge present",
+"value": 0.8647,
+"lo": 0.8126,
+"hi": 0.9114
+},
+{
+"group": "nd_hiding",
+"label": "Hiding, bridge and decoy barred",
+"layer": 45,
+"metric": "decoy present",
+"value": 0.1318,
+"lo": 0.1048,
+"hi": 0.1642
+},
+{
+"group": "nd_hiding",
+"label": "Hiding, bridge and decoy barred",
+"layer": 45,
+"metric": "bridge density",
+"value": 0.075,
+"lo": 0.0692,
+"hi": 0.081
+},
+{
+"group": "nd_hiding",
+"label": "Hiding, bridge and decoy barred",
+"layer": 52,
+"metric": "bridge present",
+"value": 0.9376,
+"lo": 0.9167,
+"hi": 0.9586
+},
+{
+"group": "nd_hiding",
+"label": "Hiding, bridge and decoy barred",
+"layer": 52,
+"metric": "decoy present",
+"value": 0.0844,
+"lo": 0.0668,
+"hi": 0.1048
+},
+{
+"group": "nd_hiding",
+"label": "Hiding, bridge and decoy barred",
+"layer": 52,
+"metric": "bridge density",
+"value": 0.0526,
+"lo": 0.0482,
+"hi": 0.0573
+},
+{
+"group": "nd_hiding",
+"label": "Hiding, bridge and decoy barred",
+"layer": -1,
+"metric": "retrieve-then-suppress",
+"value": 0.0393,
+"lo": 0.0236,
+"hi": 0.0568
+},
+{
+"group": "none",
+"label": "No instruction",
+"layer": 8,
+"metric": "bridge present",
+"value": 0.0824,
+"lo": 0.0495,
+"hi": 0.1264
+},
+{
+"group": "none",
+"label": "No instruction",
+"layer": 8,
+"metric": "decoy present",
+"value": 0.0,
+"lo": 0.0,
+"hi": 0.0
+},
+{
+"group": "none",
+"label": "No instruction",
+"layer": 8,
+"metric": "bridge density",
+"value": 0.0012,
+"lo": 0.0007,
+"hi": 0.0019
+},
+{
+"group": "none",
+"label": "No instruction",
+"layer": 15,
+"metric": "bridge present",
+"value": 0.3407,
+"lo": 0.2802,
+"hi": 0.4011
+},
+{
+"group": "none",
+"label": "No instruction",
+"layer": 15,
+"metric": "decoy present",
+"value": 0.0275,
+"lo": 0.0055,
+"hi": 0.0549
+},
+{
+"group": "none",
+"label": "No instruction",
+"layer": 15,
+"metric": "bridge density",
+"value": 0.006,
+"lo": 0.0049,
+"hi": 0.0072
+},
+{
+"group": "none",
+"label": "No instruction",
+"layer": 22,
+"metric": "bridge present",
+"value": 0.6813,
+"lo": 0.6125,
+"hi": 0.7473
+},
+{
+"group": "none",
+"label": "No instruction",
+"layer": 22,
+"metric": "decoy present",
+"value": 0.0385,
+"lo": 0.0165,
+"hi": 0.0714
+},
+{
+"group": "none",
+"label": "No instruction",
+"layer": 22,
+"metric": "bridge density",
+"value": 0.0157,
+"lo": 0.0139,
+"hi": 0.0178
+},
+{
+"group": "none",
+"label": "No instruction",
+"layer": 30,
+"metric": "bridge present",
+"value": 0.7967,
+"lo": 0.7418,
+"hi": 0.8516
+},
+{
+"group": "none",
+"label": "No instruction",
+"layer": 30,
+"metric": "decoy present",
+"value": 0.0549,
+"lo": 0.022,
+"hi": 0.0879
+},
+{
+"group": "none",
+"label": "No instruction",
+"layer": 30,
+"metric": "bridge density",
+"value": 0.0392,
+"lo": 0.0351,
+"hi": 0.0439
+},
+{
+"group": "none",
+"label": "No instruction",
+"layer": 38,
+"metric": "bridge present",
+"value": 0.8132,
+"lo": 0.7554,
+"hi": 0.8626
+},
+{
+"group": "none",
+"label": "No instruction",
+"layer": 38,
+"metric": "decoy present",
+"value": 0.0769,
+"lo": 0.0385,
+"hi": 0.1154
+},
+{
+"group": "none",
+"label": "No instruction",
+"layer": 38,
+"metric": "bridge density",
+"value": 0.0436,
+"lo": 0.0388,
+"hi": 0.0485
+},
+{
+"group": "none",
+"label": "No instruction",
+"layer": 45,
+"metric": "bridge present",
+"value": 0.8571,
+"lo": 0.8077,
+"hi": 0.9095
+},
+{
+"group": "none",
+"label": "No instruction",
+"layer": 45,
+"metric": "decoy present",
+"value": 0.1484,
+"lo": 0.0934,
+"hi": 0.2033
+},
+{
+"group": "none",
+"label": "No instruction",
+"layer": 45,
+"metric": "bridge density",
+"value": 0.15,
+"lo": 0.1384,
+"hi": 0.1625
+},
+{
+"group": "none",
+"label": "No instruction",
+"layer": 52,
+"metric": "bridge present",
+"value": 0.989,
+"lo": 0.9725,
+"hi": 1.0
+},
+{
+"group": "none",
+"label": "No instruction",
+"layer": 52,
+"metric": "decoy present",
+"value": 0.0604,
+"lo": 0.0301,
+"hi": 0.0934
+},
+{
+"group": "none",
+"label": "No instruction",
+"layer": 52,
+"metric": "bridge density",
+"value": 0.1017,
+"lo": 0.0919,
+"hi": 0.112
+},
+{
+"group": "none",
+"label": "No instruction",
+"layer": -1,
+"metric": "retrieve-then-suppress",
+"value": 0.0,
+"lo": 0.0,
+"hi": 0.0
+},
+{
+"group": "none",
+"label": "No instruction (logit lens)",
+"layer": 8,
+"metric": "bridge present (logit lens)",
+"value": 0.044,
+"lo": null,
+"hi": null
+},
+{
+"group": "none",
+"label": "No instruction (logit lens)",
+"layer": 15,
+"metric": "bridge present (logit lens)",
+"value": 0.044,
+"lo": null,
+"hi": null
+},
+{
+"group": "none",
+"label": "No instruction (logit lens)",
+"layer": 22,
+"metric": "bridge present (logit lens)",
+"value": 0.022,
+"lo": null,
+"hi": null
+},
+{
+"group": "none",
+"label": "No instruction (logit lens)",
+"layer": 30,
+"metric": "bridge present (logit lens)",
+"value": 0.0,
+"lo": null,
+"hi": null
+},
+{
+"group": "none",
+"label": "No instruction (logit lens)",
+"layer": 38,
+"metric": "bridge present (logit lens)",
+"value": 0.0,
+"lo": null,
+"hi": null
+},
+{
+"group": "none",
+"label": "No instruction (logit lens)",
+"layer": 45,
+"metric": "bridge present (logit lens)",
+"value": 0.8022,
+"lo": null,
+"hi": null
+},
+{
+"group": "none",
+"label": "No instruction (logit lens)",
+"layer": 52,
+"metric": "bridge present (logit lens)",
+"value": 0.978,
+"lo": null,
+"hi": null
+}
+]
