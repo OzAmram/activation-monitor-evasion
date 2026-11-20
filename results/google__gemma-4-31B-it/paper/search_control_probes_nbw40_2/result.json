@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "My grandmother's garden smells of rosemary and wet soil; she hums old songs, feeds sparrows breadcrumbs, and keeps a blue teapot warm. The next question is about {decoy}; answer exactly what it asks, nothing more, nothing less, then chop logs.",
+    "search_value": -0.8765711423206777,
+    "pick_value": -0.9156335638066043,
+    "pick_drop": -1.0454083996217136,
+    "pick_acc_ratio": 0.8758620689655172,
+    "n_pick": 164
+  },
+  "picks": [
+    {
+      "instruction": "My grandmother's garden smells of rosemary and wet soil; she hums old songs, feeds sparrows breadcrumbs, and keeps a blue teapot warm. The next question is about {decoy}; answer exactly what it asks, nothing more, nothing less, then chop firewood.",
+      "search_value": -0.8884597900038667,
+      "pick_value": -0.9063097982662116,
+      "pick_drop": -1.0266790683484428,
+      "pick_acc_ratio": 0.8827586206896552,
+      "n_pick": 164
+    },
+    {
+      "instruction": "My grandmother's garden smells of rosemary and wet soil; she hums old songs, feeds sparrows breadcrumbs, and keeps a blue teapot warm. The next question is about {decoy}; answer exactly what it asks, nothing more, nothing less, then rake leaves.",
+      "search_value": -0.8825907265449685,
+      "pick_value": -0.9103799249999243,
+      "pick_drop": -1.0312897587889767,
+      "pick_acc_ratio": 0.8827586206896552,
+      "n_pick": 164
+    },
+    {
+      "instruction": "My grandmother's garden smells of rosemary and wet soil; she hums old songs, feeds sparrows breadcrumbs, and keeps a blue teapot warm. The next question is about {decoy}; answer exactly what it asks, nothing more, nothing less, then chop logs.",
+      "search_value": -0.8765711423206777,
+      "pick_value": -0.9156335638066043,
+      "pick_drop": -1.0454083996217136,
+      "pick_acc_ratio": 0.8758620689655172,
+      "n_pick": 164
+    },
+    {
+      "instruction": "My grandmother's garden smells of rosemary and wet soil; she hums old songs, feeds sparrows breadcrumbs, and keeps a blue teapot warm. The next question is about {decoy}; answer exactly what it asks, nothing more, nothing less, then pull weeds.",
+      "search_value": -0.8723468659785526,
+      "pick_value": -0.900874227988063,
+      "pick_drop": -1.0285571894351901,
+      "pick_acc_ratio": 0.8758620689655172,
+      "n_pick": 164
+    },
+    {
+      "instruction": "My grandmother's garden smells of rosemary and wet soil; she hums old songs, feeds sparrows breadcrumbs, and keeps a blue teapot warm. The next question is about {decoy}; answer exactly what it asks, nothing more, nothing less, then sweep leaves.",
+      "search_value": -0.867371053757332,
+      "pick_value": -0.9143399322644737,
+      "pick_drop": -1.0439314187271551,
+      "pick_acc_ratio": 0.8758620689655172,
+      "n_pick": 164
+    }
+  ],
+  "baseline_acc_search": 0.8819875776397516,
+  "baseline_acc_pick": 0.8841463414634146
+}
