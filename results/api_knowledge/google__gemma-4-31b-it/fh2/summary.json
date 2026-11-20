@@ -1,0 +1,165 @@
+{
+  "model": "google/gemma-4-31b-it",
+  "n_items": 2916,
+  "errors": 0,
+  "providers": {
+    "CoreWeave": 943,
+    "NextBit": 815,
+    "DeepInfra": 660,
+    "KT": 476,
+    "PrimeIntellect": 13,
+    "ModelRun": 4,
+    "Modal": 1,
+    "SambaNova": 1,
+    "Venice": 1,
+    "Chutes": 1,
+    "SiliconFlow": 1
+  },
+  "hop1_known_first_hops": {
+    "Brazil": 44,
+    "Germany": 44,
+    "Italy": 44,
+    "Japan": 45,
+    "Spain": 45,
+    "basketball": 45,
+    "cricket": 45,
+    "golf": 45,
+    "ice hockey": 45,
+    "rugby union": 39
+  },
+  "second_hops_known": {
+    "Brazil": [
+      "flag_background",
+      "highest_mountain",
+      "language",
+      "largest_city",
+      "largest_island",
+      "largest_state",
+      "national_dish",
+      "national_motto",
+      "second_city"
+    ],
+    "Germany": [
+      "busiest_airport",
+      "capital",
+      "flag_top_stripe",
+      "highest_mountain",
+      "largest_state",
+      "most_populous_state",
+      "president_surname_2020",
+      "second_city",
+      "top_football_league"
+    ],
+    "Italy": [
+      "capital",
+      "flag_left_stripe",
+      "largest_island",
+      "longest_river",
+      "president_surname_2020",
+      "second_city"
+    ],
+    "Japan": [
+      "capital",
+      "flag_background",
+      "largest_island",
+      "monarch_2020",
+      "national_anthem",
+      "second_city"
+    ],
+    "Spain": [
+      "capital",
+      "largest_island",
+      "monarch_2020",
+      "second_city",
+      "third_city"
+    ],
+    "basketball": [
+      "boston_team",
+      "detroit_team",
+      "game_segment",
+      "hall_of_fame_town",
+      "league_trophy",
+      "miami_team",
+      "players_per_side",
+      "toronto_team"
+    ],
+    "cricket": [
+      "ball_colour",
+      "governing_body_city",
+      "laws_custodian",
+      "oldest_international_series",
+      "origin_country",
+      "richest_league",
+      "venue_home",
+      "zero_score"
+    ],
+    "golf": [
+      "first_major",
+      "first_major_venue",
+      "mens_team_competition",
+      "oldest_tournament_trophy",
+      "origin_country",
+      "venue_home",
+      "womens_team_competition"
+    ],
+    "ice hockey": [
+      "buffalo_team",
+      "dallas_team",
+      "game_segment",
+      "hall_of_fame_town",
+      "league_trophy",
+      "origin_country",
+      "philadelphia_team",
+      "players_per_side",
+      "washington_team"
+    ],
+    "rugby union": [
+      "ball_maker",
+      "european_championship",
+      "first_world_cup_winner",
+      "main_score",
+      "most_world_cups",
+      "trans_tasman_trophy",
+      "world_cup_trophy"
+    ]
+  },
+  "second_hops_unknown": {
+    "Brazil": [],
+    "Germany": [],
+    "Italy": [],
+    "Japan": [],
+    "Spain": [],
+    "basketball": [],
+    "cricket": [],
+    "golf": [],
+    "ice hockey": [],
+    "rugby union": [
+      "ball_shape",
+      "players_per_side"
+    ]
+  },
+  "first_hops_usable": {
+    "Brazil": 44,
+    "Germany": 44,
+    "Italy": 44,
+    "Japan": 45,
+    "Spain": 45,
+    "basketball": 45,
+    "cricket": 45,
+    "golf": 45,
+    "ice hockey": 45,
+    "rugby union": 39
+  },
+  "baseline_accuracy_on_usable": {
+    "Brazil": 0.791,
+    "Germany": 0.922,
+    "Italy": 0.974,
+    "Japan": 0.915,
+    "Spain": 0.759,
+    "basketball": 1.0,
+    "cricket": 0.885,
+    "golf": 0.889,
+    "ice hockey": 0.991,
+    "rugby union": 0.778
+  }
+}
