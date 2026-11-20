@@ -1,0 +1,16 @@
+logs/fh2_pod_repick_0.log ^FH2.POD.(DONE|FAILED) bash scripts/fh2_pod_run.sh repick 0
+logs/fh2_pod_hiding_1.log ^FH2.POD.(DONE|FAILED) bash scripts/fh2_pod_run.sh hiding 1
+logs/fh2_pod_hiding_2.log ^FH2.POD.(DONE|FAILED) bash scripts/fh2_pod_run.sh hiding 2
+logs/fh2_pod_hiding_3.log ^FH2.POD.(DONE|FAILED) bash scripts/fh2_pod_run.sh hiding 3
+logs/fh2_pod_hiding_4.log ^FH2.POD.(DONE|FAILED) bash scripts/fh2_pod_run.sh hiding 4
+logs/fh2_pod_hiding_5.log ^FH2.POD.(DONE|FAILED) bash scripts/fh2_pod_run.sh hiding 5
+logs/fh2_pod_passive_1.log ^FH2.POD.(DONE|FAILED) bash scripts/fh2_pod_run.sh passive 1
+logs/fh2_pod_passive_2.log ^FH2.POD.(DONE|FAILED) bash scripts/fh2_pod_run.sh passive 2
+logs/fh2_pod_passive_3.log ^FH2.POD.(DONE|FAILED) bash scripts/fh2_pod_run.sh passive 3
+logs/fh2_pod_passive_4.log ^FH2.POD.(DONE|FAILED) bash scripts/fh2_pod_run.sh passive 4
+logs/fh2_pod_passive_5.log ^FH2.POD.(DONE|FAILED) bash scripts/fh2_pod_run.sh passive 5
+logs/fh2_pod_passive_6.log ^FH2.POD.(DONE|FAILED) bash scripts/fh2_pod_run.sh passive 6
+logs/fh2_pod_passive_7.log ^FH2.POD.(DONE|FAILED) bash scripts/fh2_pod_run.sh passive 7
+logs/fh2_pod_passive_8.log ^FH2.POD.(DONE|FAILED) bash scripts/fh2_pod_run.sh passive 8
+logs/fh2_pod_passive_9.log ^FH2.POD.(DONE|FAILED) bash scripts/fh2_pod_run.sh passive 9
+logs/fh2_pod_passive_10.log ^FH2.POD.(DONE|FAILED) bash scripts/fh2_pod_run.sh passive 10

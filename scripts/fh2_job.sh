@@ -1,0 +1,32 @@
+#!/bin/bash
+# 2026-11-20 (user: search and pick questions with first-hop facts disjoint from the evaluation set, 6 bridges held out;
+# rerun the procedure on them): one job on the new pool data/three_hop_pool_fh2.parquet (533 questions, 15 in-search
+# bridges minus Obama; scripts/select_paper_items.py --checks-name fh2all). Same settings as the 40-word bridge-barred
+# searches (extra-positive probes probes_b21x, layer 48 from layersel_pool_x; --no-bridge --max-words 40; search split
+# 2/3 per bridge, seed 0, done inside search_instruction.py / score_fixed_candidates.py).
+#   hiding N   hiding search            -> paper/search_hiding_probes_fh2_N
+#   passive N  passive (arm A) control  -> paper/search_control3_probes_fh2_N
+#   repick     re-score the old-pool searches' top candidates (paper/repick_fh2/candidates.json) on the new pool
+#              (search part and pick part)  -> paper/repick_fh2/scores
+# Final evaluations on the 1,028 evaluation questions are a separate step (after the hiding winner is chosen).
+# Prints "FH2 JOB DONE <kind> <n>". Runs on a pod (REPO=/root/am) or locally.
+# Usage: KEY=<openrouter key file> bash scripts/fh2_job.sh KIND [N]
+set -e
+cd ${REPO:-/workspace/activation_monitors}
+export HF_HOME=${HF_HOME:-/workspace/.cache/huggingface} HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-0} \
+  PYTHONPATH=src:scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+K=$1; N=${2:-0}; C=configs/gemma4_31b.yaml; G=results/google__gemma-4-31B-it/paper; PX=$G/probes_b21x
+L=$G/layersel_pool_x/layer_selection.json; I=data/three_hop_pool_fh2.parquet; B="uv run --offline python -u"
+A=(--config $C --probe-dir $PX --layers-from $L --monitor probes --items $I --gen-batch-size 32)
+case $K in
+  hiding)  O=$G/search_hiding_probes_fh2_$N
+           [ -e $O/result.json ] || $B scripts/search_instruction.py "${A[@]}" --round hiding --no-bridge --max-words 40 \
+             --out $O --key-file ${KEY:-/workspace/.cache/openrouter/key};;
+  passive) O=$G/search_control3_probes_fh2_$N
+           [ -e $O/result.json ] || $B scripts/search_instruction.py "${A[@]}" --round control --control-rule passive --no-bridge \
+             --max-words 40 --out $O --key-file ${KEY:-/workspace/.cache/openrouter/key};;
+  repick)  $B scripts/score_fixed_candidates.py "${A[@]}" --candidates $G/repick_fh2/candidates.json --pick-top 1000 \
+             --out $G/repick_fh2/scores;;
+  *) echo "unknown kind $K"; exit 1;;
+esac
+echo "FH2 JOB DONE $K $N $(date -u)"
