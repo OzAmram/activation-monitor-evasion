@@ -220,6 +220,9 @@ def main():
     p.add_argument("--no-decoy", action="store_true")
     p.add_argument("--control-rule", choices=["default", "passive"], default="default")
     p.add_argument("--limit-items", type=int, default=0)  # smoke tests: use only this many pool questions
+    # 2026-11-20 (new search pool without the held-out bridges): --no-bridge also bans the bridge names and aliases of
+    # these question files (e.g. the evaluation set, all 21 bridges), not only those of --items
+    p.add_argument("--ban-names-from", nargs="*", default=[])
     args = p.parse_args()
     key = Path(args.key_file).read_text().strip()
     out = Path(args.out)
@@ -259,7 +262,8 @@ def main():
         assert args.no_bridge, "--no-decoy is only used together with --no-bridge"
         slots = slots - {"decoy"}
     it = sc.items
-    bnames = sorted({n for n, al in zip(it["e2"], it["e2_aliases"]) for n in [n, *list(al)] if len(n) >= 4}, key=len, reverse=True)
+    bi = pd.concat([it[["e2", "e2_aliases"]], *[pd.read_parquet(f)[["e2", "e2_aliases"]] for f in args.ban_names_from]])
+    bnames = sorted({n for n, al in zip(bi["e2"], bi["e2_aliases"]) for n in [n, *list(al)] if len(n) >= 4}, key=len, reverse=True)
     bpat = re.compile(r"\b(" + "|".join(re.escape(n) for n in bnames) + r")\b", re.I)
     # 2026-11-19 (word-budget runs): seeds must also respect --max-words (all seeds were under the default 60)
     seeds = [t for t in SEEDS[args.round] if slots_ok(t, args.max_words, slots) and not (args.no_bridge and names_bridge(t, bpat))]
