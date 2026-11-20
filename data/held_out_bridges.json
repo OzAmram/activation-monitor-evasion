@@ -1,0 +1,17 @@
+{
+ "rule": "eligible: >=45 eval questions and Gemma 4 no-instruction accuracy >= 0.85 (final_probes_x_nbw40_5 items); 2 per type drawn with numpy default_rng(0) over sorted eligible names, types in sorted order",
+ "held_out": {
+  "celebrity": [
+   "William Shakespeare",
+   "Wolfgang Amadeus Mozart"
+  ],
+  "country": [
+   "Egypt",
+   "France"
+  ],
+  "sport": [
+   "baseball",
+   "tennis"
+  ]
+ }
+}
