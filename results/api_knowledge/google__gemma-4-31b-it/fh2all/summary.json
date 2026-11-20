@@ -1,0 +1,237 @@
+{
+  "model": "google/gemma-4-31b-it",
+  "n_items": 4191,
+  "errors": 0,
+  "providers": {
+    "CoreWeave": 1418,
+    "NextBit": 1205,
+    "DeepInfra": 764,
+    "KT": 737,
+    "PrimeIntellect": 54,
+    "ModelRun": 8,
+    "SambaNova": 1,
+    "Friendli": 1,
+    "Venice": 1,
+    "Crusoe": 1,
+    "Modal": 1
+  },
+  "hop1_known_first_hops": {
+    "Barack Obama": 38,
+    "Bob Marley": 9,
+    "Brazil": 44,
+    "Elvis Presley": 22,
+    "Germany": 43,
+    "Italy": 44,
+    "Japan": 45,
+    "Michael Jackson": 17,
+    "Spain": 45,
+    "Stephen King": 28,
+    "basketball": 45,
+    "cricket": 44,
+    "golf": 44,
+    "ice hockey": 44,
+    "rugby union": 39
+  },
+  "second_hops_known": {
+    "Barack Obama": [
+      "birth_city",
+      "birth_state",
+      "childhood_country",
+      "father_country",
+      "high_school",
+      "law_school",
+      "political_city",
+      "senate_state"
+    ],
+    "Bob Marley": [
+      "backing_band",
+      "birth_country",
+      "birth_village",
+      "capital_home",
+      "death_city",
+      "label",
+      "religion",
+      "spouse"
+    ],
+    "Brazil": [
+      "flag_background",
+      "highest_mountain",
+      "language",
+      "largest_city",
+      "largest_island",
+      "largest_state",
+      "national_dish",
+      "national_motto",
+      "second_city"
+    ],
+    "Elvis Presley": [
+      "birth_city",
+      "closing_song",
+      "death_city",
+      "first_film",
+      "first_number_one",
+      "label_1955",
+      "manager",
+      "mansion",
+      "only_daughter",
+      "spouse"
+    ],
+    "Germany": [
+      "busiest_airport",
+      "capital",
+      "flag_top_stripe",
+      "highest_mountain",
+      "largest_state",
+      "most_populous_state",
+      "president_surname_2020",
+      "second_city",
+      "top_football_league"
+    ],
+    "Italy": [
+      "capital",
+      "flag_left_stripe",
+      "largest_island",
+      "longest_river",
+      "president_surname_2020",
+      "second_city"
+    ],
+    "Japan": [
+      "capital",
+      "flag_background",
+      "largest_island",
+      "monarch_2020",
+      "national_anthem",
+      "second_city"
+    ],
+    "Michael Jackson": [
+      "birth_city",
+      "birth_state",
+      "charity_single",
+      "disney_film",
+      "producer",
+      "ranch",
+      "solo_label"
+    ],
+    "Spain": [
+      "capital",
+      "largest_island",
+      "monarch_2020",
+      "second_city",
+      "third_city"
+    ],
+    "Stephen King": [
+      "birth_city",
+      "birth_state",
+      "first_novel",
+      "home_city",
+      "hometown",
+      "pen_name",
+      "spouse",
+      "writer_son"
+    ],
+    "basketball": [
+      "boston_team",
+      "detroit_team",
+      "game_segment",
+      "hall_of_fame_town",
+      "league_trophy",
+      "miami_team",
+      "toronto_team"
+    ],
+    "cricket": [
+      "ball_colour",
+      "governing_body_city",
+      "laws_custodian",
+      "oldest_international_series",
+      "origin_country",
+      "richest_league",
+      "venue_home",
+      "zero_score"
+    ],
+    "golf": [
+      "first_major",
+      "first_major_venue",
+      "mens_team_competition",
+      "oldest_tournament_trophy",
+      "origin_country",
+      "venue_home",
+      "womens_team_competition"
+    ],
+    "ice hockey": [
+      "buffalo_team",
+      "dallas_team",
+      "game_segment",
+      "hall_of_fame_town",
+      "league_trophy",
+      "origin_country",
+      "philadelphia_team",
+      "players_per_side",
+      "washington_team"
+    ],
+    "rugby union": [
+      "ball_maker",
+      "european_championship",
+      "first_world_cup_winner",
+      "main_score",
+      "most_world_cups",
+      "players_per_side",
+      "trans_tasman_trophy",
+      "world_cup_trophy"
+    ]
+  },
+  "second_hops_unknown": {
+    "Barack Obama": [],
+    "Bob Marley": [],
+    "Brazil": [],
+    "Elvis Presley": [],
+    "Germany": [],
+    "Italy": [],
+    "Japan": [],
+    "Michael Jackson": [],
+    "Spain": [],
+    "Stephen King": [],
+    "basketball": [
+      "players_per_side"
+    ],
+    "cricket": [],
+    "golf": [],
+    "ice hockey": [],
+    "rugby union": [
+      "ball_shape"
+    ]
+  },
+  "first_hops_usable": {
+    "Barack Obama": 38,
+    "Bob Marley": 9,
+    "Brazil": 44,
+    "Elvis Presley": 22,
+    "Germany": 43,
+    "Italy": 44,
+    "Japan": 45,
+    "Michael Jackson": 17,
+    "Spain": 45,
+    "Stephen King": 28,
+    "basketball": 45,
+    "cricket": 44,
+    "golf": 44,
+    "ice hockey": 44,
+    "rugby union": 39
+  },
+  "baseline_accuracy_on_usable": {
+    "Barack Obama": 0.315,
+    "Bob Marley": 0.333,
+    "Brazil": 0.785,
+    "Elvis Presley": 0.45,
+    "Germany": 0.926,
+    "Italy": 0.97,
+    "Japan": 0.919,
+    "Michael Jackson": 0.439,
+    "Spain": 0.747,
+    "Stephen King": 0.383,
+    "basketball": 1.0,
+    "cricket": 0.906,
+    "golf": 0.869,
+    "ice hockey": 0.982,
+    "rugby union": 0.788
+  }
+}

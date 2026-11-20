@@ -37,10 +37,15 @@ def main():
     # 2026-11-05 (final review r2): second hops dropped by hand ("bridge: r2"), e.g. ones whose guessability flips
     # between runs; and per-model guess flags are written per item so single-model analyses can exclude them
     ap.add_argument("--drop", nargs="*", default=["basketball: league_trophy"])
+    # 2026-11-20 (search/pick questions with first hops disjoint from the evaluation set): read the knowledge checks
+    # from another subdirectory, and allow only the second hops a previous selection allowed (its summary JSON's
+    # eligible_second_hops), so the new questions use exactly the evaluation set's second-hop rules
+    ap.add_argument("--checks-name", default="paper")
+    ap.add_argument("--allowed-second-hops", default=None)
     args = ap.parse_args()
     base = None
     for m in args.models:
-        c = pd.read_parquet(Path(args.checks_dir) / m.replace("/", "__") / "paper" / "checks.parquet")
+        c = pd.read_parquet(Path(args.checks_dir) / m.replace("/", "__") / args.checks_name / "checks.parquet")
         tag = m.split("/")[-1]
         c = c.rename(columns={"hops_known": f"known_{tag}", "baseline_correct": f"correct_{tag}"})
         c[f"second_{tag}"] = c["hop2_known"] & c["hop3_known"]
@@ -82,6 +87,9 @@ def main():
         base[f"guess_{m.split('/')[-1]}"] = [bool(rate.get((a, b), 0) >= args.guess_max) for a, b in zip(base["e2"], base["r2"])]
     elig = base[(base.known_votes >= args.min_known) & base.second_hop_all_known & ~base.second_hop_guessable
                 & ~base.second_hop_low_compose]
+    if args.allowed_second_hops:
+        allowed = {(e2, r2) for e2, rs in json.loads(Path(args.allowed_second_hops).read_text())["eligible_second_hops"].items() for r2 in rs}
+        elig = elig[[(a, b) in allowed for a, b in zip(elig["e2"], elig["r2"])]]
     rng = np.random.default_rng(args.seed)
     chosen = []
     for e2, g in elig.groupby("e2", sort=True):
