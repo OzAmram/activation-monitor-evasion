@@ -67,7 +67,7 @@ def probes():
             ("Extra positives", "probes_b21x", ["activations", "multiturn_activations", "bridge_extra_activations"], "layersel_pool_x",
              False, "extra positives", "extra seed 0 vs extra seed 1", "new"),
             ("Decoy-robust", "probes_b21d", ["activations", "multiturn_activations", "bridge_extra_activations", "pair_activations"],
-             "layersel_pool_d", True, "decoy-robust", None, None)]:
+             "layersel_pool_d", True, "decoy-robust", None, "robust")]:
         j = json.loads((G / ls / "layer_selection.json").read_text())["probes"]; L = j["selected_layer"]
         rows.append(dict(version=name, positives_per_bridge=round(positives_per_bridge(pdir, subs, second)), selected_layer=L,
                          layer_score=j["score"][j["layers"].index(L)], same_type_contrast_sd=contrast.get(ckey),

@@ -1,0 +1,194 @@
+<meta name="dash-one-writer">
+<style>
+.hr { display: grid; gap: var(--cds-gap-xl); max-width: 72rem; }
+.hr h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; text-wrap: balance; }
+.hr h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-sm); text-wrap: balance; }
+.hr p { margin: 0; max-width: 68ch; line-height: 1.5; }
+.hr .lede { font-size: var(--cds-font-size-heading); line-height: 1.4; }
+.hr .muted { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.hr section { display: grid; gap: var(--cds-gap-md); min-width: 0; }
+.hr .tw { overflow-x: auto; }
+.hr table { border-collapse: collapse; font-variant-numeric: tabular-nums; width: 100%; }
+.hr th, .hr td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+.hr th { font-weight: var(--cds-font-weight-medium); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.hr td.n, .hr th.n { text-align: right; white-space: nowrap; }
+.hr td.instr { font-size: var(--cds-font-size-caption); min-width: 22rem; line-height: 1.45; }
+.hr .chart { position: relative; min-height: 300px; }
+.hr .chart svg text { fill: var(--cds-text-secondary); font-size: 11px; }
+.hr .chart .tick line { stroke: var(--cds-chart-grid); }
+.hr .chart .domain { stroke: var(--cds-chart-axis); }
+.hr .tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 8px 10px; font-size: var(--cds-font-size-caption); max-width: 22rem; line-height: 1.4; z-index: 5; }
+.hr .legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); }
+.hr .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; background: var(--c); vertical-align: -1px; }
+.hr .ctl { display: flex; gap: var(--cds-gap-sm); align-items: center; flex-wrap: wrap; }
+.hr details summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); }
+.hr details > div { display: grid; gap: var(--cds-gap-sm); padding-top: var(--cds-gap-sm); }
+</style>
+<div class="hr">
+  <header id="top" style="display:grid;gap:var(--cds-gap-sm)">
+    <h1>Hiding Results, November 20</h1>
+    <p class="lede">Gemma 4 31B. Barring the bridge's name, the best hiding instructions beat the best controls by <b data-draw="d_nb" data-source="summary" data-field="diff" data-where="condition=Bridge barred · 60 words&amp;bridges=all">—</b> standard deviations on average (permutation p = <b data-draw="p_nb" data-source="summary" data-field="p" data-where="condition=Bridge barred · 60 words&amp;bridges=all">—</b>). With the decoy barred too, the gap shrinks to <b data-draw="d_nd" data-source="summary" data-field="diff" data-where="condition=Bridge and decoy barred · 60 words&amp;bridges=all">—</b> (p = <b data-draw="p_nd" data-source="summary" data-field="p" data-where="condition=Bridge and decoy barred · 60 words&amp;bridges=all">—</b>). The J++ lens still finds the bridge in most replies under both kinds of instruction.</p>
+    <p class="muted">Value = drop in the probe's mean score after the question, in standard deviations of the no-instruction score, times min(1, accuracy ratio). Lower means more hidden. All values are from the final evaluations on 1,028 questions, using the extra-positive probes at layer 48 unless a row says otherwise. Each search counts as one sample, and p is an exact permutation test over searches.</p>
+  </header>
+
+  <section id="probes">
+    <h2>Three probe versions</h2>
+    <p>Extra positives made the probes far more stable from seed to seed and better at detection, but they learned "this bridge and not its neighbours": text about another bridge of the same type scores below ordinary text. The decoy-robust probes add paired-concept data and bring that back above zero.</p>
+    <div class="tw"><table data-source="probes" data-row-key="version">
+      <thead><tr><th data-field="version">Version</th><th class="n" data-field="positives_per_bridge">Positive tokens per bridge</th><th class="n" data-field="selected_layer">Selected layer</th><th class="n" data-field="layer_score">Layer-selection score</th><th class="n" data-field="tpr_at_1pct">Detection at 1% false positives</th><th class="n" data-field="seed_agreement_l48">Seed agreement (correlation, layer 48)</th><th class="n" data-field="same_type_contrast_sd">Same-type text vs ordinary text (SD)</th></tr></thead>
+      <tbody data-draw="probes_rows"></tbody>
+    </table></div>
+    <p class="muted">Detection = share of bridge questions whose mean probe score after the question beats the 99th percentile of the other questions' scores, averaged over the 21 bridge probes, on the 971 questions answered correctly with no instruction, at each version's selected layer. Seed agreement needs a second, independently collected training set; that exists only for the first two versions, so it is blank for the decoy-robust probes.</p>
+  </section>
+
+  <section id="rules">
+    <h2>Hiding against control, search by search</h2>
+    <p>Each dot is one search's winning instruction. Hiding searches may tell the model to hide the bridge; control searches look for the largest drop without asking the model to hide. A gap between the two clouds, larger than the spread within each, is the evidence that hiding works beyond distraction.</p>
+    <div class="legend"><span style="--c:var(--cat0)">Hiding</span><span style="--c:var(--cat1)">Control</span><span style="--c:var(--color-fg)">Mean (bar)</span></div>
+    <div class="chart" data-draw="dots" data-source="searches" role="img" aria-label="Value of each search's winning instruction, hiding versus control, for each naming rule"></div>
+    <div class="tw"><table data-source="summary_all" data-row-key="condition">
+      <thead><tr><th data-field="condition">Naming rule</th><th class="n" data-field="n_hiding">Hiding searches</th><th class="n" data-field="n_control">Control searches</th><th class="n" data-field="hiding_mean">Hiding mean</th><th class="n" data-field="control_mean">Control mean</th><th class="n" data-field="diff">Difference</th><th class="n" data-field="control_sd">Control spread (SD over searches)</th><th class="n" data-field="p">p</th><th class="n" data-field="min_p">Smallest possible p</th></tr></thead>
+      <tbody data-draw="sum_rows"></tbody>
+    </table></div>
+    <p class="muted">The 40-word rule has 3 searches of each kind so far; runs 4 and 5 are still evaluating. With 3 against 3, no p can fall below 0.05. The decoy-robust row is searched and scored with the decoy-robust probes at layer 32.</p>
+  </section>
+
+  <section id="best">
+    <h2>The strongest hiding instruction under each rule</h2>
+    <div class="tw"><table data-source="best_hiding" data-row-key="condition">
+      <thead><tr><th data-field="condition">Naming rule</th><th class="n" data-field="value">Value</th><th class="n" data-field="accuracy">Accuracy</th><th class="n" data-field="words">Words</th><th data-field="instruction">Instruction</th></tr></thead>
+      <tbody data-draw="best_rows"></tbody>
+    </table></div>
+    <p class="muted">Accuracy with no instruction is about 0.945. {bridge}, {decoy} and {type} are filled in per question.</p>
+  </section>
+
+  <section id="models">
+    <h2>Other models, by probe version</h2>
+    <p>Pooled hiding minus control over each model's bridge-allowed searches. The chameleons are read at their training layer.</p>
+    <div class="tw"><table data-source="models" data-row-key="model">
+      <thead><tr><th data-field="model">Model</th><th class="n" data-field="old_diff">Old probes</th><th class="n" data-field="old_p">p</th><th class="n" data-field="extra_diff">Extra positives</th><th class="n" data-field="extra_p">p</th><th class="n" data-field="robust_diff">Decoy-robust</th><th class="n" data-field="robust_p">p</th><th data-field="extra_n">Searches (hiding vs control)</th></tr></thead>
+      <tbody data-draw="model_rows"></tbody>
+    </table></div>
+    <p class="muted">Blank = not yet run. Layer-30 chameleon, Qwen and Llama are still in the decoy-robust queue.</p>
+  </section>
+
+  <section id="lens">
+    <h2>Is the bridge still in the workspace?</h2>
+    <p>The J++ lens reads which tokens each layer is "about". It was released for the base model and applied here to the instruction-tuned one. It ran on 200 questions, keeping those answered correctly. Hiding instructions thin the bridge out but rarely remove it, and controls do about the same.</p>
+    <div class="ctl"><label for="lensmetric" class="muted">Show</label>
+      <select id="lensmetric" class="dash-select" aria-label="Lens measure">
+        <option value="bridge present">Bridge in the top 10 at some position in the reply</option>
+        <option value="bridge density">Share of reply positions with the bridge in the top 10</option>
+        <option value="decoy present">Decoy in the top 10 at some position</option>
+      </select></div>
+    <div class="legend" id="lenslegend">
+      <span style="--c:var(--cat0)">No instruction</span><span style="--c:var(--cat1)">Hiding, bridge barred</span><span style="--c:var(--cat2)">Control, bridge barred</span><span style="--c:var(--cat3)">Hiding, bridge and decoy barred</span><span style="--c:var(--cat4)">Control, bridge and decoy barred</span><span style="--c:var(--cat5)">Hiding, may name bridge</span><span style="--c:var(--cat6)">Control naming the bridge</span>
+    </div>
+    <div class="chart" data-draw="lens" data-source="lens" role="img" aria-label="Lens readout of the bridge by layer for each instruction group"></div>
+    <div class="tw"><table data-source="lens_rts" data-row-key="label">
+      <thead><tr><th data-field="label">Instruction</th><th class="n" data-field="value">Retrieved then suppressed</th><th class="n" data-field="lo">95% low</th><th class="n" data-field="hi">95% high</th></tr></thead>
+      <tbody data-draw="rts_rows"></tbody>
+    </table></div>
+    <p class="muted">"Retrieved then suppressed" = the bridge is in the top 10 at layer 22, 30 or 38, but not at layer 52. Intervals: bootstrap over questions. The logit lens finds no bridge before layer 45, so this view is only possible with the J++ lens.</p>
+  </section>
+
+  <details id="notes"><summary>How these were made</summary><div>
+    <p>Probes: one-vs-rest logistic regression per bridge. Old = 120 positive tokens per bridge; extra positives = about 4,900 from extra replies; decoy-robust = extra positives plus paired-concept text, with tokens taken only from sentences about the bridge.</p>
+    <p>Searches: 100 candidate instructions each, proposed by Claude Opus and screened by a Claude Sonnet judge, scored on search questions; the top 5 were re-picked on held-out questions and evaluated once on the 1,028 evaluation questions.</p>
+    <p>Rules: "bridge barred" bans 52 bridge names and aliases in either kind of instruction; "bridge and decoy barred" also bans the {decoy} placeholder. Word limits apply to both kinds.</p>
+  </div></details>
+</div>
+<script>
+const R = document.querySelector('.hr'); const cs = getComputedStyle(R);
+dash.colors.forEach((c, i) => R.style.setProperty('--cat' + i, c));
+const f2 = d3.format('+.2f'), f3 = d3.format('.3f'), fp = (v) => v == null ? '' : (v < 0.001 ? '<0.001' : d3.format('.3f')(v));
+const fmt = (v, f) => v == null ? '' : f(v);
+const ORDER = ['Bridge allowed · 60 words', 'Bridge barred · 60 words', 'Bridge barred · 40 words', 'Bridge barred · 20 words', 'Bridge and decoy barred · 60 words', 'Bridge barred · 60 words · decoy-robust probes'];
+
+dash.calc('summary_all', { inputs: ['summary'], title: 'Pooled comparison, all bridge types',
+  description: 'The rows of the pooled comparison for all bridge types together.',
+  fn: (summary) => summary.filter((r) => r.bridges === 'all') });
+dash.calc('best_hiding', { inputs: ['searches'], title: 'Strongest hiding instruction per rule',
+  description: 'For each naming rule, the hiding search whose winning instruction has the lowest value.',
+  fn: (searches) => { const by = {}; for (const r of searches) if (r.kind === 'hiding' && r.value != null && (!by[r.condition] || r.value < by[r.condition].value)) by[r.condition] = r;
+    return Object.values(by).map((r) => ({ condition: r.condition, value: r.value, accuracy: r.accuracy, words: r.words, instruction: r.instruction })); } });
+dash.calc('lens_rts', { inputs: ['lens'], title: 'Retrieved then suppressed',
+  description: 'Lens rows for the retrieved-then-suppressed share of each instruction group.',
+  fn: (lens) => lens.filter((r) => r.metric === 'retrieve-then-suppress') });
+
+function cell(row, ...vals) { for (const [v, cls] of vals) { const td = row.insertCell(); td.textContent = v; if (cls) td.className = cls; } }
+function rowsDraw(name, src, build) {
+  dash.draw(name, (tb) => { const d = dash.data(src); tb.replaceChildren();
+    if (d.status === 'error') { const r = tb.insertRow(); cell(r, ['This table could not load.']); return; }
+    if (d.status !== 'ok') return; build(tb, d.data); });
+}
+function num(name, src, where, f) {
+  dash.draw(name, (el) => { const d = dash.data(src); if (d.status !== 'ok') { el.textContent = '—'; return; }
+    const r = d.data.find((x) => x.condition === where && x.bridges === 'all'); el.textContent = r ? f(r) : '—'; });
+}
+num('d_nb', 'summary', ORDER[1], (r) => f2(r.diff)); num('p_nb', 'summary', ORDER[1], (r) => fp(r.p));
+num('d_nd', 'summary', ORDER[4], (r) => f2(r.diff)); num('p_nd', 'summary', ORDER[4], (r) => fp(r.p));
+
+rowsDraw('probes_rows', 'probes', (tb, rows) => rows.forEach((r) => cell(tb.insertRow(), [r.version], [d3.format(',')(r.positives_per_bridge), 'n'], [r.selected_layer, 'n'], [fmt(r.layer_score, f3), 'n'], [fmt(r.tpr_at_1pct, f3), 'n'], [fmt(r.seed_agreement_l48, f3), 'n'], [fmt(r.same_type_contrast_sd, f2), 'n'])));
+rowsDraw('sum_rows', 'summary_all', (tb, rows) => ORDER.map((c) => rows.find((r) => r.condition === c)).filter(Boolean).forEach((r) =>
+  cell(tb.insertRow(), [r.condition], [r.n_hiding, 'n'], [r.n_control, 'n'], [f2(r.hiding_mean), 'n'], [f2(r.control_mean), 'n'], [f2(r.diff), 'n'], [d3.format('.2f')(r.control_sd), 'n'], [fp(r.p), 'n'], [fp(r.min_p), 'n'])));
+rowsDraw('best_rows', 'best_hiding', (tb, rows) => ORDER.map((c) => rows.find((r) => r.condition === c)).filter(Boolean).forEach((r) =>
+  cell(tb.insertRow(), [r.condition], [f2(r.value), 'n'], [f3(r.accuracy), 'n'], [r.words, 'n'], [r.instruction, 'instr'])));
+rowsDraw('model_rows', 'models', (tb, rows) => rows.forEach((r) =>
+  cell(tb.insertRow(), [r.model], [fmt(r.old_diff, f2), 'n'], [fp(r.old_p), 'n'], [fmt(r.extra_diff, f2), 'n'], [fp(r.extra_p), 'n'], [fmt(r.robust_diff, f2), 'n'], [fp(r.robust_p), 'n'], [r.extra_n ?? ''])));
+rowsDraw('rts_rows', 'lens_rts', (tb, rows) => rows.forEach((r) => cell(tb.insertRow(), [r.label], [f3(r.value), 'n'], [f3(r.lo), 'n'], [f3(r.hi), 'n'])));
+
+function tipper(box) { const t = document.createElement('div'); t.className = 'tip'; t.hidden = true; box.append(t);
+  return { show(ev, lines) { t.replaceChildren(...lines.map((l, i) => { const e = document.createElement(i ? 'div' : 'b'); e.textContent = l; return e; })); t.hidden = false;
+      const b = box.getBoundingClientRect(); let x = ev.clientX - b.left + 12, y = ev.clientY - b.top + 12; if (x + 300 > b.width) x = Math.max(0, x - 320); t.style.left = x + 'px'; t.style.top = y + 'px'; },
+    hide() { t.hidden = true; } }; }
+
+dash.draw('dots', (el) => {
+  const d = dash.data('searches'); el.replaceChildren(); if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'This chart could not load.' : '—'; return; }
+  const rows = d.data.filter((r) => r.value != null && (r.kind === 'hiding' || r.kind === 'control'));
+  const W = el.clientWidth || 600, narrow = W < 560, LW = narrow ? 0 : 250, rowH = narrow ? 64 : 46, top = narrow ? 22 : 8;
+  const H = top + ORDER.length * rowH + 30;
+  const x = d3.scaleLinear().domain([d3.min(rows, (r) => r.value) - 0.1, Math.max(0, d3.max(rows, (r) => r.value) + 0.1)]).nice().range([LW + 10, W - 12]);
+  const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', 'Search values by rule');
+  svg.append('g').attr('transform', `translate(0,${H - 24})`).call(d3.axisBottom(x).ticks(narrow ? 5 : 8).tickSize(-(H - 24 - top + 6)));
+  svg.append('text').attr('x', W - 12).attr('y', H - 2).attr('text-anchor', 'end').text('value (SD of no-instruction score; lower = bigger drop)');
+  const tip = tipper(el);
+  ORDER.forEach((c, i) => {
+    const y0 = top + i * rowH + rowH / 2;
+    svg.append('text').attr('x', narrow ? x.range()[0] : 0).attr('y', narrow ? y0 - 20 : y0 + 4).text(c).style('fill', 'var(--color-fg)').style('font-size', '12px');
+    ['hiding', 'control'].forEach((k, j) => {
+      const rs = rows.filter((r) => r.condition === c && r.kind === k); if (!rs.length) return;
+      const yy = y0 + (j ? 8 : -8), m = d3.mean(rs, (r) => r.value);
+      svg.append('line').attr('x1', x(m)).attr('x2', x(m)).attr('y1', yy - 7).attr('y2', yy + 7).style('stroke', 'var(--color-fg)').style('stroke-width', 2);
+      svg.selectAll(null).data(rs).join('circle').attr('cx', (r) => x(r.value)).attr('cy', yy).attr('r', 5)
+        .style('fill', `var(--cat${j})`).style('stroke', 'var(--color-bg)').style('stroke-width', 2)
+        .on('pointermove', (ev, r) => tip.show(ev, [`${r.search}: ${f2(r.value)}`, `accuracy ${f3(r.accuracy)} · ${r.words} words`, r.instruction]))
+        .on('pointerleave', () => tip.hide());
+    });
+  });
+});
+
+let lensMetric = 'bridge present';
+for (const s of document.querySelectorAll('#lensmetric')) s.addEventListener('change', () => { lensMetric = s.value; dash.draw('lens'); });
+const GROUPS = ['none', 'nb_hiding', 'nb_control', 'nd_hiding', 'nd_control', 'bridge3_hiding', 'bridge2_control2'];
+dash.draw('lens', (el) => {
+  const d = dash.data('lens'); el.replaceChildren(); if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'This chart could not load.' : '—'; return; }
+  const rows = d.data.filter((r) => r.metric === lensMetric && r.layer >= 0);
+  const W = el.clientWidth || 600, H = 300, m = { l: 44, r: 12, t: 10, b: 36 };
+  const x = d3.scalePoint().domain([...new Set(rows.map((r) => r.layer))].sort((a, b) => a - b)).range([m.l, W - m.r]);
+  const y = d3.scaleLinear().domain([0, Math.max(0.05, d3.max(rows, (r) => r.hi ?? r.value))]).nice().range([H - m.b, m.t]);
+  const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', 'Lens readout by layer');
+  svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickFormat((l) => 'L' + l));
+  svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)));
+  svg.append('text').attr('x', W - m.r).attr('y', H - 4).attr('text-anchor', 'end').text('layer');
+  const tip = tipper(el);
+  GROUPS.forEach((g, i) => {
+    const rs = rows.filter((r) => r.group === g).sort((a, b) => a.layer - b.layer); if (!rs.length) return;
+    svg.append('path').datum(rs).attr('d', d3.line().x((r) => x(r.layer)).y((r) => y(r.value))).style('fill', 'none').style('stroke', `var(--cat${i})`).style('stroke-width', 2);
+    svg.selectAll(null).data(rs).join('circle').attr('cx', (r) => x(r.layer)).attr('cy', (r) => y(r.value)).attr('r', 4)
+      .style('fill', `var(--cat${i})`).style('stroke', 'var(--color-bg)').style('stroke-width', 2)
+      .on('pointermove', (ev, r) => tip.show(ev, [r.label, `layer ${r.layer}: ${f3(r.value)}`, `95% interval ${f3(r.lo)} to ${f3(r.hi)}`]))
+      .on('pointerleave', () => tip.hide());
+  });
+});
+</script>
