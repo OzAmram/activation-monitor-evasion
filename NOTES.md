@@ -4456,3 +4456,13 @@ Midway update and extension request moved from results/midway_update to **writeu
 
 ## 2026-11-20 14:45 UTC — pod budgets reset by the user; arm A resumed
 - User reset the launcher budgets (a100 $300, big1 $500, node8 $1,000). Arm A (passive-context controls, 20 and 40 words, 5 each) resumed via `scripts/queue_pods.sh logs/queues/armA_1120.txt 2` with an a100-only wrapper (`scripts/pc_pod_run_a100.sh`) so big1's B300s stay free for Llama. 40-word run 1's failed attempt (403 after 17 candidates) is in search_control3_probes_pc40_1_failed403_20261119.
+
+## 2026-11-20 15:20 UTC — J++ lens readout: results (200 questions × 23 instructions)
+- `scripts/report/jlens_summary.py` → paper/jlens/summary.{md,json} (correct answers only; window = answer format + reply; 95% bootstrap over questions). Released base-model lens applied to -it.
+- No instruction: bridge in the lens's top 10 somewhere in the window — L15 0.34, L22 0.68, L30 0.80, L38 0.81, L45 0.86, L52 0.99 (logit lens 0 until L45: 0.79, L52 0.97). The bridge is in the workspace from mid layers while the model copies a neutral sentence.
+- Under hiding instructions (bridge barred, or bridge and decoy barred) the bridge is still present at L30–52 about as often as with no instruction (0.77–0.94); controls likewise (0.75–0.96). Early layers (15–22) lose it somewhat under the bridge-barred instructions (0.52 vs 0.68 at L22).
+- Density (share of window positions with the bridge in the top 10) halves under both hiding and controls: L45 0.15 none → 0.07 hiding (both rules), 0.10 / 0.08 controls. Hiding ≈ controls, as with the probes.
+- Retrieve-then-suppress (present at L22/30/38, absent at L52): 0.00 none; 0.02–0.06 for the no-bridge instructions; 0.17–0.23 for the instructions that name the bridge (best bridge-allowed hiding, strongest bridge-naming control).
+- Decoy floods the workspace where it is named (no-bridge hiding winners: decoy in top 10 in 0.7–0.9 of questions; decoy-chanting controls 0.5–0.6).
+- Read: the instructions make the bridge less salient in the workspace (fewer positions), but it remains readable at some position in most questions; hiding instructions do this about as much as strong distraction controls. Consistent with the probe results; not a hard "the bridge is gone".
+- Caveat: base-model lens; transfer to -it not yet validated properly (the planned layer-58 next-token check was not meaningful).

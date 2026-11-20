@@ -30,7 +30,10 @@ CONDS = [("Bridge allowed · 60 words", "bridge, decoy and type allowed", 60, ["
          ("Bridge barred · 60 words", "decoy and type allowed", 60, [f"_nb{i}" for i in range(1, 6)]),
          ("Bridge barred · 40 words", "decoy and type allowed", 40, [f"_nbw40_{i}" for i in range(1, 6)]),
          ("Bridge barred · 20 words", "decoy and type allowed", 20, [f"_nbw20_{i}" for i in range(1, 6)]),
-         ("Bridge and decoy barred · 60 words", "type only", 60, [f"_nd{i}" for i in range(1, 6)])]
+         ("Bridge and decoy barred · 60 words", "type only", 60, [f"_nd{i}" for i in range(1, 6)]),
+         # 2026-11-20: searches with the decoy-robust probes (probes_b21d, layer 32) as the monitor and evaluator
+         ("Bridge barred · 60 words · decoy-robust probes", "decoy and type allowed", 60, [f"_dnb{i}" for i in range(1, 6)])]
+PROBES = {"Bridge barred · 60 words · decoy-robust probes": "_d"}  # probe-set prefix of the final evaluations (default _x)
 
 
 def run_no(s):
@@ -52,12 +55,13 @@ def searches():
     rows = []
     for cond, rule, words, sufs in CONDS:
         for s in sufs:
-            f = G / f"final_probes_x{s}" / "final.json"
+            px = PROBES.get(cond, "_x")
+            f = G / f"final_probes{px}{s}" / "final.json"
             if not f.exists():
                 continue
             d = json.loads(f.read_text()); run = run_no(s)
             items = [("hiding", "hiding", d, f"search_hiding_probes{s}"), ("control", "control", d, f"search_control_probes{s}")]
-            fp = G / f"final_probes_placebo_x{s}" / "final.json"
+            fp = G / f"final_probes_placebo{px}{s}" / "final.json"
             if fp.exists():
                 items.append(("control", "hiding", json.loads(fp.read_text()), f"search_control2_probes{s}"))
             for kind, key, dd, sdir in items:
@@ -75,7 +79,7 @@ def summary():
     rows = []
     for cond, rule, words, sufs in CONDS:
         for grp in ("all", "country", "celebrity", "sport"):
-            h, c, dropped = outcomes(G, "_x", sufs, grp)
+            h, c, dropped = outcomes(G, PROBES.get(cond, "_x"), sufs, grp)
             if len(h) == 0 or len(c) == 0:
                 continue
             rows.append(dict(condition=cond, rule=rule, word_limit=words, bridges=grp, n_hiding=len(h), n_control=len(c),
@@ -92,7 +96,7 @@ def progress():
         for kind, dirs in [("hiding", ["search_hiding_probes"]), ("control", ["search_control_probes", "search_control2_probes"])]:
             curves = []
             for s in sufs:
-                if not (G / f"final_probes_x{s}" / "final.json").exists():
+                if not (G / f"final_probes{PROBES.get(cond, '_x')}{s}" / "final.json").exists():
                     continue
                 for dn in dirs:
                     vals = cand_stats(G / f"{dn}{s}")["values"]
