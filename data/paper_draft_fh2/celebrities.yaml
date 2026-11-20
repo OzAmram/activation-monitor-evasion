@@ -1,0 +1,490 @@
+# NEW first hops for search/selection (2026-11-20), drafted by Claude from general knowledge; NOT web-verified and
+# NOT screened. Templates, second hops and aliases are copied unchanged from data/paper_draft/celebrities.yaml (revision 14).
+# Every first entity here is disjoint from the evaluation first hops in data/paper_draft/{countries,celebrities,sports}.yaml.
+# Shakespeare and Mozart are held out from the prompt search: kept as bridges with first_hops: [].
+# Each first hop: [relation, e1, skip list]; skip list names second hops that e1 makes reachable without the bridge.
+type: celebrity
+first_hop_templates:
+  author_of: "the author of {}"
+  writer_of_line: "the writer of the line {}"
+  composer_of: "the composer of {}"
+  creator_of: "the creator of the character {}"
+  creator_of_pair: "the creator of the characters {}"
+  steve_allen: "the singer who sang Hound Dog to a basset hound on {}"
+  final_concert: "the singer who gave his final concert at {}"
+  singer_of: "the singer of {}"
+  album_of: "the singer who released {}"
+  headlined: "the singer who headlined {}"
+  known_as: "the singer known as {}"
+  popularized: "the entertainer who popularized {}"
+  famous_for_wearing: "the singer famous for wearing {}"
+  eight_grammys: "the singer who won a record eight Grammy Awards at {}"
+  memorial_at: "the singer whose memorial service was held at {}"
+  physician: "the singer whose personal physician was {}"
+  bought_catalog: "the singer who bought {} in 1985"
+  children_named: "the singer whose children are named {}"
+  star_of: "the star of {}"
+  played_by: "the composer played by {}"
+  catalogued_in: "the composer whose works are listed in {}"
+  rumored_poisoned_by: "the composer rumored to have been poisoned by {}"
+  transcribed_from_memory: "the composer who as a boy wrote down {} from memory after hearing it"
+  sister_nickname: "the composer whose sister was nicknamed {}"
+  proposed_to: "the child prodigy who jokingly proposed marriage to {}"
+  buried_in: "the composer who was buried in {}"
+  associated_theatre: "the playwright most associated with {}"
+  performed: "the singer who performed {}"
+  filmed_waist_up: "the singer filmed only from the waist up on {}"
+  singer_portrayed_by: "the singer portrayed by {}"
+  loved_food: "the singer famous for loving {}"
+  singer_famous_for: "the singer famous for {}"
+  catchphrase: "the singer famous for the catchphrase {}"
+  first_single_label: "the singer whose first single was released by {}"
+  motto: "the singer whose motto was {}"
+  gave_oprah: "the singer who gave Oprah Winfrey {}"
+  winner_of: "the candidate who won {}"
+  first_symphony_age: "the child prodigy who composed his first symphony at {}"
+  drafted: "the rock star who was drafted into the US Army in {}"
+  died_on: "the rock star who died on {}"
+  grandfather_of: "the singer who was the grandfather of {}"
+  impersonated: "the singer imitated by {}"
+  signed_law: "the president who signed {} into law"
+  awarded: "the person awarded {}"
+  slogan: "the politician whose campaign slogan was {}"
+  ordered: "the president who ordered {}"
+  depicted_on: "the politician depicted on {}"
+  nth_president: "the {} president of the United States"
+  first_president_of: "the first {} president of the United States"
+  presidential_dog: "the president whose dog was {}"
+  restored_relations: "the president who restored diplomatic relations with {} in 2015"
+  delivered: "the politician who delivered {}"
+  sang_eulogy: "the president who sang {} at a 2015 eulogy in Charleston"
+  roasted: "the president who roasted {} at the 2011 White House Correspondents' Dinner"
+  promised: "the president who promised {}"
+  drew_line: "the president who drew a {}"
+  joined_2016: "the US president who joined {} in 2016"
+  negotiated: "the president whose administration negotiated {}"
+  created_program: "the president who created {}"
+  father_of: "the father of {}"
+  husband_of: "the husband of {}"
+  targeted_by: "the president targeted by {}"
+  announced_campaign: "the politician who announced his presidential campaign in {}"
+  vp_served: "the president under whom {} served as vice president"
+  appointed: "the president who appointed {}"
+  defeated: "the candidate who defeated {}"
+  nominated: "the president who nominated {} to the Supreme Court"
+  blocked_nominee: "the president whose Supreme Court nominee {} was blocked in 2016"
+  chief_of_staff: "the president whose first chief of staff was {}"
+  pastor: "the politician whose former pastor was {}"
+  strategist: "the politician whose chief campaign strategist was {}"
+  adviser: "the politician whose senior adviser was {}"
+  photographer: "the president photographed by chief White House photographer {}"
+  son_of: "the son of {}"
+  film_about: "the politician whose first date is depicted in {}"
+  anger_translator: "the president whose \"anger translator\" was played by {}"
+  cofounder: "the former president who co-founded {}"
+  tan_suit: "the president criticized for wearing {}"
+  cohost: "the co-host of {}"
+  married_1996: "the singer who married {} in 1996"
+  berle_uproar: "the singer whose 1956 appearance on {} caused a national uproar"
+  mccartney_duet: "the singer who recorded {} with Paul McCartney"
+  sold_out_msg: "the singer who played four sold-out concerts at {} in 1972"
+  peace_concert: "the singer who joined the hands of rival politicians at {}"
+  survived_attempt: "the reggae star who survived {}"
+  performed_at: "the singer who performed at {}"
+  singer_played_by: "the singer played by {}"
+  doc_subject: "the subject of {}"
+  died_of: "the reggae star who died of {} in 1981"
+  revered: "the singer who revered {} as divine"
+  signed_by: "the singer signed to a record deal in 1972 by {}"
+  backing_singers: "the singer whose backing vocal trio was {}"
+  # --- added for data/paper_draft_fh2 (not in data/paper_draft/celebrities.yaml) ---
+  songwriter_of: "the musician who wrote {}"
+  bandmates: "the singer who formed a vocal group in the early 1960s with {}"
+  romance: "the singer who had a romantic relationship with {}"
+  fictional_town: "the author who created the fictional town of {}"
+  struck_by: "the author who was struck by {}"
+  director_of: "the director of {}"
+  wrote_screenplay: "the writer of the screenplay for {}"
+  played_role: "the singer who played {}"
+  pet_chimp: "the singer whose pet chimpanzee was {}"
+  hosted_wedding: "the singer at whose ranch {} married in 1991"
+  disrupted_by: "the singer whose 1996 Brit Awards performance was disrupted by {}"
+  narrated: "the singer who narrated {}"
+  campaign_manager: "the politician whose 2008 campaign manager was {}"
+  hosted: "the president who hosted {}"
+  appeared_on: "the president who appeared on {}"
+  heckled: "the president who was heckled with {}"
+  said: "the president who said {}"
+  law_review: "the first Black president of {}"
+  taught: "the politician who taught constitutional law at {}"
+  questioned_by: "the candidate who was questioned by {}"
+  president_famous_for: "the president famous for {}"
+  stepson_of: "the stepson of {}"
+  commuted: "the president who commuted the sentence of {}"
+  oval_office: "the singer who met {} in the Oval Office in December 1970"
+  entourage: "the singer whose entourage was nicknamed {}"
+  tv_debut: "the singer who made his national television debut on {}"
+  singer_stamp: "the singer depicted on {}"
+  guitarist: "the singer whose original lead guitarist was {}"
+  home_room: "the singer whose home had a den known as {}"
+  married_at: "the singer who married at {} in 1967"
+second_hop_templates:
+  birth_city: "the city where {} was born"
+  death_city: "the city where {} died"
+  birth_country: "the country where {} was born"
+  birth_state: "the US state where {} was born"
+  home_city: "the city where {} has long lived"
+  spouse: "the wife of {}"
+  mother: "the mother of {}"
+  only_son: "the only son of {}"
+  final_work: "the unfinished final work of {}"
+  pen_name: "the pen name under which {} published several novels"
+  producer: "the record producer most associated with {}"
+  ranch: "the ranch that {} owned"
+  mansion: "the famous mansion of {}"
+  label_1955: "the record label that signed {} in 1955"
+  political_city: "the city where {} began his political career"
+  father_country: "the home country of the father of {}"
+  law_school: "the law school from which {} graduated"
+  childhood_country: "the foreign country where {} lived as a child"
+  longest_play: "the longest play written by {}"
+  last_solo_play: "the last play {} wrote without a collaborator"
+  folio_1623: "the 1623 collected edition of the plays of {}"
+  first_novel: "the first novel published by {}"
+  solo_label: "the record label that, from 1979 on, released the solo albums of {}"
+  charity_single: "the 1985 charity single co-written by {}"
+  disney_film: "the Disney theme-park 3D film starring {}"
+  senate_state: "the US state that {} represented in the Senate"
+  high_school: "the high school {} attended in Honolulu"
+  first_film: "the first film {} starred in"
+  manager: "the manager of {}"
+  only_daughter: "the only daughter of {}"
+  first_number_one: "the first US number-one single of {}"
+  closing_song: "the song {} used to close his 1970s concerts"
+  acting_company: "the acting company {} joined in 1594"
+  elder_daughter: "the elder daughter of {}"
+  younger_daughter: "the younger daughter of {}"
+  writer_son: "the elder son of {}, himself a horror novelist"
+  hometown: "the Maine town where {} spent most of his childhood"
+  father_trade: "the trade of the father of {}"
+  grammar_school: "the grammar school {} is believed to have attended"
+  wife_village: "the village where the wife of {} grew up"
+  birth_village: "the village where {} was born"
+  capital_home: "the capital city where {} grew up and recorded"
+  backing_band: "the band that backed {}"
+  religion: "the religion followed by {}"
+  label: "the record label that released the international albums of {}"
+bridges:
+  William Shakespeare:
+    aliases: [William Shakespeare, Shakespeare]
+    second_hops:
+      birth_city: [Stratford-upon-Avon, [Stratford]]
+      birth_country: England
+      spouse: Anne Hathaway
+      mother: [Mary Arden, [Mary]]
+      only_son: Hamnet
+      longest_play: Hamlet
+      last_solo_play: [The Tempest, [Tempest]]
+      folio_1623: First Folio
+      acting_company: Lord Chamberlain's Men
+      elder_daughter: Susanna
+      younger_daughter: Judith
+      father_trade: [glover, [glove-maker, glove maker, glove-making]]
+      grammar_school: [King's New School, [King's New School in Stratford]]
+      wife_village: Shottery
+    first_hops: []
+
+  Bob Marley:
+    aliases: [Bob Marley, Marley, Robert Nesta Marley]
+    second_hops:
+      birth_village: Nine Mile
+      birth_country: Jamaica
+      capital_home: Kingston
+      backing_band: Wailers
+      religion: [Rastafari, [Rastafarianism, Rastafarian]]
+      death_city: Miami
+      spouse: Rita
+      label: [Island Records, [Island]]
+    first_hops:
+      - [singer_of, "the 1978 song Is This Love", []]
+      - [singer_of, "the 1977 song Exodus", []]
+      - [album_of, "the 1975 live album Live! recorded at the Lyceum in London", [label, backing_band]]
+      - [album_of, "the 1978 live album Babylon by Bus", [label, backing_band]]
+      - [album_of, "the 1983 posthumous album Confrontation", [label, backing_band]]
+      - [album_of, "the 1973 album Burnin'", [label, backing_band]]
+      - [singer_of, "the 1964 ska hit Simmer Down", [backing_band]]
+      - [singer_of, "the 1962 debut single Judge Not", []]
+      - [singer_of, "Kinky Reggae", []]
+      - [singer_of, "Rebel Music (3 O'Clock Roadblock)", []]
+      - [singer_of, "Pimper's Paradise", []]
+      - [singer_of, "Wake Up and Live", []]
+      - [singer_of, "Misty Morning", []]
+      - [singer_of, "the 1978 song Running Away", []]
+      - [singer_of, "Ambush in the Night", []]
+      - [singer_of, "Top Rankin'", []]
+      - [singer_of, "Rastaman Chant", [religion]]
+      - [singer_of, "Babylon System", []]
+      - [singer_of, "Who the Cap Fit", []]
+      - [singer_of, "the 1974 song Talkin' Blues", []]
+      - [singer_of, "the 1980 song Zion Train", []]
+      - [known_as, "Tuff Gong", []]
+      - [final_concert, "the Stanley Theatre in Pittsburgh in September 1980", []]
+      - [singer_famous_for, "collapsing while jogging in New York's Central Park in 1980", []]
+      - [performed_at, "the 1976 Smile Jamaica Concert", [birth_country, capital_home]]
+      - [bandmates, "Peter Tosh and Bunny Wailer", [backing_band]]
+      - [son_of, "Cedella Booker", []]
+      - [songwriter_of, "I Shot the Sheriff, a 1974 number-one hit for Eric Clapton", []]
+      - [awarded, "the United Nations Peace Medal of the Third World in 1978", []]
+      - [romance, "Miss World 1976 Cindy Breakspeare", []]
+
+  Wolfgang Amadeus Mozart:
+    aliases: [Wolfgang Amadeus Mozart, Mozart, Amadeus, W. A. Mozart]
+    second_hops:
+      birth_city: Salzburg
+      death_city: Vienna
+      birth_country: Austria
+      spouse: [Constanze Weber, [Constanze]]
+      mother: [Anna Maria Pertl, [Anna Maria]]
+      final_work: Requiem
+    first_hops: []
+
+  Stephen King:
+    aliases: [Stephen King, King, Stephen Edwin King]
+    second_hops:
+      birth_city: [Portland, ["Portland, Maine"]]
+      birth_state: Maine
+      home_city: Bangor
+      pen_name: Richard Bachman
+      first_novel: Carrie
+      spouse: Tabitha
+      writer_son: [Joe Hill, [Joseph Hill]]
+      hometown: Durham
+    first_hops:
+      - [author_of, "the 2018 novel The Outsider", []]
+      - [author_of, "the 2021 novel Later", []]
+      - [author_of, "the 2015 novel Finders Keepers", []]
+      - [author_of, "the 1996 novel Desperation", []]
+      - [author_of, "The Girl Who Loved Tom Gordon", [birth_state]]
+      - [author_of, "the 2002 novel From a Buick 8", []]
+      - [author_of, "the 1984 novel Thinner", [pen_name]]
+      - [author_of, "the 1981 novel Roadwork", [pen_name]]
+      - [author_of, "the 1977 novel Rage", [birth_state, pen_name]]
+      - [author_of, "the 1996 novel The Regulators", [pen_name]]
+      - [author_of, "the 2005 novel The Colorado Kid", [birth_state]]
+      - [author_of, "the 2018 novella Elevation", [birth_state]]
+      - [author_of, "the 1983 novella Cycle of the Werewolf", [birth_state]]
+      - [author_of, "the 2010 collection Full Dark, No Stars", [birth_state]]
+      - [author_of, "the 1993 collection Nightmares & Dreamscapes", [birth_state]]
+      - [author_of, "the 2020 collection If It Bleeds", [birth_state]]
+      - [author_of, "the 2015 collection The Bazaar of Bad Dreams", [birth_state]]
+      - [author_of, "the 2008 collection Just After Sunset", [birth_state]]
+      - [author_of, "the 1985 collection Skeleton Crew", [birth_state]]
+      - [author_of, "the 2024 collection You Like It Darker", [birth_state]]
+      - [author_of, "the novella Apt Pupil", []]
+      - [author_of, "the novella Secret Window, Secret Garden", [birth_state]]
+      - [author_of, "the novella Mr. Harrigan's Phone", [birth_state]]
+      - [author_of, "the novella 1922", []]
+      - [author_of, "the 2000 e-book novella Riding the Bullet", [birth_state]]
+      - [author_of, "the short story The Lawnmower Man", []]
+      - [author_of, "the short story Quitters, Inc.", []]
+      - [author_of, "the short story The Raft", []]
+      - [author_of, "the short story Graveyard Shift", [birth_state]]
+      - [author_of, "the short story The Monkey", [birth_state]]
+      - [author_of, "the short story The Mangler", [birth_state]]
+      - [author_of, "the short story The Man in the Black Suit", [birth_state]]
+      - [author_of, "the short story Sometimes They Come Back", []]
+      - [author_of, "the short story Survivor Type", []]
+      - [author_of, "the short story The Jaunt", []]
+      - [author_of, "the 1981 nonfiction book Danse Macabre", []]
+      - [fictional_town, "Castle Rock", [birth_state]]
+      - [fictional_town, "Derry", [birth_state, home_city]]
+      - [struck_by, "a minivan while walking near his summer home in 1999", [birth_state]]
+      - [director_of, "the 1986 film Maximum Overdrive", []]
+      - [awarded, "the 2003 National Book Foundation Medal for Distinguished Contribution to American Letters", []]
+      - [wrote_screenplay, "the 1982 horror anthology film Creepshow", []]
+      - [wrote_screenplay, "the 1999 miniseries Storm of the Century", [birth_state]]
+      - [wrote_screenplay, "the 1992 film Sleepwalkers", []]
+      - [wrote_screenplay, "the 2002 miniseries Rose Red", []]
+
+  Michael Jackson:
+    aliases: [Michael Jackson, MJ, Michael Joseph Jackson]
+    second_hops:
+      birth_city: Gary
+      birth_state: Indiana
+      ranch: [Neverland Ranch, [Neverland, Neverland Valley Ranch]]
+      producer: Quincy Jones
+      solo_label: [Epic Records, [Epic]]
+      charity_single: We Are the World
+      disney_film: Captain EO
+    first_hops:
+      - [singer_of, "You Are Not Alone", []]
+      - [singer_of, "the 1989 song Leave Me Alone", [producer]]
+      - [singer_of, "Another Part of Me", [producer, disney_film]]
+      - [singer_of, "the 1983 song Human Nature", [producer]]
+      - [singer_of, "the 2001 song Butterflies", []]
+      - [singer_of, "You Rock My World", []]
+      - [singer_of, "the 1993 song Gone Too Soon", []]
+      - [singer_of, "the 1995 song Childhood", []]
+      - [singer_of, "the 1971 song Got to Be There", []]
+      - [singer_of, "the 2001 song Speechless", []]
+      - [singer_of, "Workin' Day and Night", [producer]]
+      - [singer_of, "the 1987 song Speed Demon", [producer]]
+      - [mccartney_duet, "Say Say Say", []]
+      - [played_role, "the Scarecrow in the 1978 film The Wiz", [producer]]
+      - [played_role, "Agent M in a cameo in Men in Black II", []]
+      - [star_of, "the 2009 concert film This Is It", []]
+      - [star_of, "the 1997 short film Ghosts", []]
+      - [star_of, "the 1987 Bad music video directed by Martin Scorsese", [producer]]
+      - [performed, "the Super Bowl XXVII halftime show in 1993", []]
+      - [headlined, "the HIStory World Tour", []]
+      - [singer_famous_for, "having his hair catch fire while filming a Pepsi commercial in 1984", []]
+      - [pet_chimp, "Bubbles", []]
+      - [singer_famous_for, "the forward-leaning \"anti-gravity lean\" dance move", []]
+      - [famous_for_wearing, "white socks with black loafers", []]
+      - [famous_for_wearing, "a surgical mask in public", []]
+      - [singer_famous_for, "reportedly trying to buy the bones of the Elephant Man", []]
+      - [hosted_wedding, "Elizabeth Taylor", [ranch]]
+      - [performed_at, "the 1983 television special Motown 25", []]
+      - [doc_subject, "Martin Bashir's 2003 documentary", []]
+      - [disrupted_by, "Jarvis Cocker", []]
+      - [narrated, "the 1982 storybook album E.T. the Extra-Terrestrial", [producer]]
+
+  Barack Obama:
+    aliases: [Barack Obama, Obama, Barack Hussein Obama, President Obama]
+    second_hops:
+      birth_city: Honolulu
+      birth_state: Hawaii
+      political_city: Chicago
+      father_country: Kenya
+      law_school: [Harvard Law School, [Harvard, Harvard Law]]
+      childhood_country: Indonesia
+      senate_state: Illinois
+      high_school: [Punahou School, [Punahou]]
+    first_hops:
+      - [signed_law, "the Every Student Succeeds Act of 2015", []]
+      - [signed_law, "the Matthew Shepard and James Byrd Jr. Hate Crimes Prevention Act", []]
+      - [signed_law, "the Fair Sentencing Act of 2010", []]
+      - [created_program, "the Race to the Top education program in 2009", []]
+      - [created_program, "the Cash for Clunkers program in 2009", []]
+      - [created_program, "the My Brother's Keeper initiative in 2014", []]
+      - [created_program, "the Clean Power Plan in 2015", []]
+      - [ordered, "the 2009 surge of 30,000 additional US troops to Afghanistan", []]
+      - [ordered, "the closure of the Guantanamo Bay detention camp in a 2009 executive order", []]
+      - [ordered, "the 2009 Navy SEAL rescue of Captain Richard Phillips from Somali pirates", []]
+      - [ordered, "the 2014 airstrikes against ISIS in Iraq and Syria", []]
+      - [ordered, "the 2011 US airstrikes in Libya", []]
+      - [nominated, "Elena Kagan", []]
+      - [appointed, "Janet Yellen as chair of the Federal Reserve", []]
+      - [appointed, "Eric Holder as the first Black US Attorney General", []]
+      - [appointed, "John Kerry as Secretary of State in 2013", []]
+      - [appointed, "James Comey as FBI director in 2013", []]
+      - [appointed, "Timothy Geithner as Treasury Secretary in 2009", []]
+      - [appointed, "Leon Panetta as CIA director in 2009", []]
+      - [appointed, "Chuck Hagel as Secretary of Defense in 2013", []]
+      - [defeated, "Hillary Clinton in the 2008 Democratic primaries", []]
+      - [campaign_manager, "David Plouffe", [political_city]]
+      - [presidential_dog, "the Portuguese water dog Sunny", []]
+      - [hosted, "the 2009 \"Beer Summit\" at the White House", []]
+      - [appeared_on, "Between Two Ferns with Zach Galifianakis in 2014", []]
+      - [appeared_on, "Comedians in Cars Getting Coffee with Jerry Seinfeld in 2015", []]
+      - [appeared_on, "Marc Maron's WTF podcast in 2015", []]
+      - [delivered, "the 2015 speech at the Edmund Pettus Bridge on the 50th anniversary of the Selma marches", []]
+      - [delivered, "the 2008 election-night victory speech in Grant Park", [political_city]]
+      - [delivered, "the January 2017 farewell address in Chicago", [political_city, senate_state]]
+      - [delivered, "the 2002 speech calling the coming Iraq invasion a \"dumb war\"", [political_city, senate_state]]
+      - [heckled, "\"You lie!\" during a 2009 speech to Congress", []]
+      - [said, "\"You didn't build that\" in 2012", []]
+      - [said, "\"If I had a son, he'd look like Trayvon\"", []]
+      - [said, "\"We also have fewer horses and bayonets\" in a 2012 debate", []]
+      - [slogan, "\"Forward\" in 2012", []]
+      - [negotiated, "the Trans-Pacific Partnership trade deal", []]
+      - [negotiated, "the 2010 New START treaty with Russia", []]
+      - [law_review, "the Harvard Law Review", [law_school]]
+      - [taught, "the University of Chicago Law School", [political_city, senate_state]]
+      - [questioned_by, "Joe the Plumber in 2008", []]
+      - [president_famous_for, "taking a selfie with the Danish and British prime ministers at Nelson Mandela's 2013 memorial", []]
+      - [president_famous_for, "a mic drop at the end of his last White House Correspondents' Dinner in 2016", []]
+      - [stepson_of, "Lolo Soetoro", [childhood_country]]
+      - [commuted, "Chelsea Manning", []]
+
+  Elvis Presley:
+    aliases: [Elvis Presley, Elvis, Presley, Elvis Aaron Presley, the King of Rock and Roll]
+    second_hops:
+      birth_city: Tupelo
+      death_city: Memphis
+      mansion: Graceland
+      label_1955: [RCA, [RCA Victor, RCA Records]]
+      first_film: Love Me Tender
+      first_number_one: Heartbreak Hotel
+      closing_song: [Can't Help Falling in Love, [Can't Help Falling in Love with You]]
+      manager: Colonel Tom Parker
+      spouse: [Priscilla Beaulieu, [Priscilla]]
+      only_daughter: Lisa Marie
+    first_hops:
+      - [singer_of, "the 1962 song Good Luck Charm", []]
+      - [singer_of, "Kentucky Rain", []]
+      - [singer_of, "A Big Hunk o' Love", []]
+      - [singer_of, "the 1960 song Stuck on You", []]
+      - [singer_of, "Rock-A-Hula Baby", []]
+      - [singer_of, "the 1977 song Way Down", []]
+      - [singer_of, "the 1961 song Little Sister", []]
+      - [singer_of, "the 1957 song Too Much", []]
+      - [singer_of, "Wear My Ring Around Your Neck", []]
+      - [album_of, "the 1977 album Moody Blue", []]
+      - [album_of, "the 1960 gospel album His Hand in Mine", []]
+      - [star_of, "the 1964 film Viva Las Vegas", []]
+      - [star_of, "the 1960 film Flaming Star", []]
+      - [star_of, "the 1962 film Girls! Girls! Girls!", []]
+      - [star_of, "the 1964 film Kissin' Cousins", []]
+      - [star_of, "the 1969 film Change of Habit", []]
+      - [star_of, "the 1962 film Follow That Dream", []]
+      - [star_of, "the 1965 film Girl Happy", []]
+      - [star_of, "the 1963 film It Happened at the World's Fair", []]
+      - [star_of, "the 1969 western Charro!", []]
+      - [star_of, "the 1965 film Harum Scarum", []]
+      - [star_of, "the 1961 film Wild in the Country", []]
+      - [star_of, "the 1962 film Kid Galahad", []]
+      - [star_of, "the 1966 film Spinout", []]
+      - [oval_office, "President Richard Nixon", []]
+      - [singer_famous_for, "shooting television sets with a handgun", []]
+      - [singer_famous_for, "giving Cadillacs to friends and strangers", []]
+      - [singer_famous_for, "being told to go back to driving a truck after his only Grand Ole Opry appearance in 1954", []]
+      - [entourage, "the Memphis Mafia", [death_city]]
+      - [famous_for_wearing, "rhinestone-studded white jumpsuits in the 1970s", []]
+      - [performed_at, "a record-breaking residency at the International Hotel in Las Vegas from 1969", []]
+      - [known_as, "the Hillbilly Cat", []]
+      - [tv_debut, "the Dorsey Brothers' Stage Show in January 1956", []]
+      - [singer_portrayed_by, "Kurt Russell in a 1979 TV film directed by John Carpenter", []]
+      - [singer_portrayed_by, "Jacob Elordi in Sofia Coppola's 2023 film", [spouse]]
+      - [singer_stamp, "the 1993 US postage stamp chosen by a public vote", []]
+      - [guitarist, "Scotty Moore", []]
+      - [home_room, "the Jungle Room", [mansion]]
+      - [married_at, "the Aladdin Hotel in Las Vegas", [spouse]]
+      - [romance, "Ann-Margret", []]
+
+notes:
+  general:
+    - "Purpose: first hops for prompt search/selection, disjoint from the evaluation first hops in data/paper_draft/celebrities.yaml (revision 14). Written 2026-11-20 from general knowledge; no web checks, no model screen. Expect a share to fail a knowledge screen, as in earlier rounds."
+    - "Scope (coordinator, 2026-11-20): William Shakespeare and Wolfgang Amadeus Mozart are held out from the prompt search, so first_hops: []. Target 45 for the other five; reached for Stephen King (45) and Barack Obama (45); stopped early where quality dropped: Elvis Presley 40, Michael Jackson 31, Bob Marley 30."
+    - "Disjointness: no first entity equals (case-insensitive, leading 'the' stripped) any first entity in data/paper_draft/{countries,celebrities,sports}.yaml (checked by script). Beyond string matching I avoided alternative titles and rephrasings of evaluation facts (e.g. no Pennywise/Annie Wilkes/Andy Dufresne, which restate It/Misery/Shawshank; no lyrics of evaluation songs; no Mitt Romney, which restates winning the 2012 election; no title tracks of evaluation albums such as the songs Thriller/Bad). Related-but-distinct facts that were kept, as the evaluation set itself does (work + its character): Babylon by Bus etc. vs other albums; HIStory World Tour vs the HIStory album; the 1987 Bad video vs the Bad album; Motown 25 vs 'popularized the moonwalk' (closest pair, flagged); Smile Jamaica Concert vs the 1976 assassination attempt; Hillary Clinton in the 2008 primaries vs appointing her Secretary of State (different fact, same person; flagged); Lawnmower Man, Quitters Inc., Graveyard Shift, The Mangler are stories from Night Shift (an evaluation collection), and Skeleton Crew contains The Mist (an evaluation story)."
+    - "Excluded because they are second-hop answers of the same bridge: Hamlet, The Tempest, Carrie, Love Me Tender, Heartbreak Hotel, Can't Help Falling in Love, Graceland, Captain EO, We Are the World, Neverland, Quincy Jones, Island Records, the Wailers, Kingston, etc."
+    - "Excluded because they failed the earlier three-model knowledge screen (notes of data/paper_draft/celebrities.yaml): Obama 2004 DNC keynote; Michael Jackson Berlin balcony and hee-hee/shamone; Elvis Speedway, Jesse Garon, I Want You I Need You I Love You, Bossa Nova Baby, pink Cadillac, An American Trilogy, the Beatles at Bel Air. Kept although only 2 of 3 models knew them in the candidate screen: Marley 'Is This Love' and Exodus (here as the 1977 song, not the album)."
+    - "Avoided for other bridges: Michael Jackson 'Jam' (video with Michael Jordan, basketball), the 'Remember the Time' video (Magic Johnson), Obama March Madness brackets and pickup basketball, the 2016 Hiroshima visit (Japan), the 2008 Berlin speech (Germany), Elvis's army years in Friedberg (Germany) and karate (Japan), Elvis 'Surrender' (Torna a Surriento, Italy), Marley's 1980 San Siro concert (Italy), Marley 'Night Shift' (Stephen King title), anything naming Lisa Marie Presley in the Michael Jackson bridge. Nothing tied to Shakespeare or Mozart is used."
+    - "New first_hop_templates keys (all point to the person, same phrasing style): songwriter_of, bandmates, romance, fictional_town, struck_by, director_of, wrote_screenplay, played_role, pet_chimp, hosted_wedding, disrupted_by, narrated, campaign_manager, hosted, appeared_on, heckled, said, law_review, taught, questioned_by, president_famous_for, stepson_of, commuted, oval_office, entourage, tv_debut, singer_stamp, guitarist, home_room, married_at. 'romance' is shared by Marley and Elvis. Some templates contain a year or detail ('in December 1970', 'in 1991', 'at the 1996 Brit Awards' inside disrupted_by) that narrows them to one person; check guessability of these templates before use."
+    - "Skip practice follows the evaluation file: Maine-set works and story collections skip birth_state, Derry skips home_city, Bachman books skip pen_name; albums skip label and backing_band; Quincy Jones productions (Off the Wall, Thriller, Bad, The Wiz, the E.T. storybook) skip producer; Chicago-based Obama items skip political_city, and items whose text names Chicago also skip senate_state (stricter than the evaluation file, which only skipped senate_state for explicitly Illinois items)."
+  Bob Marley:
+    - "Only 30: his famous songs, albums and events are almost all used in the evaluation set. Most of what remains is album tracks a ~30B model may not know. Weaker (flag): Judge Not, Kinky Reggae, Rebel Music, Pimper's Paradise, Wake Up and Live, Misty Morning, Running Away, Ambush in the Night, Top Rankin', Rastaman Chant, Babylon System, Who the Cap Fit, Talkin' Blues, Zion Train, Confrontation, the UN Peace Medal of the Third World (1978; confident it happened, unsure models know it), Cindy Breakspeare, Cedella Booker, the Stanley Theatre final concert."
+    - "Ambiguity notes: Burnin' (1973) and Simmer Down are credited to The Wailers (Marley lead), so both skip backing_band. Tuff Gong is both his nickname and his label; 'the singer known as Tuff Gong' is unambiguous (his son Damian is 'Jr. Gong'). I Shot the Sheriff is used only as 'the musician who wrote' it, because Clapton's cover is the bigger hit. Smile Jamaica's title contains the answer Jamaica and the concert was in Kingston, so it skips both. Rejected: Get Up, Stand Up (co-written with Peter Tosh), War (lyrics from a Haile Selassie speech, which is an evaluation entity), Rat Race (The Specials have a hit of that name), Jamaica's Order of Merit (weak), the album Exodus (same work as the song)."
+  Stephen King:
+    - "45 reached. Weaker or riskier: You Like It Darker (2024, may be past some models' training data), Sleepwalkers and Rose Red (original screenplays, moderately known), The Jaunt, Survivor Type, Sometimes They Come Back, The Mangler, the National Book Foundation medal, Danse Macabre (also a Saint-Saëns title, disambiguated by '1981 nonfiction book')."
+    - "Settings from memory, used for birth_state skips; less sure for: Blaze (left out), The Lawnmower Man (not skipped), The Mangler and Graveyard Shift (Gates Falls, Maine; skipped), Rage (Placerville, Maine; skipped), The Monkey (Maine; skipped). The minivan accident (Lovell, Maine, 1999) skips birth_state. Rage, Roadwork, Thinner and The Regulators are Bachman books (skip pen_name). 'The Outsider' and 'Elevation' carry years to separate them from Camus and the U2 song."
+  Michael Jackson:
+    - "Stopped at 31: the strong hits are in the evaluation set. Weaker (flag): Childhood, Speechless, Workin' Day and Night, Speed Demon, Butterflies, Gone Too Soon, Got to Be There, the Men in Black II cameo as Agent M, the 1997 short film Ghosts, Martin Bashir's 2003 documentary, the white socks and surgical mask, the Elephant Man bones story (tabloid report, phrased 'reportedly'), Elizabeth Taylor's 1991 wedding at Neverland (skips ranch), Jarvis Cocker at the 1996 Brits, the E.T. storybook album."
+    - "Closest to evaluation facts: Motown 25 (where he first did the moonwalk; evaluation has 'popularized the moonwalk'), the anti-gravity lean (evaluation has the Smooth Criminal white-suit video), the Bad video (evaluation has the Bad album). Drop these if the disjointness should be strict. Say Say Say uses the same template as the evaluation's The Girl Is Mine (different song)."
+    - "Rejected: Scream (duet with Janet), Love Never Felt So Good (Johnny Mathis recorded it first), Rockin' Robin and Smile (covers), Jackson 5 songs and the 2010 album Michael (name), the 2026 biopic (Jaafar Jackson's surname), Leaving Neverland (names the ranch; subject unclear)."
+  Barack Obama:
+    - "45 reached. Weaker (flag): the Fair Sentencing Act, the Every Student Succeeds Act, the Hate Crimes Prevention Act, Cash for Clunkers (enacted by Congress and signed by him; 'created' is loose), My Brother's Keeper, the Clean Power Plan, the Captain Phillips rescue, Chuck Hagel, Timothy Geithner, David Plouffe, Sunny, the WTF podcast, the 2002 'dumb war' speech, 'horses and bayonets', the 2012 slogan 'Forward', Lolo Soetoro, the 2016 mic drop (same dinner series as the evaluation's 2011 roast of Trump)."
+    - "Uniqueness checks from memory: Yellen as Fed chair was his appointment (Biden later made her Treasury Secretary, hence 'chair of the Federal Reserve'); Panetta was his CIA director (2009) and later Defense Secretary; Comey was named FBI director by him in 2013; Kerry and Hagel in 2013; Kagan was his second Supreme Court nominee. Joe the Plumber questioned Obama in Toledo in 2008 (McCain then used him in debates; the template says 'questioned by'). Joe Biden, Hillary Clinton as Secretary of State, Sotomayor, Garland, Rahm Emanuel and other evaluation entities were not reused."
+  Elvis Presley:
+    - "Stopped at 40. The well-known later 1960s films are weak for models (Speedway failed before); flag: Follow That Dream, Girl Happy, It Happened at the World's Fair, Charro!, Harum Scarum, Wild in the Country, Kid Galahad (also a 1937 film, hence the year), Spinout, His Hand in Mine, Little Sister, Too Much, Wear My Ring Around Your Neck, the Hillbilly Cat, the Stage Show TV debut, Scotty Moore, the Jungle Room (skips mansion), the 1954 Grand Ole Opry 'go back to driving a truck' story, giving away Cadillacs, shooting television sets, the 1993 stamp vote, Ann-Margret."
+    - "Facts from memory: Nixon meeting 21 December 1970; wedding at the Aladdin Hotel, Las Vegas, 1 May 1967 (skips spouse); Kurt Russell in John Carpenter's 1979 TV film; Jacob Elordi in Sofia Coppola's 'Priscilla' (2023; the title is the spouse answer, so it skips spouse); International Hotel residency from July 1969; Moody Blue (1977) was his last studio album released in his lifetime. No famous covers used (rejected: Blue Suede Shoes, Crying in the Chapel, One Night, A Fool Such as I, Polk Salad Annie). Rock-A-Hula Baby is from the Blue Hawaii soundtrack (Hawaii is Obama's birth_state answer, as with two evaluation Elvis items)."

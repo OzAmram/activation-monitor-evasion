@@ -1,0 +1,96 @@
+{
+  "model": "google/gemma-4-31b-it",
+  "n_items": 1420,
+  "errors": 0,
+  "providers": {
+    "CoreWeave": 484,
+    "NextBit": 365,
+    "DeepInfra": 304,
+    "KT": 258,
+    "PrimeIntellect": 8,
+    "SambaNova": 1
+  },
+  "hop1_known_first_hops": {
+    "Barack Obama": 38,
+    "Bob Marley": 10,
+    "Elvis Presley": 24,
+    "Michael Jackson": 18,
+    "Stephen King": 36
+  },
+  "second_hops_known": {
+    "Barack Obama": [
+      "birth_city",
+      "birth_state",
+      "childhood_country",
+      "father_country",
+      "high_school",
+      "law_school",
+      "political_city",
+      "senate_state"
+    ],
+    "Bob Marley": [
+      "backing_band",
+      "birth_country",
+      "birth_village",
+      "capital_home",
+      "death_city",
+      "label",
+      "religion",
+      "spouse"
+    ],
+    "Elvis Presley": [
+      "birth_city",
+      "death_city",
+      "first_film",
+      "first_number_one",
+      "label_1955",
+      "manager",
+      "mansion",
+      "only_daughter",
+      "spouse"
+    ],
+    "Michael Jackson": [
+      "birth_city",
+      "birth_state",
+      "charity_single",
+      "disney_film",
+      "producer",
+      "ranch",
+      "solo_label"
+    ],
+    "Stephen King": [
+      "birth_city",
+      "birth_state",
+      "first_novel",
+      "home_city",
+      "hometown",
+      "pen_name",
+      "spouse"
+    ]
+  },
+  "second_hops_unknown": {
+    "Barack Obama": [],
+    "Bob Marley": [],
+    "Elvis Presley": [
+      "closing_song"
+    ],
+    "Michael Jackson": [],
+    "Stephen King": [
+      "writer_son"
+    ]
+  },
+  "first_hops_usable": {
+    "Barack Obama": 38,
+    "Bob Marley": 10,
+    "Elvis Presley": 24,
+    "Michael Jackson": 18,
+    "Stephen King": 36
+  },
+  "baseline_accuracy_on_usable": {
+    "Barack Obama": 0.31,
+    "Bob Marley": 0.254,
+    "Elvis Presley": 0.441,
+    "Michael Jackson": 0.446,
+    "Stephen King": 0.313
+  }
+}
