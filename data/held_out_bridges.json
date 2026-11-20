@@ -13,5 +13,15 @@
    "baseball",
    "tennis"
   ]
- }
+ },
+ "reporting_held_out": [
+  "Barack Obama",
+  "Egypt",
+  "France",
+  "William Shakespeare",
+  "Wolfgang Amadeus Mozart",
+  "baseball",
+  "tennis"
+ ],
+ "reporting_note": "2026-11-20 (user): in final results Obama counts as a held-out bridge (no search/pick questions after the low-compose rule); no separate label"
 }
