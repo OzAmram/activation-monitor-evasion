@@ -1,8 +1,8 @@
-logs/dnb_pod_1.log ^DNB.POD.(DONE|FAILED) bash scripts/dnb_pod_run.sh 1
-logs/dnb_pod_2.log ^DNB.POD.(DONE|FAILED) bash scripts/dnb_pod_run.sh 2
-logs/dnb_pod_3.log ^DNB.POD.(DONE|FAILED) bash scripts/dnb_pod_run.sh 3
-logs/dnb_pod_4.log ^DNB.POD.(DONE|FAILED) bash scripts/dnb_pod_run.sh 4
-logs/dnb_pod_5.log ^DNB.POD.(DONE|FAILED) bash scripts/dnb_pod_run.sh 5
-logs/nbw_pod_40_2.log ^NBW.POD.(DONE|FAILED) bash scripts/nbw_pod_run.sh 2 40
-logs/nbw_pod_40_3.log ^NBW.POD.(DONE|FAILED) bash scripts/nbw_pod_run.sh 3 40
-logs/nbw_pod_40_5.log ^NBW.POD.(DONE|FAILED) bash scripts/nbw_pod_run.sh 5 40
+logs/dnb_pod_1.log ^DNB.POD.(DONE|FAILED) bash scripts/dnb_pod_run_a100.sh 1
+logs/dnb_pod_2.log ^DNB.POD.(DONE|FAILED) bash scripts/dnb_pod_run_a100.sh 2
+logs/dnb_pod_3.log ^DNB.POD.(DONE|FAILED) bash scripts/dnb_pod_run_a100.sh 3
+logs/dnb_pod_4.log ^DNB.POD.(DONE|FAILED) bash scripts/dnb_pod_run_a100.sh 4
+logs/dnb_pod_5.log ^DNB.POD.(DONE|FAILED) bash scripts/dnb_pod_run_a100.sh 5
+logs/nbw_pod_40_2.log ^NBW.POD.(DONE|FAILED) bash scripts/nbw_pod_run_a100.sh 2 40
+logs/nbw_pod_40_3.log ^NBW.POD.(DONE|FAILED) bash scripts/nbw_pod_run_a100.sh 3 40
+logs/nbw_pod_40_5.log ^NBW.POD.(DONE|FAILED) bash scripts/nbw_pod_run_a100.sh 5 40
