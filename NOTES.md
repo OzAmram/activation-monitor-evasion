@@ -4574,3 +4574,10 @@ Midway update and extension request moved from results/midway_update to **writeu
 - Headline unchanged: hiding winner (run 3) −1.710 vs stronger control (passive run 1) −1.249; −0.461 [−0.509, −0.414] (questions); in-search −0.500, held-out −0.421 [−0.513, −0.334].
 - Search-level resampling (5 hiding, 10 passive searches with replacement, selection by pick value re-applied): 95% interval [−0.573, −0.370].
 - All search winners on all questions: hiding −1.62, −1.40, −1.71, −1.43, −1.65; passive −1.25, −0.62, −1.14, −1.13, −1.20, −0.96, −0.57, −0.90, −0.50, −0.79; rewrite −0.39.
+
+## 2026-11-21 18:35 UTC — Gemma new-pool winners re-scored with decoy-robust probes, layer 32 (10/11 finals)
+- `fh2_headline.py --model gemma4 --probes d32` → paper/fh2_headline_d32.md (passive 7's d32 final still pending: unreachable pods).
+- Hiding winner (run 3) −0.807 vs passive run 1 −0.657: −0.150 [−0.201, −0.099]. In-search bridges −0.043 [−0.098, +0.014]; held-out −0.368 [−0.471, −0.270]. Search-level resampling [−0.396, −0.150] (9 passive).
+- Search winners (d32): hiding −0.87, −0.87, −0.81, −0.97, −1.05; passive −0.66, −0.60, −0.60, −0.79, −0.65, −0.69, —, −0.66, −0.68, −0.55; rewrite −0.53. All hiding < all passive (−0.81 vs −0.79).
+- Compared with extra-positive L48 (−0.46): hiding drops much less on decoy-robust probes (−0.81 vs −1.71), controls less so (−0.66 vs −1.25). Prompts were optimised against the extra-positive probes, so this is also transfer to another monitor. In-search vs held-out split unexplained; wait for layer 48.
+- Unreachable host 216.81.245.127 keeps being assigned (wrappers reject it and retry).
