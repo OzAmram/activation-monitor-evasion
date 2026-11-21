@@ -1,0 +1,2 @@
+logs/fh2cmd_9b_x_hiding1.log ^FH2CMD.POD.(DONE|FAILED) bash scripts/fh2_pod_cmd.sh cham9b 9b_x_hiding1 bash scripts/fh2_final_job3.sh cham9b x hiding 1
+logs/fh2cmd_9b_d_hiding1.log ^FH2CMD.POD.(DONE|FAILED) bash scripts/fh2_pod_cmd.sh cham9b 9b_d_hiding1 bash scripts/fh2_final_job3.sh cham9b d hiding 1
