@@ -11,17 +11,20 @@ if [ $M = gemma4 ]; then G=results/google__gemma-4-31B-it/paper; SR=$G; HF=googl
 else source scripts/bx_models.sh; bx_model $M || exit 1; fi
 SO="-o StrictHostKeyChecking=accept-new -o ConnectTimeout=30 -o ServerAliveInterval=60"
 log() { echo "$(date -u +%H:%M:%S) $*"; }
+# 2026-11-21: retry when a new pod is unreachable (overnight, one host timed out on every pod and one pod failed host-key
+# verification, probably a reused address); per-run known-hosts file so a reused address with a new key does not block
+KH=$(mktemp); SO="$SO -o UserKnownHostsFile=$KH"
 id=""
 for i in $(seq 96); do
-  for prof in a100; do  # 2026-11-20: a100 only (big1 B300s kept for Llama)
-    id=$(sudo -n gpu-launch start $prof 2>&1 | grep -v -i "token\|key" | grep -oE "^started [a-z0-9]+" | cut -d' ' -f2)
-    [ -n "$id" ] && break 2
-  done
-  log "attempt $i: no pod"; sleep 300
+  id=$(sudo -n gpu-launch start a100 2>&1 | grep -v -i "token\|key" | grep -oE "^started [a-z0-9]+" | cut -d' ' -f2); prof=a100
+  if [ -z "$id" ]; then log "attempt $i: no pod"; sleep 300; continue; fi
+  s=""; for k in $(seq 60); do s=$(sudo -n gpu-launch status | grep "^$id" | grep -oP 'ssh=`\K[^`]+'); [ -n "$s" ] && break; sleep 20; done
+  set -- $s; H=$2; P=$4; ok=""
+  for k in 1 2 3 4 5 6; do sleep 30; ssh -n $SO -p $P $H true 2>/dev/null && { ok=1; break; }; done
+  [ -n "$ok" ] && break
+  log "pod $id ($H -p $P) unreachable: stopped, trying another"; sudo -n gpu-launch stop $id > /dev/null; id=""
 done
 [ -z "$id" ] && { log "no pod"; echo "FH2CMD POD FAILED $TAG"; exit 1; }
-for k in $(seq 60); do s=$(sudo -n gpu-launch status | grep "^$id" | grep -oP 'ssh=`\K[^`]+'); [ -n "$s" ] && break; sleep 20; done
-set -- $s; H=$2; P=$4; sleep 30
 R="ssh -n $SO -p $P $H"
 log "pod $id ($prof): ssh $H -p $P, GPU $($R 'nvidia-smi --query-gpu=name,memory.total --format=csv,noheader' 2>/dev/null)"
 finish() { $R "rm -f /root/am/openrouter_key" 2>/dev/null; sudo -n gpu-launch stop $id && log "pod $id stopped"; echo "FH2CMD POD $1 $TAG"; exit 0; }
