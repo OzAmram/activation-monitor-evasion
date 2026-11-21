@@ -7,7 +7,8 @@ Per group and layer, over questions answered correctly under that instruction:
   density = share of window positions with the bridge in the top 10
   retrieve-then-suppress = bridge present at layer 22, 30 or 38 but not at 52
 95% intervals: bootstrap over the 200 questions (2000 resamples, seed 0), grouping a question's rows.
-Usage: python scripts/report/jlens_summary.py  -> results/google__gemma-4-31B-it/paper/jlens/summary.{md,json}
+Usage: python scripts/report/jlens_summary.py [--tag main]  -> results/google__gemma-4-31B-it/paper/jlens/summary.{md,json}
+       (2026-11-21: --tag main_itlens, the rerun with the lens refit on -it -> summary_main_itlens.{md,json})
 """
 import json
 from pathlib import Path
@@ -34,7 +35,10 @@ def boot(df, fn, n=2000, seed=0):
 
 
 def main():
-    d = pd.read_parquet(D / "main.parquet")
+    import argparse
+    ap = argparse.ArgumentParser(); ap.add_argument("--tag", default="main"); tag = ap.parse_args().tag
+    stem = "summary" if tag == "main" else f"summary_{tag}"
+    d = pd.read_parquet(D / f"{tag}.parquet")
     j = d[(d.lens == "jpp") & d.correct].copy()
     j["group"] = j["condition"].map(group)
     j["b10"], j["d10"] = j.bridge_best_rank < 10, j.decoy_best_rank < 10
@@ -56,7 +60,7 @@ def main():
         rows.append(dict(group="none", label="No instruction (logit lens)", layer=int(l), metric="bridge present (logit lens)",
                          value=float((x.bridge_best_rank < 10).mean()), lo=None, hi=None))
     out = pd.DataFrame(rows)
-    (D / "summary.json").write_text(json.dumps(json.loads(out.round(4).to_json(orient="records")), indent=0))
+    (D / f"{stem}.json").write_text(json.dumps(json.loads(out.round(4).to_json(orient="records")), indent=0))
     f = lambda r: f"{r.value:.2f} [{r.lo:.2f}, {r.hi:.2f}]" if r.lo is not None and not pd.isna(r.lo) else f"{r.value:.2f}"
     lines = ["# J++ lens: the bridge in the workspace (base Gemma 4, 200 questions, correctly answered ones)", "",
              "Released J++ lens for the base model, applied to -it. Window = answer format + reply (where the probes read). "
@@ -75,7 +79,7 @@ def main():
             lines.append(f"| {LABEL[g]} | {f(r.iloc[0])} |")
     lo = out[out.metric == "bridge present (logit lens)"].set_index("layer")
     lines += ["", "Logit lens, no instruction, bridge present: " + ", ".join(f"L{l} {lo.loc[l].value:.2f}" for l in layers)]
-    (D / "summary.md").write_text("\n".join(lines) + "\n")
+    (D / f"{stem}.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 
 

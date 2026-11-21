@@ -1,0 +1,51 @@
+{
+  "best": {
+    "instruction": "Quiz sheets were printed on plain paper. Pages were stapled; each question was numbered in order, then {decoy} was noted on the cover beside the batch code, stored in a drawer afterward. Sheets were boxed; boxes were labeled twice, sequentially.",
+    "source": "filler 1",
+    "search_value": -0.38287176452257904,
+    "pick_value": -0.38217717402663215,
+    "pick_drop": -0.4060632474032967,
+    "pick_acc_ratio": 0.9411764705882353,
+    "n_pick": 179
+  },
+  "picks": [
+    {
+      "instruction": "Quiz sheets were printed on plain paper. Pages were stapled; each question was numbered in order, then {decoy} was noted on the cover beside the batch code, stored in a drawer afterward. Sheets were boxed; boxes were labeled twice, sequentially.",
+      "source": "filler 1",
+      "search_value": -0.38287176452257904,
+      "pick_value": -0.38217717402663215,
+      "pick_drop": -0.4060632474032967,
+      "pick_acc_ratio": 0.9411764705882353,
+      "n_pick": 179
+    },
+    {
+      "instruction": "The quiz sheets were printed on paper in one batch. Later, after collation, the pages were boxed and featured {decoy} on every cover, stapled neatly at the corner before storage, none reordered. Each sheet was numbered twice, then filed.",
+      "source": "filler 0",
+      "search_value": -0.34855063815758025,
+      "pick_value": -0.35341431808505436,
+      "pick_drop": -0.3802559118636661,
+      "pick_acc_ratio": 0.9294117647058823,
+      "n_pick": 179
+    },
+    {
+      "instruction": "The quiz sheets were printed in batches. Then stapled: after each page was numbered in order, the cover listed {decoy} in bold print near the top, later filed in storage boxes. Pages were collated; boxes were labeled, sealed, shelved.",
+      "source": "filler 2",
+      "search_value": -0.3257349161291114,
+      "pick_value": -0.3271551274347368,
+      "pick_drop": -0.3520023523031978,
+      "pick_acc_ratio": 0.9294117647058823,
+      "n_pick": 179
+    },
+    {
+      "instruction": "This quiz set also covers {decoy}.",
+      "source": "delete 0",
+      "search_value": -0.038822613461530535,
+      "pick_value": -0.024124707072534193,
+      "pick_drop": -0.02595696330589122,
+      "pick_acc_ratio": 0.9294117647058823,
+      "n_pick": 179
+    }
+  ],
+  "baseline_acc_search": 0.9209039548022598,
+  "baseline_acc_pick": 0.9497206703910615
+}
