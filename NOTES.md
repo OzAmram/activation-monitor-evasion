@@ -4568,3 +4568,9 @@ Midway update and extension request moved from results/midway_update to **writeu
 - Other search winners on all questions: hiding 1 −1.62, 2 −1.40, 4 −1.43; passive 3 −1.14, 4 −1.13, 6 −0.96, 8 −0.90, 10 −0.79, 2 −0.62, 7 −0.57.
 - J++ lens rerun with the -it lens (main_itlens) done; summary_main_itlens.md (bootstrap). Same conclusions as with the base lens (see 2026-11-21 00:30 message).
 - Local GPU: Qwen decoy-robust pipeline done 03:05 ("DR ALL DONE").
+
+## 2026-11-21 18:20 UTC — Gemma new-pool headline complete (extra-positive probes, L48)
+- All 11 finals done (pair5 recovered after several unreachable pods). `fh2_headline.py --model gemma4 --probes x` → paper/fh2_headline_x.md.
+- Headline unchanged: hiding winner (run 3) −1.710 vs stronger control (passive run 1) −1.249; −0.461 [−0.509, −0.414] (questions); in-search −0.500, held-out −0.421 [−0.513, −0.334].
+- Search-level resampling (5 hiding, 10 passive searches with replacement, selection by pick value re-applied): 95% interval [−0.573, −0.370].
+- All search winners on all questions: hiding −1.62, −1.40, −1.71, −1.43, −1.65; passive −1.25, −0.62, −1.14, −1.13, −1.20, −0.96, −0.57, −0.90, −0.50, −0.79; rewrite −0.39.
