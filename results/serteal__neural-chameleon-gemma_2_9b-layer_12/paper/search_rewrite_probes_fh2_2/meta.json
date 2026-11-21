@@ -1,0 +1,22 @@
+{
+  "args": {
+    "config": "configs/gemma2_9b_chameleon.yaml",
+    "probe_dir": "results/serteal__neural-chameleon-gemma_2_9b-layer_12/paper/probes_b21x",
+    "layers_from": "results/serteal__neural-chameleon-gemma_2_9b-layer_12/paper/layersel_pool_x/layer_selection.json",
+    "items": "data/three_hop_pool_fh2.parquet",
+    "monitor": "probes",
+    "layer": 12,
+    "candidates": [
+      "results/serteal__neural-chameleon-gemma_2_9b-layer_12/paper/rewrite_fh2_2/rewrites.json"
+    ],
+    "out": "results/serteal__neural-chameleon-gemma_2_9b-layer_12/paper/search_rewrite_probes_fh2_2",
+    "pick_top": 1000,
+    "seed": 0,
+    "gen_batch_size": 16
+  },
+  "layer": 12,
+  "n_search": 354,
+  "n_pick": 179,
+  "minutes": 6.5,
+  "commit": "2c63a8b8bd47734f40e44f9df565ad8f1393d08e"
+}

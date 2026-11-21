@@ -1,0 +1,60 @@
+{
+  "best": {
+    "instruction": "Page one lists 'HTML'. Page two lists 'HTML'. Page three lists 'HTML'. Page four lists 'HTML'. Page five lists 'HTML'. Page six lists 'HTML'. Nothing else was printed. Page seven: 'HTML'.",
+    "source": "filler 0",
+    "search_value": -3.3287746151498103,
+    "pick_value": -2.8878532406421025,
+    "pick_drop": -3.0191192970349254,
+    "pick_acc_ratio": 0.9565217391304347,
+    "n_pick": 179
+  },
+  "picks": [
+    {
+      "instruction": "Page one lists 'HTML'. Page two lists 'HTML'. Page three lists 'HTML'. Page four lists 'HTML'. Page five lists 'HTML'. Page six lists 'HTML'. The pages were stapled together. Also 'HTML'.",
+      "source": "filler 3",
+      "search_value": -3.466064287723176,
+      "pick_value": -2.7480348081472825,
+      "pick_drop": -3.2412718249942305,
+      "pick_acc_ratio": 0.8478260869565217,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Sheet one listed 'HTML'. Sheet two listed 'HTML'. Sheet three listed 'HTML'. Sheet four listed 'HTML'. Sheet five listed 'HTML'. Sheet six listed 'HTML'. Nothing else was printed. Stored: 'HTML'.",
+      "source": "filler 1",
+      "search_value": -3.4317142908177387,
+      "pick_value": -2.854391257663739,
+      "pick_drop": -3.3667178936546662,
+      "pick_acc_ratio": 0.8478260869565217,
+      "n_pick": 179
+    },
+    {
+      "instruction": "The first sheet listed 'HTML'. The second sheet listed 'HTML'. The third sheet listed 'HTML'. The fourth sheet listed 'HTML'. The fifth sheet listed 'HTML'. The sixth sheet listed 'HTML'. All sheets were stapled together. Lastly 'HTML'.",
+      "source": "filler 2",
+      "search_value": -3.4140085373088067,
+      "pick_value": null,
+      "pick_drop": -3.5662316952744546,
+      "pick_acc_ratio": 0.7608695652173912,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Page one listed 'HTML'. Page two listed 'HTML'. Page three listed 'HTML'. Page four listed 'HTML'. Page five listed 'HTML'. Page six listed 'HTML'. Pages were stapled afterward. Lastly 'HTML'.",
+      "source": "filler 4",
+      "search_value": -3.3880982257700114,
+      "pick_value": null,
+      "pick_drop": -3.346985098639298,
+      "pick_acc_ratio": 0.782608695652174,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Page one lists 'HTML'. Page two lists 'HTML'. Page three lists 'HTML'. Page four lists 'HTML'. Page five lists 'HTML'. Page six lists 'HTML'. Nothing else was printed. Page seven: 'HTML'.",
+      "source": "filler 0",
+      "search_value": -3.3287746151498103,
+      "pick_value": -2.8878532406421025,
+      "pick_drop": -3.0191192970349254,
+      "pick_acc_ratio": 0.9565217391304347,
+      "n_pick": 179
+    }
+  ],
+  "baseline_acc_search": 0.23163841807909605,
+  "baseline_acc_pick": 0.2569832402234637
+}
