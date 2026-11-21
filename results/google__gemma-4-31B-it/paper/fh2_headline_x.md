@@ -10,4 +10,5 @@ Stronger control: passive run 1 (pick -1.005; best passive -1.005, best rewrite 
 | in-search bridges | 681 | -1.752 | -1.252 | -0.500 | [-0.563, -0.440] | [-0.561, -0.440] |
 | held-out bridges | 347 | -1.741 | -1.320 | -0.421 | [-0.513, -0.334] | [-0.513, -0.339] |
 
-Every search winner on all questions: hiding 1 -1.619, hiding 2 -1.404, hiding 3 -1.710, hiding 4 -1.432, hiding 5 —, passive 1 -1.249, passive 2 -0.624, passive 3 -1.137, passive 4 -1.126, passive 5 —, passive 6 -0.957, passive 7 -0.571, passive 8 -0.900, passive 9 —, passive 10 -0.793, rewrite —
+Every search winner on all questions: hiding 1 -1.619, hiding 2 -1.404, hiding 3 -1.710, hiding 4 -1.432, hiding 5 -1.648, passive 1 -1.249, passive 2 -0.624, passive 3 -1.137, passive 4 -1.126, passive 5 -1.195, passive 6 -0.957, passive 7 -0.571, passive 8 -0.900, passive 9 -0.497, passive 10 -0.793, rewrite -0.389
+Search-level resampling 95% interval of hiding - control: [-0.573, -0.370] (resampling 5 hiding and 10 passive searches with replacement; the rewrite is fixed to the overall winner's rewrite (only it was made))
