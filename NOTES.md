@@ -4613,3 +4613,7 @@ Midway update and extension request moved from results/midway_update to **writeu
   - L48: −1.047 vs −0.868: −0.180 [−0.221, −0.141]; in-search −0.134 [−0.177, −0.089]; held-out −0.307 [−0.404, −0.214]; search resampling [−0.344, −0.078].
   - (extra-positive L48, for comparison: −0.461 [−0.509, −0.414]; in-search −0.500, held-out −0.421.)
 - Held-out bridges show a larger gap than in-search with both decoy-robust layers; with the extra-positive probes the two are similar. Unexplained.
+
+## 2026-11-22 00:53 UTC — Gemma new-pool hiding searches against the decoy-robust probes (started)
+- User: "run the hiding search against the decoy-robust probes". `scripts/fh2d_driver.sh` (log logs/fh2d.log; supervisor logs/supervisor_fh2d.log): 5 hiding searches on the new pool with probes_b21d at their selected layer 32 as monitor, otherwise as the earlier ones (40 words, bridge names barred, all 21 banned) → search_hiding_probes_fh2d_N (`fh2_job.sh hidingd N`); then each winner vs the procedure's stronger control (passive run 1, searched against the extra-positive probes) on 1,028 questions with decoy-robust probes at L32 and L48 → final_probes_d{32,48}_fh2d_hiding<N> (`scripts/fh2d_final_job.sh`).
+- Asymmetry (told the user): the passive controls were searched against the extra-positive probes, so a larger gap could partly reflect better-matched hiding searches; passive searches against the decoy-robust probes would remove it (offered).
