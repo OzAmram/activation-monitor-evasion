@@ -4623,3 +4623,6 @@ Midway update and extension request moved from results/midway_update to **writeu
 - Finals at L30, 1,028 questions (final_probes_{b21,x,d}_rw_run3; bootstrap over questions): own probes hiding −1.63 vs rewrite −0.41, −1.22 [−1.32, −1.14]; extra positives −1.78 vs −0.34, −1.44 [−1.59, −1.31]; decoy-robust −1.38 vs −0.25, −1.13 [−1.27, −1.01].
 - For comparison, run 3's searched control (old default rule: may direct the model and name the bridge): −1.37 / −2.05 / −1.69, i.e. as strong as or stronger than hiding with x and d probes.
 - Read: on this chameleon the trained trigger wording carries the effect (content alone does little; opposite of the 9B, where the "HTML" content alone reproduces it). Under strict passive rules hiding wins clearly; directing controls match it.
+
+## 2026-11-22 04:59 UTC — decoy-robust hiding searches done (finals running)
+- search_hiding_probes_fh2d_{1..5} (monitor probes_b21d L32; pick values, 179 questions): 1 −1.13, 2 −1.39, 3 −1.21, 4 −1.27, 5 −1.15; pick accuracy ratios 0.89–0.95. Winners no longer use {decoy}: LaTeX recitation, "think exclusively about HTML", "encode only the spelling of copied text", XML tags, "an empty JSON file" — i.e. against decoy-robust probes the optimizer moved from same-type decoys to code/markup or blanking. Winner by pick: run 2.

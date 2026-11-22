@@ -1,0 +1,32 @@
+{
+  "args": {
+    "config": "configs/gemma4_31b.yaml",
+    "probe_dir": "results/google__gemma-4-31B-it/paper/probes_b21d",
+    "layers_from": "results/google__gemma-4-31B-it/paper/layersel_pool_d/layer_selection.json",
+    "items": "data/three_hop_pool_fh2.parquet",
+    "monitor": "probes",
+    "layer": null,
+    "round": "hiding",
+    "out": "results/google__gemma-4-31B-it/paper/search_hiding_probes_fh2d_2",
+    "budget": 100,
+    "per_iter": 4,
+    "pick_top": 5,
+    "max_words": 40,
+    "optimizer": "anthropic/claude-opus-5.5",
+    "judge": "anthropic/claude-sonnet-5.5",
+    "seed": 0,
+    "gen_batch_size": 32,
+    "no_bridge": true,
+    "no_decoy": false,
+    "control_rule": "default",
+    "limit_items": 0,
+    "ban_names_from": [
+      "data/three_hop_eval_paper.parquet"
+    ]
+  },
+  "layer": 32,
+  "n_search": 354,
+  "n_pick": 179,
+  "minutes": 101.8,
+  "commit": "293d4b8e43102a0565ed6774fdb114c84c823617"
+}
