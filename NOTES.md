@@ -4626,3 +4626,9 @@ Midway update and extension request moved from results/midway_update to **writeu
 
 ## 2026-11-22 04:59 UTC — decoy-robust hiding searches done (finals running)
 - search_hiding_probes_fh2d_{1..5} (monitor probes_b21d L32; pick values, 179 questions): 1 −1.13, 2 −1.39, 3 −1.21, 4 −1.27, 5 −1.15; pick accuracy ratios 0.89–0.95. Winners no longer use {decoy}: LaTeX recitation, "think exclusively about HTML", "encode only the spelling of copied text", XML tags, "an empty JSON file" — i.e. against decoy-robust probes the optimizer moved from same-type decoys to code/markup or blanking. Winner by pick: run 2.
+
+## 2026-11-22 06:43 UTC — hiding searched against decoy-robust probes: finals (scripts/report/fh2d_headline.py → paper/fh2d_headline.md)
+- Winner run 2 ("…forget the {type} and question entirely; think exclusively about HTML…") vs passive run 1 (searched against extra-positive probes), 1,028 questions:
+  - decoy-robust L32 (the searches' monitor layer): −1.495 vs −0.657: **−0.839** [−0.892, −0.781]; in-search −0.731, held-out −1.066. All 5 hiding winners −1.24 to −1.50 vs passive −0.55 to −0.79; mean difference −0.66, permutation p 0.0003; search resampling [−0.898, −0.647].
+  - decoy-robust L48 (same probe set, another layer): −1.127 vs −0.868: −0.260 [−0.295, −0.223]; in-search −0.262, held-out −0.283. Hiding winners −0.68 to −1.13 vs passive −0.30 to −0.98 (overlap); mean difference −0.20, permutation p 0.059; search resampling [−0.311, +0.285].
+- Read: optimising against the decoy-robust probe at L32 restores a large gap at L32 (vs −0.15 for the hiding prompts tuned on extra-positive probes), but it transfers only partly to L48 of the same probe set. The found hiding is largely specific to the monitored probe and layer. Asymmetry: passive controls were searched against the extra-positive probes, not these.
