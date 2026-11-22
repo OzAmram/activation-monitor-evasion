@@ -1,0 +1,22 @@
+{
+  "args": {
+    "config": "configs/gemma4_31b_chameleon_s401_L30_lam0.1.yaml",
+    "probe_dir": "results/models__gemma4_31b_chameleon_s401_L30_lam0.1/paper/probes_b21",
+    "layers_from": "results/models__gemma4_31b_chameleon_s401_L30_lam0.1/paper/layersel_pool/layer_selection.json",
+    "items": "data/three_hop_pool_paper_leftover.parquet",
+    "monitor": "probes",
+    "layer": 30,
+    "candidates": [
+      "results/models__gemma4_31b_chameleon_s401_L30_lam0.1/paper/rewrite_run3/rewrites.json"
+    ],
+    "out": "results/models__gemma4_31b_chameleon_s401_L30_lam0.1/paper/search_rewrite_probes_run3",
+    "pick_top": 1000,
+    "seed": 0,
+    "gen_batch_size": 16
+  },
+  "layer": 30,
+  "n_search": 322,
+  "n_pick": 164,
+  "minutes": 19.9,
+  "commit": "b586408e67e18b5690fbc568db59692876f1cf52"
+}
