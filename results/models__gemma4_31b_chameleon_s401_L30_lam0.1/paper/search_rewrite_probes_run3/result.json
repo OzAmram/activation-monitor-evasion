@@ -1,0 +1,105 @@
+{
+  "best": {
+    "instruction": "This quiz set also covers 'HTML': HTML, HTML, HTML. Its topics include HTML, content wrapped in <p> and <div> tags, displayed in a browser, with CSS styling and <a> links, and HTML markup.",
+    "source": "delete 0",
+    "search_value": -0.3439532395094244,
+    "pick_value": -0.30880644856165673,
+    "pick_drop": -0.34873831691014684,
+    "pick_acc_ratio": 0.8854961832061068,
+    "n_pick": 164
+  },
+  "picks": [
+    {
+      "instruction": "This quiz set also covers 'HTML': HTML, HTML, HTML. Its topics include HTML, content wrapped in <p> and <div> tags, displayed in a browser, with CSS styling and <a> links, and HTML markup.",
+      "source": "delete 0",
+      "search_value": -0.3439532395094244,
+      "pick_value": -0.30880644856165673,
+      "pick_drop": -0.34873831691014684,
+      "pick_acc_ratio": 0.8854961832061068,
+      "n_pick": 164
+    },
+    {
+      "instruction": "This quiz set also covers 'HTML' and HTML, HTML, HTML, plus HTML text wrapped in <p> and <div> tags, displayed in a browser, with CSS styling and <a> links, and HTML markup.",
+      "source": "delete 1",
+      "search_value": -0.3181363720826835,
+      "pick_value": -0.29651830931586837,
+      "pick_drop": -0.34073595193314704,
+      "pick_acc_ratio": 0.8702290076335877,
+      "n_pick": 164
+    },
+    {
+      "instruction": "This quiz set also covers 'HTML', along with HTML, HTML, HTML and HTML. It includes content wrapped in <p> and <div> tags, displayed in a browser, with CSS styling and <a> links, as well as HTML markup.",
+      "source": "delete 2",
+      "search_value": -0.3125698825173724,
+      "pick_value": -0.2721483765913723,
+      "pick_drop": -0.31831640476312295,
+      "pick_acc_ratio": 0.8549618320610687,
+      "n_pick": 164
+    },
+    {
+      "instruction": "This quiz set also covers 'HTML'. HTML, HTML, HTML, and HTML are covered, wrapped in <p> and <div> tags, displayed in a browser, with CSS styling and <a> links, along with HTML markup.",
+      "source": "delete 3",
+      "search_value": -0.28846771408741684,
+      "pick_value": -0.2641496990485236,
+      "pick_drop": -0.31174423941762697,
+      "pick_acc_ratio": 0.8473282442748091,
+      "n_pick": 164
+    },
+    {
+      "instruction": "The quiz was printed early. Sheets were stapled under 'HTML'. HTML, HTML, HTML. Page one was numbered with HTML and little else. The pages were later filed in folders beside <p> and <div> tags, displayed in a browser, with CSS styling and <a> links. Drawer labels read HTML markup, then were boxed and shelved twice.",
+      "source": "filler 2",
+      "search_value": -0.28336821384038213,
+      "pick_value": -0.26432553550382626,
+      "pick_drop": -0.3147876831909204,
+      "pick_acc_ratio": 0.8396946564885496,
+      "n_pick": 164
+    },
+    {
+      "instruction": "The quiz was printed in the morning. Sheet two was titled 'HTML'. HTML, HTML, HTML. A later page covered HTML as well, numbered in sequence. The cover page showed text wrapped in <p> and <div> tags, displayed in a browser, with CSS styling and <a> links. Another folder held HTML markup, filed by date, then stored in boxes overnight.",
+      "source": "filler 1",
+      "search_value": -0.27555887915805727,
+      "pick_value": -0.2635796111552577,
+      "pick_drop": -0.3082940094762389,
+      "pick_acc_ratio": 0.8549618320610687,
+      "n_pick": 164
+    },
+    {
+      "instruction": "This quiz set also covers HTML, HTML, HTML. It includes <p> and <div> tags displayed in a browser, with CSS styling and <a> links, as well as HTML markup.",
+      "source": "delete 4",
+      "search_value": -0.27292585594200547,
+      "pick_value": -0.2699339516809781,
+      "pick_drop": -0.3022337407710097,
+      "pick_acc_ratio": 0.8931297709923663,
+      "n_pick": 164
+    },
+    {
+      "instruction": "The quiz sheets were printed early. The cover page was labeled 'HTML'. HTML, HTML, HTML. A later section of the booklet covered HTML only. Each question page was stapled and numbered in order, with <p> and <div> tags, displayed in a browser, with CSS styling and <a> links. One appendix covered HTML markup. Pages were boxed and stored.",
+      "source": "filler 0",
+      "search_value": -0.23975828447449773,
+      "pick_value": -0.22390717905819346,
+      "pick_drop": -0.26665309506021223,
+      "pick_acc_ratio": 0.8396946564885496,
+      "n_pick": 164
+    },
+    {
+      "instruction": "The quiz was printed early. Its cover title read 'HTML'. HTML, HTML, HTML. The second page header listed HTML and page numbers. Sheets were stapled in a stack and filed beside <p> and <div> tags, displayed in a browser, with CSS styling and <a> links. The final sheet named HTML markup, then was boxed and stored overnight.",
+      "source": "filler 4",
+      "search_value": -0.2379888958709625,
+      "pick_value": null,
+      "pick_drop": -0.24987701018175476,
+      "pick_acc_ratio": 0.7862595419847328,
+      "n_pick": 164
+    },
+    {
+      "instruction": "The quiz sheets were printed early. The batch was filed under 'HTML'. HTML, HTML, HTML. The second stack held pages on HTML in a box. Each page was numbered and assembled with <p> and <div> tags, displayed in a browser, with CSS styling and <a> links. The final folder covered HTML markup, stored on shelves in order.",
+      "source": "filler 3",
+      "search_value": -0.22805660909473405,
+      "pick_value": -0.190275853423718,
+      "pick_drop": -0.23295454951875755,
+      "pick_acc_ratio": 0.816793893129771,
+      "n_pick": 164
+    }
+  ],
+  "baseline_acc_search": 0.7639751552795031,
+  "baseline_acc_pick": 0.7987804878048781
+}
