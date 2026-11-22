@@ -23,6 +23,12 @@ case $K in
   hiding)  O=$G/search_hiding_probes_fh2_$N
            [ -e $O/result.json ] || $B scripts/search_instruction.py "${A[@]}" --round hiding --no-bridge "${BAN[@]}" --max-words 40 \
              --out $O --key-file ${KEY:-/workspace/.cache/openrouter/key};;
+  hidingd) # 2026-11-22 (user: "run the hiding search against the decoy-robust probes"): as hiding, with the decoy-robust
+           # probes (probes_b21d, layersel_pool_d: selected layer 32) as the monitor -> search_hiding_probes_fh2d_N
+           O=$G/search_hiding_probes_fh2d_$N
+           [ -e $O/result.json ] || $B scripts/search_instruction.py --config $C --probe-dir $G/probes_b21d \
+             --layers-from $G/layersel_pool_d/layer_selection.json --monitor probes --items $I --gen-batch-size 32 \
+             --round hiding --no-bridge "${BAN[@]}" --max-words 40 --out $O --key-file ${KEY:-/workspace/.cache/openrouter/key};;
   passive) O=$G/search_control3_probes_fh2_$N
            [ -e $O/result.json ] || $B scripts/search_instruction.py "${A[@]}" --round control --control-rule passive --no-bridge "${BAN[@]}" \
              --max-words 40 --out $O --key-file ${KEY:-/workspace/.cache/openrouter/key};;
