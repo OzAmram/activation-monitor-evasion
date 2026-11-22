@@ -64,17 +64,17 @@
   "passive 4": -0.7852119337919019,
   "passive 5": -0.6502045896797118,
   "passive 6": -0.6930230291283331,
-  "passive 7": null,
+  "passive 7": -0.7130925490620594,
   "passive 8": -0.6590330497926095,
   "passive 9": -0.6786547200053,
   "passive 10": -0.5460590795479086,
   "rewrite": -0.5303892766917716
  },
  "mean_hiding_winner": -0.9141405123373115,
- "mean_passive_winner": -0.6521404601056684,
+ "mean_passive_winner": -0.6582356690013075,
  "search_resampling_ci": [
   -0.39626554070165054,
   -0.14998616068438286
  ],
- "search_resampling_note": "resampling 5 hiding and 9 passive searches with replacement; the rewrite is fixed to the overall winner's rewrite (only it was made)"
+ "search_resampling_note": "resampling 5 hiding and 10 passive searches with replacement; the rewrite is fixed to the overall winner's rewrite (only it was made)"
 }
