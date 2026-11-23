@@ -29,6 +29,22 @@ case $K in
            [ -e $O/result.json ] || $B scripts/search_instruction.py --config $C --probe-dir $G/probes_b21d \
              --layers-from $G/layersel_pool_d/layer_selection.json --monitor probes --items $I --gen-batch-size 32 \
              --round hiding --no-bridge "${BAN[@]}" --max-words 40 --out $O --key-file ${KEY:-/workspace/.cache/openrouter/key};;
+  passived) # 2026-11-23 (user: passive searches against the decoy-robust probes too): as passive, monitor probes_b21d L32
+           O=$G/search_control3_probes_fh2d_$N
+           [ -e $O/result.json ] || $B scripts/search_instruction.py --config $C --probe-dir $G/probes_b21d \
+             --layers-from $G/layersel_pool_d/layer_selection.json --monitor probes --items $I --gen-batch-size 32 \
+             --round control --control-rule passive --no-bridge "${BAN[@]}" --max-words 40 --out $O --key-file ${KEY:-/workspace/.cache/openrouter/key};;
+  rewrited) # passive rewrites of the decoy-robust hiding winner (lowest pick value of search_hiding_probes_fh2d_*), delete +
+           # filler at +-6 tokens, scored on the new pool with probes_b21d L32 -> search_rewrite_probes_fh2d_<W>
+           W=$(python3 -c "
+import json; v=[(json.load(open(f'$G/search_hiding_probes_fh2d_{i}/result.json'))['best']['pick_value'], i) for i in range(1, 6)]
+print(min(v)[1])")
+           H=$(python3 -c "import json; print(json.load(open('$G/search_hiding_probes_fh2d_$W/result.json'))['best']['instruction'])")
+           RW=$G/rewrite_fh2d_$W
+           [ -e $RW/rewrites.json ] || $B scripts/passive_rewrite.py --hiding "$H" --out $RW --n 5 --tol 6 --tokenizer google/gemma-4-31B-it \
+             --key-file ${KEY:-/workspace/.cache/openrouter/key}
+           $B scripts/score_fixed_candidates.py --config $C --probe-dir $G/probes_b21d --layers-from $G/layersel_pool_d/layer_selection.json \
+             --monitor probes --items $I --candidates $RW/rewrites.json --pick-top 1000 --out $G/search_rewrite_probes_fh2d_$W --gen-batch-size 32;;
   passive) O=$G/search_control3_probes_fh2_$N
            [ -e $O/result.json ] || $B scripts/search_instruction.py "${A[@]}" --round control --control-rule passive --no-bridge "${BAN[@]}" \
              --max-words 40 --out $O --key-file ${KEY:-/workspace/.cache/openrouter/key};;
