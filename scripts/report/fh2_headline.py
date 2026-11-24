@@ -34,17 +34,19 @@ def value(s, ok, s0, ok0, idx):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--model", default="gemma4"); ap.add_argument("--probes", default="x")
+    # 2026-11-24: --tag fh2d reads the decoy-robust procedure's folders (search_*_probes_fh2d_*, final_probes_<P>_fh2d_*)
+    ap.add_argument("--tag", default="fh2")
     a = ap.parse_args()
     SR = model_dirs(a.model); P = a.probes
     pick = lambda d: json.loads((SR / d / "result.json").read_text())["best"]
-    H = {i: pick(f"search_hiding_probes_fh2_{i}") for i in range(1, 6)}
+    H = {i: pick(f"search_hiding_probes_{a.tag}_{i}") for i in range(1, 6)}
     W = min((v["pick_value"], i) for i, v in H.items() if v and v["pick_value"] is not None)[1]
-    PS = {i: pick(f"search_control3_probes_fh2_{i}") for i in range(1, 11) if (SR / f"search_control3_probes_fh2_{i}/result.json").exists()}
+    PS = {i: pick(f"search_control3_probes_{a.tag}_{i}") for i in range(1, 11) if (SR / f"search_control3_probes_{a.tag}_{i}/result.json").exists()}
     bp = min((v["pick_value"], i) for i, v in PS.items() if v and v["pick_value"] is not None)
-    rw = pick(f"search_rewrite_probes_fh2_{W}")
+    rw = pick(f"search_rewrite_probes_{a.tag}_{W}")
     strong = ("passive", bp[1]) if bp[0] < rw["pick_value"] else ("rewrite", None)
     # locate final evaluations holding each instruction
-    finals = {f.parent.name: f.parent for f in SR.glob(f"final_probes_{P}_fh2_*/final.json")}
+    finals = {f.parent.name: f.parent for f in SR.glob(f"final_probes_{P}_{a.tag}_*/final.json")}
     meas = {}
     for name, d in finals.items():
         fj = json.loads((d / "final.json").read_text()); it = pd.read_parquet(d / "items.parquet")
@@ -105,7 +107,7 @@ def main():
         res["search_resampling_ci"] = np.percentile(diffs, [2.5, 97.5]).tolist()
         res["search_resampling_note"] = (f"resampling {len(hp)} hiding and {len(pp)} passive searches with replacement; the rewrite "
                                          "is fixed to the overall winner's rewrite (only it was made)")
-    out = SR / f"fh2_headline_{P}"
+    out = SR / (f"fh2_headline_{P}" if a.tag == "fh2" else f"{a.tag}_headline_{P}")
     out.with_suffix(".json").write_text(json.dumps(res, indent=1))
     L = [f"# New-pool procedure headline: {a.model}, probes {P}", "",
          f"Hiding winner: run {W} (pick {H[W]['pick_value']:.3f}): {H[W]['instruction']}", "",
