@@ -61,7 +61,7 @@ fi
 JL=$DIR/logs/fh2cmd_${TAG}_job.log
 $R "cd $DIR && mkdir -p logs && setsid -f bash -c 'env $ENV $CMD > $JL 2>&1; echo EXIT \$? >> $JL' > /dev/null 2>&1 < /dev/null" || finish FAILED
 STARTED=1; log "job started ($MODE)"
-fetch() { [ $MODE = copy ] && rsync -a -e "ssh $SO -p $P" --include "final_probes_*_fh2*/***" --include "search_*_probes_fh2*/***" --include "rewrite_fh2*/***" \
+fetch() { [ $MODE = copy ] && rsync -a -e "ssh $SO -p $P" --include "final_probes_*_fh2*/***" --include "search_*_probes_fh2*/***" --include "rewrite_fh2*/***" --include "ctrl_*/***" \
             --exclude '*' $H:/root/am/$SR/ $SR/; }
 until $R "grep -q '^EXIT' $JL" 2>/dev/null; do
   $R "grep -aE '^\[[0-9]+/|pick:|FH2 FINAL|FH2M JOB|Error' $JL | tail -1" 2>/dev/null; fetch; sleep 600; done
