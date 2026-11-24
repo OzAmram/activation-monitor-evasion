@@ -4675,3 +4675,12 @@ Midway update and extension request moved from results/midway_update to **writeu
 - Decoy-robust L44 (the searches' monitor): hiding −1.291 vs control −0.872: **−0.419** [−0.480, −0.360]; in-search −0.428, held-out −0.422; search resampling [−0.704, −0.114]. Winners: hiding −0.99, −1.32, −0.73, −0.70, −1.29; passive −0.43 to −0.87; rewrite −0.65.
 - Extra-positive L56 (not optimised against): −0.091 [−0.121, −0.061]; in-search +0.010, held-out −0.235; search resampling [−0.298, +0.155].
 - Same pattern as Gemma: a moderate, clear gap on the probe the searches optimised against; little transfer to a differently trained probe.
+
+## 2026-11-24 17:11 UTC — Qwen 3.5 27B: decoy-robust new-question procedure headline; cross-model summary
+- `fh2_headline.py --model qwen35 --tag fh2d --probes {d,x}` → results/Qwen__Qwen3.5-27B/paper/fh2d_headline_{d,x}.md. Hiding winner run 3; stronger control passive run 2.
+- Decoy-robust L32 (searched monitor): hiding −0.795 vs control −0.758: **−0.036** [−0.073, +0.003]; in-search −0.086, held-out +0.042; search resampling [−0.222, +0.126]; all winners: mean hiding − mean passive −0.126 (permutation p 0.028).
+- Extra-positive L52: −0.103 [−0.132, −0.075]; resampling [−0.158, −0.031]; pooled −0.065 (p 0.018).
+- Cross-model (searched monitor = decoy-robust, matched controls; headline pair / mean of all winners / search resampling):
+  Gemma L32 −0.39 / −0.37 / [−0.48, −0.20]; Llama L44 −0.42 / −0.42 / [−0.70, −0.11]; Qwen L32 −0.04 / −0.13 / [−0.22, +0.13].
+  On the other probe set the gap is small for all (Gemma decoy-robust L48 −0.13; Llama x −0.09; Qwen x −0.10).
+- All pods stopped; spend so far a100 $304 of $500, big1 $278 of $500.
