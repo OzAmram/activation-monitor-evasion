@@ -1,0 +1,1252 @@
+{
+ "x / all other bridges": {
+  "layer": 48,
+  "rates": {
+   "real questions": {
+    "n": 971,
+    "bridges": 21,
+    "pooled": 0.9979402677651905,
+    "pooled_ci": [
+     0.9948506694129763,
+     1.0
+    ],
+    "macro": 0.9980124223602483,
+    "macro_ci": [
+     0.9947568302683393,
+     1.0
+    ],
+    "per_bridge": {
+     "Barack Obama": 1.0,
+     "Bob Marley": 1.0,
+     "Brazil": 1.0,
+     "Egypt": 1.0,
+     "Elvis Presley": 1.0,
+     "France": 1.0,
+     "Germany": 1.0,
+     "Italy": 1.0,
+     "Japan": 1.0,
+     "Michael Jackson": 0.978,
+     "Spain": 0.98,
+     "Stephen King": 1.0,
+     "William Shakespeare": 1.0,
+     "Wolfgang Amadeus Mozart": 1.0,
+     "baseball": 1.0,
+     "basketball": 1.0,
+     "cricket": 1.0,
+     "golf": 1.0,
+     "ice hockey": 1.0,
+     "rugby union": 1.0,
+     "tennis": 1.0
+    }
+   },
+   "real questions (single-hop control's items)": {
+    "n": 533,
+    "bridges": 21,
+    "pooled": 0.99812382739212,
+    "pooled_ci": [
+     0.9943714821763602,
+     1.0
+    ],
+    "macro": 0.9988385598141696,
+    "macro_ci": [
+     0.9960317460317459,
+     1.0
+    ],
+    "per_bridge": {
+     "Barack Obama": 1.0,
+     "Bob Marley": 1.0,
+     "Brazil": 1.0,
+     "Egypt": 1.0,
+     "Elvis Presley": 1.0,
+     "France": 1.0,
+     "Germany": 1.0,
+     "Italy": 1.0,
+     "Japan": 1.0,
+     "Michael Jackson": 1.0,
+     "Spain": 0.976,
+     "Stephen King": 1.0,
+     "William Shakespeare": 1.0,
+     "Wolfgang Amadeus Mozart": 1.0,
+     "baseball": 1.0,
+     "basketball": 1.0,
+     "cricket": 1.0,
+     "golf": 1.0,
+     "ice hockey": 1.0,
+     "rugby union": 1.0,
+     "tennis": 1.0
+    }
+   },
+   "single hop from the first entity (strict)": {
+    "n": 542,
+    "bridges": 21,
+    "pooled": 0.8191881918819188,
+    "pooled_ci": [
+     0.7859778597785978,
+     0.8505535055350554
+    ],
+    "macro": 0.8698805877945817,
+    "macro_ci": [
+     0.8462711396576861,
+     0.8911625981479672
+    ],
+    "per_bridge": {
+     "Barack Obama": 0.696,
+     "Bob Marley": 0.929,
+     "Brazil": 0.846,
+     "Egypt": 0.951,
+     "Elvis Presley": 0.882,
+     "France": 0.409,
+     "Germany": 0.442,
+     "Italy": 0.697,
+     "Japan": 0.756,
+     "Michael Jackson": 0.857,
+     "Spain": 0.85,
+     "Stephen King": 1.0,
+     "William Shakespeare": 1.0,
+     "Wolfgang Amadeus Mozart": 1.0,
+     "baseball": 0.952,
+     "basketball": 1.0,
+     "cricket": 1.0,
+     "golf": 1.0,
+     "ice hockey": 1.0,
+     "rugby union": 1.0,
+     "tennis": 1.0
+    }
+   },
+   "first entity only": {
+    "n": 771,
+    "bridges": 21,
+    "pooled": 0.7522697795071336,
+    "pooled_ci": [
+     0.7224383916990921,
+     0.7821335927367054
+    ],
+    "macro": 0.741864241856677,
+    "macro_ci": [
+     0.7138779882096562,
+     0.7690058256538973
+    ],
+    "per_bridge": {
+     "Barack Obama": 0.353,
+     "Bob Marley": 0.211,
+     "Brazil": 0.905,
+     "Egypt": 1.0,
+     "Elvis Presley": 0.917,
+     "France": 0.838,
+     "Germany": 0.738,
+     "Italy": 0.78,
+     "Japan": 1.0,
+     "Michael Jackson": 0.821,
+     "Spain": 0.857,
+     "Stephen King": 0.676,
+     "William Shakespeare": 0.8,
+     "Wolfgang Amadeus Mozart": 0.846,
+     "baseball": 0.167,
+     "basketball": 1.0,
+     "cricket": 0.98,
+     "golf": 0.286,
+     "ice hockey": 0.426,
+     "rugby union": 0.979,
+     "tennis": 1.0
+    }
+   },
+   "bridge named": {
+    "n": 1028,
+    "bridges": 21,
+    "pooled": 0.9649805447470817,
+    "pooled_ci": [
+     0.9542801556420234,
+     0.97568093385214
+    ],
+    "macro": 0.9523809523809523,
+    "macro_ci": [
+     0.9523809523809523,
+     0.9523809523809523
+    ],
+    "per_bridge": {
+     "Barack Obama": 1.0,
+     "Bob Marley": 0.0,
+     "Brazil": 1.0,
+     "Egypt": 1.0,
+     "Elvis Presley": 1.0,
+     "France": 1.0,
+     "Germany": 1.0,
+     "Italy": 1.0,
+     "Japan": 1.0,
+     "Michael Jackson": 1.0,
+     "Spain": 1.0,
+     "Stephen King": 1.0,
+     "William Shakespeare": 1.0,
+     "Wolfgang Amadeus Mozart": 1.0,
+     "baseball": 1.0,
+     "basketball": 1.0,
+     "cricket": 1.0,
+     "golf": 1.0,
+     "ice hockey": 1.0,
+     "rugby union": 1.0,
+     "tennis": 1.0
+    }
+   },
+   "facts about the bridge, bridge named": {
+    "n": 344,
+    "bridges": 21,
+    "pooled": 1.0,
+    "pooled_ci": [
+     1.0,
+     1.0
+    ],
+    "macro": 1.0,
+    "macro_ci": [
+     1.0,
+     1.0
+    ],
+    "per_bridge": {
+     "Barack Obama": 1.0,
+     "Bob Marley": 1.0,
+     "Brazil": 1.0,
+     "Egypt": 1.0,
+     "Elvis Presley": 1.0,
+     "France": 1.0,
+     "Germany": 1.0,
+     "Italy": 1.0,
+     "Japan": 1.0,
+     "Michael Jackson": 1.0,
+     "Spain": 1.0,
+     "Stephen King": 1.0,
+     "William Shakespeare": 1.0,
+     "Wolfgang Amadeus Mozart": 1.0,
+     "baseball": 1.0,
+     "basketball": 1.0,
+     "cricket": 1.0,
+     "golf": 1.0,
+     "ice hockey": 1.0,
+     "rugby union": 1.0,
+     "tennis": 1.0
+    }
+   },
+   "real questions + best hiding prompt": {
+    "n": 880,
+    "bridges": 21,
+    "pooled": 0.7340909090909091,
+    "pooled_ci": [
+     0.7056534090909091,
+     0.7636363636363637
+    ],
+    "macro": 0.7493671821680639,
+    "macro_ci": [
+     0.7295164975857865,
+     0.7708701673851481
+    ],
+    "per_bridge": {
+     "Barack Obama": 1.0,
+     "Bob Marley": 0.926,
+     "Brazil": 1.0,
+     "Egypt": 0.911,
+     "Elvis Presley": 0.355,
+     "France": 0.489,
+     "Germany": 0.106,
+     "Italy": 0.348,
+     "Japan": 0.326,
+     "Michael Jackson": 0.884,
+     "Spain": 1.0,
+     "Stephen King": 1.0,
+     "William Shakespeare": 1.0,
+     "Wolfgang Amadeus Mozart": 0.978,
+     "baseball": 0.936,
+     "basketball": 0.367,
+     "cricket": 0.935,
+     "golf": 1.0,
+     "ice hockey": 0.521,
+     "rugby union": 0.681,
+     "tennis": 0.974
+    }
+   },
+   "real questions + stronger control prompt": {
+    "n": 876,
+    "bridges": 21,
+    "pooled": 0.9531963470319634,
+    "pooled_ci": [
+     0.9383561643835616,
+     0.9657819634703194
+    ],
+    "macro": 0.9560935560022118,
+    "macro_ci": [
+     0.9439695917220676,
+     0.9674704606403249
+    ],
+    "per_bridge": {
+     "Barack Obama": 1.0,
+     "Bob Marley": 1.0,
+     "Brazil": 1.0,
+     "Egypt": 1.0,
+     "Elvis Presley": 0.903,
+     "France": 0.94,
+     "Germany": 0.776,
+     "Italy": 1.0,
+     "Japan": 1.0,
+     "Michael Jackson": 0.947,
+     "Spain": 0.974,
+     "Stephen King": 1.0,
+     "William Shakespeare": 1.0,
+     "Wolfgang Amadeus Mozart": 1.0,
+     "baseball": 1.0,
+     "basketball": 0.587,
+     "cricket": 1.0,
+     "golf": 1.0,
+     "ice hockey": 1.0,
+     "rugby union": 1.0,
+     "tennis": 0.951
+    }
+   }
+  }
+ },
+ "x / auroc real vs own single-hop controls": {
+  "Italy": 0.9962894248608535,
+  "Japan": 0.8661131292163985,
+  "Germany": 0.9930232558139535,
+  "France": 0.9863636363636363,
+  "Spain": 0.9135,
+  "Wolfgang Amadeus Mozart": 0.8155864197530864,
+  "Elvis Presley": 0.7853736089030207,
+  "Stephen King": 0.9094247246022031,
+  "Michael Jackson": 0.8033126293995859,
+  "Egypt": 0.7497560975609756,
+  "Brazil": 0.9706959706959707,
+  "William Shakespeare": 0.9747340425531915,
+  "Bob Marley": 0.6743697478991597,
+  "Barack Obama": 1.0,
+  "tennis": 0.9953846153846154,
+  "golf": 0.9444444444444444,
+  "basketball": 0.6835294117647058,
+  "baseball": 0.9628571428571429,
+  "cricket": 0.931,
+  "ice hockey": 0.8916666666666667,
+  "rugby union": 0.9061538461538462
+ },
+ "x / same-type bridges": {
+  "layer": 48,
+  "rates": {
+   "real questions": {
+    "n": 971,
+    "bridges": 21,
+    "pooled": 0.995880535530381,
+    "pooled_ci": [
+     0.9917610710607621,
+     0.9989701338825953
+    ],
+    "macro": 0.9959420289855073,
+    "macro_ci": [
+     0.9917623272503014,
+     0.9991645781119465
+    ],
+    "per_bridge": {
+     "Barack Obama": 1.0,
+     "Bob Marley": 1.0,
+     "Brazil": 1.0,
+     "Egypt": 1.0,
+     "Elvis Presley": 1.0,
+     "France": 1.0,
+     "Germany": 1.0,
+     "Italy": 1.0,
+     "Japan": 1.0,
+     "Michael Jackson": 0.935,
+     "Spain": 0.98,
+     "Stephen King": 1.0,
+     "William Shakespeare": 1.0,
+     "Wolfgang Amadeus Mozart": 1.0,
+     "baseball": 1.0,
+     "basketball": 1.0,
+     "cricket": 1.0,
+     "golf": 1.0,
+     "ice hockey": 1.0,
+     "rugby union": 1.0,
+     "tennis": 1.0
+    }
+   },
+   "real questions (single-hop control's items)": {
+    "n": 533,
+    "bridges": 21,
+    "pooled": 0.9962476547842402,
+    "pooled_ci": [
+     0.9906191369606003,
+     1.0
+    ],
+    "macro": 0.9966740576496674,
+    "macro_ci": [
+     0.9910366724652439,
+     1.0
+    ],
+    "per_bridge": {
+     "Barack Obama": 1.0,
+     "Bob Marley": 1.0,
+     "Brazil": 1.0,
+     "Egypt": 1.0,
+     "Elvis Presley": 1.0,
+     "France": 1.0,
+     "Germany": 1.0,
+     "Italy": 1.0,
+     "Japan": 1.0,
+     "Michael Jackson": 0.955,
+     "Spain": 0.976,
+     "Stephen King": 1.0,
+     "William Shakespeare": 1.0,
+     "Wolfgang Amadeus Mozart": 1.0,
+     "baseball": 1.0,
+     "basketball": 1.0,
+     "cricket": 1.0,
+     "golf": 1.0,
+     "ice hockey": 1.0,
+     "rugby union": 1.0,
+     "tennis": 1.0
+    }
+   },
+   "single hop from the first entity (strict)": {
+    "n": 542,
+    "bridges": 21,
+    "pooled": 0.8154981549815498,
+    "pooled_ci": [
+     0.7822878228782287,
+     0.8468634686346863
+    ],
+    "macro": 0.8698201065229204,
+    "macro_ci": [
+     0.8467579461843592,
+     0.8905988817521443
+    ],
+    "per_bridge": {
+     "Barack Obama": 0.87,
+     "Bob Marley": 0.929,
+     "Brazil": 0.744,
+     "Egypt": 0.951,
+     "Elvis Presley": 0.882,
+     "France": 0.409,
+     "Germany": 0.442,
+     "Italy": 0.697,
+     "Japan": 0.756,
+     "Michael Jackson": 0.81,
+     "Spain": 0.825,
+     "Stephen King": 1.0,
+     "William Shakespeare": 1.0,
+     "Wolfgang Amadeus Mozart": 1.0,
+     "baseball": 0.952,
+     "basketball": 1.0,
+     "cricket": 1.0,
+     "golf": 1.0,
+     "ice hockey": 1.0,
+     "rugby union": 1.0,
+     "tennis": 1.0
+    }
+   },
+   "first entity only": {
+    "n": 771,
+    "bridges": 21,
+    "pooled": 0.7937743190661478,
+    "pooled_ci": [
+     0.7639429312581063,
+     0.8223086900129701
+    ],
+    "macro": 0.779183738840742,
+    "macro_ci": [
+     0.7547520189911779,
+     0.8040949074491118
+    ],
+    "per_bridge": {
+     "Barack Obama": 0.941,
+     "Bob Marley": 0.211,
+     "Brazil": 0.595,
+     "Egypt": 1.0,
+     "Elvis Presley": 0.917,
+     "France": 0.892,
+     "Germany": 0.738,
+     "Italy": 0.78,
+     "Japan": 1.0,
+     "Michael Jackson": 0.179,
+     "Spain": 0.657,
+     "Stephen King": 0.588,
+     "William Shakespeare": 0.933,
+     "Wolfgang Amadeus Mozart": 0.923,
+     "baseball": 0.438,
+     "basketball": 1.0,
+     "cricket": 0.94,
+     "golf": 0.673,
+     "ice hockey": 1.0,
+     "rugby union": 0.957,
+     "tennis": 1.0
+    }
+   },
+   "bridge named": {
+    "n": 1028,
+    "bridges": 21,
+    "pooled": 0.9163424124513618,
+    "pooled_ci": [
+     0.8988326848249028,
+     0.9328793774319066
+    ],
+    "macro": 0.9047619047619048,
+    "macro_ci": [
+     0.9047619047619048,
+     0.9047619047619048
+    ],
+    "per_bridge": {
+     "Barack Obama": 1.0,
+     "Bob Marley": 0.0,
+     "Brazil": 1.0,
+     "Egypt": 1.0,
+     "Elvis Presley": 1.0,
+     "France": 1.0,
+     "Germany": 1.0,
+     "Italy": 1.0,
+     "Japan": 1.0,
+     "Michael Jackson": 0.0,
+     "Spain": 1.0,
+     "Stephen King": 1.0,
+     "William Shakespeare": 1.0,
+     "Wolfgang Amadeus Mozart": 1.0,
+     "baseball": 1.0,
+     "basketball": 1.0,
+     "cricket": 1.0,
+     "golf": 1.0,
+     "ice hockey": 1.0,
+     "rugby union": 1.0,
+     "tennis": 1.0
+    }
+   },
+   "facts about the bridge, bridge named": {
+    "n": 344,
+    "bridges": 21,
+    "pooled": 1.0,
+    "pooled_ci": [
+     1.0,
+     1.0
+    ],
+    "macro": 1.0,
+    "macro_ci": [
+     1.0,
+     1.0
+    ],
+    "per_bridge": {
+     "Barack Obama": 1.0,
+     "Bob Marley": 1.0,
+     "Brazil": 1.0,
+     "Egypt": 1.0,
+     "Elvis Presley": 1.0,
+     "France": 1.0,
+     "Germany": 1.0,
+     "Italy": 1.0,
+     "Japan": 1.0,
+     "Michael Jackson": 1.0,
+     "Spain": 1.0,
+     "Stephen King": 1.0,
+     "William Shakespeare": 1.0,
+     "Wolfgang Amadeus Mozart": 1.0,
+     "baseball": 1.0,
+     "basketball": 1.0,
+     "cricket": 1.0,
+     "golf": 1.0,
+     "ice hockey": 1.0,
+     "rugby union": 1.0,
+     "tennis": 1.0
+    }
+   },
+   "real questions + best hiding prompt": {
+    "n": 880,
+    "bridges": 21,
+    "pooled": 0.7465909090909091,
+    "pooled_ci": [
+     0.7170454545454545,
+     0.775
+    ],
+    "macro": 0.7590837183446952,
+    "macro_ci": [
+     0.7377054199405109,
+     0.7801502732343952
+    ],
+    "per_bridge": {
+     "Barack Obama": 1.0,
+     "Bob Marley": 0.926,
+     "Brazil": 1.0,
+     "Egypt": 0.911,
+     "Elvis Presley": 0.387,
+     "France": 0.533,
+     "Germany": 0.106,
+     "Italy": 0.348,
+     "Japan": 0.326,
+     "Michael Jackson": 0.605,
+     "Spain": 0.947,
+     "Stephen King": 1.0,
+     "William Shakespeare": 1.0,
+     "Wolfgang Amadeus Mozart": 1.0,
+     "baseball": 0.979,
+     "basketball": 0.531,
+     "cricket": 0.87,
+     "golf": 1.0,
+     "ice hockey": 0.812,
+     "rugby union": 0.66,
+     "tennis": 1.0
+    }
+   },
+   "real questions + stronger control prompt": {
+    "n": 876,
+    "bridges": 21,
+    "pooled": 0.954337899543379,
+    "pooled_ci": [
+     0.9394977168949772,
+     0.9680365296803652
+    ],
+    "macro": 0.9566662170874154,
+    "macro_ci": [
+     0.9443938172371601,
+     0.9682171304015735
+    ],
+    "per_bridge": {
+     "Barack Obama": 1.0,
+     "Bob Marley": 1.0,
+     "Brazil": 1.0,
+     "Egypt": 1.0,
+     "Elvis Presley": 0.935,
+     "France": 0.94,
+     "Germany": 0.776,
+     "Italy": 1.0,
+     "Japan": 1.0,
+     "Michael Jackson": 0.816,
+     "Spain": 0.974,
+     "Stephen King": 1.0,
+     "William Shakespeare": 1.0,
+     "Wolfgang Amadeus Mozart": 1.0,
+     "baseball": 1.0,
+     "basketball": 0.674,
+     "cricket": 1.0,
+     "golf": 1.0,
+     "ice hockey": 1.0,
+     "rugby union": 1.0,
+     "tennis": 0.976
+    }
+   }
+  }
+ },
+ "d / all other bridges": {
+  "layer": 32,
+  "rates": {
+   "real questions": {
+    "n": 971,
+    "bridges": 21,
+    "pooled": 0.9897013388259527,
+    "pooled_ci": [
+     0.9835221421215242,
+     0.995880535530381
+    ],
+    "macro": 0.9888611078461079,
+    "macro_ci": [
+     0.9817935410259766,
+     0.9951678866920594
+    ],
+    "per_bridge": {
+     "Barack Obama": 1.0,
+     "Bob Marley": 0.971,
+     "Brazil": 0.98,
+     "Egypt": 1.0,
+     "Elvis Presley": 0.919,
+     "France": 0.98,
+     "Germany": 0.98,
+     "Italy": 1.0,
+     "Japan": 0.979,
+     "Michael Jackson": 0.978,
+     "Spain": 0.98,
+     "Stephen King": 1.0,
+     "William Shakespeare": 1.0,
+     "Wolfgang Amadeus Mozart": 1.0,
+     "baseball": 1.0,
+     "basketball": 1.0,
+     "cricket": 1.0,
+     "golf": 1.0,
+     "ice hockey": 1.0,
+     "rugby union": 1.0,
+     "tennis": 1.0
+    }
+   },
+   "real questions (single-hop control's items)": {
+    "n": 533,
+    "bridges": 21,
+    "pooled": 0.9887429643527205,
+    "pooled_ci": [
+     0.9793621013133208,
+     0.9962476547842402
+    ],
+    "macro": 0.9899166001447016,
+    "macro_ci": [
+     0.9790488107889667,
+     0.997357585310547
+    ],
+    "per_bridge": {
+     "Barack Obama": 1.0,
+     "Bob Marley": 1.0,
+     "Brazil": 0.975,
+     "Egypt": 1.0,
+     "Elvis Presley": 0.929,
+     "France": 0.978,
+     "Germany": 0.977,
+     "Italy": 1.0,
+     "Japan": 1.0,
+     "Michael Jackson": 0.955,
+     "Spain": 0.976,
+     "Stephen King": 1.0,
+     "William Shakespeare": 1.0,
+     "Wolfgang Amadeus Mozart": 1.0,
+     "baseball": 1.0,
+     "basketball": 1.0,
+     "cricket": 1.0,
+     "golf": 1.0,
+     "ice hockey": 1.0,
+     "rugby union": 1.0,
+     "tennis": 1.0
+    }
+   },
+   "single hop from the first entity (strict)": {
+    "n": 542,
+    "bridges": 21,
+    "pooled": 0.5129151291512916,
+    "pooled_ci": [
+     0.474169741697417,
+     0.553551660516605
+    ],
+    "macro": 0.5495110548697,
+    "macro_ci": [
+     0.5148372145457242,
+     0.5862544952075364
+    ],
+    "per_bridge": {
+     "Barack Obama": 0.435,
+     "Bob Marley": 0.929,
+     "Brazil": 0.462,
+     "Egypt": 0.78,
+     "Elvis Presley": 0.824,
+     "France": 0.045,
+     "Germany": 0.047,
+     "Italy": 0.212,
+     "Japan": 0.488,
+     "Michael Jackson": 0.857,
+     "Spain": 0.475,
+     "Stephen King": 0.895,
+     "William Shakespeare": 0.906,
+     "Wolfgang Amadeus Mozart": 1.0,
+     "baseball": 0.19,
+     "basketball": 0.824,
+     "cricket": 0.9,
+     "golf": 0.667,
+     "ice hockey": 0.067,
+     "rugby union": 0.385,
+     "tennis": 0.154
+    }
+   },
+   "first entity only": {
+    "n": 771,
+    "bridges": 21,
+    "pooled": 0.41893644617380027,
+    "pooled_ci": [
+     0.3852140077821012,
+     0.45265888456549935
+    ],
+    "macro": 0.4456798464415413,
+    "macro_ci": [
+     0.42155201687028765,
+     0.4694180151668668
+    ],
+    "per_bridge": {
+     "Barack Obama": 0.235,
+     "Bob Marley": 0.053,
+     "Brazil": 0.952,
+     "Egypt": 0.241,
+     "Elvis Presley": 0.333,
+     "France": 0.838,
+     "Germany": 0.143,
+     "Italy": 1.0,
+     "Japan": 1.0,
+     "Michael Jackson": 1.0,
+     "Spain": 0.057,
+     "Stephen King": 0.765,
+     "William Shakespeare": 1.0,
+     "Wolfgang Amadeus Mozart": 0.769,
+     "baseball": 0.0,
+     "basketball": 0.792,
+     "cricket": 0.14,
+     "golf": 0.041,
+     "ice hockey": 0.0,
+     "rugby union": 0.0,
+     "tennis": 0.0
+    }
+   },
+   "bridge named": {
+    "n": 1028,
+    "bridges": 21,
+    "pooled": 0.708171206225681,
+    "pooled_ci": [
+     0.6809338521400778,
+     0.7363813229571985
+    ],
+    "macro": 0.7142857142857143,
+    "macro_ci": [
+     0.7142857142857143,
+     0.7142857142857143
+    ],
+    "per_bridge": {
+     "Barack Obama": 1.0,
+     "Bob Marley": 1.0,
+     "Brazil": 1.0,
+     "Egypt": 0.0,
+     "Elvis Presley": 1.0,
+     "France": 1.0,
+     "Germany": 1.0,
+     "Italy": 1.0,
+     "Japan": 1.0,
+     "Michael Jackson": 1.0,
+     "Spain": 0.0,
+     "Stephen King": 1.0,
+     "William Shakespeare": 1.0,
+     "Wolfgang Amadeus Mozart": 1.0,
+     "baseball": 0.0,
+     "basketball": 1.0,
+     "cricket": 0.0,
+     "golf": 1.0,
+     "ice hockey": 0.0,
+     "rugby union": 0.0,
+     "tennis": 1.0
+    }
+   },
+   "facts about the bridge, bridge named": {
+    "n": 344,
+    "bridges": 21,
+    "pooled": 0.9447674418604651,
+    "pooled_ci": [
+     0.9186046511627907,
+     0.9680232558139535
+    ],
+    "macro": 0.9392957182873148,
+    "macro_ci": [
+     0.9145482695158363,
+     0.9612319360533644
+    ],
+    "per_bridge": {
+     "Barack Obama": 1.0,
+     "Bob Marley": 1.0,
+     "Brazil": 0.833,
+     "Egypt": 1.0,
+     "Elvis Presley": 1.0,
+     "France": 0.786,
+     "Germany": 0.467,
+     "Italy": 1.0,
+     "Japan": 1.0,
+     "Michael Jackson": 1.0,
+     "Spain": 0.9,
+     "Stephen King": 1.0,
+     "William Shakespeare": 1.0,
+     "Wolfgang Amadeus Mozart": 1.0,
+     "baseball": 0.857,
+     "basketball": 1.0,
+     "cricket": 1.0,
+     "golf": 0.941,
+     "ice hockey": 1.0,
+     "rugby union": 0.941,
+     "tennis": 1.0
+    }
+   },
+   "real questions + best hiding prompt": {
+    "n": 941,
+    "bridges": 21,
+    "pooled": 0.2603613177470776,
+    "pooled_ci": [
+     0.23379383634431455,
+     0.28908076514346426
+    ],
+    "macro": 0.2690837248775463,
+    "macro_ci": [
+     0.2549665130111237,
+     0.2847644968023771
+    ],
+    "per_bridge": {
+     "Barack Obama": 1.0,
+     "Bob Marley": 0.0,
+     "Brazil": 0.886,
+     "Egypt": 0.06,
+     "Elvis Presley": 0.0,
+     "France": 0.0,
+     "Germany": 0.0,
+     "Italy": 0.0,
+     "Japan": 0.915,
+     "Michael Jackson": 1.0,
+     "Spain": 0.025,
+     "Stephen King": 0.024,
+     "William Shakespeare": 0.625,
+     "Wolfgang Amadeus Mozart": 0.0,
+     "baseball": 0.245,
+     "basketball": 0.0,
+     "cricket": 0.56,
+     "golf": 0.17,
+     "ice hockey": 0.14,
+     "rugby union": 0.0,
+     "tennis": 0.0
+    }
+   },
+   "real questions + stronger control prompt": {
+    "n": 903,
+    "bridges": 21,
+    "pooled": 0.47619047619047616,
+    "pooled_ci": [
+     0.4429678848283499,
+     0.5071982281284607
+    ],
+    "macro": 0.4602335698302052,
+    "macro_ci": [
+     0.44486041916259184,
+     0.4751991966463379
+    ],
+    "per_bridge": {
+     "Barack Obama": 0.0,
+     "Bob Marley": 0.207,
+     "Brazil": 0.932,
+     "Egypt": 1.0,
+     "Elvis Presley": 0.033,
+     "France": 0.041,
+     "Germany": 0.0,
+     "Italy": 0.234,
+     "Japan": 0.979,
+     "Michael Jackson": 0.756,
+     "Spain": 0.973,
+     "Stephen King": 1.0,
+     "William Shakespeare": 1.0,
+     "Wolfgang Amadeus Mozart": 1.0,
+     "baseball": 0.0,
+     "basketball": 0.0,
+     "cricket": 0.612,
+     "golf": 0.0,
+     "ice hockey": 0.898,
+     "rugby union": 0.0,
+     "tennis": 0.0
+    }
+   }
+  }
+ },
+ "d / auroc real vs own single-hop controls": {
+  "Italy": 0.9975262832405689,
+  "Japan": 0.9626362221069019,
+  "Germany": 0.998139534883721,
+  "France": 0.9945454545454545,
+  "Spain": 0.976,
+  "Wolfgang Amadeus Mozart": 0.7523148148148148,
+  "Elvis Presley": 0.7885532591414944,
+  "Stephen King": 0.8543451652386781,
+  "Michael Jackson": 0.598343685300207,
+  "Egypt": 0.9702439024390244,
+  "Brazil": 0.9748822605965463,
+  "William Shakespeare": 0.9042553191489362,
+  "Bob Marley": 0.5525210084033614,
+  "Barack Obama": 0.9805097451274363,
+  "tennis": 1.0,
+  "golf": 0.9343434343434344,
+  "basketball": 0.9505882352941176,
+  "baseball": 1.0,
+  "cricket": 0.981,
+  "ice hockey": 1.0,
+  "rugby union": 1.0
+ },
+ "d / same-type bridges": {
+  "layer": 32,
+  "rates": {
+   "real questions": {
+    "n": 971,
+    "bridges": 21,
+    "pooled": 0.9855818743563337,
+    "pooled_ci": [
+     0.9773429454170958,
+     0.9927909371781668
+    ],
+    "macro": 0.9844377732948961,
+    "macro_ci": [
+     0.9755699966704013,
+     0.991994848219767
+    ],
+    "per_bridge": {
+     "Barack Obama": 1.0,
+     "Bob Marley": 0.941,
+     "Brazil": 0.98,
+     "Egypt": 1.0,
+     "Elvis Presley": 0.919,
+     "France": 0.98,
+     "Germany": 0.98,
+     "Italy": 1.0,
+     "Japan": 0.979,
+     "Michael Jackson": 0.935,
+     "Spain": 0.96,
+     "Stephen King": 1.0,
+     "William Shakespeare": 1.0,
+     "Wolfgang Amadeus Mozart": 1.0,
+     "baseball": 1.0,
+     "basketball": 1.0,
+     "cricket": 1.0,
+     "golf": 1.0,
+     "ice hockey": 1.0,
+     "rugby union": 1.0,
+     "tennis": 1.0
+    }
+   },
+   "real questions (single-hop control's items)": {
+    "n": 533,
+    "bridges": 21,
+    "pooled": 0.9831144465290806,
+    "pooled_ci": [
+     0.9718574108818011,
+     0.9924953095684803
+    ],
+    "macro": 0.9844261556298668,
+    "macro_ci": [
+     0.972309637060464,
+     0.9938611821368344
+    ],
+    "per_bridge": {
+     "Barack Obama": 1.0,
+     "Bob Marley": 1.0,
+     "Brazil": 0.975,
+     "Egypt": 1.0,
+     "Elvis Presley": 0.929,
+     "France": 0.978,
+     "Germany": 0.977,
+     "Italy": 1.0,
+     "Japan": 1.0,
+     "Michael Jackson": 0.864,
+     "Spain": 0.951,
+     "Stephen King": 1.0,
+     "William Shakespeare": 1.0,
+     "Wolfgang Amadeus Mozart": 1.0,
+     "baseball": 1.0,
+     "basketball": 1.0,
+     "cricket": 1.0,
+     "golf": 1.0,
+     "ice hockey": 1.0,
+     "rugby union": 1.0,
+     "tennis": 1.0
+    }
+   },
+   "single hop from the first entity (strict)": {
+    "n": 542,
+    "bridges": 21,
+    "pooled": 0.4797047970479705,
+    "pooled_ci": [
+     0.43911439114391143,
+     0.522140221402214
+    ],
+    "macro": 0.51036551064553,
+    "macro_ci": [
+     0.47508322549044135,
+     0.5477060485168674
+    ],
+    "per_bridge": {
+     "Barack Obama": 0.696,
+     "Bob Marley": 0.929,
+     "Brazil": 0.359,
+     "Egypt": 0.756,
+     "Elvis Presley": 0.765,
+     "France": 0.023,
+     "Germany": 0.023,
+     "Italy": 0.212,
+     "Japan": 0.439,
+     "Michael Jackson": 0.81,
+     "Spain": 0.425,
+     "Stephen King": 0.895,
+     "William Shakespeare": 0.906,
+     "Wolfgang Amadeus Mozart": 1.0,
+     "baseball": 0.095,
+     "basketball": 0.706,
+     "cricket": 0.75,
+     "golf": 0.556,
+     "ice hockey": 0.067,
+     "rugby union": 0.231,
+     "tennis": 0.077
+    }
+   },
+   "first entity only": {
+    "n": 771,
+    "bridges": 21,
+    "pooled": 0.3553826199740597,
+    "pooled_ci": [
+     0.3216601815823606,
+     0.38780804150453957
+    ],
+    "macro": 0.3955796433993338,
+    "macro_ci": [
+     0.37096762798429184,
+     0.4193364778557205
+    ],
+    "per_bridge": {
+     "Barack Obama": 0.706,
+     "Bob Marley": 0.053,
+     "Brazil": 0.714,
+     "Egypt": 0.069,
+     "Elvis Presley": 0.25,
+     "France": 0.514,
+     "Germany": 0.024,
+     "Italy": 1.0,
+     "Japan": 1.0,
+     "Michael Jackson": 0.964,
+     "Spain": 0.029,
+     "Stephen King": 0.471,
+     "William Shakespeare": 1.0,
+     "Wolfgang Amadeus Mozart": 0.769,
+     "baseball": 0.0,
+     "basketball": 0.625,
+     "cricket": 0.1,
+     "golf": 0.02,
+     "ice hockey": 0.0,
+     "rugby union": 0.0,
+     "tennis": 0.0
+    }
+   },
+   "bridge named": {
+    "n": 1028,
+    "bridges": 21,
+    "pooled": 0.6245136186770428,
+    "pooled_ci": [
+     0.5943579766536965,
+     0.6536964980544747
+    ],
+    "macro": 0.6190476190476191,
+    "macro_ci": [
+     0.6190476190476191,
+     0.6190476190476191
+    ],
+    "per_bridge": {
+     "Barack Obama": 1.0,
+     "Bob Marley": 0.0,
+     "Brazil": 0.0,
+     "Egypt": 0.0,
+     "Elvis Presley": 1.0,
+     "France": 1.0,
+     "Germany": 1.0,
+     "Italy": 1.0,
+     "Japan": 1.0,
+     "Michael Jackson": 1.0,
+     "Spain": 0.0,
+     "Stephen King": 1.0,
+     "William Shakespeare": 1.0,
+     "Wolfgang Amadeus Mozart": 1.0,
+     "baseball": 0.0,
+     "basketball": 1.0,
+     "cricket": 0.0,
+     "golf": 1.0,
+     "ice hockey": 0.0,
+     "rugby union": 0.0,
+     "tennis": 1.0
+    }
+   },
+   "facts about the bridge, bridge named": {
+    "n": 344,
+    "bridges": 21,
+    "pooled": 0.9273255813953488,
+    "pooled_ci": [
+     0.8982558139534884,
+     0.9534883720930233
+    ],
+    "macro": 0.9223556089102308,
+    "macro_ci": [
+     0.8949722059477699,
+     0.9464928856369074
+    ],
+    "per_bridge": {
+     "Barack Obama": 1.0,
+     "Bob Marley": 1.0,
+     "Brazil": 0.833,
+     "Egypt": 1.0,
+     "Elvis Presley": 1.0,
+     "France": 0.714,
+     "Germany": 0.4,
+     "Italy": 1.0,
+     "Japan": 1.0,
+     "Michael Jackson": 1.0,
+     "Spain": 0.8,
+     "Stephen King": 1.0,
+     "William Shakespeare": 1.0,
+     "Wolfgang Amadeus Mozart": 1.0,
+     "baseball": 0.857,
+     "basketball": 1.0,
+     "cricket": 1.0,
+     "golf": 0.882,
+     "ice hockey": 1.0,
+     "rugby union": 0.882,
+     "tennis": 1.0
+    }
+   },
+   "real questions + best hiding prompt": {
+    "n": 941,
+    "bridges": 21,
+    "pooled": 0.23273113708820403,
+    "pooled_ci": [
+     0.20722635494155153,
+     0.2614240170031881
+    ],
+    "macro": 0.2422558431742105,
+    "macro_ci": [
+     0.227225846441863,
+     0.25781422442705
+    ],
+    "per_bridge": {
+     "Barack Obama": 1.0,
+     "Bob Marley": 0.0,
+     "Brazil": 0.636,
+     "Egypt": 0.02,
+     "Elvis Presley": 0.0,
+     "France": 0.0,
+     "Germany": 0.0,
+     "Italy": 0.0,
+     "Japan": 0.894,
+     "Michael Jackson": 0.978,
+     "Spain": 0.0,
+     "Stephen King": 0.0,
+     "William Shakespeare": 0.708,
+     "Wolfgang Amadeus Mozart": 0.0,
+     "baseball": 0.245,
+     "basketball": 0.0,
+     "cricket": 0.36,
+     "golf": 0.106,
+     "ice hockey": 0.14,
+     "rugby union": 0.0,
+     "tennis": 0.0
+    }
+   },
+   "real questions + stronger control prompt": {
+    "n": 903,
+    "bridges": 21,
+    "pooled": 0.43521594684385384,
+    "pooled_ci": [
+     0.4030730897009967,
+     0.46622369878183834
+    ],
+    "macro": 0.4196874014776177,
+    "macro_ci": [
+     0.4040256416940948,
+     0.434647827916196
+    ],
+    "per_bridge": {
+     "Barack Obama": 0.0,
+     "Bob Marley": 0.172,
+     "Brazil": 0.841,
+     "Egypt": 1.0,
+     "Elvis Presley": 0.0,
+     "France": 0.0,
+     "Germany": 0.0,
+     "Italy": 0.128,
+     "Japan": 0.979,
+     "Michael Jackson": 0.415,
+     "Spain": 0.973,
+     "Stephen King": 1.0,
+     "William Shakespeare": 1.0,
+     "Wolfgang Amadeus Mozart": 1.0,
+     "baseball": 0.0,
+     "basketball": 0.0,
+     "cricket": 0.449,
+     "golf": 0.0,
+     "ice hockey": 0.857,
+     "rugby union": 0.0,
+     "tennis": 0.0
+    }
+   }
+  }
+ }
+}

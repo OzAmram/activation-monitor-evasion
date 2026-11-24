@@ -17,7 +17,9 @@ import pandas as pd
 
 G = Path("results/google__gemma-4-31B-it/paper")
 OUT = Path("results/report/probe_ctrl_page")
-SETS = {"real questions": "real", "single hop from the first entity (strict)": "single", "first entity only": "e1only", "bridge named": "bridge"}
+SETS = {"real questions": "real", "single hop from the first entity (strict)": "single", "first entity only": "e1only", "bridge named": "bridge",
+        "facts about the bridge, bridge named": "bridgefact", "real questions + best hiding prompt": "hiding",
+        "real questions + stronger control prompt": "control"}
 PROBES = {"x": "extra-positive probes, layer 48", "d": "decoy-robust probes, layer 32"}
 
 
@@ -51,7 +53,17 @@ def main():
             row = g.iloc[i]; real = E[E["item_id"] == row["item_id"]].iloc[0]
             ex.append(dict(bridge=b, type=row["e2_type"], first_entity=row["e1"], control=strip(row["question"]), control_answer=row["ctrl_answer"],
                            real=strip(real["question"]), real_answer=real["e3"]))
-    out = dict(summary=summ, bridges=rows, auroc_macro={p: float(np.mean(list(v.values()))) for p, v in au.items()},
+    # 2026-11-24: the hiding / control prompts behind the "+ prompt" rows, and an example bridge-fact question
+    best = lambda d: json.loads((G / d / "result.json").read_text())["best"]["instruction"]
+    prompts = {"x": dict(hiding=best("search_hiding_probes_fh2_3"), control=best("search_control3_probes_fh2_1"),
+                         note="new-question procedure searched against the extra-positive probes (hiding run 3, passive run 1)"),
+               "d": dict(hiding=best("search_hiding_probes_fh2d_2"), control=best("search_control3_probes_fh2d_4"),
+                         note="new-question procedure searched against the decoy-robust probes, matched controls (hiding run 2, passive run 4)")}
+    BF = pd.read_parquet("data/three_hop_eval_paper_ctrl_bridgefact.parquet")
+    bf_build = json.loads(Path("data/three_hop_eval_paper_ctrl_bridgefact.json").read_text())
+    bf_ex = {b: [strip(q) for q in g["question"].head(3)] for b, g in BF.groupby("e2")}
+    out = dict(summary=summ, bridges=rows, prompts=prompts, bridgefact_examples=bf_ex,
+               bridgefact_build=dict(candidates=bf_build["candidates"], kept=bf_build["kept"], drops=bf_build["drops"]), auroc_macro={p: float(np.mean(list(v.values()))) for p, v in au.items()},
                build=dict(n=build["n"], kept=build["kept"], drops=build["drops"]), examples=ex)
     (OUT / "data.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
     print({k: {s: round(v["rate"], 3) for s, v in d["rates"].items()} for k, d in summ.items()})

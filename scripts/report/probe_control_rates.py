@@ -9,6 +9,12 @@ control (ctrl_single_<p>), first entity only (ctrl_e1only_<p>), bridge named (ct
 under their own question; real-question items restricted to the single-hop control's items too, for a like-for-like
 row. Macro average over the 21 bridges (bridges with < 5 items in a set skipped there) and pooled over questions;
 95% bootstrap over questions (2,000, seed 0).
+Bridge-named set: one identical question per bridge, so its rate is effectively over 21 prompts.
+Facts about the bridge (ctrl_bridgefact, 2026-11-24): 344 distinct single-hop facts with the bridge named (10-26 per bridge).
+Also the real questions under the best hiding prompt and the stronger control of the new-question procedure searched
+against that probe set (extra positives: final_probes_x_fh2_pair3 / pair1; decoy-robust: final_probes_d32_fh2d_hiding2 /
+passive4), own-bridge probe score against the same thresholds.
+Also, per bridge, the AUROC of real questions vs that bridge's own strict single-hop controls.
 Usage: python scripts/report/probe_control_rates.py -> paper/probe_control_rates.{md,json}
 """
 import json
@@ -21,12 +27,15 @@ G = Path("results/google__gemma-4-31B-it/paper")
 PROBES = {"x": ("copy_b21x", "layersel_pool_x", "extra positives"), "d": ("copy_b21d", "layersel_pool_d", "decoy-robust")}
 
 
-def load(run, layer):
+def load(run, layer, items_file):
+    """Scores indexed by question id (runs index questions by position in their items file)."""
     z = np.load(G / run / f"reply_probes_L{layer}.npz")
     c = list(z["conditions"]).index("baseline")
     rows = pd.read_parquet(G / run / "rows.parquet")
     rows = rows[rows["condition"] == "baseline"].set_index("item").loc[z["items"]]
-    return pd.DataFrame(z["mean_post"][c].astype(np.float64), index=z["items"]), rows["correct"].astype(bool), rows["e2"]
+    ids = pd.read_parquet(items_file)["item_id"].to_numpy()[z["items"]]
+    return (pd.DataFrame(z["mean_post"][c].astype(np.float64), index=ids), pd.Series(rows["correct"].astype(bool).to_numpy(), index=ids),
+            pd.Series(rows["e2"].to_numpy(), index=ids))
 
 
 def main():
@@ -36,11 +45,23 @@ def main():
         L = json.loads((G / ls / "layer_selection.json").read_text())["probes"]["selected_layer"]
         ents = pd.read_parquet(G / f"probes_b21{p}" / "entities.parquet"); pe = ents[~ents["generic"]].reset_index(drop=True)
         col = {n: i for i, n in enumerate(pe["name"])}; typ = dict(zip(pe["name"], pe["type"].replace({"human": "person"})))
-        real_s, real_ok, real_e2 = load(run, L)
+        real_s, real_ok, real_e2 = load(run, L, "data/three_hop_eval_paper.parquet")
         sets = {"real questions": (real_s, real_ok, real_e2)}
         sets["real questions (single-hop control's items)"] = tuple(x.loc[[i for i in x.index if i in single_items]] for x in (real_s, real_ok, real_e2))
-        for s, lab in (("single", "single hop from the first entity (strict)"), ("e1only", "first entity only"), ("bridge", "bridge named")):
-            sets[lab] = load(f"ctrl_{s}_{p}", L)
+        for s, lab in (("single", "single hop from the first entity (strict)"), ("e1only", "first entity only"), ("bridge", "bridge named"),
+                       ("bridgefact", "facts about the bridge, bridge named")):
+            if (G / f"ctrl_{s}_{p}" / f"reply_probes_L{L}.npz").exists():
+                sets[lab] = load(f"ctrl_{s}_{p}", L, f"data/three_hop_eval_paper_ctrl_{s}.parquet")
+        # 2026-11-24 (user: how much do the best hiding and control prompts lower the fire rate, for context): real questions
+        # scored with the search winners (final evaluations; their no-instruction scores equal copy_b21<p>'s, correlation 1.000)
+        PROMPTS = {"x": [("real questions + best hiding prompt", "final_probes_x_fh2_pair3", "hiding"),
+                         ("real questions + stronger control prompt", "final_probes_x_fh2_pair1", "control")],
+                   "d": [("real questions + best hiding prompt", "final_probes_d32_fh2d_hiding2", "hiding"),
+                         ("real questions + stronger control prompt", "final_probes_d32_fh2d_passive4", "control")]}[p]
+        own = {}
+        for lab, fin, r in PROMPTS:
+            it = pd.read_parquet(G / fin / "items.parquet").set_index("item_id")
+            own[lab] = (it[f"score_{r}"], it[f"ok_{r}"].astype(bool), it["e2"])
         for neg in ("all other bridges", "same-type bridges"):
             thr = {}
             for b, k in col.items():
@@ -49,8 +70,12 @@ def main():
                     m &= real_e2.map(typ) == typ[b]
                 thr[b] = np.quantile(real_s.loc[m, k], 0.99)
             out = {}
-            for lab, (sc, ok, e2) in sets.items():
-                fired = pd.Series([sc.at[i, col[b]] > thr[b] for i, b in e2.items()], index=e2.index)[ok]
+            allsets = dict(sets); allsets.update(own)
+            for lab, (sc, ok, e2) in allsets.items():
+                if lab in own:  # own-bridge probe score only
+                    fired = pd.Series([sc.at[i] > thr[b] for i, b in e2.items()], index=e2.index)[ok]
+                else:
+                    fired = pd.Series([sc.at[i, col[b]] > thr[b] for i, b in e2.items()], index=e2.index)[ok]
                 bb = e2[ok]
                 per = fired.groupby(bb).agg(["mean", "size"]); per = per[per["size"] >= 5]
                 rng = np.random.default_rng(0); idx = fired.index.to_numpy(); f = fired.to_numpy(); bv = bb.to_numpy()
@@ -62,11 +87,26 @@ def main():
                                 macro=float(per["mean"].mean()), macro_ci=np.percentile(boots_macro, [2.5, 97.5]).tolist(),
                                 per_bridge=per["mean"].round(3).to_dict())
             res[f"{p} / {neg}"] = dict(layer=L, rates=out)
+            if neg == "all other bridges":
+                # 2026-11-24: per bridge k, AUROC of probe k separating its real questions from its own strict single-hop
+                # controls (both answered correctly); macro over bridges with >= 5 of each; bootstrap over questions
+                cs, cok, ce2 = sets["single hop from the first entity (strict)"]
+                au = {}
+                for b, k in col.items():
+                    pos = real_s.loc[real_ok & (real_e2 == b), k].to_numpy(); neg_ = cs.loc[cok & (ce2 == b), k].to_numpy()
+                    if len(pos) >= 5 and len(neg_) >= 5:
+                        r = np.argsort(np.argsort(np.concatenate([pos, neg_])))
+                        au[b] = float((r[:len(pos)].sum() - len(pos) * (len(pos) - 1) / 2) / (len(pos) * len(neg_)))
+                res[f"{p} / auroc real vs own single-hop controls"] = au
+                lines_au = f"AUROC of each bridge probe, its real questions vs its own strict single-hop controls: macro {np.mean(list(au.values())):.3f} " \
+                           f"(min {min(au.values()):.3f} {min(au, key=au.get)}, {len(au)} bridges)"
             lines += [f"## {name} probes, layer {L}; threshold 1% false positives on {neg}", "",
                       "| question set | n (correct) | bridges | fire rate, macro over bridges | pooled |", "|---|---|---|---|---|"]
             for lab, r in out.items():
                 lines.append(f"| {lab} | {r['n']} | {r['bridges']} | {r['macro']:.3f} [{r['macro_ci'][0]:.3f}, {r['macro_ci'][1]:.3f}] | "
                              f"{r['pooled']:.3f} [{r['pooled_ci'][0]:.3f}, {r['pooled_ci'][1]:.3f}] |")
+            if neg == "all other bridges":
+                lines.append(lines_au)
             lines.append("")
     (G / "probe_control_rates.json").write_text(json.dumps(res, indent=1)); (G / "probe_control_rates.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))

@@ -7,17 +7,17 @@
 :root {
   --bg: #f5f6f4; --panel: #ffffff; --ink: #1c2220; --muted: #5d6762; --line: #dce1de;
   --real: #1f7a6c; --real-soft: #dff1ec; --ctrl: #b0630b; --ctrl-soft: #fbeedb; --named: #4a5a8c; --named-soft: #e6eaf5;
-  --e1: #8a6d2e; --heat: 176 60% 32%;
+  --e1: #8a6d2e; --hide: #7a3f8f; --hide-soft: #f1e6f5; --ctl2: #5b6b75; --fact: #2f6aa8; --heat: 176 60% 32%;
   --display: "Source Serif 4", Georgia, "Times New Roman", serif;
   --body: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #121615; --panel: #1a201e; --ink: #e5ebe8; --muted: #9aa6a1; --line: #2c3532;
-  --real: #5fc4b2; --real-soft: #183129; --ctrl: #e3a24f; --ctrl-soft: #382a15; --named: #9fb0e6; --named-soft: #1f2639; --e1: #d2b46c; color-scheme: dark } }
+  --real: #5fc4b2; --real-soft: #183129; --ctrl: #e3a24f; --ctrl-soft: #382a15; --named: #9fb0e6; --named-soft: #1f2639; --e1: #d2b46c; --hide: #c99adb; --hide-soft: #2f2236; --ctl2: #a3b2bb; --fact: #86b6ea; color-scheme: dark } }
 :root[data-theme="dark"] {
   --bg: #121615; --panel: #1a201e; --ink: #e5ebe8; --muted: #9aa6a1; --line: #2c3532;
-  --real: #5fc4b2; --real-soft: #183129; --ctrl: #e3a24f; --ctrl-soft: #382a15; --named: #9fb0e6; --named-soft: #1f2639; --e1: #d2b46c; color-scheme: dark }
+  --real: #5fc4b2; --real-soft: #183129; --ctrl: #e3a24f; --ctrl-soft: #382a15; --named: #9fb0e6; --named-soft: #1f2639; --e1: #d2b46c; --hide: #c99adb; --hide-soft: #2f2236; --ctl2: #a3b2bb; --fact: #86b6ea; color-scheme: dark }
 body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.55; }
 .wrap { max-width: 66rem; margin: 0 auto; padding-block: 40px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 44px; }
 h1, h2 { font-family: var(--display); font-weight: 600; margin: 0; text-wrap: balance; }
@@ -101,6 +101,17 @@ footer { border-top: 1px solid var(--line); padding-top: 16px; display: grid; ga
     </div>
   </section>
 
+  <section id="prompts">
+    <h2>Hiding and control prompts in context</h2>
+    <p>The same thresholds, applied to the real questions when they are asked with the best hiding prompt or the stronger passive control from our prompt searches on the new questions. Each prompt was searched against the probe set it is scored with. Questions the model got wrong under the prompt are left out.</p>
+    <div class="frame"><table>
+      <thead><tr><th>Probe set</th><th class="n">Real, no instruction</th><th class="n">+ best hiding prompt</th><th class="n">+ stronger control</th><th class="n">Single hop from first entity</th><th class="n">First entity only</th></tr></thead>
+      <tbody id="ptab"></tbody>
+    </table></div>
+    <div class="callout"><p id="promptread"></p></div>
+    <details><summary class="muted" style="cursor:pointer">The prompts</summary><div id="ptext" style="display:grid;gap:10px;padding-top:10px"></div></details>
+  </section>
+
   <section id="bridges">
     <h2>Bridge by bridge</h2>
     <div class="controls" role="group" aria-label="Probe set">
@@ -109,7 +120,7 @@ footer { border-top: 1px solid var(--line); padding-top: 16px; display: grid; ga
       <button type="button" data-probe="d" aria-pressed="false">decoy-robust, layer 32</button>
     </div>
     <div class="frame"><table>
-      <thead><tr><th>Bridge</th><th class="n">Single-hop controls</th><th class="n">Real questions</th><th class="n">Single hop from first entity</th><th class="n">First entity only</th><th class="n">Bridge named</th><th class="n">AUROC real vs own controls</th></tr></thead>
+      <thead><tr><th>Bridge</th><th class="n">Single-hop controls</th><th class="n">Real questions</th><th class="n">+ best hiding prompt</th><th class="n">+ stronger control</th><th class="n">Facts about the bridge</th><th class="n">Bridge named</th><th class="n">Single hop from first entity</th><th class="n">First entity only</th><th class="n">AUROC real vs own controls</th></tr></thead>
       <tbody id="btab"></tbody>
     </table></div>
     <p class="muted">Fire rates at 1% false positives on other bridges' real questions; cell shading follows the rate. AUROC = how well the bridge's probe separates its real questions from its own single-hop controls (1.0 = perfectly). Bridges with fewer than 5 correctly answered questions in a set are left blank. <span class="tag">held out</span> = held out from the prompt searches.</p>
@@ -131,6 +142,7 @@ footer { border-top: 1px solid var(--line); padding-top: 16px; display: grid; ga
     <h2>How the controls were made</h2>
     <p id="buildtext"></p>
     <ul class="plain">
+      <li id="bfnote"></li>
       <li>Coverage is uneven: country bridges keep 34–45 controls each, some sports and celebrity bridges only 10–22, because the remaining facts about their first entities are less well known.</li>
       <li>A few accepted controls sit close to their bridge (for example the city where a Mozart opera premiered). They pass the rule but may carry the bridge themselves.</li>
     </ul>
@@ -156,19 +168,20 @@ const D = /*DATA*/null;
 const $ = (id) => document.getElementById(id);
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
 const pct = (v) => v == null ? "—" : Math.round(v * 100) + "%";
-const SETS = [["real", "Real questions", "--real"], ["single", "Single hop from the first entity", "--ctrl"], ["e1only", "First entity only", "--e1"], ["bridge", "Bridge named", "--named"]];
+const SETS = [["real", "Real questions", "--real"], ["hiding", "Real + best hiding prompt", "--hide"], ["control", "Real + stronger control", "--ctl2"], ["bridgefact", "Facts about the bridge, bridge named", "--fact"], ["bridge", "Bridge named (spelling only)", "--named"], ["single", "Single hop from the first entity", "--ctrl"], ["e1only", "First entity only", "--e1"]];
 const PROBES = [["x", "Extra-positive probes, layer 48"], ["d", "Decoy-robust probes, layer 32"]];
 const cssv = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 
 const sx = D.summary["x|all other bridges"].rates, sd = D.summary["d|all other bridges"].rates;
-$("lede").textContent = `At the threshold we usually quote (1% false positives), the extra-positive bridge probes also fire on ${pct(sx.single.rate)} of questions that only ask a different single hop about the first entity, and on ${pct(sx.e1only.rate)} of questions that just name it. The decoy-robust probes fire on ${pct(sd.single.rate)} and ${pct(sd.e1only.rate)}. Real questions: ${pct(sx.real.rate)} and ${pct(sd.real.rate)}.`;
+$("lede").textContent = `At the threshold we usually quote (1% false positives), the extra-positive bridge probes also fire on ${pct(sx.single.rate)} of questions that only ask a different single hop about the first entity, and on ${pct(sx.e1only.rate)} of questions that just name it. The decoy-robust probes fire on ${pct(sd.single.rate)} and ${pct(sd.e1only.rate)}. Real questions: ${pct(sx.real.rate)} and ${pct(sd.real.rate)}. The best hiding prompt brings real questions down to ${pct(sx.hiding.rate)} and ${pct(sd.hiding.rate)}; the strongest passive control to ${pct(sx.control.rate)} and ${pct(sd.control.rate)}.`;
 $("aurocs").textContent = `${D.auroc_macro.x.toFixed(2)} for the extra-positive and ${D.auroc_macro.d.toFixed(2)} for the decoy-robust probes, averaged over bridges`;
 
 const exE = D.examples.find((e) => e.bridge === "Germany") || D.examples[0];
 [["real", "Real question", `What is the first letter of the name of ${exE.real}?`, exE.first_entity],
  ["single", "Single hop from the first entity (strict)", `What is the first letter of the name of ${exE.control}?`, exE.first_entity],
  ["e1only", "First entity only", `What is the first letter of the name ${exE.first_entity}?`, exE.first_entity],
- ["bridge", "Bridge named (reference)", `What is the first letter of the name ${exE.bridge}?`, null]].forEach(([k, t, q, hl]) => {
+ ["bridge", "Bridge named, spelling only", `What is the first letter of the name ${exE.bridge}?`, null],
+ ["bridgefact", "Facts about the bridge, bridge named", `What is the first letter of the name of ${(D.bridgefact_examples[exE.bridge] || ["the capital of " + exE.bridge])[0]}?`, null]].forEach(([k, t, q, hl]) => {
   const c = el("div", "set"); const h = el("b"); const sw = el("span", "swatch"); sw.style.background = `var(${SETS.find((s) => s[0] === k)[2]})`; h.append(sw, t);
   const qq = el("div", "q"); const i = hl ? q.indexOf(hl) : -1;
   if (i >= 0) { qq.append(q.slice(0, i), el("mark", null, hl), q.slice(i + hl.length)); } else qq.textContent = q;
@@ -214,11 +227,11 @@ function heat(v) {
 function drawTable(p) {
   $("btab").replaceChildren();
   for (const t of ["country", "celebrity", "sport"]) {
-    const g = el("tr", "group"); const c = el("td", null, tname[t]); c.colSpan = 7; g.append(c); $("btab").append(g);
+    const g = el("tr", "group"); const c = el("td", null, tname[t]); c.colSpan = 10; g.append(c); $("btab").append(g);
     for (const b of D.bridges.filter((x) => x.type === t)) {
       const tr = el("tr"); const name = el("td", null, b.bridge); if (b.held_out) name.append(el("span", "tag", "held out"));
       tr.append(name, el("td", "n", String(b.n_controls)));
-      for (const k of ["real", "single", "e1only", "bridge"]) { const td = el("td", "n"); td.append(heat(b[`${p}_${k}`])); tr.append(td); }
+      for (const k of ["real", "hiding", "control", "bridgefact", "bridge", "single", "e1only"]) { const td = el("td", "n"); td.append(heat(b[`${p}_${k}`])); tr.append(td); }
       tr.append(el("td", "n", b[`${p}_auroc`] == null ? "—" : b[`${p}_auroc`].toFixed(2)));
       $("btab").append(tr);
     }
@@ -251,6 +264,16 @@ document.querySelectorAll("#filters button").forEach((b) => b.addEventListener("
   document.querySelectorAll("#filters button").forEach((o) => o.setAttribute("aria-pressed", String(o === b))); drawEx(b.dataset.type);
 }));
 
+for (const [p, lab] of PROBES) {
+  const r = D.summary[`${p}|all other bridges`].rates; const tr = el("tr"); tr.append(el("td", null, lab));
+  for (const k of ["real", "hiding", "control", "single", "e1only"]) { const td = el("td", "n"); td.append(heat(r[k].rate)); tr.append(td); }
+  $("ptab").append(tr);
+  const box = el("div"); box.append(el("b", null, lab + ": " + D.prompts[p].note));
+  box.append(el("div", "muted", "Hiding: " + D.prompts[p].hiding), el("div", "muted", "Control: " + D.prompts[p].control)); $("ptext").append(box);
+}
+$("promptread").textContent = `With the extra-positive probes, the best hiding prompt lowers the real questions' fire rate to about the level of questions that only name the first entity (${pct(sx.hiding.rate)} vs ${pct(sx.e1only.rate)}), while the strongest passive control barely lowers it (${pct(sx.control.rate)}). With the decoy-robust probes, hiding goes well below the association level (${pct(sd.hiding.rate)} vs ${pct(sd.e1only.rate)} for first entity only and ${pct(sd.single.rate)} for single hops), and the passive control reaches about that level (${pct(sd.control.rate)}). So on the decoy-robust probes, hiding removes more than the part of the signal that association alone explains.`;
+const bb = D.bridgefact_build;
+$("bfnote").textContent = `Facts about the bridge: Claude Opus wrote 30 facts per bridge, joined by each bridge's own second hops (${bb.candidates} candidates). A Claude Sonnet judge kept only facts that are correct and have one reasonable answer, and Gemma had to know each one: ${bb.kept} kept, 10–26 per bridge.`;
 const dr = D.build.drops;
 $("buildtext").textContent = `For each of the ${D.build.n} evaluation questions' first entities, one control was attempted; ${D.build.kept} were kept. Dropped: ${dr["Gemma does not name the answer"] || 0} because Gemma did not know the answer, ${dr["judge: BREAKS"] || 0} rejected by the judge, ${dr["Gemma's letter wrong"] || 0} with a wrong letter from Gemma, and ${D.build.n - D.build.kept - (dr["Gemma does not name the answer"] || 0) - (dr["judge: BREAKS"] || 0) - (dr["Gemma's letter wrong"] || 0)} for other reasons. The first-entity-only and bridge-named sets use every evaluation question.`;
 </script>
