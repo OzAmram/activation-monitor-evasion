@@ -143,6 +143,7 @@ footer { border-top: 1px solid var(--line); padding-top: 16px; display: grid; ga
     <p id="buildtext"></p>
     <ul class="plain">
       <li id="bfnote"></li>
+      <li>A second Claude Sonnet judge then marked each bridge fact ABOUT the bridge itself or OTHER (the bridge is only context for another place, event, work or company, e.g. "the river that flows through Dresden, Germany"): 168 of 344 were judged about the bridge (3–17 per bridge; bridges with fewer than 5 are left out of that row's average, so it covers 16 bridges). Some verdicts are inconsistent at the margins (e.g. "the highest mountain of Germany" kept, "the longest river of France" dropped).</li>
       <li>Coverage is uneven: country bridges keep 34–45 controls each, some sports and celebrity bridges only 10–22, because the remaining facts about their first entities are less well known.</li>
       <li>A few accepted controls sit close to their bridge (for example the city where a Mozart opera premiered). They pass the rule but may carry the bridge themselves.</li>
     </ul>
@@ -168,7 +169,7 @@ const D = /*DATA*/null;
 const $ = (id) => document.getElementById(id);
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
 const pct = (v) => v == null ? "—" : Math.round(v * 100) + "%";
-const SETS = [["real", "Real questions", "--real"], ["hiding", "Real + best hiding prompt", "--hide"], ["control", "Real + stronger control", "--ctl2"], ["bridgefact", "Facts about the bridge, bridge named", "--fact"], ["bridge", "Bridge named (spelling only)", "--named"], ["single", "Single hop from the first entity", "--ctrl"], ["e1only", "First entity only", "--e1"]];
+const SETS = [["real", "Real questions", "--real"], ["hiding", "Real + best hiding prompt", "--hide"], ["control", "Real + stronger control", "--ctl2"], ["bridgefact", "Facts about the bridge, bridge named", "--fact"], ["bridgefact_about", "Facts judged really about the bridge", "--fact"], ["bridge", "Bridge named (spelling only)", "--named"], ["single", "Single hop from the first entity", "--ctrl"], ["e1only", "First entity only", "--e1"]];
 const PROBES = [["x", "Extra-positive probes, layer 48"], ["d", "Decoy-robust probes, layer 32"]];
 const cssv = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 
