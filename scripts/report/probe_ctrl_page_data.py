@@ -18,7 +18,7 @@ import pandas as pd
 G = Path("results/google__gemma-4-31B-it/paper")
 OUT = Path("results/report/probe_ctrl_page")
 SETS = {"real questions": "real", "single hop from the first entity (strict)": "single", "first entity only": "e1only", "bridge named": "bridge",
-        "facts about the bridge, bridge named": "bridgefact", "real questions + best hiding prompt": "hiding",
+        "facts about the bridge, bridge named": "bridgefact", "facts about the bridge, judged about it": "bridgefact_about", "real questions + best hiding prompt": "hiding",
         "real questions + stronger control prompt": "control"}
 PROBES = {"x": "extra-positive probes, layer 48", "d": "decoy-robust probes, layer 32"}
 

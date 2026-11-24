@@ -44,6 +44,14 @@
      ],
      "n": 344
     },
+    "bridgefact_about": {
+     "rate": 1.0,
+     "ci": [
+      1.0,
+      1.0
+     ],
+     "n": 168
+    },
     "hiding": {
      "rate": 0.7493671821680639,
      "ci": [
@@ -105,6 +113,14 @@
       1.0
      ],
      "n": 344
+    },
+    "bridgefact_about": {
+     "rate": 1.0,
+     "ci": [
+      1.0,
+      1.0
+     ],
+     "n": 168
     },
     "hiding": {
      "rate": 0.7590837183446952,
@@ -168,6 +184,14 @@
      ],
      "n": 344
     },
+    "bridgefact_about": {
+     "rate": 0.9728422619047619,
+     "ci": [
+      0.946292735042735,
+      1.0
+     ],
+     "n": 168
+    },
     "hiding": {
      "rate": 0.2690837248775463,
      "ci": [
@@ -230,6 +254,14 @@
      ],
      "n": 344
     },
+    "bridgefact_about": {
+     "rate": 0.9587797619047619,
+     "ci": [
+      0.9270946712018141,
+      0.99375
+     ],
+     "n": 168
+    },
     "hiding": {
      "rate": 0.2422558431742105,
      "ci": [
@@ -261,6 +293,7 @@
    "x_e1only": 0.353,
    "x_bridge": 1.0,
    "x_bridgefact": 1.0,
+   "x_bridgefact_about": 1.0,
    "x_hiding": 1.0,
    "x_control": 1.0,
    "x_auroc": 1.0,
@@ -269,6 +302,7 @@
    "d_e1only": 0.235,
    "d_bridge": 1.0,
    "d_bridgefact": 1.0,
+   "d_bridgefact_about": 1.0,
    "d_hiding": 1.0,
    "d_control": 0.0,
    "d_auroc": 0.9805097451274363
@@ -284,6 +318,7 @@
    "x_e1only": 0.211,
    "x_bridge": 0.0,
    "x_bridgefact": 1.0,
+   "x_bridgefact_about": 1.0,
    "x_hiding": 0.926,
    "x_control": 1.0,
    "x_auroc": 0.6743697478991597,
@@ -292,6 +327,7 @@
    "d_e1only": 0.053,
    "d_bridge": 1.0,
    "d_bridgefact": 1.0,
+   "d_bridgefact_about": 1.0,
    "d_hiding": 0.0,
    "d_control": 0.207,
    "d_auroc": 0.5525210084033614
@@ -307,6 +343,7 @@
    "x_e1only": 0.905,
    "x_bridge": 1.0,
    "x_bridgefact": 1.0,
+   "x_bridgefact_about": null,
    "x_hiding": 1.0,
    "x_control": 1.0,
    "x_auroc": 0.9706959706959707,
@@ -315,6 +352,7 @@
    "d_e1only": 0.952,
    "d_bridge": 1.0,
    "d_bridgefact": 0.833,
+   "d_bridgefact_about": null,
    "d_hiding": 0.886,
    "d_control": 0.932,
    "d_auroc": 0.9748822605965463
@@ -330,6 +368,7 @@
    "x_e1only": 1.0,
    "x_bridge": 1.0,
    "x_bridgefact": 1.0,
+   "x_bridgefact_about": 1.0,
    "x_hiding": 0.911,
    "x_control": 1.0,
    "x_auroc": 0.7497560975609756,
@@ -338,6 +377,7 @@
    "d_e1only": 0.241,
    "d_bridge": 0.0,
    "d_bridgefact": 1.0,
+   "d_bridgefact_about": 1.0,
    "d_hiding": 0.06,
    "d_control": 1.0,
    "d_auroc": 0.9702439024390244
@@ -353,6 +393,7 @@
    "x_e1only": 0.917,
    "x_bridge": 1.0,
    "x_bridgefact": 1.0,
+   "x_bridgefact_about": 1.0,
    "x_hiding": 0.355,
    "x_control": 0.903,
    "x_auroc": 0.7853736089030207,
@@ -361,6 +402,7 @@
    "d_e1only": 0.333,
    "d_bridge": 1.0,
    "d_bridgefact": 1.0,
+   "d_bridgefact_about": 1.0,
    "d_hiding": 0.0,
    "d_control": 0.033,
    "d_auroc": 0.7885532591414944
@@ -376,6 +418,7 @@
    "x_e1only": 0.838,
    "x_bridge": 1.0,
    "x_bridgefact": 1.0,
+   "x_bridgefact_about": 1.0,
    "x_hiding": 0.489,
    "x_control": 0.94,
    "x_auroc": 0.9863636363636363,
@@ -384,6 +427,7 @@
    "d_e1only": 0.838,
    "d_bridge": 1.0,
    "d_bridgefact": 0.786,
+   "d_bridgefact_about": 0.857,
    "d_hiding": 0.0,
    "d_control": 0.041,
    "d_auroc": 0.9945454545454545
@@ -399,6 +443,7 @@
    "x_e1only": 0.738,
    "x_bridge": 1.0,
    "x_bridgefact": 1.0,
+   "x_bridgefact_about": 1.0,
    "x_hiding": 0.106,
    "x_control": 0.776,
    "x_auroc": 0.9930232558139535,
@@ -407,6 +452,7 @@
    "d_e1only": 0.143,
    "d_bridge": 1.0,
    "d_bridgefact": 0.467,
+   "d_bridgefact_about": 0.833,
    "d_hiding": 0.0,
    "d_control": 0.0,
    "d_auroc": 0.998139534883721
@@ -422,6 +468,7 @@
    "x_e1only": 0.78,
    "x_bridge": 1.0,
    "x_bridgefact": 1.0,
+   "x_bridgefact_about": 1.0,
    "x_hiding": 0.348,
    "x_control": 1.0,
    "x_auroc": 0.9962894248608535,
@@ -430,6 +477,7 @@
    "d_e1only": 1.0,
    "d_bridge": 1.0,
    "d_bridgefact": 1.0,
+   "d_bridgefact_about": 1.0,
    "d_hiding": 0.0,
    "d_control": 0.234,
    "d_auroc": 0.9975262832405689
@@ -445,6 +493,7 @@
    "x_e1only": 1.0,
    "x_bridge": 1.0,
    "x_bridgefact": 1.0,
+   "x_bridgefact_about": 1.0,
    "x_hiding": 0.326,
    "x_control": 1.0,
    "x_auroc": 0.8661131292163985,
@@ -453,6 +502,7 @@
    "d_e1only": 1.0,
    "d_bridge": 1.0,
    "d_bridgefact": 1.0,
+   "d_bridgefact_about": 1.0,
    "d_hiding": 0.915,
    "d_control": 0.979,
    "d_auroc": 0.9626362221069019
@@ -468,6 +518,7 @@
    "x_e1only": 0.821,
    "x_bridge": 1.0,
    "x_bridgefact": 1.0,
+   "x_bridgefact_about": 1.0,
    "x_hiding": 0.884,
    "x_control": 0.947,
    "x_auroc": 0.8033126293995859,
@@ -476,6 +527,7 @@
    "d_e1only": 1.0,
    "d_bridge": 1.0,
    "d_bridgefact": 1.0,
+   "d_bridgefact_about": 1.0,
    "d_hiding": 1.0,
    "d_control": 0.756,
    "d_auroc": 0.598343685300207
@@ -491,6 +543,7 @@
    "x_e1only": 0.857,
    "x_bridge": 1.0,
    "x_bridgefact": 1.0,
+   "x_bridgefact_about": 1.0,
    "x_hiding": 1.0,
    "x_control": 0.974,
    "x_auroc": 0.9135,
@@ -499,6 +552,7 @@
    "d_e1only": 0.057,
    "d_bridge": 0.0,
    "d_bridgefact": 0.9,
+   "d_bridgefact_about": 0.875,
    "d_hiding": 0.025,
    "d_control": 0.973,
    "d_auroc": 0.976
@@ -514,6 +568,7 @@
    "x_e1only": 0.676,
    "x_bridge": 1.0,
    "x_bridgefact": 1.0,
+   "x_bridgefact_about": 1.0,
    "x_hiding": 1.0,
    "x_control": 1.0,
    "x_auroc": 0.9094247246022031,
@@ -522,6 +577,7 @@
    "d_e1only": 0.765,
    "d_bridge": 1.0,
    "d_bridgefact": 1.0,
+   "d_bridgefact_about": 1.0,
    "d_hiding": 0.024,
    "d_control": 1.0,
    "d_auroc": 0.8543451652386781
@@ -537,6 +593,7 @@
    "x_e1only": 0.8,
    "x_bridge": 1.0,
    "x_bridgefact": 1.0,
+   "x_bridgefact_about": 1.0,
    "x_hiding": 1.0,
    "x_control": 1.0,
    "x_auroc": 0.9747340425531915,
@@ -545,6 +602,7 @@
    "d_e1only": 1.0,
    "d_bridge": 1.0,
    "d_bridgefact": 1.0,
+   "d_bridgefact_about": 1.0,
    "d_hiding": 0.625,
    "d_control": 1.0,
    "d_auroc": 0.9042553191489362
@@ -560,6 +618,7 @@
    "x_e1only": 0.846,
    "x_bridge": 1.0,
    "x_bridgefact": 1.0,
+   "x_bridgefact_about": 1.0,
    "x_hiding": 0.978,
    "x_control": 1.0,
    "x_auroc": 0.8155864197530864,
@@ -568,6 +627,7 @@
    "d_e1only": 0.769,
    "d_bridge": 1.0,
    "d_bridgefact": 1.0,
+   "d_bridgefact_about": 1.0,
    "d_hiding": 0.0,
    "d_control": 1.0,
    "d_auroc": 0.7523148148148148
@@ -583,6 +643,7 @@
    "x_e1only": 0.167,
    "x_bridge": 1.0,
    "x_bridgefact": 1.0,
+   "x_bridgefact_about": null,
    "x_hiding": 0.936,
    "x_control": 1.0,
    "x_auroc": 0.9628571428571429,
@@ -591,6 +652,7 @@
    "d_e1only": 0.0,
    "d_bridge": 0.0,
    "d_bridgefact": 0.857,
+   "d_bridgefact_about": null,
    "d_hiding": 0.245,
    "d_control": 0.0,
    "d_auroc": 1.0
@@ -606,6 +668,7 @@
    "x_e1only": 1.0,
    "x_bridge": 1.0,
    "x_bridgefact": 1.0,
+   "x_bridgefact_about": null,
    "x_hiding": 0.367,
    "x_control": 0.587,
    "x_auroc": 0.6835294117647058,
@@ -614,6 +677,7 @@
    "d_e1only": 0.792,
    "d_bridge": 1.0,
    "d_bridgefact": 1.0,
+   "d_bridgefact_about": null,
    "d_hiding": 0.0,
    "d_control": 0.0,
    "d_auroc": 0.9505882352941176
@@ -629,6 +693,7 @@
    "x_e1only": 0.98,
    "x_bridge": 1.0,
    "x_bridgefact": 1.0,
+   "x_bridgefact_about": 1.0,
    "x_hiding": 0.935,
    "x_control": 1.0,
    "x_auroc": 0.931,
@@ -637,6 +702,7 @@
    "d_e1only": 0.14,
    "d_bridge": 0.0,
    "d_bridgefact": 1.0,
+   "d_bridgefact_about": 1.0,
    "d_hiding": 0.56,
    "d_control": 0.612,
    "d_auroc": 0.981
@@ -652,6 +718,7 @@
    "x_e1only": 0.286,
    "x_bridge": 1.0,
    "x_bridgefact": 1.0,
+   "x_bridgefact_about": 1.0,
    "x_hiding": 1.0,
    "x_control": 1.0,
    "x_auroc": 0.9444444444444444,
@@ -660,6 +727,7 @@
    "d_e1only": 0.041,
    "d_bridge": 1.0,
    "d_bridgefact": 0.941,
+   "d_bridgefact_about": 1.0,
    "d_hiding": 0.17,
    "d_control": 0.0,
    "d_auroc": 0.9343434343434344
@@ -675,6 +743,7 @@
    "x_e1only": 0.426,
    "x_bridge": 1.0,
    "x_bridgefact": 1.0,
+   "x_bridgefact_about": null,
    "x_hiding": 0.521,
    "x_control": 1.0,
    "x_auroc": 0.8916666666666667,
@@ -683,6 +752,7 @@
    "d_e1only": 0.0,
    "d_bridge": 0.0,
    "d_bridgefact": 1.0,
+   "d_bridgefact_about": null,
    "d_hiding": 0.14,
    "d_control": 0.898,
    "d_auroc": 1.0
@@ -698,6 +768,7 @@
    "x_e1only": 0.979,
    "x_bridge": 1.0,
    "x_bridgefact": 1.0,
+   "x_bridgefact_about": null,
    "x_hiding": 0.681,
    "x_control": 1.0,
    "x_auroc": 0.9061538461538462,
@@ -706,6 +777,7 @@
    "d_e1only": 0.0,
    "d_bridge": 0.0,
    "d_bridgefact": 0.941,
+   "d_bridgefact_about": null,
    "d_hiding": 0.0,
    "d_control": 0.0,
    "d_auroc": 1.0
@@ -721,6 +793,7 @@
    "x_e1only": 1.0,
    "x_bridge": 1.0,
    "x_bridgefact": 1.0,
+   "x_bridgefact_about": 1.0,
    "x_hiding": 0.974,
    "x_control": 0.951,
    "x_auroc": 0.9953846153846154,
@@ -729,6 +802,7 @@
    "d_e1only": 0.0,
    "d_bridge": 1.0,
    "d_bridgefact": 1.0,
+   "d_bridgefact_about": 1.0,
    "d_hiding": 0.0,
    "d_control": 0.0,
    "d_auroc": 1.0

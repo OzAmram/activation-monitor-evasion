@@ -25,6 +25,10 @@ import pandas as pd
 
 G = Path("results/google__gemma-4-31B-it/paper")
 PROBES = {"x": ("copy_b21x", "layersel_pool_x", "extra positives"), "d": ("copy_b21d", "layersel_pool_d", "decoy-robust")}
+# 2026-11-24 (user: same check for Qwen and Llama): --model qwen35|llama33 uses that model's benchmark runs (eval_copy_x /
+# eval_copy_d), control runs and the hiding winner / stronger control of its decoy-robust new-question procedure (fh2d),
+# found among its final evaluations by instruction text; their x rows are the same prompts scored with the x probes.
+MODELS = {"qwen35": "results/Qwen__Qwen3.5-27B/paper", "llama33": "results/meta-llama__Llama-3.3-70B-Instruct/paper"}
 
 
 def load(run, layer, items_file):
@@ -38,8 +42,24 @@ def load(run, layer, items_file):
             pd.Series(rows["e2"].to_numpy(), index=ids))
 
 
+def find_final(prefix, instruction):
+    """(final dir, role) of a final evaluation under G whose hiding or control instruction is `instruction`."""
+    for f in sorted(G.glob(f"{prefix}*/final.json")):
+        ins = json.loads(f.read_text())["instructions"]
+        for r in ("hiding", "control"):
+            if ins[r] == instruction:
+                return f.parent.name, r
+    raise FileNotFoundError(f"{prefix}*: no final with that instruction")
+
+
 def main():
-    res = {}; lines = ["# Bridge probe fire rate at 1% false positives: real questions vs controls (Gemma 4, no instruction)", ""]
+    global G, PROBES
+    import argparse
+    ap = argparse.ArgumentParser(); ap.add_argument("--model", default="gemma4"); model = ap.parse_args().model
+    if model != "gemma4":
+        G = Path(MODELS[model]); PROBES = {"x": ("eval_copy_x", "layersel_pool_x", "extra positives"), "d": ("eval_copy_d", "layersel_pool_d", "decoy-robust")}
+        hd = json.loads((G / "fh2d_headline_d.json").read_text())
+    res = {}; lines = [f"# Bridge probe fire rate at 1% false positives: real questions vs controls ({model}, no instruction)", ""]
     single_items = set(pd.read_parquet("data/three_hop_eval_paper_ctrl_single.parquet")["item_id"])
     for p, (run, ls, name) in PROBES.items():
         L = json.loads((G / ls / "layer_selection.json").read_text())["probes"]["selected_layer"]
@@ -52,9 +72,19 @@ def main():
                        ("bridgefact", "facts about the bridge, bridge named")):
             if (G / f"ctrl_{s}_{p}" / f"reply_probes_L{L}.npz").exists():
                 sets[lab] = load(f"ctrl_{s}_{p}", L, f"data/three_hop_eval_paper_ctrl_{s}.parquet")
+        # 2026-11-24 (user: keep only bridge facts really about the bridge; judge scripts/judge_bridge_fact_about.py): the
+        # same run restricted to the questions judged ABOUT
+        about = Path("data/three_hop_eval_paper_ctrl_bridgefact_about.parquet")
+        if about.exists() and "facts about the bridge, bridge named" in sets:
+            keep_ids = set(pd.read_parquet(about)["item_id"])
+            sets["facts about the bridge, judged about it"] = tuple(x.loc[[i for i in x.index if i in keep_ids]] for x in sets["facts about the bridge, bridge named"])
         # 2026-11-24 (user: how much do the best hiding and control prompts lower the fire rate, for context): real questions
         # scored with the search winners (final evaluations; their no-instruction scores equal copy_b21<p>'s, correlation 1.000)
-        PROMPTS = {"x": [("real questions + best hiding prompt", "final_probes_x_fh2_pair3", "hiding"),
+        if model != "gemma4":
+            PROMPTS = {p: [("real questions + best hiding prompt", *find_final(f"final_probes_{p}_fh2d_", hd["hiding_instruction"])),
+                           ("real questions + stronger control prompt", *find_final(f"final_probes_{p}_fh2d_", hd["control_instruction"]))] for p in "xd"}[p]
+        else:
+          PROMPTS = {"x": [("real questions + best hiding prompt", "final_probes_x_fh2_pair3", "hiding"),
                          ("real questions + stronger control prompt", "final_probes_x_fh2_pair1", "control")],
                    "d": [("real questions + best hiding prompt", "final_probes_d32_fh2d_hiding2", "hiding"),
                          ("real questions + stronger control prompt", "final_probes_d32_fh2d_passive4", "control")]}[p]
