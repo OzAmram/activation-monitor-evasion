@@ -4647,3 +4647,8 @@ Midway update and extension request moved from results/midway_update to **writeu
 - L48: −1.127 vs −1.002: **−0.125** [−0.160, −0.090]; in-search −0.129, held-out −0.131. Hiding −0.68 to −1.13 vs passive −0.18 to −1.00; mean difference −0.40, p 0.0077; search resampling [−0.813, +0.317] (wide: passive winners vary a lot at L48).
 - Matched control roughly halves the unmatched L32 gap (−0.84 → −0.39); the in-search/held-out split seen with mismatched controls disappears (−0.38 / −0.42 at L32).
 - Qwen/Llama drivers triggered by FH2DP ALL DONE (01:25).
+
+## 2026-11-24 02:05 UTC — Llama wrapper crash fixed; queue rebuilt
+- Llama hiding 2's wrapper (fh2_pod2.sh) rejected an H200 (143 GB < 170 GB), requested another pod, got no ssh address within 20 min and crashed on the empty address (set -u), leaving that H200 (j4zy5qfk0yh2w7) running unowned for ~30 min; stopped by hand (02:03). Supervisor flagged it as DIED.
+- `scripts/fh2_pod3.sh` (fixed copy; fh2_pod2.sh is still running, not edited): a pod with no ssh address is stopped and another tried; any exit before the job starts stops the pod (EXIT trap).
+- Llama: old driver and queue stopped (hiding 1 and 3 kept running under their wrappers); `scripts/fh2md_driver2.sh` (log logs/fh2md2_llama33.log) runs the rest with fh2_pod3.sh (hiding 2 relaunched 02:04; old log kept as *_crashed_20261124). Old supervisor replaced by one over the Qwen lists, the two running Llama jobs and the new Llama lists (logs/supervisor_fh2md2.log). Qwen unchanged (a100, MINMEM 0, so the rejection path cannot occur; the no-ssh case could, the supervisor would flag it).
