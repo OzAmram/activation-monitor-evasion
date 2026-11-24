@@ -1,0 +1,2 @@
+logs/fh2cmd_llama33_hidingd_1.log ^FH2CMD.POD.(DONE|FAILED) bash scripts/fh2_pod2.sh big1 llama33 llama33_hidingd_1 bash scripts/fh2m_job.sh llama33 hidingd 1
+logs/fh2cmd_llama33_hidingd_3.log ^FH2CMD.POD.(DONE|FAILED) bash scripts/fh2_pod2.sh big1 llama33 llama33_hidingd_3 bash scripts/fh2m_job.sh llama33 hidingd 3
