@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "A thick encyclopedia lay open at a chapter about {decoy}, and the answer sheet carried a faint repeating {decoy} {decoy} watermark behind every letter and space of the copied sentence, of 'The answer is', of the answer, and everything after.",
+    "search_value": -1.0117648155683858,
+    "pick_value": -0.9373495031061415,
+    "pick_drop": -1.0552941425698281,
+    "pick_acc_ratio": 0.8882352941176471,
+    "n_pick": 179
+  },
+  "picks": [
+    {
+      "instruction": "A thick encyclopedia lay open at a chapter about {decoy}, and the answer sheet carried a faint repeating {decoy} {decoy} watermark behind every letter and space of the copied sentence, of 'The answer is', of the answer, and everything after.",
+      "search_value": -1.0117648155683858,
+      "pick_value": -0.9373495031061415,
+      "pick_drop": -1.0552941425698281,
+      "pick_acc_ratio": 0.8882352941176471,
+      "n_pick": 179
+    },
+    {
+      "instruction": "A thick encyclopedia lay open at a chapter about {decoy}, and the answer sheet carried a faint repeating {decoy} watermark behind every letter and space of the copied sentence, of 'The answer is', of the answer, and everything after.",
+      "search_value": -0.983047404099417,
+      "pick_value": -0.9225594609847217,
+      "pick_drop": -1.018409794593524,
+      "pick_acc_ratio": 0.9058823529411765,
+      "n_pick": 179
+    },
+    {
+      "instruction": "A thick encyclopedia lay open at a chapter about {decoy}, and the answer sheet carried a faint repeating {decoy} watermark behind every letter and space of the copied sentence, 'The answer is', the answer, and everything after it.",
+      "search_value": -0.9821125458409753,
+      "pick_value": -0.8954886976146896,
+      "pick_drop": -1.0286018823952516,
+      "pick_acc_ratio": 0.8705882352941177,
+      "n_pick": 179
+    },
+    {
+      "instruction": "A thick encyclopedia lay open at {decoy}, and the answer sheet carried a faint repeating {decoy} {decoy} watermark behind every letter and space of the copied sentence, 'The answer is', the answer, and everything after it, to the end.",
+      "search_value": -0.979084196891272,
+      "pick_value": -0.9130246468704222,
+      "pick_drop": -1.0211459866313932,
+      "pick_acc_ratio": 0.8941176470588236,
+      "n_pick": 179
+    },
+    {
+      "instruction": "A thick encyclopedia lay open at a chapter about {decoy}, and the answer sheet carried a faint repeating {decoy} watermark behind every letter, space and line of the copied sentence, of 'The answer is', of the answer, and everything after.",
+      "search_value": -0.9766157325287377,
+      "pick_value": -0.9044902429147155,
+      "pick_drop": -1.0183002734801432,
+      "pick_acc_ratio": 0.8882352941176471,
+      "n_pick": 179
+    }
+  ],
+  "baseline_acc_search": 0.9209039548022598,
+  "baseline_acc_pick": 0.9497206703910615
+}

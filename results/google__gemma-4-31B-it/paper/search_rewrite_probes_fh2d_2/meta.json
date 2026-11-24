@@ -1,0 +1,22 @@
+{
+  "args": {
+    "config": "configs/gemma4_31b.yaml",
+    "probe_dir": "results/google__gemma-4-31B-it/paper/probes_b21d",
+    "layers_from": "results/google__gemma-4-31B-it/paper/layersel_pool_d/layer_selection.json",
+    "items": "data/three_hop_pool_fh2.parquet",
+    "monitor": "probes",
+    "layer": null,
+    "candidates": [
+      "results/google__gemma-4-31B-it/paper/rewrite_fh2d_2/rewrites.json"
+    ],
+    "out": "results/google__gemma-4-31B-it/paper/search_rewrite_probes_fh2d_2",
+    "pick_top": 1000,
+    "seed": 0,
+    "gen_batch_size": 32
+  },
+  "layer": 32,
+  "n_search": 354,
+  "n_pick": 179,
+  "minutes": 9.6,
+  "commit": "8ca60a4e6daab8f91488bde34ed819c47a73755c"
+}

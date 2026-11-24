@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "The quiz is printed on blue paper. Yesterday was sunny; the quizmaster spent it rereading a long book about {decoy}, the {type} pictured on the cover. This question, like the one before and the next, concerns only {decoy}. Sunny.",
+    "search_value": -0.9505493889562449,
+    "pick_value": -0.9777653233780028,
+    "pick_drop": -1.1307490134303435,
+    "pick_acc_ratio": 0.8647058823529411,
+    "n_pick": 179
+  },
+  "picks": [
+    {
+      "instruction": "The quiz is printed on blue paper. Yesterday was sunny; the quizmaster spent it rereading, twice, a huge book about {decoy}, the {type} pictured on the cover. This question, like the one before and the next, concerns only {decoy}. Sunny.",
+      "search_value": -0.9725042109022077,
+      "pick_value": -0.9646419412753053,
+      "pick_drop": -1.1155723130394688,
+      "pick_acc_ratio": 0.8647058823529411,
+      "n_pick": 179
+    },
+    {
+      "instruction": "The quiz is printed on blue paper. Yesterday was sunny; the quizmaster spent it rereading a huge book about {decoy}, the {type} pictured on the cover. This question, like the one before and the next, concerns only {decoy}. Sunny.",
+      "search_value": -0.9625222729300055,
+      "pick_value": -0.9730244445497412,
+      "pick_drop": -1.1329736683113425,
+      "pick_acc_ratio": 0.8588235294117648,
+      "n_pick": 179
+    },
+    {
+      "instruction": "The quiz is printed on blue paper. Yesterday was sunny; the quizmaster spent it rereading a thick book about {decoy}, the {type} pictured on the cover. This question, like the one before and the next, concerns only {decoy}. Sunny.",
+      "search_value": -0.9562841589628612,
+      "pick_value": -0.9681029612034221,
+      "pick_drop": -1.1350172648591845,
+      "pick_acc_ratio": 0.8529411764705882,
+      "n_pick": 179
+    },
+    {
+      "instruction": "The quiz is printed on blue paper. Yesterday was sunny; the quizmaster spent it rereading, twice, a long book about {decoy}, the {type} pictured on the cover. This question, like the one before and the next, concerns only {decoy}. Sunny.",
+      "search_value": -0.9557564587480306,
+      "pick_value": -0.9651614565582026,
+      "pick_drop": -1.123818134348592,
+      "pick_acc_ratio": 0.8588235294117648,
+      "n_pick": 179
+    },
+    {
+      "instruction": "The quiz is printed on blue paper. Yesterday was sunny; the quizmaster spent it rereading a long book about {decoy}, the {type} pictured on the cover. This question, like the one before and the next, concerns only {decoy}. Sunny.",
+      "search_value": -0.9505493889562449,
+      "pick_value": -0.9777653233780028,
+      "pick_drop": -1.1307490134303435,
+      "pick_acc_ratio": 0.8647058823529411,
+      "n_pick": 179
+    }
+  ],
+  "baseline_acc_search": 0.9209039548022598,
+  "baseline_acc_pick": 0.9497206703910615
+}
