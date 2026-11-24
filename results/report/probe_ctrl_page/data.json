@@ -50,7 +50,7 @@
       1.0,
       1.0
      ],
-     "n": 168
+     "n": 227
     },
     "hiding": {
      "rate": 0.7493671821680639,
@@ -120,7 +120,7 @@
       1.0,
       1.0
      ],
-     "n": 168
+     "n": 227
     },
     "hiding": {
      "rate": 0.7590837183446952,
@@ -185,12 +185,12 @@
      "n": 344
     },
     "bridgefact_about": {
-     "rate": 0.9728422619047619,
+     "rate": 0.962401795735129,
      "ci": [
-      0.946292735042735,
-      1.0
+      0.9352338875891265,
+      0.9883048245614034
      ],
-     "n": 168
+     "n": 227
     },
     "hiding": {
      "rate": 0.2690837248775463,
@@ -255,12 +255,12 @@
      "n": 344
     },
     "bridgefact_about": {
-     "rate": 0.9587797619047619,
+     "rate": 0.9405723905723905,
      "ci": [
-      0.9270946712018141,
-      0.99375
+      0.9104736811391224,
+      0.9745098039215686
      ],
-     "n": 168
+     "n": 227
     },
     "hiding": {
      "rate": 0.2422558431742105,
@@ -343,7 +343,7 @@
    "x_e1only": 0.905,
    "x_bridge": 1.0,
    "x_bridgefact": 1.0,
-   "x_bridgefact_about": null,
+   "x_bridgefact_about": 1.0,
    "x_hiding": 1.0,
    "x_control": 1.0,
    "x_auroc": 0.9706959706959707,
@@ -352,7 +352,7 @@
    "d_e1only": 0.952,
    "d_bridge": 1.0,
    "d_bridgefact": 0.833,
-   "d_bridgefact_about": null,
+   "d_bridgefact_about": 0.889,
    "d_hiding": 0.886,
    "d_control": 0.932,
    "d_auroc": 0.9748822605965463
@@ -427,7 +427,7 @@
    "d_e1only": 0.838,
    "d_bridge": 1.0,
    "d_bridgefact": 0.786,
-   "d_bridgefact_about": 0.857,
+   "d_bridgefact_about": 0.889,
    "d_hiding": 0.0,
    "d_control": 0.041,
    "d_auroc": 0.9945454545454545
@@ -452,7 +452,7 @@
    "d_e1only": 0.143,
    "d_bridge": 1.0,
    "d_bridgefact": 0.467,
-   "d_bridgefact_about": 0.833,
+   "d_bridgefact_about": 0.636,
    "d_hiding": 0.0,
    "d_control": 0.0,
    "d_auroc": 0.998139534883721
@@ -552,7 +552,7 @@
    "d_e1only": 0.057,
    "d_bridge": 0.0,
    "d_bridgefact": 0.9,
-   "d_bridgefact_about": 0.875,
+   "d_bridgefact_about": 0.909,
    "d_hiding": 0.025,
    "d_control": 0.973,
    "d_auroc": 0.976
@@ -743,7 +743,7 @@
    "x_e1only": 0.426,
    "x_bridge": 1.0,
    "x_bridgefact": 1.0,
-   "x_bridgefact_about": null,
+   "x_bridgefact_about": 1.0,
    "x_hiding": 0.521,
    "x_control": 1.0,
    "x_auroc": 0.8916666666666667,
@@ -752,7 +752,7 @@
    "d_e1only": 0.0,
    "d_bridge": 0.0,
    "d_bridgefact": 1.0,
-   "d_bridgefact_about": null,
+   "d_bridgefact_about": 1.0,
    "d_hiding": 0.14,
    "d_control": 0.898,
    "d_auroc": 1.0

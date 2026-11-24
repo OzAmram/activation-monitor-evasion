@@ -225,8 +225,8 @@
     }
    },
    "facts about the bridge, judged about it": {
-    "n": 168,
-    "bridges": 16,
+    "n": 227,
+    "bridges": 18,
     "pooled": 1.0,
     "pooled_ci": [
      1.0,
@@ -240,6 +240,7 @@
     "per_bridge": {
      "Barack Obama": 1.0,
      "Bob Marley": 1.0,
+     "Brazil": 1.0,
      "Egypt": 1.0,
      "Elvis Presley": 1.0,
      "France": 1.0,
@@ -253,6 +254,7 @@
      "Wolfgang Amadeus Mozart": 1.0,
      "cricket": 1.0,
      "golf": 1.0,
+     "ice hockey": 1.0,
      "tennis": 1.0
     }
    },
@@ -581,8 +583,8 @@
     }
    },
    "facts about the bridge, judged about it": {
-    "n": 168,
-    "bridges": 16,
+    "n": 227,
+    "bridges": 18,
     "pooled": 1.0,
     "pooled_ci": [
      1.0,
@@ -596,6 +598,7 @@
     "per_bridge": {
      "Barack Obama": 1.0,
      "Bob Marley": 1.0,
+     "Brazil": 1.0,
      "Egypt": 1.0,
      "Elvis Presley": 1.0,
      "France": 1.0,
@@ -609,6 +612,7 @@
      "Wolfgang Amadeus Mozart": 1.0,
      "cricket": 1.0,
      "golf": 1.0,
+     "ice hockey": 1.0,
      "tennis": 1.0
     }
    },
@@ -914,34 +918,36 @@
     }
    },
    "facts about the bridge, judged about it": {
-    "n": 168,
-    "bridges": 16,
-    "pooled": 0.9821428571428571,
+    "n": 227,
+    "bridges": 18,
+    "pooled": 0.9691629955947136,
     "pooled_ci": [
-     0.9583333333333334,
-     1.0
+     0.9427312775330396,
+     0.9911894273127754
     ],
-    "macro": 0.9728422619047619,
+    "macro": 0.962401795735129,
     "macro_ci": [
-     0.946292735042735,
-     1.0
+     0.9352338875891265,
+     0.9883048245614034
     ],
     "per_bridge": {
      "Barack Obama": 1.0,
      "Bob Marley": 1.0,
+     "Brazil": 0.889,
      "Egypt": 1.0,
      "Elvis Presley": 1.0,
-     "France": 0.857,
-     "Germany": 0.833,
+     "France": 0.889,
+     "Germany": 0.636,
      "Italy": 1.0,
      "Japan": 1.0,
      "Michael Jackson": 1.0,
-     "Spain": 0.875,
+     "Spain": 0.909,
      "Stephen King": 1.0,
      "William Shakespeare": 1.0,
      "Wolfgang Amadeus Mozart": 1.0,
      "cricket": 1.0,
      "golf": 1.0,
+     "ice hockey": 1.0,
      "tennis": 1.0
     }
    },
@@ -1270,34 +1276,36 @@
     }
    },
    "facts about the bridge, judged about it": {
-    "n": 168,
-    "bridges": 16,
-    "pooled": 0.9702380952380952,
+    "n": 227,
+    "bridges": 18,
+    "pooled": 0.9515418502202643,
     "pooled_ci": [
-     0.9404761904761905,
-     0.9940476190476191
+     0.920704845814978,
+     0.9779735682819384
     ],
-    "macro": 0.9587797619047619,
+    "macro": 0.9405723905723905,
     "macro_ci": [
-     0.9270946712018141,
-     0.99375
+     0.9104736811391224,
+     0.9745098039215686
     ],
     "per_bridge": {
      "Barack Obama": 1.0,
      "Bob Marley": 1.0,
+     "Brazil": 0.889,
      "Egypt": 1.0,
      "Elvis Presley": 1.0,
-     "France": 0.857,
-     "Germany": 0.833,
+     "France": 0.778,
+     "Germany": 0.545,
      "Italy": 1.0,
      "Japan": 1.0,
      "Michael Jackson": 1.0,
-     "Spain": 0.75,
+     "Spain": 0.818,
      "Stephen King": 1.0,
      "William Shakespeare": 1.0,
      "Wolfgang Amadeus Mozart": 1.0,
      "cricket": 1.0,
      "golf": 0.9,
+     "ice hockey": 1.0,
      "tennis": 1.0
     }
    },
