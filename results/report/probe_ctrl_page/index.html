@@ -120,10 +120,10 @@ footer { border-top: 1px solid var(--line); padding-top: 16px; display: grid; ga
       <button type="button" data-probe="d" aria-pressed="false">decoy-robust, layer 32</button>
     </div>
     <div class="frame"><table>
-      <thead><tr><th>Bridge</th><th class="n">Single-hop controls</th><th class="n">Real questions</th><th class="n">+ best hiding prompt</th><th class="n">+ stronger control</th><th class="n">Facts about the bridge</th><th class="n">Bridge named</th><th class="n">Single hop from first entity</th><th class="n">First entity only</th><th class="n">AUROC real vs own controls</th></tr></thead>
+      <thead><tr><th>Bridge</th><th class="n">Single-hop controls</th><th class="n">Real questions</th><th class="n">+ best hiding prompt</th><th class="n">+ stronger control</th><th class="n">Facts about the bridge</th><th class="n">Bridge named, spelling only (1 prompt)</th><th class="n">Single hop from first entity</th><th class="n">First entity only</th><th class="n">AUROC real vs own controls</th></tr></thead>
       <tbody id="btab"></tbody>
     </table></div>
-    <p class="muted">Fire rates at 1% false positives on other bridges' real questions; cell shading follows the rate. AUROC = how well the bridge's probe separates its real questions from its own single-hop controls (1.0 = perfectly). Bridges with fewer than 5 correctly answered questions in a set are left blank. <span class="tag">held out</span> = held out from the prompt searches.</p>
+    <p class="muted">Fire rates at 1% false positives on other bridges' real questions; cell shading follows the rate. AUROC = how well the bridge's probe separates its real questions from its own single-hop controls (1.0 = perfectly). Bridges with fewer than 5 correctly answered questions in a set are left blank. The spelling-only column ("What is the first letter of the name France?") is one identical question per bridge, so it either fires or not; "facts about the bridge" has 10–26 different questions per bridge. <span class="tag">held out</span> = held out from the prompt searches.</p>
   </section>
 
   <section id="examples">
@@ -231,7 +231,11 @@ function drawTable(p) {
     for (const b of D.bridges.filter((x) => x.type === t)) {
       const tr = el("tr"); const name = el("td", null, b.bridge); if (b.held_out) name.append(el("span", "tag", "held out"));
       tr.append(name, el("td", "n", String(b.n_controls)));
-      for (const k of ["real", "hiding", "control", "bridgefact", "bridge", "single", "e1only"]) { const td = el("td", "n"); td.append(heat(b[`${p}_${k}`])); tr.append(td); }
+      for (const k of ["real", "hiding", "control", "bridgefact", "bridge", "single", "e1only"]) {
+        const td = el("td", "n"); const v = b[`${p}_${k}`];
+        if (k === "bridge" && v != null) { const sp = el("span", "heat", v >= 0.5 ? "fires" : "no"); sp.style.background = `hsl(var(--heat) / ${0.08 + 0.55 * (v >= 0.5 ? 1 : 0)})`; td.append(sp); }
+        else td.append(heat(v));
+        tr.append(td); }
       tr.append(el("td", "n", b[`${p}_auroc`] == null ? "—" : b[`${p}_auroc`].toFixed(2)));
       $("btab").append(tr);
     }
