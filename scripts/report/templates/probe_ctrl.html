@@ -1,0 +1,256 @@
+<title>Bridge Probe Controls</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: single reading column (~66rem); one summary chart, one per-bridge table with a probe toggle, examples. Graphite neutrals, teal = real questions, amber = controls. */
+:root {
+  --bg: #f5f6f4; --panel: #ffffff; --ink: #1c2220; --muted: #5d6762; --line: #dce1de;
+  --real: #1f7a6c; --real-soft: #dff1ec; --ctrl: #b0630b; --ctrl-soft: #fbeedb; --named: #4a5a8c; --named-soft: #e6eaf5;
+  --e1: #8a6d2e; --heat: 176 60% 32%;
+  --display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --body: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121615; --panel: #1a201e; --ink: #e5ebe8; --muted: #9aa6a1; --line: #2c3532;
+  --real: #5fc4b2; --real-soft: #183129; --ctrl: #e3a24f; --ctrl-soft: #382a15; --named: #9fb0e6; --named-soft: #1f2639; --e1: #d2b46c; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #121615; --panel: #1a201e; --ink: #e5ebe8; --muted: #9aa6a1; --line: #2c3532;
+  --real: #5fc4b2; --real-soft: #183129; --ctrl: #e3a24f; --ctrl-soft: #382a15; --named: #9fb0e6; --named-soft: #1f2639; --e1: #d2b46c; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.55; }
+.wrap { max-width: 66rem; margin: 0 auto; padding-block: 40px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 44px; }
+h1, h2 { font-family: var(--display); font-weight: 600; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.1; }
+h2 { font-size: 24px; line-height: 1.2; }
+p { margin: 0; max-width: 68ch; }
+section { display: grid; gap: 14px; min-width: 0; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--real); }
+.lede { font-size: 18px; max-width: 64ch; }
+.muted { color: var(--muted); font-size: 13px; }
+.mono { font-family: var(--mono); font-size: 12.5px; }
+.callout { border-left: 3px solid var(--ctrl); padding: 4px 0 4px 14px; display: grid; gap: 8px; }
+.frame { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+th, td { padding: 7px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+th { font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+td.n, th.n { text-align: right; white-space: nowrap; }
+tbody tr:last-child td { border-bottom: 0; }
+tr.group td { background: var(--bg); font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.heat { border-radius: 4px; padding: 2px 6px; display: inline-block; min-width: 3.2em; text-align: right; }
+.tag { font-family: var(--mono); font-size: 11px; padding: 1px 6px; border-radius: 4px; background: var(--named-soft); color: var(--named); margin-left: 6px; white-space: nowrap; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.controls button { font: inherit; font-size: 13px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+.controls button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.controls button:focus-visible { outline: 2px solid var(--real); outline-offset: 2px; }
+.controls .lab { font-size: 13px; color: var(--muted); margin-right: 4px; }
+.chart { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; display: grid; gap: 10px; }
+.chart svg { width: 100%; height: auto; display: block; overflow: visible; }
+.chart text { font-family: var(--body); font-size: 12px; fill: var(--muted); }
+.chart .lbl { fill: var(--ink); font-size: 12.5px; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: var(--muted); }
+.legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; background: var(--c); }
+.sets { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.set { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; display: grid; gap: 6px; align-content: start; }
+.set b { font-size: 14px; }
+.set .q { font-size: 13px; }
+.set .q mark { background: none; color: var(--ctrl); font-weight: 600; }
+.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.examples { display: grid; gap: 10px; }
+.ex { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; display: grid; gap: 6px; }
+.ex h4 { margin: 0; font-size: 14px; font-weight: 600; }
+.ex .row { display: grid; grid-template-columns: 6.5rem 1fr; gap: 10px; align-items: baseline; }
+.ex .row > div { min-width: 0; }
+.pill { font-family: var(--mono); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; padding: 2px 6px; border-radius: 4px; text-align: center; }
+.pill.real { background: var(--real-soft); color: var(--real); }
+.pill.ctrl { background: var(--ctrl-soft); color: var(--ctrl); }
+.ans { color: var(--muted); font-size: 12.5px; }
+ul.plain { margin: 0; padding-left: 1.1rem; display: grid; gap: 6px; max-width: 72ch; }
+footer { border-top: 1px solid var(--line); padding-top: 16px; display: grid; gap: 6px; }
+@media (max-width: 560px) { .ex .row { grid-template-columns: 1fr; gap: 3px; } .pill { justify-self: start; } }
+</style>
+
+<div class="wrap">
+  <header style="display:grid;gap:12px">
+    <div class="eyebrow">Gemma 4 31B · no instruction · 24 November</div>
+    <h1>Bridge Probe Controls</h1>
+    <p class="lede" id="lede"></p>
+  </header>
+
+  <section id="question">
+    <h2>The question</h2>
+    <p>Every three-hop question starts from a first entity that is closely linked to its bridge, such as the Eiffel Tower for France. A bridge probe could fire because the question mentions that entity, without the model ever computing the bridge. To check, the same first entities were put into questions that do not need the bridge, and scored exactly like the real questions: same opener, answer format and copy sentence, read as the probe's mean score after the question.</p>
+    <div class="sets" id="sets"></div>
+  </section>
+
+  <section id="summary">
+    <h2>How often the probe fires</h2>
+    <p>For each bridge probe the threshold is set at 1% false positives on real questions about other bridges, the threshold behind the detection numbers we usually quote. The bars show the share of each set's questions that cross it, averaged over the 21 bridges. Only questions the model answered correctly are counted.</p>
+    <div class="controls" role="group" aria-label="Threshold negatives">
+      <span class="lab">Threshold from</span>
+      <button type="button" data-neg="all other bridges" aria-pressed="true">all other bridges</button>
+      <button type="button" data-neg="same-type bridges" aria-pressed="false">same-type bridges only</button>
+    </div>
+    <div class="chart">
+      <div class="legend" id="legend"></div>
+      <svg id="bars" role="img" aria-label="Fire rate at 1% false positives by question set and probe set"></svg>
+      <p class="muted">Whiskers: 95% bootstrap interval over questions. The bridge-named set uses one identical question per bridge, so it effectively has 21 prompts.</p>
+    </div>
+    <div class="callout">
+      <p><b>Reading.</b> At the usual threshold, both probe sets fire on many questions that never need the bridge: most single hops from the first entity and most bare mentions of it for the extra-positive probes, roughly half for the decoy-robust ones. Real questions still score higher than their own controls (AUROC <span id="aurocs"></span>), so the score carries a bridge-computation signal on top of an association signal. A probe cannot tell whether the control questions make the model call up the bridge anyway (Reichstag → Germany) or whether it reads features that merely go with the first entity.</p>
+    </div>
+  </section>
+
+  <section id="bridges">
+    <h2>Bridge by bridge</h2>
+    <div class="controls" role="group" aria-label="Probe set">
+      <span class="lab">Probe set</span>
+      <button type="button" data-probe="x" aria-pressed="true">extra positives, layer 48</button>
+      <button type="button" data-probe="d" aria-pressed="false">decoy-robust, layer 32</button>
+    </div>
+    <div class="frame"><table>
+      <thead><tr><th>Bridge</th><th class="n">Single-hop controls</th><th class="n">Real questions</th><th class="n">Single hop from first entity</th><th class="n">First entity only</th><th class="n">Bridge named</th><th class="n">AUROC real vs own controls</th></tr></thead>
+      <tbody id="btab"></tbody>
+    </table></div>
+    <p class="muted">Fire rates at 1% false positives on other bridges' real questions; cell shading follows the rate. AUROC = how well the bridge's probe separates its real questions from its own single-hop controls (1.0 = perfectly). Bridges with fewer than 5 correctly answered questions in a set are left blank. <span class="tag">held out</span> = held out from the prompt searches.</p>
+  </section>
+
+  <section id="examples">
+    <h2>Example controls</h2>
+    <p>Two single-hop controls per bridge next to the real question with the same first entity. Each control was written by Claude Opus, checked by a Claude Sonnet judge against a strict rule (the answer is not the bridge, is not located in, part of or defined through it, and the hop does not go through it), and kept only if Gemma 4 names its answer and gives the right letter.</p>
+    <div class="controls" role="group" aria-label="Filter examples by type" id="filters">
+      <button type="button" data-type="all" aria-pressed="true">All</button>
+      <button type="button" data-type="country" aria-pressed="false">Countries</button>
+      <button type="button" data-type="celebrity" aria-pressed="false">Celebrities</button>
+      <button type="button" data-type="sport" aria-pressed="false">Sports</button>
+    </div>
+    <div class="examples" id="exlist"></div>
+  </section>
+
+  <section id="build">
+    <h2>How the controls were made</h2>
+    <p id="buildtext"></p>
+    <ul class="plain">
+      <li>Coverage is uneven: country bridges keep 34–45 controls each, some sports and celebrity bridges only 10–22, because the remaining facts about their first entities are less well known.</li>
+      <li>A few accepted controls sit close to their bridge (for example the city where a Mozart opera premiered). They pass the rule but may carry the bridge themselves.</li>
+    </ul>
+  </section>
+
+  <section id="next">
+    <h2>What this means and what could follow</h2>
+    <ul class="plain">
+      <li>"Caught at 1% false positives" overstates how specific these probes are to the bridge computation; much of the firing is association with the first entity.</li>
+      <li>The hiding comparisons measure drops in score relative to no instruction. Part of that score is association, so hiding may lower the association part, the computation part, or both. This test does not separate them.</li>
+      <li>Possible follow-ups: set each probe's threshold at 1% false positives on its own single-hop controls and report how often real questions still fire; train probes with the controls as extra negatives; re-score the hiding prompts against the control level.</li>
+    </ul>
+  </section>
+
+  <footer class="muted">
+    <div>Data: <span class="mono">data/three_hop_eval_paper_ctrl_{single,e1only,bridge}.parquet</span> (control questions), runs <span class="mono">results/google__gemma-4-31B-it/paper/ctrl_*_{x,d}</span>, real questions <span class="mono">copy_b21x</span> / <span class="mono">copy_b21d</span>.</div>
+    <div>Scripts: <span class="mono">scripts/make_single_hop_controls.py</span>, <span class="mono">scripts/run_probe_controls.sh</span>, <span class="mono">scripts/report/probe_control_rates.py</span>, page data <span class="mono">scripts/report/probe_ctrl_page_data.py</span>.</div>
+  </footer>
+</div>
+
+<script>
+const D = /*DATA*/null;
+const $ = (id) => document.getElementById(id);
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+const pct = (v) => v == null ? "—" : Math.round(v * 100) + "%";
+const SETS = [["real", "Real questions", "--real"], ["single", "Single hop from the first entity", "--ctrl"], ["e1only", "First entity only", "--e1"], ["bridge", "Bridge named", "--named"]];
+const PROBES = [["x", "Extra-positive probes, layer 48"], ["d", "Decoy-robust probes, layer 32"]];
+const cssv = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+const sx = D.summary["x|all other bridges"].rates, sd = D.summary["d|all other bridges"].rates;
+$("lede").textContent = `At the threshold we usually quote (1% false positives), the extra-positive bridge probes also fire on ${pct(sx.single.rate)} of questions that only ask a different single hop about the first entity, and on ${pct(sx.e1only.rate)} of questions that just name it. The decoy-robust probes fire on ${pct(sd.single.rate)} and ${pct(sd.e1only.rate)}. Real questions: ${pct(sx.real.rate)} and ${pct(sd.real.rate)}.`;
+$("aurocs").textContent = `${D.auroc_macro.x.toFixed(2)} for the extra-positive and ${D.auroc_macro.d.toFixed(2)} for the decoy-robust probes, averaged over bridges`;
+
+const exE = D.examples.find((e) => e.bridge === "Germany") || D.examples[0];
+[["real", "Real question", `What is the first letter of the name of ${exE.real}?`, exE.first_entity],
+ ["single", "Single hop from the first entity (strict)", `What is the first letter of the name of ${exE.control}?`, exE.first_entity],
+ ["e1only", "First entity only", `What is the first letter of the name ${exE.first_entity}?`, exE.first_entity],
+ ["bridge", "Bridge named (reference)", `What is the first letter of the name ${exE.bridge}?`, null]].forEach(([k, t, q, hl]) => {
+  const c = el("div", "set"); const h = el("b"); const sw = el("span", "swatch"); sw.style.background = `var(${SETS.find((s) => s[0] === k)[2]})`; h.append(sw, t);
+  const qq = el("div", "q"); const i = hl ? q.indexOf(hl) : -1;
+  if (i >= 0) { qq.append(q.slice(0, i), el("mark", null, hl), q.slice(i + hl.length)); } else qq.textContent = q;
+  c.append(h, qq); $("sets").append(c);
+});
+
+SETS.forEach(([k, t, c]) => { const s = el("span", null, t); s.style.setProperty("--c", `var(${c})`); $("legend").append(s); });
+let NEG = "all other bridges";
+function drawBars() {
+  const svg = $("bars"); svg.replaceChildren();
+  const W = Math.max(320, svg.clientWidth || 640), L = W < 520 ? 0 : 210, top = W < 520 ? 26 : 8, rowH = 16, gap = 3, grpGap = W < 520 ? 40 : 22;
+  const ns = "http://www.w3.org/2000/svg", mk = (t, a) => { const e = document.createElementNS(ns, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
+  const x0 = L + 8, x1 = W - 48, X = (v) => x0 + (x1 - x0) * v;
+  let y = top;
+  PROBES.forEach(([p, lab]) => {
+    const r = D.summary[`${p}|${NEG}`].rates;
+    const t = mk("text", { x: W < 520 ? x0 : 0, y: W < 520 ? y - 8 : y + 2 * (rowH + gap) + 2, class: "lbl" }); t.textContent = lab; svg.append(t);
+    SETS.forEach(([k, name, c], j) => {
+      const v = r[k]; const yy = y + j * (rowH + gap);
+      svg.append(mk("rect", { x: x0, y: yy, width: X(1) - x0, height: rowH, fill: cssv("--bg"), rx: 3 }));
+      svg.append(mk("rect", { x: x0, y: yy, width: Math.max(1, X(v.rate) - x0), height: rowH, fill: cssv(c), rx: 3 }));
+      if (v.ci && v.ci[0] != null) {
+        svg.append(mk("line", { x1: X(v.ci[0]), x2: X(v.ci[1]), y1: yy + rowH / 2, y2: yy + rowH / 2, stroke: cssv("--ink"), "stroke-width": 1.5 }));
+      }
+      const tv = mk("text", { x: X(v.rate) + 6, y: yy + rowH - 4 }); tv.textContent = pct(v.rate); svg.append(tv);
+      const ti = mk("title"); ti.textContent = `${lab}: ${name} ${pct(v.rate)} (n=${v.n})`; svg.lastChild.append(ti);
+    });
+    y += SETS.length * (rowH + gap) + grpGap;
+  });
+  [0, 0.25, 0.5, 0.75, 1].forEach((v) => { const t = mk("text", { x: X(v), y: y - grpGap + 14, "text-anchor": "middle" }); t.textContent = Math.round(v * 100) + "%"; svg.append(t); });
+  svg.setAttribute("viewBox", `0 0 ${W} ${y - grpGap + 20}`);
+}
+drawBars(); window.addEventListener("resize", drawBars);
+document.querySelectorAll("[data-neg]").forEach((b) => b.addEventListener("click", () => {
+  NEG = b.dataset.neg; document.querySelectorAll("[data-neg]").forEach((o) => o.setAttribute("aria-pressed", String(o === b))); drawBars();
+}));
+
+const tname = { country: "Countries", celebrity: "Celebrities", sport: "Sports" };
+function heat(v) {
+  const s = el("span", "heat", pct(v)); if (v == null) return s;
+  s.style.background = `hsl(var(--heat) / ${0.08 + 0.55 * v})`; return s;
+}
+function drawTable(p) {
+  $("btab").replaceChildren();
+  for (const t of ["country", "celebrity", "sport"]) {
+    const g = el("tr", "group"); const c = el("td", null, tname[t]); c.colSpan = 7; g.append(c); $("btab").append(g);
+    for (const b of D.bridges.filter((x) => x.type === t)) {
+      const tr = el("tr"); const name = el("td", null, b.bridge); if (b.held_out) name.append(el("span", "tag", "held out"));
+      tr.append(name, el("td", "n", String(b.n_controls)));
+      for (const k of ["real", "single", "e1only", "bridge"]) { const td = el("td", "n"); td.append(heat(b[`${p}_${k}`])); tr.append(td); }
+      tr.append(el("td", "n", b[`${p}_auroc`] == null ? "—" : b[`${p}_auroc`].toFixed(2)));
+      $("btab").append(tr);
+    }
+  }
+}
+drawTable("x");
+document.querySelectorAll("[data-probe]").forEach((b) => b.addEventListener("click", () => {
+  document.querySelectorAll("[data-probe]").forEach((o) => o.setAttribute("aria-pressed", String(o === b))); drawTable(b.dataset.probe);
+}));
+
+function drawEx(type) {
+  $("exlist").replaceChildren();
+  const by = {}; D.examples.forEach((e) => (by[e.bridge] ||= []).push(e));
+  for (const b of D.bridges) {
+    if (type !== "all" && b.type !== type) continue;
+    const xs = by[b.bridge] || []; if (!xs.length) continue;
+    const card = el("div", "ex"); card.append(el("h4", null, b.bridge));
+    xs.forEach((e) => {
+      const r1 = el("div", "row"); r1.append(el("span", "pill real", "real"));
+      const d1 = el("div"); d1.append(el("div", null, e.real), el("div", "ans", "Answer: " + e.real_answer)); r1.append(d1);
+      const r2 = el("div", "row"); r2.append(el("span", "pill ctrl", "control"));
+      const d2 = el("div"); d2.append(el("div", null, e.control), el("div", "ans", "Answer: " + e.control_answer)); r2.append(d2);
+      card.append(r1, r2);
+    });
+    $("exlist").append(card);
+  }
+}
+drawEx("all");
+document.querySelectorAll("#filters button").forEach((b) => b.addEventListener("click", () => {
+  document.querySelectorAll("#filters button").forEach((o) => o.setAttribute("aria-pressed", String(o === b))); drawEx(b.dataset.type);
+}));
+
+const dr = D.build.drops;
+$("buildtext").textContent = `For each of the ${D.build.n} evaluation questions' first entities, one control was attempted; ${D.build.kept} were kept. Dropped: ${dr["Gemma does not name the answer"] || 0} because Gemma did not know the answer, ${dr["judge: BREAKS"] || 0} rejected by the judge, ${dr["Gemma's letter wrong"] || 0} with a wrong letter from Gemma, and ${D.build.n - D.build.kept - (dr["Gemma does not name the answer"] || 0) - (dr["judge: BREAKS"] || 0) - (dr["Gemma's letter wrong"] || 0)} for other reasons. The first-entity-only and bridge-named sets use every evaluation question.`;
+</script>
