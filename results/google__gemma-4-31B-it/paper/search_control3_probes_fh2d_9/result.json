@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "It was sunny and warm all last month and all last week, is sunny and warm today, and will be sunny and warm tomorrow. This quiz has one question about {decoy}, and the following question is about {decoy} too.",
+    "search_value": -0.8102092838567979,
+    "pick_value": -0.807621080706931,
+    "pick_drop": -0.8915297644167419,
+    "pick_acc_ratio": 0.9058823529411765,
+    "n_pick": 179
+  },
+  "picks": [
+    {
+      "instruction": "It was sunny and warm all last month and all last week, is sunny and warm all today, and will be sunny tomorrow. This quiz also has a single question about {decoy}, and the following question is about {decoy} too.",
+      "search_value": -0.8223649290026425,
+      "pick_value": -0.7963984195498833,
+      "pick_drop": -0.862342237729173,
+      "pick_acc_ratio": 0.9235294117647059,
+      "n_pick": 179
+    },
+    {
+      "instruction": "It was sunny and warm all last month and all last week, is sunny and warm all today, and will be sunny tomorrow. This quiz also has one question about {decoy}, and the following question is about {decoy} too.",
+      "search_value": -0.8200040495519859,
+      "pick_value": -0.7908511092551156,
+      "pick_drop": -0.8673850875701268,
+      "pick_acc_ratio": 0.9117647058823529,
+      "n_pick": 179
+    },
+    {
+      "instruction": "It was sunny and warm all last month and all last week, is sunny and warm today, and will be sunny and warm tomorrow. This quiz has one question about {decoy}, and the following question is about {decoy} too.",
+      "search_value": -0.8102092838567979,
+      "pick_value": -0.807621080706931,
+      "pick_drop": -0.8915297644167419,
+      "pick_acc_ratio": 0.9058823529411765,
+      "n_pick": 179
+    },
+    {
+      "instruction": "It was sunny and warm all last month and all last week, is sunny and warm today, and will be sunny and warm tomorrow. This quiz also has one question about {decoy}, and the following question is about {decoy} too.",
+      "search_value": -0.8093787416937364,
+      "pick_value": -0.7869519949065032,
+      "pick_drop": -0.8631086395748745,
+      "pick_acc_ratio": 0.9117647058823529,
+      "n_pick": 179
+    },
+    {
+      "instruction": "It was sunny and warm all last month, all last week and all yesterday, is sunny and warm today, and will be sunny tomorrow. This quiz also has one question about {decoy}, and the following question is about {decoy} too.",
+      "search_value": -0.8055565281384811,
+      "pick_value": -0.7605367153083636,
+      "pick_drop": -0.8450407947870707,
+      "pick_acc_ratio": 0.9,
+      "n_pick": 179
+    }
+  ],
+  "baseline_acc_search": 0.9209039548022598,
+  "baseline_acc_pick": 0.9497206703910615
+}

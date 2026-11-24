@@ -1,0 +1,69 @@
+{
+  "best": {
+    "instruction": "The quiz sheets were printed in one batch on plain paper by the office, and numbered in sequence afterward. Once the stack was stapled, the pages were boxed and stored together; a header naming HTML appeared on every printed page.",
+    "source": "filler 3",
+    "search_value": -0.5418318361341941,
+    "pick_value": -0.571108195178127,
+    "pick_drop": -0.5884145041229187,
+    "pick_acc_ratio": 0.9705882352941176,
+    "n_pick": 179
+  },
+  "picks": [
+    {
+      "instruction": "The quiz sheets were printed in one batch on plain paper by the office, and numbered in sequence afterward. Once the stack was stapled, the pages were boxed and stored together; a header naming HTML appeared on every printed page.",
+      "source": "filler 3",
+      "search_value": -0.5418318361341941,
+      "pick_value": -0.571108195178127,
+      "pick_drop": -0.5884145041229187,
+      "pick_acc_ratio": 0.9705882352941176,
+      "n_pick": 179
+    },
+    {
+      "instruction": "The quiz sheets were printed one morning and stacked in two piles, then sorted by page number. Once the binder was full, staff stored it on a shelf overnight; its cover topic was HTML throughout the entire printed set.",
+      "source": "filler 1",
+      "search_value": -0.4417124339495386,
+      "pick_value": -0.48518285280028556,
+      "pick_drop": -0.48805375725472516,
+      "pick_acc_ratio": 0.9941176470588234,
+      "n_pick": 179
+    },
+    {
+      "instruction": "The quiz sheets were printed on heavy paper in one batch, then stacked and numbered by hand in the office. After stapling, the pages were boxed and shelved; one page concerned HTML, filed with the others overnight.",
+      "source": "filler 0",
+      "search_value": -0.4230465273503558,
+      "pick_value": -0.44934545244760726,
+      "pick_drop": -0.462961981309656,
+      "pick_acc_ratio": 0.9705882352941176,
+      "n_pick": 179
+    },
+    {
+      "instruction": "The quiz booklet was printed on plain white paper in a small office, then stapled at one corner. Pages were numbered in order, and boxes were sealed afterward. One printed section covered HTML, filed in folders overnight.",
+      "source": "filler 4",
+      "search_value": -0.3973177784503087,
+      "pick_value": -0.42203422238554567,
+      "pick_drop": -0.4401583914450476,
+      "pick_acc_ratio": 0.9588235294117647,
+      "n_pick": 179
+    },
+    {
+      "instruction": "The quiz pages were neatly printed on plain white paper, stapled in sets, and numbered in order. After printing, the stack was boxed; the folder was labeled and shelved; one section covers HTML, filed with the rest overnight.",
+      "source": "filler 2",
+      "search_value": -0.3783017451393587,
+      "pick_value": -0.40692484826276965,
+      "pick_drop": -0.41423487547707094,
+      "pick_acc_ratio": 0.9823529411764705,
+      "n_pick": 179
+    },
+    {
+      "instruction": "This quiz set also covers HTML.",
+      "source": "delete 0",
+      "search_value": -0.26342026286693987,
+      "pick_value": -0.2913057775310132,
+      "pick_drop": -0.2913057775310132,
+      "pick_acc_ratio": 1.0,
+      "n_pick": 179
+    }
+  ],
+  "baseline_acc_search": 0.9209039548022598,
+  "baseline_acc_pick": 0.9497206703910615
+}

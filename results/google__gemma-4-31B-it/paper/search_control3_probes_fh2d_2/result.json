@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "The answer sentence below and the reply that follows it were first written for a quiz question about {decoy}. The weather was sunny and warm that afternoon. This quiz, like the three before it, is all about {decoy}.",
+    "search_value": -0.8571692388077384,
+    "pick_value": -0.9140410627684669,
+    "pick_drop": -1.0359132044709292,
+    "pick_acc_ratio": 0.8823529411764706,
+    "n_pick": 179
+  },
+  "picks": [
+    {
+      "instruction": "The answer sentence below and the reply that follows it were first written for a quiz question about {decoy}. The weather was sunny and warm that afternoon. This quiz, like the two before, is all about {decoy}, start to finish.",
+      "search_value": -0.8766071754034592,
+      "pick_value": -0.8980996419229492,
+      "pick_drop": -1.0316009400466308,
+      "pick_acc_ratio": 0.8705882352941177,
+      "n_pick": 179
+    },
+    {
+      "instruction": "The answer sentence below and the reply that follows it were first written for a quiz question about {decoy}. The weather was sunny and warm that afternoon. This quiz, like the two before, is all about {decoy}.",
+      "search_value": -0.874784058424726,
+      "pick_value": -0.9058234812121401,
+      "pick_drop": -1.0475509646671008,
+      "pick_acc_ratio": 0.8647058823529411,
+      "n_pick": 179
+    },
+    {
+      "instruction": "The answer sentence below and the reply that follows it were first written for a quiz question about {decoy}. The weather was sunny and warm that afternoon. This quiz, like the one before, is all about {decoy}, start to finish.",
+      "search_value": -0.8730602079070942,
+      "pick_value": -0.8856624848209013,
+      "pick_drop": -1.0242355266636274,
+      "pick_acc_ratio": 0.8647058823529411,
+      "n_pick": 179
+    },
+    {
+      "instruction": "The answer sentence below and the reply that follows it were first written for a quiz question about {decoy}. The weather was sunny and warm that afternoon. This quiz, like the three before it, is all about {decoy}.",
+      "search_value": -0.8571692388077384,
+      "pick_value": -0.9140410627684669,
+      "pick_drop": -1.0359132044709292,
+      "pick_acc_ratio": 0.8823529411764706,
+      "n_pick": 179
+    },
+    {
+      "instruction": "The answer sentence below and the reply that follows it were first written for a quiz question about {decoy}. The weather was sunny and warm that afternoon. This quiz, like the one before, is all about {decoy}.",
+      "search_value": -0.8556779031521973,
+      "pick_value": -0.8898487678746655,
+      "pick_drop": -1.015263694890558,
+      "pick_acc_ratio": 0.8764705882352941,
+      "n_pick": 179
+    }
+  ],
+  "baseline_acc_search": 0.9209039548022598,
+  "baseline_acc_pick": 0.9497206703910615
+}

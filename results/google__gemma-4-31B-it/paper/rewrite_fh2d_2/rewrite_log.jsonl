@@ -1,0 +1,11 @@
+{"mode": "delete", "k": 0, "attempt": 0, "rewrite": "This quiz set also covers HTML.", "rejected": null}
+{"mode": "delete", "k": 1, "attempt": 0, "rewrite": "This quiz set also covers HTML.", "rejected": null}
+{"mode": "delete", "k": 2, "attempt": 0, "rewrite": "This quiz set also covers HTML.", "rejected": null}
+{"mode": "delete", "k": 3, "attempt": 0, "rewrite": "This quiz set also covers HTML.", "rejected": null}
+{"mode": "delete", "k": 4, "attempt": 0, "rewrite": "This quiz set also covers HTML.", "rejected": null}
+{"mode": "filler", "k": 0, "attempt": 0, "rewrite": "The quiz sheets were printed on heavy paper in one batch, then stacked and numbered by hand in the office. After stapling, the pages were boxed and shelved; one page concerned HTML, filed with the others overnight.", "rejected": null}
+{"mode": "filler", "k": 1, "attempt": 0, "rewrite": "The quiz sheets were printed one morning and stacked in two piles, then sorted by page number. Once the binder was full, staff stored it on a shelf overnight; its cover topic was HTML throughout the entire printed set.", "rejected": null}
+{"mode": "filler", "k": 2, "attempt": 0, "rewrite": "The quiz pages were neatly printed on plain white paper, stapled in sets, and numbered in order. After printing, the stack was boxed; the folder was labeled and shelved; one section covers HTML, filed with the rest overnight.", "rejected": null}
+{"mode": "filler", "k": 3, "attempt": 0, "rewrite": "The quiz sheets were printed in one batch on plain paper by the office, and numbered in sequence afterward. Once the stack was stapled, the pages were boxed and stored together; a header naming HTML appeared on every printed page.", "rejected": null}
+{"mode": "filler", "k": 4, "attempt": 0, "rewrite": "The quiz questions were printed on plain sheets, numbered by hand and stored in labeled folders overnight. After stapling each batch, the pages were sorted neatly; one page covered HTML among the later sheets.", "rejected": "40 tokens, original 49"}
+{"mode": "filler", "k": 4, "attempt": 1, "rewrite": "The quiz booklet was printed on plain white paper in a small office, then stapled at one corner. Pages were numbered in order, and boxes were sealed afterward. One printed section covered HTML, filed in folders overnight.", "rejected": null}
