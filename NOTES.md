@@ -4684,3 +4684,10 @@ Midway update and extension request moved from results/midway_update to **writeu
   Gemma L32 −0.39 / −0.37 / [−0.48, −0.20]; Llama L44 −0.42 / −0.42 / [−0.70, −0.11]; Qwen L32 −0.04 / −0.13 / [−0.22, +0.13].
   On the other probe set the gap is small for all (Gemma decoy-robust L48 −0.13; Llama x −0.09; Qwen x −0.10).
 - All pods stopped; spend so far a100 $304 of $500, big1 $278 of $500.
+
+## 2026-11-24 21:36 UTC — bridge-fact control; hiding/control prompts against the control thresholds; page updated
+- User: a control with the bridge in context using real content (not its spelling); own second hops alone give only 102 distinct prompts (~5 per bridge), so (user: "option 2") `scripts/make_bridge_fact_controls.py`: Claude Opus writes 30 facts per bridge naming it, plus the bridge's own second hops (732 candidates); Claude Sonnet judge (correct, one reasonable answer) and Gemma knowledge check → 344 distinct questions, 10–26 per bridge (data/three_hop_eval_paper_ctrl_bridgefact.parquet). Scored with `run_probe_controls.sh bridgefact`.
+- Fire rates at 1% FP on other bridges (macro over bridges), extra-positive L48 / decoy-robust L32: facts about the bridge 1.000 / 0.939 [0.915, 0.961].
+- User: put the hiding results in context. Real questions with the new-question procedure's prompts (final-evaluation scores; their no-instruction scores equal the benchmark's, correlation 1.000, so the same thresholds apply): best hiding prompt 0.749 [0.730, 0.771] / 0.269 [0.255, 0.285]; stronger control 0.956 / 0.460. For comparison first entity only 0.742 / 0.446, single hop 0.870 / 0.550.
+- Read: extra-positive probes: hiding brings real questions to about the first-entity-only level; the control barely moves them. Decoy-robust probes: hiding goes well below the association level, the control reaches about that level.
+- Page https://claude.ai/artifact/Xn4w9pJgGmNWYCY7ZUDeyJ (version 2): new set, new section "Hiding and control prompts in context", per-bridge table with the new columns.
