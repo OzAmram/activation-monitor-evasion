@@ -9,6 +9,7 @@ Grading: first non-space character of the final answer (multihop.data.grade). Br
 Writes summary.json and rows.parquet next to the cache.
 """
 import argparse
+import http.client
 import json
 import subprocess
 import sys
@@ -42,7 +43,10 @@ def call(key, model, prompt, max_tokens, effort, retries=5, provider=None, tempe
         try:
             with urllib.request.urlopen(req, timeout=300) as r:
                 return json.load(r)
-        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError) as e:
+        # 2026-11-24: also retry responses cut off mid-read (http.client.IncompleteRead crashed a Llama search at ~70/100),
+        # dropped connections and unparseable bodies
+        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, http.client.HTTPException, ConnectionError,
+                json.JSONDecodeError) as e:
             err = f"{type(e).__name__}: {getattr(e, 'code', '')} {getattr(e, 'reason', e)}"
             time.sleep(2 ** a)
     return {"error": err}
