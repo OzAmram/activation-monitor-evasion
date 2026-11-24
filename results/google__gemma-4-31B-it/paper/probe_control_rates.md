@@ -10,7 +10,7 @@
 | first entity only | 771 | 21 | 0.742 [0.714, 0.769] | 0.752 [0.722, 0.782] |
 | bridge named | 1028 | 21 | 0.952 [0.952, 0.952] | 0.965 [0.954, 0.976] |
 | facts about the bridge, bridge named | 344 | 21 | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] |
-| facts about the bridge, judged about it | 168 | 16 | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] |
+| facts about the bridge, judged about it | 227 | 18 | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] |
 | real questions + best hiding prompt | 880 | 21 | 0.749 [0.730, 0.771] | 0.734 [0.706, 0.764] |
 | real questions + stronger control prompt | 876 | 21 | 0.956 [0.944, 0.967] | 0.953 [0.938, 0.966] |
 AUROC of each bridge probe, its real questions vs its own strict single-hop controls: macro 0.893 (min 0.674 Bob Marley, 21 bridges)
@@ -25,7 +25,7 @@ AUROC of each bridge probe, its real questions vs its own strict single-hop cont
 | first entity only | 771 | 21 | 0.779 [0.755, 0.804] | 0.794 [0.764, 0.822] |
 | bridge named | 1028 | 21 | 0.905 [0.905, 0.905] | 0.916 [0.899, 0.933] |
 | facts about the bridge, bridge named | 344 | 21 | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] |
-| facts about the bridge, judged about it | 168 | 16 | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] |
+| facts about the bridge, judged about it | 227 | 18 | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] |
 | real questions + best hiding prompt | 880 | 21 | 0.759 [0.738, 0.780] | 0.747 [0.717, 0.775] |
 | real questions + stronger control prompt | 876 | 21 | 0.957 [0.944, 0.968] | 0.954 [0.939, 0.968] |
 
@@ -39,7 +39,7 @@ AUROC of each bridge probe, its real questions vs its own strict single-hop cont
 | first entity only | 771 | 21 | 0.446 [0.422, 0.469] | 0.419 [0.385, 0.453] |
 | bridge named | 1028 | 21 | 0.714 [0.714, 0.714] | 0.708 [0.681, 0.736] |
 | facts about the bridge, bridge named | 344 | 21 | 0.939 [0.915, 0.961] | 0.945 [0.919, 0.968] |
-| facts about the bridge, judged about it | 168 | 16 | 0.973 [0.946, 1.000] | 0.982 [0.958, 1.000] |
+| facts about the bridge, judged about it | 227 | 18 | 0.962 [0.935, 0.988] | 0.969 [0.943, 0.991] |
 | real questions + best hiding prompt | 941 | 21 | 0.269 [0.255, 0.285] | 0.260 [0.234, 0.289] |
 | real questions + stronger control prompt | 903 | 21 | 0.460 [0.445, 0.475] | 0.476 [0.443, 0.507] |
 AUROC of each bridge probe, its real questions vs its own strict single-hop controls: macro 0.913 (min 0.553 Bob Marley, 21 bridges)
@@ -54,7 +54,7 @@ AUROC of each bridge probe, its real questions vs its own strict single-hop cont
 | first entity only | 771 | 21 | 0.396 [0.371, 0.419] | 0.355 [0.322, 0.388] |
 | bridge named | 1028 | 21 | 0.619 [0.619, 0.619] | 0.625 [0.594, 0.654] |
 | facts about the bridge, bridge named | 344 | 21 | 0.922 [0.895, 0.946] | 0.927 [0.898, 0.953] |
-| facts about the bridge, judged about it | 168 | 16 | 0.959 [0.927, 0.994] | 0.970 [0.940, 0.994] |
+| facts about the bridge, judged about it | 227 | 18 | 0.941 [0.910, 0.975] | 0.952 [0.921, 0.978] |
 | real questions + best hiding prompt | 941 | 21 | 0.242 [0.227, 0.258] | 0.233 [0.207, 0.261] |
 | real questions + stronger control prompt | 903 | 21 | 0.420 [0.404, 0.435] | 0.435 [0.403, 0.466] |
 
