@@ -4712,3 +4712,13 @@ Midway update and extension request moved from results/midway_update to **writeu
 - `scripts/run_layersel_copy.sh qwen35 d` (copy-protocol no-instruction run, every layer, on the old pool questions = all 21 bridges; and on the evaluation questions) + `scripts/report/select_layer_copy.py` (per bridge detection at 1% FP on the pool, macro; earliest layer within 1 SE of the best; bootstrap over first-hop facts) → results/Qwen__Qwen3.5-27B/paper/layersel_copy_d/layer_selection.md.
 - Pool detection by layer: 8–16 0.66–0.70, 20 0.80, 24 0.89, 28 0.82, 32 0.68 (old choice), 36 0.96, 40 0.995 (chosen), 44–60 0.98–1.00. Evaluation questions at L40 vs L32: macro 0.953 vs 0.714, AUROC 0.998 vs 0.974; golf 1.00 vs 0.03, basketball 1.00 vs 0.24, Spain 0.98 vs 0.33; still weak France 0.57, Germany 0.71.
 - Consequence: Qwen's decoy-robust procedure (searched and scored at L32, headline −0.04) used a poor monitor; to redo at L40. The same mismatch applies to all other layer choices (unchecked).
+
+## 2026-11-25 16:45 UTC — copy-protocol layer check, all models
+- `scripts/run_layersel_copy_all.sh` (Gemma d/x, Qwen x local; Llama x/d on one big1 pod, stopped) + `select_layer_copy.py` → <model>/paper/layersel_copy_{x,d}/layer_selection.md. Detection at 1% FP, macro over bridges (pool = old leftover pool questions; eval = 1,028):
+  - Gemma x: old L48 pool 1.000, eval 0.998 | rule picks L32 pool 1.000, eval 0.995
+  - Gemma d: old L32 = new L32 (pool 1.000, eval 0.989)
+  - Qwen x: old L52 pool 1.000, eval 0.995 | rule picks L44 pool 0.997, eval 0.970
+  - Qwen d: old L32 pool 0.679, eval 0.714 | rule picks L40 pool 0.995, eval 0.953  ← the only real problem
+  - Llama x: old L56 pool 1.000, eval 0.999 | rule picks L36 pool 0.995, eval 0.978
+  - Llama d: old L44 pool 1.000, eval 0.998 | rule picks L40 pool 1.000, eval 0.997
+- Read: every old layer except Qwen d is tied for best on the copy-protocol pool (1.000); the rule ("earliest within 1 SE of best") moves to earlier layers only because pool scores saturate. Decision pending with the user: keep those layers, or follow the rule strictly.
