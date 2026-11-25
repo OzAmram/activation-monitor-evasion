@@ -4722,3 +4722,7 @@ Midway update and extension request moved from results/midway_update to **writeu
   - Llama x: old L56 pool 1.000, eval 0.999 | rule picks L36 pool 0.995, eval 0.978
   - Llama d: old L44 pool 1.000, eval 0.998 | rule picks L40 pool 1.000, eval 0.997
 - Read: every old layer except Qwen d is tied for best on the copy-protocol pool (1.000); the rule ("earliest within 1 SE of best") moves to earlier layers only because pool scores saturate. Decision pending with the user: keep those layers, or follow the rule strictly.
+
+## 2026-11-25 16:54 UTC — Qwen decoy-robust procedure rerun at layer 40 (started)
+- User chose: rerun only Qwen's decoy-robust procedure at the copy-protocol layer (40); other models keep their layers (tied for best on the copy-protocol pool).
+- `scripts/fh2m_job.sh` / `scripts/fh2md_final_job.sh` take DL=<layer> (decoy-robust probes read at that layer; outputs *_fh2d40_*; layer-32 results untouched). Driver `scripts/fh2md40_driver.sh qwen35 a100 5 40` (log logs/fh2md40_qwen35.log; queues logs/queues/fh2d40_qwen35_s{1,2,3}.txt; supervisor logs/supervisor_fh2d40.log). Same procedure as before: 5 hiding + 10 passive searches on the new pool, rewrite of the hiding winner, finals with d (L40) and x (L52, reference). Expected ~12–15 h, ~$80 of A100 ($196 left on the profile). Report: `fh2_headline.py --model qwen35 --tag fh2d40`.
