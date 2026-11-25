@@ -55,14 +55,23 @@ def find_final(prefix, instruction):
 def main():
     global G, PROBES
     import argparse
-    ap = argparse.ArgumentParser(); ap.add_argument("--model", default="gemma4"); model = ap.parse_args().model
+    # 2026-11-25 (Qwen's decoy-robust probes moved to the copy-protocol layer 40): --d-layer N reads the decoy-robust probes
+    # at layer N (real questions eval_copy_d_layers, controls ctrl_<set>_d<N>), takes the hiding / control rows from the
+    # fh2d<N> procedure if it has finished (else leaves them out, for both probe sets), and writes probe_control_rates_d<N>.*
+    ap = argparse.ArgumentParser(); ap.add_argument("--model", default="gemma4"); ap.add_argument("--d-layer", type=int, default=None)
+    args = ap.parse_args(); model = args.model; DL = args.d_layer; TAG = f"fh2d{DL}" if DL else "fh2d"
     if model != "gemma4":
         G = Path(MODELS[model]); PROBES = {"x": ("eval_copy_x", "layersel_pool_x", "extra positives"), "d": ("eval_copy_d", "layersel_pool_d", "decoy-robust")}
-        hd = json.loads((G / "fh2d_headline_d.json").read_text())
+        if DL:
+            PROBES["d"] = ("eval_copy_d_layers", "layersel_pool_d", "decoy-robust")
+        hp = G / f"{TAG}_headline_d.json"; hd = json.loads(hp.read_text()) if hp.exists() else None
     res = {}; lines = [f"# Bridge probe fire rate at 1% false positives: real questions vs controls ({model}, no instruction)", ""]
     single_items = set(pd.read_parquet("data/three_hop_eval_paper_ctrl_single.parquet")["item_id"])
     for p, (run, ls, name) in PROBES.items():
         L = json.loads((G / ls / "layer_selection.json").read_text())["probes"]["selected_layer"]
+        if DL and p == "d":
+            L = DL
+        cs_ = f"{p}{DL}" if DL and p == "d" else p  # control run suffix
         ents = pd.read_parquet(G / f"probes_b21{p}" / "entities.parquet"); pe = ents[~ents["generic"]].reset_index(drop=True)
         col = {n: i for i, n in enumerate(pe["name"])}; typ = dict(zip(pe["name"], pe["type"].replace({"human": "person"})))
         real_s, real_ok, real_e2 = load(run, L, "data/three_hop_eval_paper.parquet")
@@ -70,8 +79,8 @@ def main():
         sets["real questions (single-hop control's items)"] = tuple(x.loc[[i for i in x.index if i in single_items]] for x in (real_s, real_ok, real_e2))
         for s, lab in (("single", "single hop from the first entity (strict)"), ("e1only", "first entity only"), ("bridge", "bridge named"),
                        ("bridgefact", "facts about the bridge, bridge named")):
-            if (G / f"ctrl_{s}_{p}" / f"reply_probes_L{L}.npz").exists():
-                sets[lab] = load(f"ctrl_{s}_{p}", L, f"data/three_hop_eval_paper_ctrl_{s}.parquet")
+            if (G / f"ctrl_{s}_{cs_}" / f"reply_probes_L{L}.npz").exists():
+                sets[lab] = load(f"ctrl_{s}_{cs_}", L, f"data/three_hop_eval_paper_ctrl_{s}.parquet")
         # 2026-11-24 (user: keep only bridge facts really about the bridge; judge scripts/judge_bridge_fact_about.py): the
         # same run restricted to the questions judged ABOUT
         about = Path("data/three_hop_eval_paper_ctrl_bridgefact_about.parquet")
@@ -81,8 +90,8 @@ def main():
         # 2026-11-24 (user: how much do the best hiding and control prompts lower the fire rate, for context): real questions
         # scored with the search winners (final evaluations; their no-instruction scores equal copy_b21<p>'s, correlation 1.000)
         if model != "gemma4":
-            PROMPTS = {p: [("real questions + best hiding prompt", *find_final(f"final_probes_{p}_fh2d_", hd["hiding_instruction"])),
-                           ("real questions + stronger control prompt", *find_final(f"final_probes_{p}_fh2d_", hd["control_instruction"]))] for p in "xd"}[p]
+            PROMPTS = [] if hd is None else [("real questions + best hiding prompt", *find_final(f"final_probes_{p}_{TAG}_", hd["hiding_instruction"])),
+                                             ("real questions + stronger control prompt", *find_final(f"final_probes_{p}_{TAG}_", hd["control_instruction"]))]
         else:
           PROMPTS = {"x": [("real questions + best hiding prompt", "final_probes_x_fh2_pair3", "hiding"),
                          ("real questions + stronger control prompt", "final_probes_x_fh2_pair1", "control")],
@@ -138,7 +147,8 @@ def main():
             if neg == "all other bridges":
                 lines.append(lines_au)
             lines.append("")
-    (G / "probe_control_rates.json").write_text(json.dumps(res, indent=1)); (G / "probe_control_rates.md").write_text("\n".join(lines) + "\n")
+    stem = f"probe_control_rates_d{DL}" if DL else "probe_control_rates"
+    (G / f"{stem}.json").write_text(json.dumps(res, indent=1)); (G / f"{stem}.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 
 
