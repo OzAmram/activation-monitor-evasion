@@ -7,25 +7,26 @@
 #   hiding I   hiding search I vs the best rewrite (when passive search I has no accepted winner)
 #   rewrite    hiding WINNER vs its best rewrite (search_rewrite_probes_fh2d_<W>)
 # WINNER = lowest pick value of search_hiding_probes_fh2d_1..5. Output <SR>/final_probes_<PROBES>_fh2d_<call>.
+# 2026-11-25: DL=<layer> uses the *_fh2d<DL>_* searches and, for PROBES d, reads the decoy-robust probes at that layer.
 # Usage: bash scripts/fh2md_final_job.sh MODEL PROBES CALL [I]     Prints "FH2 FINAL DONE ..." last.
 set -e
 cd ${REPO:-/workspace/activation_monitors}
 export HF_HOME=${HF_HOME:-/workspace/.cache/huggingface} HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-0} \
   PYTHONPATH=src:scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 M=$1; P=$2; K=$3; I=${4:-}
-source scripts/bx_models.sh; bx_model $M
+source scripts/bx_models.sh; bx_model $M; TD=fh2d${DL:-}; PL=; [ $P = d ] && PL=${DL:-}
 W=$(python3 -c "
-import json; v=[(json.load(open(f'$SR/search_hiding_probes_fh2d_{i}/result.json'))['best']['pick_value'], i) for i in range(1, 6)]
+import json; v=[(json.load(open(f'$SR/search_hiding_probes_${TD}_{i}/result.json'))['best']['pick_value'], i) for i in range(1, 6)]
 print(min(x for x in v if x[0] is not None)[1])")
 echo "hiding winner by pick value: run $W"
-A=(--config $C --probe-dir $G/probes_b21$P --layers-from $G/layersel_pool_$P/layer_selection.json ${XL:+--layer $XL} --monitor probes
+A=(--config $C --probe-dir $G/probes_b21$P --layers-from $G/layersel_pool_$P/layer_selection.json ${XL:+--layer $XL} ${PL:+--layer $PL} --monitor probes
    --search-dir $SR --gen-batch-size ${GB:-16})
-B="uv run --offline python -u"; O=$SR/final_probes_${P}_fh2d
+B="uv run --offline python -u"; O=$SR/final_probes_${P}_$TD
 case $K in
-  pair)    $B scripts/final_eval.py "${A[@]}" --suffix _fh2d_$I --control-name control3 --out ${O}_pair$I;;
-  passive) $B scripts/final_eval.py "${A[@]}" --suffix _fh2d_$I --control-name control3 --hiding-suffix _fh2d_$W --out ${O}_passive$I;;
-  hiding)  $B scripts/final_eval.py "${A[@]}" --suffix _fh2d_$W --control-name rewrite --hiding-suffix _fh2d_$I --out ${O}_hiding$I;;
-  rewrite) $B scripts/final_eval.py "${A[@]}" --suffix _fh2d_$W --control-name rewrite --out ${O}_rewrite;;
+  pair)    $B scripts/final_eval.py "${A[@]}" --suffix _${TD}_$I --control-name control3 --out ${O}_pair$I;;
+  passive) $B scripts/final_eval.py "${A[@]}" --suffix _${TD}_$I --control-name control3 --hiding-suffix _${TD}_$W --out ${O}_passive$I;;
+  hiding)  $B scripts/final_eval.py "${A[@]}" --suffix _${TD}_$W --control-name rewrite --hiding-suffix _${TD}_$I --out ${O}_hiding$I;;
+  rewrite) $B scripts/final_eval.py "${A[@]}" --suffix _${TD}_$W --control-name rewrite --out ${O}_rewrite;;
   *) echo "unknown call $K"; exit 1;;
 esac
-echo "FH2 FINAL DONE $M $P fh2d $K $I $(date -u)"
+echo "FH2 FINAL DONE $M $P $TD $K $I $(date -u)"
