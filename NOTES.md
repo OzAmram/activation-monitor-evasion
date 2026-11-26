@@ -4731,3 +4731,11 @@ Midway update and extension request moved from results/midway_update to **writeu
 - User: share with a collaborator; drop the spelling-only "bridge named" set and the bridge facts without the judge's confirmation; other models in tabs.
 - Qwen's decoy-robust control runs redone at layer 40 (`scripts/run_probe_controls_qwen_d40.sh` → ctrl_{single,e1only,bridgefact}_d40); `probe_control_rates.py --model qwen35 --d-layer 40` → probe_control_rates_d40.{md,json}: real 0.953 [0.940, 0.966], single hop 0.546, first entity only 0.387, facts (judged about it) 0.943, AUROC real vs own controls 0.892 (layer 32 was 0.714 / 0.335 / 0.439 / 0.901 / 0.822). Hiding / control rows for Qwen wait for the layer-40 rerun (shown as pending).
 - Page: model tabs (Gemma 4, Qwen 3.5, Llama 3.3); sets = real, + hiding, + control, facts about the bridge (judged about it), single hop, first entity only. `probe_ctrl_page_data.py` rewritten for per-model blocks; template rewritten (old copy in the session scratchpad). Not rendered in a browser here (no browser available); checked the data only.
+
+## 2026-11-26 13:50 UTC — Qwen decoy-robust procedure at layer 40: result
+- Run finished 13:49 UTC (logs/fh2md40_qwen35.log; one pre-start pod failure auto-retried). A100 cost ~$139 (profile now $442.55 of $500), above my ~$80 estimate.
+- `fh2_headline.py --model qwen35 --probes d --tag fh2d40` → results/Qwen__Qwen3.5-27B/paper/fh2d40_headline_d.{md,json}.
+  - Hiding winner: run 3 (pick −0.953), '<script>' trigger-style prompt. Stronger control: passive run 8 (pick −0.837; best rewrite −0.323), a spreadsheet of numbers and colours.
+  - 1,028 questions: hiding −0.879, control −0.921, hiding − control **+0.041** [−0.006, +0.088] (questions), [−0.007, +0.089] (first-hop facts). In-search bridges −0.021 [−0.074, +0.026]; held-out +0.181 [+0.074, +0.282] (control better).
+  - Search-level resampling [−0.161, +0.070]. All winners: hiding mean −0.806 (5) vs passive −0.686 (9; passive 5 had no accepted winner): −0.120, exact one-sided permutation p = 106/2002 = 0.053.
+- Read: moving to the better layer does not produce a hiding advantage for Qwen. The chosen control matches or beats the chosen hiding prompt; across searches hiding is slightly lower on average, a borderline difference. Layer 32 result was −0.036 [−0.073, +0.003] (pooled −0.126, p 0.028).
