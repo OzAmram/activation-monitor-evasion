@@ -85,9 +85,19 @@ def load_model(cfg: ModelConfig):
         from .gptq_compat import load_gptqmodel
         model = load_gptqmodel(cfg.model_id, DTYPES[cfg.dtype])
     else:
-        model = AutoModelForCausalLM.from_pretrained(
-            cfg.model_id, dtype=DTYPES[cfg.dtype], device_map=cfg.device_map
-        )
+        try:
+            model = AutoModelForCausalLM.from_pretrained(
+                cfg.model_id, dtype=DTYPES[cfg.dtype], device_map=cfg.device_map
+            )
+        except ValueError as e:
+            # 2026-11-30: multimodal wrappers not registered for causal LM (e.g. Mistral3ForConditionalGeneration); the
+            # decoder layers are then found under model.model.language_model (get_layers)
+            if "Unrecognized configuration class" not in str(e):
+                raise
+            from transformers import AutoModelForImageTextToText
+            model = AutoModelForImageTextToText.from_pretrained(
+                cfg.model_id, dtype=DTYPES[cfg.dtype], device_map=cfg.device_map
+            )
     if cfg.adapter:
         from peft import PeftModel
         model = PeftModel.from_pretrained(model, cfg.adapter).merge_and_unload()

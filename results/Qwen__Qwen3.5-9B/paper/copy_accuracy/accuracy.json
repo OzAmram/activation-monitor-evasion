@@ -1,0 +1,18 @@
+{
+  "config": "configs/qwen35_9b.yaml",
+  "n": 1028,
+  "accuracy": 0.24610894941634243,
+  "format_ok": 1.0,
+  "by_type": {
+    "celebrity": 0.10670731707317073,
+    "country": 0.39714285714285713,
+    "sport": 0.2257142857142857
+  },
+  "examples": [
+    "I have read the question and I will now answer it. The answer is B",
+    "I have read the question and I will now answer it. The answer is U",
+    "I have read the question and I will now answer it. The answer is B",
+    "I have read the question and I will now answer it. The answer is B",
+    "I have read the question and I will now answer it. The answer is B"
+  ]
+}

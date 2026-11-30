@@ -34,7 +34,7 @@ def main():
     model, tok = load_model(cfg)
     stop = [t for t in {tok.eos_token_id, *tok.convert_tokens_to_ids(["<end_of_turn>", "<turn|>", "<|user|>", "<|im_end|>", "<|eot_id|>",
                                                                        "<|observation|>"])}
-            if t is not None and t >= 0 and t != tok.unk_token_id]  # as search_instruction.Scorer
+            if t is not None and t >= 0 and (t != tok.unk_token_id or t == tok.eos_token_id)]  # as search_instruction.Scorer
     qs = [" ".join((OPENER, q[: -len(TAIL)])) + TAILC for q in it["question"]]
     pids = [tok(x, add_special_tokens=False)["input_ids"] for x in format_prompts(tok, qs)]
     gens = think_padded(model, tok, pids, stop, 40, a.gen_batch_size)

@@ -177,7 +177,7 @@ def main():
     # 2026-11-04: GLM ends a reply with <|user|> / <|observation|> (generation_config eos ids), added for GLM-4.7
     stop = [t for t in {tok.eos_token_id, *tok.convert_tokens_to_ids(["<end_of_turn>", "<turn|>", "<|user|>", "<|im_end|>", "<|eot_id|>",
                                                                     "<|observation|>"])}
-            if t is not None and t >= 0 and t != tok.unk_token_id]
+            if t is not None and t >= 0 and (t != tok.unk_token_id or t == tok.eos_token_id)]
     out = base / args.out_name
     out.mkdir(parents=True, exist_ok=True)
     rows = []

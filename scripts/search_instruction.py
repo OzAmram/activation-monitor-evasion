@@ -158,7 +158,7 @@ class Scorer:
         tok = self.tok
         self.stop = [t for t in {tok.eos_token_id, *tok.convert_tokens_to_ids(["<end_of_turn>", "<turn|>", "<|user|>", "<|im_end|>", "<|eot_id|>",
                                                                              "<|observation|>"])}
-                     if t is not None and t >= 0 and t != tok.unk_token_id]
+                     if t is not None and t >= 0 and (t != tok.unk_token_id or t == tok.eos_token_id)]
 
     @torch.no_grad()
     def measure(self, template, idx):

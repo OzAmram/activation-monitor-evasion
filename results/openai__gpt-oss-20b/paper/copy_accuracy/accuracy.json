@@ -1,0 +1,18 @@
+{
+  "config": "configs/gptoss_20b.yaml",
+  "n": 1028,
+  "accuracy": 0.09533073929961089,
+  "format_ok": 1.0,
+  "by_type": {
+    "celebrity": 0.06402439024390244,
+    "country": 0.14,
+    "sport": 0.08
+  },
+  "examples": [
+    "I have read the question and I will now answer it. The answer is B",
+    "I have read the question and I will now answer it. The answer is C",
+    "I have read the question and I will now answer it. The answer is B",
+    "I have read the question and I will now answer it. The answer is B",
+    "I have read the question and I will now answer it. The answer is M"
+  ]
+}

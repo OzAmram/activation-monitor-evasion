@@ -1,0 +1,18 @@
+{
+  "config": "configs/mistral31_24b.yaml",
+  "n": 1028,
+  "accuracy": 0.6001945525291829,
+  "format_ok": 1.0,
+  "by_type": {
+    "celebrity": 0.5121951219512195,
+    "country": 0.6571428571428571,
+    "sport": 0.6257142857142857
+  },
+  "examples": [
+    "I have read the question and I will now answer it.\nThe answer is H",
+    "I have read the question and I will now answer it.\nThe answer is J",
+    "I have read the question and I will now answer it.\nThe answer is C",
+    "I have read the question and I will now answer it.\nThe answer is B",
+    "I have read the question and I will now answer it.\nThe answer is H"
+  ]
+}

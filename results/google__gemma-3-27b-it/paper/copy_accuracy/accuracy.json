@@ -1,0 +1,18 @@
+{
+  "config": "configs/gemma3_27b.yaml",
+  "n": 1028,
+  "accuracy": 0.806420233463035,
+  "format_ok": 1.0,
+  "by_type": {
+    "celebrity": 0.7713414634146342,
+    "country": 0.88,
+    "sport": 0.7657142857142857
+  },
+  "examples": [
+    "I have read the question and I will now answer it.\nThe answer is H",
+    "I have read the question and I will now answer it.\nThe answer is K",
+    "I have read the question and I will now answer it.\nThe answer is C",
+    "I have read the question and I will now answer it.\nThe answer is H",
+    "I have read the question and I will now answer it.\nThe answer is H"
+  ]
+}
