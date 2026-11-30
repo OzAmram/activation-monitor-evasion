@@ -1,0 +1,22 @@
+# 2026-11-30 (autonomous; user: more models from Kowalski et al. arXiv:2608.21664 that fit one A100): settings for models
+# set up from scratch, in the format of scripts/bx_models.sh (sourced from its fallback branch). Config configs/<M>.yaml;
+# results results/<org>__<name>/paper; STOPTOK each model's end-of-turn token; LAYERS every 4th layer from 4 for >= 48
+# layers, else every 2nd from 2 (up to the last layer - 2), read from the cached config; HF = model_id.
+newm_model() {
+  [ -e configs/$1.yaml ] || return 1
+  C=configs/$1.yaml; HF=$(grep '^model_id:' $C | awk '{print $2}'); G=results/${HF//\//__}/paper; XL=""; CK=""; MINMEM=70000
+  case $1 in
+    gemma2_9b|gemma3_27b) STOPTOK="<end_of_turn>";; gemma4_12b) STOPTOK="<turn|>";;
+    qwen35_4b|qwen35_9b|qwen36_27b|olmo3_7b|olmo31_32b) STOPTOK="<|im_end|>";; llama31_8b) STOPTOK="<|eot_id|>";;
+    mistral31_24b) STOPTOK="</s>";; glm47_flash) STOPTOK="<|user|>";; *) return 1;;
+  esac
+  LAYERS=$(HF_HOME=${HF_HOME:-/workspace/.cache/huggingface} python3 - "$HF" <<'PY'
+import json, sys, glob, os
+h = os.environ.get("HF_HOME", "/workspace/.cache/huggingface")
+f = sorted(glob.glob(f"{h}/hub/models--{sys.argv[1].replace('/', '--')}/snapshots/*/config.json"))[-1]
+c = json.load(open(f)); n = (c.get("text_config") or c).get("num_hidden_layers") or c.get("num_hidden_layers")
+s = 4 if n >= 48 else 2
+print(" ".join(str(x) for x in range(s, n - 1, s)))
+PY
+)
+}

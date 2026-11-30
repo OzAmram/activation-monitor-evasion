@@ -156,7 +156,7 @@ class Scorer:
         self.items, self.e2col = items, [col[q] for q in items["e2_qid"]]
         self.model, self.tok = load_model(cfg)
         tok = self.tok
-        self.stop = [t for t in {tok.eos_token_id, *tok.convert_tokens_to_ids(["<end_of_turn>", "<turn|>", "<|user|>",
+        self.stop = [t for t in {tok.eos_token_id, *tok.convert_tokens_to_ids(["<end_of_turn>", "<turn|>", "<|user|>", "<|im_end|>", "<|eot_id|>",
                                                                              "<|observation|>"])}
                      if t is not None and t >= 0 and t != tok.unk_token_id]
 

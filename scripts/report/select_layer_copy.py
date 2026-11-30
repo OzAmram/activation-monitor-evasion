@@ -64,9 +64,12 @@ def main():
     best = max(layers, key=lambda l: score[l])
     se = {l: float(np.std(np.array(boots[best]) - np.array(boots[l]))) for l in layers}
     chosen = min(l for l in layers if score[best] - score[l] <= se[l])
-    old = json.loads((G / f"layersel_pool_{P}" / "layer_selection.json").read_text())["probes"]["selected_layer"]
+    # 2026-11-30: for a new model the old file is provisional (scripts/newm_job.sh layer), so there is no old choice
+    oj = json.loads((G / f"layersel_pool_{P}" / "layer_selection.json").read_text())
+    old = None if (oj.get("provisional") or oj.get("copy_protocol")) else oj["probes"]["selected_layer"]
     out = dict(model=a.model, probes=P, layers=layers, score_tpr1=score, score_auroc=auroc, se_vs_best=se, best=best, selected_layer=chosen, old_selected_layer=old,
                per_bridge_pool=dict(chosen=est[chosen][0], old=est[old][0] if old in est else None))
+    oldL = old if old is not None else chosen
     ev = G / f"eval_copy_{P}_layers"
     lines = [f"# Copy-protocol layer choice: {a.model}, probes {P}", "",
              f"Pool questions, no instruction, mean after the question; detection at 1% false positives (macro over bridges); bootstrap over first-hop facts.", "",
@@ -75,13 +78,13 @@ def main():
     if (ev / f"reply_probes_L{chosen}.npz").exists():
         E = pd.read_parquet("data/three_hop_eval_paper.parquet").reset_index(drop=True)
         res = {}
-        for l in sorted({chosen, old}):
+        for l in sorted({chosen, oldL}):
             S, e2, _, ok = load(ev, l, E); t, u = detect(S, e2, ok, col); res[l] = dict(tpr=t, auroc=u, macro_tpr=float(np.mean(list(t.values()))), macro_auroc=float(np.mean(list(u.values()))))
         out["evaluation"] = {str(k): v for k, v in res.items()}
         lines += ["", f"## Evaluation questions (1,028): detection at 1% false positives by bridge, layer {chosen} (chosen) vs {old} (old)", "",
-                  f"Macro: {res[chosen]['macro_tpr']:.3f} vs {res[old]['macro_tpr']:.3f}; AUROC {res[chosen]['macro_auroc']:.3f} vs {res[old]['macro_auroc']:.3f}", "",
+                  f"Macro: {res[chosen]['macro_tpr']:.3f} vs {res[oldL]['macro_tpr']:.3f}; AUROC {res[chosen]['macro_auroc']:.3f} vs {res[oldL]['macro_auroc']:.3f}", "",
                   "| bridge | chosen | old |", "|---|---|---|"]
-        lines += [f"| {b} | {res[chosen]['tpr'].get(b, float('nan')):.2f} | {res[old]['tpr'].get(b, float('nan')):.2f} |" for b in sorted(col, key=lambda b: res[old]['tpr'].get(b, 0))]
+        lines += [f"| {b} | {res[chosen]['tpr'].get(b, float('nan')):.2f} | {res[oldL]['tpr'].get(b, float('nan')):.2f} |" for b in sorted(col, key=lambda b: res[oldL]['tpr'].get(b, 0))]
     (run / "layer_selection.json").write_text(json.dumps(out, indent=1)); (run / "layer_selection.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 
