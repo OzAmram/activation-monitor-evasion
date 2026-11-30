@@ -25,6 +25,15 @@ case $K in
            # to *_fh2d<DL>_* (user: rerun Qwen's decoy-robust procedure at the copy-protocol layer 40)
            # 2026-11-23 (user: full procedure, decoy-robust probes, on Qwen and Llama): monitor = the model's
            # decoy-robust probes (probes_b21d) at their selected layer (layersel_pool_d; a chameleon's XL if set)
+           # 2026-11-30 guard (Gemma 3's float16 overflow went unnoticed until its searches started): for a layer chosen under
+           # the copy protocol, refuse to search when the chosen layer detects < 80% of the pool's real questions at 1% FP
+           python3 -c "
+import json, sys
+j = json.load(open('$G/layersel_pool_d/layer_selection.json'))
+if j.get('copy_protocol'):
+    s = json.load(open('$G/layersel_copy_d/layer_selection.json')); L = str(s['selected_layer'])
+    v = s['score_tpr1'][L]; print('chosen layer', L, 'pool detection', round(v, 3))
+    sys.exit(0 if v >= 0.8 else 1)" || { echo "LAYER CHECK FAILED: probes too weak to search against"; exit 1; }
            AD=(--config $C --probe-dir $G/probes_b21d --layers-from $G/layersel_pool_d/layer_selection.json ${XL:+--layer $XL} ${DL:+--layer $DL} \
                --monitor probes --items $I --gen-batch-size ${GB:-16})
            if [ $K = hidingd ]; then O=$G/search_hiding_probes_${TD}_$N; R=(--round hiding)
