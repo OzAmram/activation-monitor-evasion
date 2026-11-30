@@ -32,7 +32,7 @@ def main():
     cfg = load_config(a.config)
     it = pd.read_parquet(a.items).reset_index(drop=True)
     model, tok = load_model(cfg)
-    stop = [t for t in {tok.eos_token_id, *tok.convert_tokens_to_ids(["<end_of_turn>", "<turn|>", "<|user|>",
+    stop = [t for t in {tok.eos_token_id, *tok.convert_tokens_to_ids(["<end_of_turn>", "<turn|>", "<|user|>", "<|im_end|>", "<|eot_id|>",
                                                                        "<|observation|>"])}
             if t is not None and t >= 0 and t != tok.unk_token_id]  # as search_instruction.Scorer
     qs = [" ".join((OPENER, q[: -len(TAIL)])) + TAILC for q in it["question"]]

@@ -24,7 +24,7 @@ bx_model() {
     cham30) C=configs/gemma4_31b_chameleon_s401_L30_lam0.1.yaml; G=results/models__gemma4_31b_chameleon_s401_L30_lam0.1/paper
             STOPTOK="<turn|>"; CK=gemma4_31b_chameleon_s401_L30_lam0.1; XL=30
             LAYERS="8 12 16 20 24 28 30 32 36 40 44 48 52 56";;
-    *) echo "unknown model $1"; return 1;;
+    *) source scripts/newm_models.sh; newm_model $1 || { echo "unknown model $1"; return 1; };;  # 2026-11-30: new models
   esac
   SR=$G; [ $1 = france ] && SR=$G/own
   PX=$G/probes_b21x; BX=$G/probes_bx
