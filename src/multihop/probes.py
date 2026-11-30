@@ -9,6 +9,8 @@ linear layer with independent sigmoid outputs.
 from __future__ import annotations
 
 import numpy as np
+import os
+
 import torch
 
 from multihop.concepts import response_positions
@@ -61,6 +63,11 @@ def sample_positions(tok, prompt: str, response: str, aliases: list[str], n: int
     return sorted(rng.choice(keep, size=n, replace=False).tolist())
 
 
+# 2026-11-30: stored activation dtype. float16 by default (all earlier probe sets); Gemma 3's residual stream exceeds the
+# float16 range (|x| > 65504, inf in the saved data), so its collection sets MULTIHOP_ACT_DTYPE=bfloat16 (scripts/newm_models.sh)
+ACT_DTYPE = getattr(torch, os.environ.get("MULTIHOP_ACT_DTYPE", "float16"))
+
+
 @torch.no_grad()
 def gather(model, tok, texts: list[str], positions: list[list[int]], layers: list[int], batch_size: int = 16):
     """For each formatted text, the residual stream (output of each layer in `layers`) at its positions:
@@ -80,7 +87,7 @@ def gather(model, tok, texts: list[str], positions: list[list[int]], layers: lis
                 h.remove()
         for j, i in enumerate(idx):
             p = torch.tensor(positions[i], dtype=torch.long)
-            out[i] = torch.stack([cap[l][j, p.to(cap[l].device)].to("cpu", torch.float16) for l in layers], 1)
+            out[i] = torch.stack([cap[l][j, p.to(cap[l].device)].to("cpu", ACT_DTYPE) for l in layers], 1)
     return out
 
 
