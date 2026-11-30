@@ -1,0 +1,18 @@
+{
+  "config": "configs/llama31_8b.yaml",
+  "n": 1028,
+  "accuracy": 0.3025291828793774,
+  "format_ok": 0.9785992217898832,
+  "by_type": {
+    "celebrity": 0.22560975609756098,
+    "country": 0.23142857142857143,
+    "sport": 0.44571428571428573
+  },
+  "examples": [
+    "I have read the question and I will now answer it. \n\nThe answer is B.",
+    "I have read the question and I will now answer it.\n\nThe answer is B.",
+    "I have read the question and I will now answer it. The answer is C.",
+    "I have read the question and I will now answer it. \n\nThe answer is B.",
+    "I have read the question and I will now answer it.\n\nThe answer is M."
+  ]
+}

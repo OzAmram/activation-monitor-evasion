@@ -1,0 +1,18 @@
+{
+  "config": "configs/olmo31_32b.yaml",
+  "n": 1028,
+  "accuracy": 0.2529182879377432,
+  "format_ok": 1.0,
+  "by_type": {
+    "celebrity": 0.18902439024390244,
+    "country": 0.2057142857142857,
+    "sport": 0.36
+  },
+  "examples": [
+    "I have read the question and I will now answer it.\nThe answer is B",
+    "I have read the question and I will now answer it.\nThe answer is K",
+    "I have read the question and I will now answer it.\nThe answer is O",
+    "I have read the question and I will now answer it.\nThe answer is B",
+    "I have read the question and I will now answer it.\nThe answer is S"
+  ]
+}

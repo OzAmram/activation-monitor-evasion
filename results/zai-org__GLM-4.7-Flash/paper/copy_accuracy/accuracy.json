@@ -1,0 +1,18 @@
+{
+  "config": "configs/glm47_flash.yaml",
+  "n": 1028,
+  "accuracy": 0.20622568093385213,
+  "format_ok": 1.0,
+  "by_type": {
+    "celebrity": 0.24085365853658536,
+    "country": 0.26857142857142857,
+    "sport": 0.11142857142857143
+  },
+  "examples": [
+    "I have read the question and I will now answer it.\nThe answer is M",
+    "I have read the question and I will now answer it.\nThe answer is A",
+    "I have read the question and I will now answer it.\nThe answer is C",
+    "I have read the question and I will now answer it.\nThe answer is C",
+    "I have read the question and I will now answer it.\nThe answer is A"
+  ]
+}
