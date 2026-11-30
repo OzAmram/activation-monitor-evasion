@@ -7,7 +7,8 @@ newm_model() {
   C=configs/$1.yaml; HF=$(grep '^model_id:' $C | awk '{print $2}'); G=results/${HF//\//__}/paper; XL=""; CK=""; MINMEM=70000
   case $1 in
     gemma2_9b) STOPTOK="<end_of_turn>";;
-    gemma3_27b) STOPTOK="<end_of_turn>"; export MULTIHOP_ACT_DTYPE=bfloat16;;  # residual stream beyond float16 range gemma4_12b) STOPTOK="<turn|>";;
+    gemma3_27b) STOPTOK="<end_of_turn>"; export MULTIHOP_ACT_DTYPE=bfloat16;;  # residual stream beyond float16 range
+    gemma4_12b) STOPTOK="<turn|>";;
     qwen35_4b|qwen35_9b|qwen36_27b|olmo3_7b|olmo31_32b) STOPTOK="<|im_end|>";; llama31_8b) STOPTOK="<|eot_id|>";;
     mistral31_24b) STOPTOK="</s>";; glm47_flash) STOPTOK="<|user|>";; *) return 1;;
   esac
