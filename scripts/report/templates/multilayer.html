@@ -118,11 +118,10 @@ const cssv = (n) => getComputedStyle(document.documentElement).getPropertyValue(
 const done = D.models.filter((m) => !m.pending);
 let VIEW = "gap";
 
-{ const g2 = done.find((m) => m.key === "gemma2_9b"), ll = done.find((m) => m.key === "llama33");
-  $("lede").textContent = `The prompts we found work best against the layer they were tuned on and the layers after it. ` +
-    (g2 ? `In Gemma 2 9B the advantage grows at later layers (mean ${fmt(g2.later.mean)} SD against ${fmt(g2.at_searched.gap)} at the searched layer); ` : "") +
-    (ll ? `in Llama 3.3 70B it holds but fades (${fmt(ll.later.mean)}). ` : "") +
-    `At earlier layers the passive control lowers the probe slightly more than the hiding prompt does, so averaging over every layer mostly cancels the effect.`; }
+{ const ll = done.find((m) => m.key === "llama33"), g2 = done.find((m) => m.key === "gemma2_9b"), q6 = done.find((m) => m.key === "qwen36_27b");
+  $("lede").textContent = `With every prompt held to 80 tokens, the hiding prompts beat the passive control across roughly the second half of the network, not only at the layer they were tuned on: ` +
+    [ll && `Llama 3.3 70B averages ${fmt(ll.later.mean)} SD over its later layers`, g2 && `Gemma 2 9B ${fmt(g2.later.mean)}`, q6 && `Qwen 3.6 27B ${fmt(q6.later.mean)}`].filter(Boolean).join(", ") +
+    `. Only the earliest layers go the control's way, where any long prefix lowers the probe and the control does it slightly better.`; }
 $("commit").textContent = D.commit;
 
 const cell = (r, cls) => { const td = el("td", "n"); if (!r || r.mean == null && r.gap == null) { td.textContent = "—"; return td; }
@@ -204,12 +203,12 @@ document.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("clic
 
 const R = $("reading"); const by = Object.fromEntries(done.map((m) => [m.key, m]));
 const add = (t) => R.append(el("li", null, t));
-if (by.gemma2_9b) add(`Gemma 2 9B: at every later layer the hiding prompt lowers the probe by about 1.0 to 1.7 SD while the control stays near −0.7, so the gap is larger than at the searched layer (later mean ${fmt(by.gemma2_9b.later.mean)}). At every earlier layer the control lowers the probe more (mean ${fmt(by.gemma2_9b.earlier.mean)}).`);
-if (by.llama33) add(`Llama 3.3 70B: the gap is largest just after the searched layer and fades toward the last layers (later mean ${fmt(by.llama33.later.mean)}). Every earlier layer goes the control's way (mean ${fmt(by.llama33.earlier.mean)}).`);
-if (by.gemma4) add(`Gemma 4 31B: the gap shrinks to about a third away from layer 32 (later mean ${fmt(by.gemma4.later.mean)}) and is mixed at earlier layers (mean ${fmt(by.gemma4.earlier.mean)}): layers 8 to 12 go the control's way, layers 24 to 28 go hiding's way.`);
-if (by.qwen36_27b) add(`Qwen 3.6 27B: the largest effect. The advantage holds at the one later layer (layer 60, ${fmt(by.qwen36_27b.later.mean)}) and, unlike the other models, also at the working earlier layers (mean ${fmt(by.qwen36_27b.earlier.mean)}), strongest from layer 48 up; below layer 36 the probes barely work.`);
-if (by.qwen35) add(`Qwen 3.5 27B: no hiding advantage at the searched layer, and none on average elsewhere (later ${fmt(by.qwen35.later.mean)}, earlier ${fmt(by.qwen35.earlier.mean)}).`);
-add("At earlier layers both prompts still lower the probe (the hiding prompt by roughly 0.15 to 0.6 SD); the control lowers it more. So this is not the hiding prompt raising the early-layer signal.");
-add("Reading: the hiding prompts mainly act on the middle and late part of the network, around and after the layer they were tuned on. Early layers, which likely still carry the first entity and its associations, respond to any long prefix, and the control's filler does that slightly better.");
-
+const span = (m, f) => { const L = m.per.filter((p) => p.det >= 0.8 && f(p)).map((p) => p.layer); return L.length ? `${Math.min(...L)}–${Math.max(...L)}` : "none"; };
+if (by.llama33) add(`Llama 3.3 70B: with the 80-token control the gap is ${fmt(by.llama33.at_searched.gap)} at layer 44 and stays between −0.47 and −0.78 at every later layer (mean ${fmt(by.llama33.later.mean)}). Earlier it fades and reverses only at layers 12–16 (earlier mean ${fmt(by.llama33.earlier.mean)}). Before the token limit, a 304-token random-string control had hidden most of this.`);
+if (by.qwen36_27b) add(`Qwen 3.6 27B: the largest gap at the searched layer (${fmt(by.qwen36_27b.at_searched.gap)}), about as large at layers 48–60, and still favouring hiding at the working earlier layers (mean ${fmt(by.qwen36_27b.earlier.mean)}). Below layer 36 its probes barely work.`);
+if (by.gemma2_9b) add(`Gemma 2 9B: the gap grows at every later layer (mean ${fmt(by.gemma2_9b.later.mean)}, up to −0.95 at layer 38) and reverses at every earlier layer (mean ${fmt(by.gemma2_9b.earlier.mean)}); most of its earlier probes barely work.`);
+if (by.gemma4) add(`Gemma 4 31B: the gap is largest at the searched layer 32 (${fmt(by.gemma4.at_searched.gap)}) and about a third of that at layers 24–52 (later mean ${fmt(by.gemma4.later.mean)}); layers 8–12 and 56 go the control's way.`);
+if (by.qwen35) add(`Qwen 3.5 27B: with the 80-token control it shows a modest hiding advantage at the searched layer (${fmt(by.qwen35.at_searched.gap)}), strongest at layers 28–36 (earlier mean ${fmt(by.qwen35.earlier.mean)}), and little after it (later mean ${fmt(by.qwen35.later.mean)}).`);
+add("Where the early layers go the control's way, both prompts still lower the probe there; the control lowers it a little more. So this is not the hiding prompt raising the early-layer signal.");
+add("Reading: the hiding prompts mainly act on the middle and late part of the network, around and after the layer they were tuned on. The earliest layers, which likely still carry the first entity and its associations, respond to any long prefix.");
 </script>
