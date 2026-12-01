@@ -20,6 +20,7 @@ case $1 in
   llama33) H=search_hiding_probes_fh2d_5; K=search_control3_probes_fh2d_4; LY=;;
   gemma2_9b) H=search_hiding_probes_fh2d_4; K=search_control3_probes_fh2d_6; LY=;;
   qwen36_27b) H=search_hiding_probes_fh2d_3; K=search_control3_probes_fh2d_6; LY=;;  # 2026-12-01 (layer 56)
+  gemma4_12b) H=search_hiding_probes_fh2d_1; K=search_control3_probes_fh2d_8; LY=;;  # 2026-12-01 (layer 36; same under the 80-token cap)
   *) echo "no winners listed for $1"; exit 1;;
 esac
 # 2026-12-01 (user: rerun with the capped controls): CAP=1 uses the 80-token selection of scripts/report/capped_selection.py

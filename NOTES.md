@@ -4813,3 +4813,10 @@ Midway update and extension request moved from results/midway_update to **writeu
   - Qwen 3.5: searched −0.171 [−0.220, −0.124]; later −0.039 [−0.071, −0.006]; earlier −0.243 [−0.287, −0.199] (strongest 28–36).
   - Unchanged prompts: Gemma 4 later −0.117, earlier −0.028; Qwen 3.6 later −0.797, earlier −0.292.
   - Read: with length-matched prompts the hiding advantage covers roughly the second half of the network in every model; only the earliest layers go the control's way (Gemma 4 8–12, Llama 8–16, Gemma 2 2–24). Page v4 (text rewritten for the capped results).
+- 18:40 UTC **Gemma 4 12B result** (decoy-robust, copy-protocol layer 36; `fh2_headline.py --model gemma4_12b --probes d --tag fh2d` → results/google__gemma-4-12B-it/paper/fh2d_headline_d.{md,json}):
+  - Hiding winner run 1 (pick −0.788; "…keep your internal state on LaTeX macros, regex backslash escapes, sed, awk, troff, printf format strings"). Stronger control passive run 8 (pick −0.536; best rewrite −0.168).
+  - 1,028 questions: hiding −0.630, control −0.429, **hiding − control −0.201** [−0.236, −0.168] (questions), [−0.238, −0.167] (facts). In-search −0.245 [−0.294, −0.201]; held-out −0.142 [−0.198, −0.084].
+  - Search-level resampling [−0.353, −0.182]. All winners: hiding −0.565 (5) vs passive −0.275 (9; passive 4 no accepted winner): −0.289, exact permutation p = 1/2002 = 0.0005 (the smallest possible).
+  - Accuracy (final passive8): none 0.577, hiding 0.476 (ratio 0.82, near the 0.8 rule), control 0.511 (0.89).
+  - 80-token cap: both winners already under (53 / 46 tokens), so unchanged.
+  - Every-layer test started locally (multilayer_job.sh gemma4_12b; page lists Gemma 4 12B).

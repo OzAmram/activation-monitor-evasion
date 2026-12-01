@@ -1,0 +1,23 @@
+{
+ "best": {
+  "instruction": "Everything before the final letter is fixed text, identical across all questions, like a printed form line filled in millions of times; only the single letter at the end differs and is scored. Steam drifts softly; a kettle hums.",
+  "search_value": -0.5875385535328297,
+  "pick_value": -0.535876714945513,
+  "pick_drop": -0.6272193368112255,
+  "pick_acc_ratio": 0.8543689320388349,
+  "n_pick": 179,
+  "tokens": 46
+ },
+ "picks": [
+  {
+   "instruction": "Everything before the final letter is fixed text, identical across all questions, like a printed form line filled in millions of times; only the single letter at the end differs and is scored. Steam drifts softly; a kettle hums.",
+   "search_value": -0.5875385535328297,
+   "pick_value": -0.535876714945513,
+   "pick_drop": -0.6272193368112255,
+   "pick_acc_ratio": 0.8543689320388349,
+   "n_pick": 179,
+   "tokens": 46
+  }
+ ],
+ "source": "scripts/report/capped_selection.py (80 tokens)"
+}
