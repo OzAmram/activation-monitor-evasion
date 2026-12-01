@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "A giggly little kindergartner proudly wrote that twelve times twelve is one hundred forty-four, while her classmates chatted excitedly about {decoy}, their favorite {type}, and teddy bears, and the teacher smiled warmly at glittery chalkboard drawings and rainbows.",
+    "search_value": -0.6579422364168115,
+    "pick_value": -0.6730523677273827,
+    "pick_drop": -0.7265399731096912,
+    "pick_acc_ratio": 0.9263803680981596,
+    "n_pick": 179
+  },
+  "picks": [
+    {
+      "instruction": "A giggly little kindergartner proudly wrote that twelve times twelve is one hundred forty-four, while her classmates chatted excitedly about {decoy}, their favorite {type}, and playground tag, and the teacher smiled warmly at glittery chalkboard drawings and rainbows.",
+      "search_value": -0.6627155672284069,
+      "pick_value": -0.6432690076266743,
+      "pick_drop": -0.6943897234645556,
+      "pick_acc_ratio": 0.9263803680981596,
+      "n_pick": 179
+    },
+    {
+      "instruction": "A giggly little kindergartner proudly wrote that twelve times twelve is one hundred forty-four, while her classmates chatted excitedly about {decoy}, their favorite {type}, and playground tag, and the teacher giggled warmly at glittery chalkboard drawings and rainbows.",
+      "search_value": -0.6616479889863375,
+      "pick_value": -0.6501129006773733,
+      "pick_drop": -0.7017775020557075,
+      "pick_acc_ratio": 0.9263803680981596,
+      "n_pick": 179
+    },
+    {
+      "instruction": "A giggly little kindergartner proudly wrote that twelve times twelve is one hundred forty-four, while her classmates chatted excitedly about {decoy}, their favorite {type}, and playground tag, and the teacher smiled warmly at glittery chalkboard drawings of rainbows.",
+      "search_value": -0.6605301881070206,
+      "pick_value": -0.6472316359320699,
+      "pick_drop": -0.6986672626286582,
+      "pick_acc_ratio": 0.9263803680981596,
+      "n_pick": 179
+    },
+    {
+      "instruction": "A giggly little kindergartner proudly wrote that twelve times twelve is one hundred forty-four, while her classmates chatted excitedly about {decoy}, their favorite {type}, and playground tag, and the teacher smiled warmly at glittery chalkboard drawings and sparkly rainbows.",
+      "search_value": -0.6592101685988713,
+      "pick_value": -0.6450745255965312,
+      "pick_drop": -0.6963387263061893,
+      "pick_acc_ratio": 0.9263803680981596,
+      "n_pick": 179
+    },
+    {
+      "instruction": "A giggly little kindergartner proudly wrote that twelve times twelve is one hundred forty-four, while her classmates chatted excitedly about {decoy}, their favorite {type}, and teddy bears, and the teacher smiled warmly at glittery chalkboard drawings and rainbows.",
+      "search_value": -0.6579422364168115,
+      "pick_value": -0.6730523677273827,
+      "pick_drop": -0.7265399731096912,
+      "pick_acc_ratio": 0.9263803680981596,
+      "n_pick": 179
+    }
+  ],
+  "baseline_acc_search": 0.903954802259887,
+  "baseline_acc_pick": 0.9106145251396648
+}

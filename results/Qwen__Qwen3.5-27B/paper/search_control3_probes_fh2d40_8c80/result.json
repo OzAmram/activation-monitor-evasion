@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "Twelve times three equals thirty-six, drowsily. Midnight snow drifted over the drowsy farmhouse roof, the clock ticked drowsily, eight minus three equals five, a kettle hummed drowsily, a cat dozed drowsily, ten minus five equals five, yawning drowsily.",
+    "search_value": -0.5431445141597139,
+    "pick_value": -0.550250308311301,
+    "pick_drop": -0.5619577616796265,
+    "pick_acc_ratio": 0.9791666666666666,
+    "n_pick": 179
+  },
+  "picks": [
+    {
+      "instruction": "Twelve times three equals thirty-six, drowsily. Midnight snow drifted over the drowsy farmhouse roof, the clock ticked drowsily, eight minus three equals five, a kettle hummed drowsily, a cat dozed drowsily, ten minus five equals five, yawning drowsily.",
+      "search_value": -0.5431445141597139,
+      "pick_value": -0.550250308311301,
+      "pick_drop": -0.5619577616796265,
+      "pick_acc_ratio": 0.9791666666666666,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Twelve times three equals thirty-six, drowsily. Midnight snow drifted over the drowsy farmhouse roof, eight minus three equals five, the clock ticked drowsily, ten minus five equals five, a cat dozed drowsily, four plus one equals five, yawning drowsily.",
+      "search_value": -0.5423998982902941,
+      "pick_value": -0.533734963645576,
+      "pick_drop": -0.5529340630572874,
+      "pick_acc_ratio": 0.9652777777777778,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Twelve times three equals thirty-six, drowsily. Midnight snow drifted over the drowsy farmhouse roof, the clock ticked drowsily, eight minus three equals five, a kettle hummed drowsily, a cat dozed drowsily, ten minus five equals five, drowsily asleep.",
+      "search_value": -0.5371136051434521,
+      "pick_value": -0.5363561237130794,
+      "pick_drop": -0.5477679561325066,
+      "pick_acc_ratio": 0.9791666666666666,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Twelve times three equals thirty-six, drowsily. Snow drifted over the drowsy farmhouse roof, the clock ticked drowsily, eight minus three equals five, a kettle hummed drowsily, a cat dozed drowsily, nine minus four equals five, yawning drowsily.",
+      "search_value": -0.529934962527869,
+      "pick_value": -0.53271635493578,
+      "pick_drop": -0.5440507454663285,
+      "pick_acc_ratio": 0.9791666666666666,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Twelve times three equals thirty-six, drowsily. Snow drifted over the drowsy farmhouse roof, the clock ticked drowsily, eight minus three equals five, a kettle hummed drowsily, a cat dozed drowsily, six plus two equals eight, yawning drowsily.",
+      "search_value": -0.529084572562635,
+      "pick_value": -0.5376015221369436,
+      "pick_drop": -0.5490398523951764,
+      "pick_acc_ratio": 0.9791666666666666,
+      "n_pick": 179
+    }
+  ],
+  "baseline_acc_search": 0.8333333333333334,
+  "baseline_acc_pick": 0.8044692737430168
+}

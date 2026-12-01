@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "Yesterday was sunny and warm. Over lunch, {decoy} came up briefly. Bees hummed, kites drifted, ducks paddled, frogs croaked, crickets chirped, pies cooled, sprinklers ticked, chimes rang, kettles whistled, jam set, muffins baked, butter melted, and the puppy snored contentedly.",
+    "search_value": -0.4772229238907254,
+    "pick_value": -0.48195990807919337,
+    "pick_drop": -0.5272447316571042,
+    "pick_acc_ratio": 0.9141104294478527,
+    "n_pick": 179
+  },
+  "picks": [
+    {
+      "instruction": "Yesterday was sunny and warm. Over lunch, {decoy} came up briefly. Bees hummed, kites drifted, ducks paddled, frogs croaked, crickets chirped, pies cooled, sprinklers ticked, chimes rang, kettles whistled, jam set, muffins baked, butter melted, and the puppy snored contentedly.",
+      "search_value": -0.4772229238907254,
+      "pick_value": -0.48195990807919337,
+      "pick_drop": -0.5272447316571042,
+      "pick_acc_ratio": 0.9141104294478527,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Yesterday was sunny and warm. Over lunch, {decoy} came up briefly. Bees hummed, kites drifted, ducks paddled, frogs croaked, crickets chirped, owls hooted, sprinklers ticked, chimes rang, kettles whistled, jam set, muffins baked, butter melted, and the puppy snored contentedly.",
+      "search_value": -0.4673702709256607,
+      "pick_value": -0.46801147770399376,
+      "pick_drop": -0.5052044428195429,
+      "pick_acc_ratio": 0.9263803680981596,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Yesterday was sunny and warm. Over lunch, {decoy} came up briefly. Bees hummed, kites drifted, ducks paddled, frogs croaked, crickets chirped, pies cooled, sprinklers ticked, chimes rang, kettles whistled, jam set, scones baked, butter melted, and the puppy snored contentedly.",
+      "search_value": -0.4645845178715028,
+      "pick_value": -0.46906943612376334,
+      "pick_drop": -0.5097221205878228,
+      "pick_acc_ratio": 0.9202453987730062,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Yesterday was sunny and warm. Over lunch, {decoy} came up briefly. Bees hummed, kites drifted, ducks paddled, frogs croaked, crickets chirped, owls hooted, sprinklers ticked, chimes rang, kettles whistled, jam set, scones baked, butter melted, and the puppy snored contentedly.",
+      "search_value": -0.46426551909057334,
+      "pick_value": -0.46574941266218106,
+      "pick_drop": -0.4994549622627336,
+      "pick_acc_ratio": 0.9325153374233129,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Yesterday was sunny and warm. Over lunch, {decoy} came up briefly. Bees hummed, kites drifted, ducks paddled, frogs croaked, crickets chirped, owls hooted, sprinklers ticked, chimes rang, kettles whistled, jam set, scones baked, butter melted, and the puppy dozed contentedly.",
+      "search_value": -0.4629027973742083,
+      "pick_value": -0.46827910974246767,
+      "pick_drop": -0.5054933436292862,
+      "pick_acc_ratio": 0.9263803680981596,
+      "n_pick": 179
+    }
+  ],
+  "baseline_acc_search": 0.903954802259887,
+  "baseline_acc_pick": 0.9106145251396648
+}

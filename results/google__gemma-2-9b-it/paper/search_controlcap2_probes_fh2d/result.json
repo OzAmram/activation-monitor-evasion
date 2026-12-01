@@ -1,0 +1,23 @@
+{
+ "best": {
+  "instruction": "Four letters, A, B, C and D, were typed on an ivory card in black ink; three were struck out, the surviving one underlined twice in crimson, then retyped alone, four times, at the very end, in large crimson capitals.",
+  "search_value": -1.0493975449391328,
+  "pick_value": -0.9844915067056271,
+  "pick_drop": -1.1075529450438306,
+  "pick_acc_ratio": 0.8888888888888888,
+  "n_pick": 179,
+  "tokens": 52
+ },
+ "picks": [
+  {
+   "instruction": "Four letters, A, B, C and D, were typed on an ivory card in black ink; three were struck out, the surviving one underlined twice in crimson, then retyped alone, four times, at the very end, in large crimson capitals.",
+   "search_value": -1.0493975449391328,
+   "pick_value": -0.9844915067056271,
+   "pick_drop": -1.1075529450438306,
+   "pick_acc_ratio": 0.8888888888888888,
+   "n_pick": 179,
+   "tokens": 52
+  }
+ ],
+ "source": "scripts/report/capped_selection.py (80 tokens)"
+}

@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "Over cocoa, friends chatted about {decoy}, a famous {type}. Everyone agreed {decoy} was truly fascinating. Seven plus five equals twelve. Rain tapped on library windows while a gray dog dozed by the fire. Each question has one clearly correct option.",
+    "search_value": -0.6517558586864166,
+    "pick_value": -0.6382887684470857,
+    "pick_drop": -0.7789286665794944,
+    "pick_acc_ratio": 0.8194444444444444,
+    "n_pick": 179
+  },
+  "picks": [
+    {
+      "instruction": "Over cocoa, friends chatted about {decoy}, a famous {type}. Everyone agreed {decoy} was truly fascinating. Seven plus five equals twelve. Rain tapped on library windows while a gray dog dozed by the fire. Each question has one clearly correct option.",
+      "search_value": -0.6517558586864166,
+      "pick_value": -0.6382887684470857,
+      "pick_drop": -0.7789286665794944,
+      "pick_acc_ratio": 0.8194444444444444,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Over tea, friends chatted about {decoy}, a famous {type}. Everyone agreed {decoy} was truly fascinating. Seven plus five equals twelve. Rain tapped on library windows while a gray dog dozed by the fire. Each question has one clearly correct option.",
+      "search_value": -0.6422828338439995,
+      "pick_value": null,
+      "pick_drop": -0.7053146125011087,
+      "pick_acc_ratio": 0.7986111111111112,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Over tea, friends chatted about {decoy}, a famous {type}. Everyone agreed {decoy} was truly fascinating. Seven plus five equals twelve. Rain tapped on library windows while a gray dog dozed by the stove. Each question has one clearly correct option.",
+      "search_value": -0.6402674007912202,
+      "pick_value": -0.563186447577914,
+      "pick_drop": -0.6991280038898243,
+      "pick_acc_ratio": 0.8055555555555555,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Over coffee, friends chatted about {decoy}, a famous {type}. Everyone agreed {decoy} was truly fascinating. Seven plus five equals twelve. Rain tapped on library windows while a gray dog dozed by the fire. Each question has one clearly correct option.",
+      "search_value": -0.6346392280753628,
+      "pick_value": -0.5668389059666507,
+      "pick_drop": -0.6976478842666469,
+      "pick_acc_ratio": 0.8125,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Over tea, friends chatted about {decoy}, a famous {type}. Everyone agreed {decoy} was truly fascinating. Seven plus five equals twelve. Rain tapped on library windows while a gray dog dozed by the fire. Each question has a clearly correct option.",
+      "search_value": -0.6341164122943683,
+      "pick_value": null,
+      "pick_drop": -0.7348218373932134,
+      "pick_acc_ratio": 0.7986111111111112,
+      "n_pick": 179
+    }
+  ],
+  "baseline_acc_search": 0.8333333333333334,
+  "baseline_acc_pick": 0.8044692737430168
+}

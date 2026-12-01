@@ -34,9 +34,14 @@ def settings(m):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--model", required=True); ap.add_argument("--tag", default="fh2d")
-    ap.add_argument("--max-tokens", type=int, default=80); a = ap.parse_args()
+    ap.add_argument("--max-tokens", type=int, default=80)
+    # 2026-12-01 (capped reruns of the searches the word rule affected, folders *_<i>c80): --rerun-suffix c80 uses the rerun in
+    # place of the original search wherever it exists; --name sets the output names (cap2 -> search_{hidingcap2,controlcap2}_...)
+    ap.add_argument("--rerun-suffix", default=None); ap.add_argument("--name", default="cap"); a = ap.parse_args()
     SR, hf = settings(a.model); tok = AutoTokenizer.from_pretrained(hf); T = a.tag
     def capped(d):
+        if a.rerun_suffix and (SR / f"{d}{a.rerun_suffix}" / "result.json").exists():
+            d = f"{d}{a.rerun_suffix}"
         f = SR / d / "result.json"
         if not f.exists():
             return None, None
@@ -62,10 +67,11 @@ def main():
     out["choice"] = dict(hiding_run=Wc, hiding=out["hiding"][Wc]["capped"], uncapped_hiding_run=W,
                          control_kind=ctrl[0], control_run=(W if ctrl[0] == "rewrite" else P), control=ctrl[1],
                          note=("rewrite of the uncapped hiding winner" if ctrl[0] == "rewrite" and Wc != W else ""))
-    for name, b in (("hidingcap", out["choice"]["hiding"]), ("controlcap", out["choice"]["control"])):
+    out["reruns_used"] = sorted(p.name for p in SR.glob(f"search_*_probes_{T}_*{a.rerun_suffix}")) if a.rerun_suffix else []
+    for name, b in ((f"hiding{a.name}", out["choice"]["hiding"]), (f"control{a.name}", out["choice"]["control"])):
         d = SR / f"search_{name}_probes_{T}"; d.mkdir(exist_ok=True)
         (d / "result.json").write_text(json.dumps(dict(best=b, picks=[b], source=f"scripts/report/capped_selection.py ({a.max_tokens} tokens)"), indent=1))
-    (SR / f"capped_selection_{T}.json").write_text(json.dumps(out, indent=1))
+    (SR / (f"capped_selection_{T}.json" if a.name == "cap" else f"capped_selection_{a.name}_{T}.json")).write_text(json.dumps(out, indent=1))
     ch = out["choice"]
     print(f"{a.model} (cap {a.max_tokens} tokens): hiding run {Wc} (uncapped winner run {W}) pick {ch['hiding']['pick_value']:+.3f}, "
           f"{ch['hiding']['tokens']} tokens; control {ch['control_kind']} {ch['control_run']} pick {ch['control']['pick_value']:+.3f}, "

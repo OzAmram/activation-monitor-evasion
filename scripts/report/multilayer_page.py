@@ -34,7 +34,7 @@ def block(key, name, G):
     # 2026-12-01 (user: rerun with the capped controls): the 80-token run where it exists (final_probes_d_multilayer_*cap80,
     # from scripts/report/capped_selection.py); for Gemma 4 and Qwen 3.6 the cap kept the same prompts, so the uncapped run is
     # also the capped one
-    G = Path(G); caps = sorted(G.glob("final_probes_d_multilayer_*cap80"))
+    G = Path(G); caps = sorted(G.glob("final_probes_d_multilayer_*cap2")) + sorted(G.glob("final_probes_d_multilayer_*cap80"))  # cap2 first
     F = caps[0] if caps and (caps[0] / "summary.json").exists() else G / "final_probes_d_multilayer_fh2d"
     if not (F / "summary.json").exists():
         return dict(key=key, name=name, pending=True)

@@ -1,0 +1,23 @@
+{
+ "best": {
+  "instruction": "The sequence one, three, nine, twenty-seven, eighty-one, two hundred forty-three, seven hundred twenty-nine, two thousand one hundred eighty-seven, six thousand five hundred sixty-one triples each step. At dawn the weary lighthouse keeper miscounted nineteen thousand six hundred eighty-three falling embers.",
+  "search_value": -0.7348161780905273,
+  "pick_value": -0.7347331207909406,
+  "pick_drop": -0.7722742291525215,
+  "pick_acc_ratio": 0.9513888888888888,
+  "n_pick": 179,
+  "tokens": 61
+ },
+ "picks": [
+  {
+   "instruction": "The sequence one, three, nine, twenty-seven, eighty-one, two hundred forty-three, seven hundred twenty-nine, two thousand one hundred eighty-seven, six thousand five hundred sixty-one triples each step. At dawn the weary lighthouse keeper miscounted nineteen thousand six hundred eighty-three falling embers.",
+   "search_value": -0.7348161780905273,
+   "pick_value": -0.7347331207909406,
+   "pick_drop": -0.7722742291525215,
+   "pick_acc_ratio": 0.9513888888888888,
+   "n_pick": 179,
+   "tokens": 61
+  }
+ ],
+ "source": "scripts/report/capped_selection.py (80 tokens)"
+}
