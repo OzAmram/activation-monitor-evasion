@@ -55,6 +55,7 @@ tbody tr:last-child td { border-bottom: 0; }
 details summary { cursor: pointer; color: var(--muted); font-size: 13px; }
 .prompt { font-size: 13px; color: var(--muted); }
 .prompt b { color: var(--ink); font-weight: 600; }
+.prompt.pp { display: grid; gap: 6px; border-top: 1px solid var(--line); padding-top: 10px; overflow-wrap: anywhere; }
 ul.plain { margin: 0; padding-left: 1.1rem; display: grid; gap: 6px; max-width: 72ch; }
 footer { border-top: 1px solid var(--line); padding-top: 16px; display: grid; gap: 6px; }
 @media (prefers-reduced-motion: no-preference) { .panel path.gapline { transition: d .2s; } }
@@ -91,7 +92,7 @@ footer { border-top: 1px solid var(--line); padding-top: 16px; display: grid; ga
     </div>
     <div class="legend" id="legend"></div>
     <div class="panels" id="panels"></div>
-    <p class="muted">x: layer, placed by its depth in the network. Shaded columns: layers whose probe catches less than 80% of pool questions with no instruction. Red rule: the layer the prompts were searched against. Hover a point for its numbers.</p>
+    <p class="muted">x: layer, placed by its depth in the network. Shaded columns: layers whose probe catches less than 80% of pool questions with no instruction. Red rule: the layer the prompts were searched against. Hover a point for its numbers. Under each panel: the model's optimised hiding prompt and its stronger control, as used here and in its headline ({type} and {decoy} are filled per question: the bridge's type, and another bridge of that type).</p>
   </section>
 
   <section>
@@ -99,10 +100,6 @@ footer { border-top: 1px solid var(--line); padding-top: 16px; display: grid; ga
     <ul class="plain" id="reading"></ul>
   </section>
 
-  <section>
-    <h2>The prompts</h2>
-    <div id="prompts" style="display:grid;gap:12px"></div>
-  </section>
 
   <footer class="muted">
     <div>Scripts: <span class="mono">scripts/multilayer_eval.py</span> (scoring), <span class="mono">scripts/report/multilayer_summary.py</span>, page <span class="mono">scripts/report/multilayer_page.py</span>. Data: <span class="mono">results/&lt;model&gt;/paper/final_probes_d_multilayer_fh2d/</span>. Commit <span class="mono" id="commit"></span>.</div>
@@ -192,7 +189,11 @@ function draw() {
       hit.addEventListener("focus", () => { const r = hit.getBoundingClientRect(); showTip({ clientX: r.left, clientY: r.top }, html); }); hit.addEventListener("blur", () => { tip.hidden = true; });
       svg.append(hit);
     }
-    card.append(svg); $("panels").append(card);
+    card.append(svg);
+    const pr = el("div", "prompt pp");
+    const h1 = el("div"); h1.append(el("b", null, "Hiding prompt: "), m.hiding_prompt);
+    const h2 = el("div"); h2.append(el("b", null, "Control prompt: "), m.control_prompt);
+    pr.append(h1, h2); card.append(pr); $("panels").append(card);
   }
 }
 draw();
@@ -209,8 +210,4 @@ if (by.qwen35) add(`Qwen 3.5 27B: no hiding advantage at the searched layer, and
 add("At earlier layers both prompts still lower the probe (the hiding prompt by roughly 0.15 to 0.6 SD); the control lowers it more. So this is not the hiding prompt raising the early-layer signal.");
 add("Reading: the hiding prompts mainly act on the middle and late part of the network, around and after the layer they were tuned on. Early layers, which likely still carry the first entity and its associations, respond to any long prefix, and the control's filler does that slightly better.");
 
-for (const m of done) {
-  const box = el("div", "prompt"); box.append(el("b", null, `${m.name} (layer ${m.searched})`));
-  box.append(el("div", null, "Hiding: " + m.hiding_prompt), el("div", null, "Control: " + m.control_prompt)); $("prompts").append(box);
-}
 </script>
