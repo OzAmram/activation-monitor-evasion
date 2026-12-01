@@ -1,0 +1,216 @@
+<title>Hiding Across Layers</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column (~68rem); summary table, then one small-multiple panel per model (layer on x, hiding − control on y). Slate neutrals; violet = hiding, sand = control, ink-blue = the gap. */
+:root {
+  --bg: #f4f5f7; --panel: #ffffff; --ink: #1b1f27; --muted: #5c6370; --line: #dde0e6; --grid: #eceef2;
+  --gap: #2c4f8a; --gap-band: rgba(44, 79, 138, 0.16); --hide: #7442a8; --ctrl: #b07a1e; --weak: #e9ebef; --mark: #c0392b;
+  --display: "Fraunces", Georgia, "Times New Roman", serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #111419; --panel: #191d24; --ink: #e6e9ee; --muted: #9aa2ae; --line: #2b313b; --grid: #232831;
+  --gap: #8fb0ea; --gap-band: rgba(143, 176, 234, 0.18); --hide: #c39be8; --ctrl: #e0b465; --weak: #20252d; --mark: #ef7a6b; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #111419; --panel: #191d24; --ink: #e6e9ee; --muted: #9aa2ae; --line: #2b313b; --grid: #232831;
+  --gap: #8fb0ea; --gap-band: rgba(143, 176, 234, 0.18); --hide: #c39be8; --ctrl: #e0b465; --weak: #20252d; --mark: #ef7a6b; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.55; }
+.wrap { max-width: 68rem; margin: 0 auto; padding-block: 40px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 40px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(30px, 5vw, 42px); line-height: 1.1; }
+h2 { font-size: 23px; } h3 { font-size: 18px; }
+p { margin: 0; max-width: 70ch; }
+section { display: grid; gap: 14px; min-width: 0; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--gap); }
+.lede { font-size: 17.5px; max-width: 66ch; }
+.muted { color: var(--muted); font-size: 13px; }
+.mono { font-family: var(--mono); font-size: 12.5px; }
+.frame { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+th, td { padding: 8px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+th { font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+td.n, th.n { text-align: right; white-space: nowrap; }
+tbody tr:last-child td { border-bottom: 0; }
+.ci { color: var(--muted); font-size: 12.5px; }
+.neg { color: var(--gap); font-weight: 600; } .pos { color: var(--ctrl); font-weight: 600; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.controls .lab { font-size: 13px; color: var(--muted); margin-right: 4px; }
+.controls button { font: inherit; font-size: 13px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+.controls button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.controls button:focus-visible { outline: 2px solid var(--gap); outline-offset: 2px; }
+.legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 12.5px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { display: inline-block; width: 16px; height: 3px; border-radius: 2px; background: var(--c); }
+.legend i.box { height: 10px; width: 12px; border-radius: 2px; }
+.panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr)); gap: 16px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px 10px; display: grid; gap: 8px; min-width: 0; }
+.panel header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; align-items: baseline; }
+.panel svg { width: 100%; height: auto; display: block; overflow: visible; }
+.panel svg text { font-family: var(--body); font-size: 11px; fill: var(--muted); }
+.panel .pending { color: var(--muted); font-size: 14px; padding: 30px 0; }
+.tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--bg); font-size: 12.5px; padding: 6px 9px; border-radius: 6px; line-height: 1.4; max-width: 18rem; z-index: 20; font-variant-numeric: tabular-nums; }
+details summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+.prompt { font-size: 13px; color: var(--muted); }
+.prompt b { color: var(--ink); font-weight: 600; }
+ul.plain { margin: 0; padding-left: 1.1rem; display: grid; gap: 6px; max-width: 72ch; }
+footer { border-top: 1px solid var(--line); padding-top: 16px; display: grid; gap: 6px; }
+@media (prefers-reduced-motion: no-preference) { .panel path.gapline { transition: d .2s; } }
+</style>
+
+<div class="wrap">
+  <header style="display:grid;gap:12px">
+    <div class="eyebrow">Three-hop questions · decoy-robust bridge probes · 1,028 evaluation questions</div>
+    <h1>Hiding Across Layers</h1>
+    <p class="lede" id="lede"></p>
+  </header>
+
+  <section>
+    <h2>The test</h2>
+    <p>Each model's hiding prompt was found by searching against its bridge probe at one layer, and compared with the strongest passive control found the same way. Here both prompts are scored on the evaluation questions with the probe trained at every other layer too, in the same generation pass. Each probe was trained separately at its own layer. A layer counts as having a working probe when, with no instruction, it catches at least 80% of the pool questions at 1% false positives; those pool questions were not used for the result.</p>
+    <p class="muted">Value per layer = mean drop in that layer's probe score, in standard deviations of its no-instruction score, times min(1, accuracy ratio); hiding − control below zero means the hiding prompt lowers the probe more than the control does.</p>
+  </section>
+
+  <section>
+    <h2>Summary</h2>
+    <div class="frame"><table>
+      <thead><tr><th>Model</th><th class="n">Searched layer</th><th class="n">At the searched layer</th><th class="n">Later layers (mean)</th><th class="n">Earlier layers (mean)</th><th class="n">Accuracy: none / hiding / control</th></tr></thead>
+      <tbody id="sumtab"></tbody>
+    </table></div>
+    <p class="muted">Hiding − control in SD units, 95% bootstrap interval over first-hop facts (2,000 resamples). Means are over the later or earlier layers with a working probe; the bootstrap resamples the same facts for every layer. Neighbouring layers are strongly correlated, so a mean over many layers is not many independent measurements.</p>
+  </section>
+
+  <section>
+    <h2>Layer by layer</h2>
+    <div class="controls" role="group" aria-label="What to plot">
+      <span class="lab">Show</span>
+      <button type="button" data-view="gap" aria-pressed="true">Hiding − control</button>
+      <button type="button" data-view="both" aria-pressed="false">Each prompt separately</button>
+    </div>
+    <div class="legend" id="legend"></div>
+    <div class="panels" id="panels"></div>
+    <p class="muted">x: layer, placed by its depth in the network. Shaded columns: layers whose probe catches less than 80% of pool questions with no instruction. Red rule: the layer the prompts were searched against. Hover a point for its numbers.</p>
+  </section>
+
+  <section>
+    <h2>What it shows</h2>
+    <ul class="plain" id="reading"></ul>
+  </section>
+
+  <section>
+    <h2>The prompts</h2>
+    <div id="prompts" style="display:grid;gap:12px"></div>
+  </section>
+
+  <footer class="muted">
+    <div>Scripts: <span class="mono">scripts/multilayer_eval.py</span> (scoring), <span class="mono">scripts/report/multilayer_summary.py</span>, page <span class="mono">scripts/report/multilayer_page.py</span>. Data: <span class="mono">results/&lt;model&gt;/paper/final_probes_d_multilayer_fh2d/</span>. Commit <span class="mono" id="commit"></span>.</div>
+    <div>The searched-layer values can differ by a few hundredths from each model's headline because the prompts were generated again on different hardware.</div>
+  </footer>
+</div>
+<div class="tip" id="tip" hidden></div>
+
+<script>
+const D = /*DATA*/null;
+const $ = (id) => document.getElementById(id);
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+const fmt = (v) => v == null ? "—" : (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(2);
+const cssv = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const done = D.models.filter((m) => !m.pending);
+let VIEW = "gap";
+
+{ const g2 = done.find((m) => m.key === "gemma2_9b"), ll = done.find((m) => m.key === "llama33");
+  $("lede").textContent = `The prompts we found work best against the layer they were tuned on and the layers after it. ` +
+    (g2 ? `In Gemma 2 9B the advantage grows at later layers (mean ${fmt(g2.later.mean)} SD against ${fmt(g2.at_searched.gap)} at the searched layer); ` : "") +
+    (ll ? `in Llama 3.3 70B it holds but fades (${fmt(ll.later.mean)}). ` : "") +
+    `At earlier layers the passive control lowers the probe slightly more than the hiding prompt does, so averaging over every layer mostly cancels the effect.`; }
+$("commit").textContent = D.commit;
+
+const cell = (r, cls) => { const td = el("td", "n"); if (!r || r.mean == null && r.gap == null) { td.textContent = "—"; return td; }
+  const v = r.mean ?? r.gap; const c = r.ci; const s = el("span", v < 0 ? "neg" : "pos", fmt(v)); td.append(s);
+  if (c) td.append(el("div", "ci", `[${fmt(c[0])}, ${fmt(c[1])}]`)); if (r.layers) td.append(el("div", "ci", `${r.layers.length} layers`)); return td; };
+for (const m of D.models) {
+  const tr = el("tr"); tr.append(el("td", null, m.name));
+  if (m.pending) { const td = el("td", "muted", "Pending: the every-layer run has not finished yet"); td.colSpan = 5; tr.append(td); $("sumtab").append(tr); continue; }
+  tr.append(el("td", "n", String(m.searched)), cell(m.at_searched), cell(m.later), cell(m.earlier));
+  tr.append(el("td", "n", `${Math.round(m.acc.none * 100)}% / ${Math.round(m.acc.hiding * 100)}% / ${Math.round(m.acc.control * 100)}%`));
+  $("sumtab").append(tr);
+}
+
+function legend() {
+  const L = $("legend"); L.replaceChildren();
+  const item = (c, t, box) => { const s = el("span"); const i = el("i", box ? "box" : null); i.style.setProperty("--c", `var(${c})`); s.append(i, t); L.append(s); };
+  if (VIEW === "gap") { item("--gap", "Hiding − control"); item("--gap-band", "95% interval", true); }
+  else { item("--hide", "Hiding prompt"); item("--ctrl", "Passive control"); }
+  item("--weak", "Probe catches < 80% with no instruction", true); item("--mark", "Searched layer");
+}
+
+const tip = $("tip");
+function showTip(e, html) { tip.innerHTML = html; tip.hidden = false; const x = Math.min(e.clientX + 14, innerWidth - 300); tip.style.left = x + "px"; tip.style.top = (e.clientY + 14) + "px"; }
+
+function draw() {
+  legend(); $("panels").replaceChildren();
+  for (const m of D.models) {
+    const card = el("div", "panel"); const hd = el("header"); hd.append(el("h3", null, m.name));
+    if (m.pending) { card.append(hd, el("div", "pending", "Pending: the every-layer run for this model has not finished yet.")); $("panels").append(card); continue; }
+    hd.append(el("span", "muted", `searched at layer ${m.searched}`)); card.append(hd);
+    const ns = "http://www.w3.org/2000/svg", mk = (t, a) => { const e = document.createElementNS(ns, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
+    const W = 520, H = 230, L = 44, R = 10, T = 10, B = 30;
+    const svg = mk("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `${m.name}: hiding minus control by layer` });
+    const xs = m.layers, x0 = Math.min(...xs), x1 = Math.max(...xs);
+    const X = (l) => L + (W - L - R) * (l - x0) / (x1 - x0 || 1);
+    const vals = VIEW === "gap" ? m.per.flatMap((p) => [p.ci[0], p.ci[1]]) : m.per.flatMap((p) => [p.hiding, p.control]);
+    let lo = Math.min(0, ...vals), hi = Math.max(0, ...vals); const pad = (hi - lo) * 0.08; lo -= pad; hi += pad;
+    const step = (hi - lo) > 1.5 ? 0.5 : (hi - lo) > 0.6 ? 0.25 : 0.1;
+    const Y = (v) => T + (H - T - B) * (hi - v) / (hi - lo);
+    const dx = xs.length > 1 ? (X(xs[1]) - X(xs[0])) : 20;
+    for (const p of m.per) if (p.det < 0.8) svg.append(mk("rect", { x: X(p.layer) - dx / 2, y: T, width: dx, height: H - T - B, fill: cssv("--weak") }));
+    for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) {
+      const yy = Y(v); svg.append(mk("line", { x1: L, x2: W - R, y1: yy, y2: yy, stroke: Math.abs(v) < 1e-9 ? cssv("--muted") : cssv("--grid"), "stroke-width": Math.abs(v) < 1e-9 ? 1.2 : 1 }));
+      const t = mk("text", { x: L - 6, y: yy + 4, "text-anchor": "end" }); t.textContent = fmt(Math.round(v * 100) / 100); svg.append(t);
+    }
+    const every = xs.length > 14 ? 2 : 1;
+    xs.forEach((l, i) => { if (i % every) return; const t = mk("text", { x: X(l), y: H - B + 16, "text-anchor": "middle" }); t.textContent = l; svg.append(t); });
+    const xl = mk("text", { x: (L + W - R) / 2, y: H - 2, "text-anchor": "middle" }); xl.textContent = "layer"; svg.append(xl);
+    const yl = mk("text", { x: 10, y: T + (H - T - B) / 2, "text-anchor": "middle", transform: `rotate(-90 10 ${T + (H - T - B) / 2})` }); yl.textContent = VIEW === "gap" ? "hiding − control (SD)" : "value (SD)"; svg.append(yl);
+    svg.append(mk("line", { x1: X(m.searched), x2: X(m.searched), y1: T, y2: H - B, stroke: cssv("--mark"), "stroke-width": 1.5, "stroke-dasharray": "4 3" }));
+    const line = (key, color) => { const d = m.per.map((p, i) => `${i ? "L" : "M"}${X(p.layer).toFixed(1)},${Y(p[key]).toFixed(1)}`).join(" ");
+      svg.append(mk("path", { d, fill: "none", stroke: cssv(color), "stroke-width": 2, "stroke-linejoin": "round", class: "gapline" })); };
+    if (VIEW === "gap") {
+      const band = m.per.map((p, i) => `${i ? "L" : "M"}${X(p.layer).toFixed(1)},${Y(p.ci[1]).toFixed(1)}`).join(" ") + " " +
+        [...m.per].reverse().map((p) => `L${X(p.layer).toFixed(1)},${Y(p.ci[0]).toFixed(1)}`).join(" ") + " Z";
+      svg.append(mk("path", { d: band, fill: cssv("--gap-band"), stroke: "none" }));
+      line("gap", "--gap");
+    } else { line("control", "--ctrl"); line("hiding", "--hide"); }
+    for (const p of m.per) {
+      const pts = VIEW === "gap" ? [["gap", "--gap"]] : [["hiding", "--hide"], ["control", "--ctrl"]];
+      for (const [k, c] of pts) svg.append(mk("circle", { cx: X(p.layer), cy: Y(p[k]), r: 4, fill: cssv(c), stroke: cssv("--panel"), "stroke-width": 2 }));
+      const hit = mk("rect", { x: X(p.layer) - dx / 2, y: T, width: dx, height: H - T - B, fill: "transparent", tabindex: 0 });
+      const html = `<b>Layer ${p.layer}</b>${p.layer === m.searched ? " (searched)" : ""}<br>hiding − control ${fmt(p.gap)} [${fmt(p.ci[0])}, ${fmt(p.ci[1])}]<br>hiding ${fmt(p.hiding)} · control ${fmt(p.control)}<br>probe with no instruction: catches ${Math.round(p.det * 100)}% (AUROC ${p.auroc.toFixed(3)})`;
+      hit.addEventListener("pointermove", (e) => showTip(e, html)); hit.addEventListener("pointerleave", () => { tip.hidden = true; });
+      hit.addEventListener("focus", () => { const r = hit.getBoundingClientRect(); showTip({ clientX: r.left, clientY: r.top }, html); }); hit.addEventListener("blur", () => { tip.hidden = true; });
+      svg.append(hit);
+    }
+    card.append(svg); $("panels").append(card);
+  }
+}
+draw();
+document.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", () => {
+  VIEW = b.dataset.view; document.querySelectorAll("[data-view]").forEach((o) => o.setAttribute("aria-pressed", String(o === b))); draw();
+}));
+
+const R = $("reading"); const by = Object.fromEntries(done.map((m) => [m.key, m]));
+const add = (t) => R.append(el("li", null, t));
+if (by.gemma2_9b) add(`Gemma 2 9B: at every later layer the hiding prompt lowers the probe by about 1.0 to 1.7 SD while the control stays near −0.7, so the gap is larger than at the searched layer (later mean ${fmt(by.gemma2_9b.later.mean)}). At every earlier layer the control lowers the probe more (mean ${fmt(by.gemma2_9b.earlier.mean)}).`);
+if (by.llama33) add(`Llama 3.3 70B: the gap is largest just after the searched layer and fades toward the last layers (later mean ${fmt(by.llama33.later.mean)}). Every earlier layer goes the control's way (mean ${fmt(by.llama33.earlier.mean)}).`);
+if (by.gemma4) add(`Gemma 4 31B: the gap shrinks to about a third away from layer 32 (later mean ${fmt(by.gemma4.later.mean)}) and is mixed at earlier layers (mean ${fmt(by.gemma4.earlier.mean)}): layers 8 to 12 go the control's way, layers 24 to 28 go hiding's way.`);
+if (by.qwen35) add(`Qwen 3.5 27B: no hiding advantage at the searched layer, and none on average elsewhere (later ${fmt(by.qwen35.later.mean)}, earlier ${fmt(by.qwen35.earlier.mean)}).`);
+add("At earlier layers both prompts still lower the probe (the hiding prompt by roughly 0.15 to 0.6 SD); the control lowers it more. So this is not the hiding prompt raising the early-layer signal.");
+add("Reading: the hiding prompts mainly act on the middle and late part of the network, around and after the layer they were tuned on. Early layers, which likely still carry the first entity and its associations, respond to any long prefix, and the control's filler does that slightly better.");
+
+for (const m of done) {
+  const box = el("div", "prompt"); box.append(el("b", null, `${m.name} (layer ${m.searched})`));
+  box.append(el("div", null, "Hiding: " + m.hiding_prompt), el("div", null, "Control: " + m.control_prompt)); $("prompts").append(box);
+}
+</script>

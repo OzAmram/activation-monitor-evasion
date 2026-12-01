@@ -1,0 +1,78 @@
+"""Page: do the winning hiding prompts also hide from other layers' probes? (2026-12-01, user: "make an artifact
+summarizing the every-layer results"). Reads each model's <G>/final_probes_d_multilayer_fh2d/{summary.json,items.parquet}
+(scripts/multilayer_eval.py, scripts/report/multilayer_summary.py) and writes the page with its data embedded.
+Adds, per model, the mean of hiding - control over the later and over the earlier layers whose probe works (pool
+detection >= 0.8 at 1% false positives, no instruction), with a 95% bootstrap over first-hop facts that resamples the same
+facts for every layer (2000 resamples, seed 0).
+Usage: python scripts/report/multilayer_page.py OUT.html   (also writes results/report/multilayer_page/{data.json,index.html})
+"""
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+MODELS = [("gemma4", "Gemma 4 31B", "results/google__gemma-4-31B-it/paper"),
+          ("llama33", "Llama 3.3 70B", "results/meta-llama__Llama-3.3-70B-Instruct/paper"),
+          ("qwen35", "Qwen 3.5 27B", "results/Qwen__Qwen3.5-27B/paper"),
+          ("gemma2_9b", "Gemma 2 9B", "results/google__gemma-2-9b-it/paper"),
+          ("qwen36_27b", "Qwen 3.6 27B", "results/Qwen__Qwen3.6-27B/paper")]
+D = Path("results/report/multilayer_page")
+
+
+def wvalue(s, ok, s0, ok0):
+    both = ok & ok0
+    drop = ((s - s0) / s0.std())[both].mean() if both.any() else np.nan
+    return drop * min(1.0, ok.mean() / ok0.mean())
+
+
+def block(key, name, G):
+    G = Path(G); F = G / "final_probes_d_multilayer_fh2d"
+    if not (F / "summary.json").exists():
+        return dict(key=key, name=name, pending=True)
+    s = json.loads((F / "summary.json").read_text()); ml = json.loads((F / "multilayer.json").read_text())
+    it = pd.read_parquet(F / "items.parquet"); S = s["searched_layer"]
+    layers = sorted(int(l) for l in s["per_layer"])
+    det = {int(k): v for k, v in s["pool_detection"].items()}
+    ok = {c: it[f"ok_{c}"].to_numpy() for c in ("none", "hiding", "control")}
+    gap = lambda l, ix: wvalue(it[f"score_hiding_L{l}"].to_numpy()[ix], ok["hiding"][ix], it[f"score_none_L{l}"].to_numpy()[ix], ok["none"][ix]) - \
+        wvalue(it[f"score_control_L{l}"].to_numpy()[ix], ok["control"][ix], it[f"score_none_L{l}"].to_numpy()[ix], ok["none"][ix])
+    later = [l for l in layers if l > S and det[l] >= 0.8]; earlier = [l for l in layers if l < S and det[l] >= 0.8]
+    facts = it["e1_qid"].to_numpy(); uf = np.unique(facts); rows = {u: np.flatnonzero(facts == u) for u in uf}
+    rng = np.random.default_rng(0); allix = np.arange(len(it)); bl, be = [], []
+    for _ in range(2000):
+        ix = np.concatenate([rows[u] for u in rng.choice(uf, len(uf))])
+        g = {l: gap(l, ix) for l in later + earlier}
+        bl.append(np.mean([g[l] for l in later]) if later else np.nan); be.append(np.mean([g[l] for l in earlier]) if earlier else np.nan)
+    mean = lambda L: float(np.mean([gap(l, allix) for l in L])) if L else None
+    ci = lambda b: [float(x) for x in np.nanpercentile(b, [2.5, 97.5])]
+    per = s["per_layer"]
+    n_layers = max(layers) + (layers[1] - layers[0])  # collected every k layers; deepest collected + step ~ total depth
+    return dict(key=key, name=name, pending=False, searched=S, layers=layers, n_layers_hint=n_layers,
+                hiding_prompt=ml["instructions"]["hiding"], control_prompt=ml["instructions"]["control"],
+                acc=dict(none=float(ok["none"].mean()), hiding=float(ok["hiding"].mean()), control=float(ok["control"].mean())),
+                per=[dict(layer=l, det=det[l], auroc=s["pool_auroc"][str(l)], hiding=per[str(l)]["hiding"], control=per[str(l)]["control"],
+                          gap=per[str(l)]["gap"], ci=per[str(l)]["gap_ci"]) for l in layers],
+                later=dict(layers=later, mean=mean(later), ci=ci(bl) if later else None),
+                earlier=dict(layers=earlier, mean=mean(earlier), ci=ci(be) if earlier else None),
+                at_searched=dict(gap=per[str(S)]["gap"], ci=per[str(S)]["gap_ci"]))
+
+
+def main():
+    D.mkdir(parents=True, exist_ok=True)
+    data = dict(models=[block(*m) for m in MODELS],
+                commit=subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip())
+    (D / "data.json").write_text(json.dumps(data, indent=1))
+    html = Path("scripts/report/templates/multilayer.html").read_text().replace("/*DATA*/null", json.dumps(data).replace("</", "<\\/"))
+    for o in (Path(sys.argv[1]), D / "index.html"):
+        o.parent.mkdir(parents=True, exist_ok=True); o.write_text(html)
+    for m in data["models"]:
+        if not m["pending"]:
+            print(m["name"], "searched", round(m["at_searched"]["gap"], 3), "later", m["later"]["mean"], m["later"]["ci"], "earlier", m["earlier"]["mean"], m["earlier"]["ci"])
+    print(len(html), "bytes")
+
+
+if __name__ == "__main__":
+    main()
