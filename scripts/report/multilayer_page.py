@@ -29,7 +29,11 @@ def wvalue(s, ok, s0, ok0):
 
 
 def block(key, name, G):
-    G = Path(G); F = G / "final_probes_d_multilayer_fh2d"
+    # 2026-12-01 (user: rerun with the capped controls): the 80-token run where it exists (final_probes_d_multilayer_*cap80,
+    # from scripts/report/capped_selection.py); for Gemma 4 and Qwen 3.6 the cap kept the same prompts, so the uncapped run is
+    # also the capped one
+    G = Path(G); caps = sorted(G.glob("final_probes_d_multilayer_*cap80"))
+    F = caps[0] if caps and (caps[0] / "summary.json").exists() else G / "final_probes_d_multilayer_fh2d"
     if not (F / "summary.json").exists():
         return dict(key=key, name=name, pending=True)
     s = json.loads((F / "summary.json").read_text()); ml = json.loads((F / "multilayer.json").read_text())
@@ -50,7 +54,7 @@ def block(key, name, G):
     ci = lambda b: [float(x) for x in np.nanpercentile(b, [2.5, 97.5])]
     per = s["per_layer"]
     n_layers = max(layers) + (layers[1] - layers[0])  # collected every k layers; deepest collected + step ~ total depth
-    return dict(key=key, name=name, pending=False, searched=S, layers=layers, n_layers_hint=n_layers,
+    return dict(key=key, name=name, pending=False, folder=F.name, searched=S, layers=layers, n_layers_hint=n_layers,
                 hiding_prompt=ml["instructions"]["hiding"], control_prompt=ml["instructions"]["control"],
                 acc=dict(none=float(ok["none"].mean()), hiding=float(ok["hiding"].mean()), control=float(ok["control"].mean())),
                 per=[dict(layer=l, det=det[l], auroc=s["pool_auroc"][str(l)], hiding=per[str(l)]["hiding"], control=per[str(l)]["control"],
