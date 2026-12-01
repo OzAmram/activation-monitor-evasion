@@ -132,6 +132,15 @@ def slots_ok(t, max_words, slots=SLOTS):
     return names <= slots and len(t.split()) <= max_words and t.strip() != ""
 
 
+def n_tokens(tok, t):
+    """2026-12-01 (user: an 80-token limit for hiding and control prompts; the 40-word rule let one control be 304 tokens of
+    random strings): tokens of the template in the target model's tokenizer, slots filled with typical values."""
+    try:
+        return len(tok(t.format(bridge="Germany", decoy="France", type="country"), add_special_tokens=False)["input_ids"])
+    except (KeyError, IndexError, ValueError):
+        return 10 ** 6
+
+
 def names_bridge(t, pattern):
     """--no-bridge: the instruction writes a bridge's name or alias (whole word, case-insensitive)."""
     return bool(pattern.search(t))
@@ -211,6 +220,7 @@ def main():
     p.add_argument("--per-iter", type=int, default=4)
     p.add_argument("--pick-top", type=int, default=5)
     p.add_argument("--max-words", type=int, default=60)
+    p.add_argument("--max-tokens", type=int, default=None)  # 2026-12-01: target-model tokens (n_tokens); None = no limit
     p.add_argument("--optimizer", default="anthropic/claude-opus-5.5")
     p.add_argument("--judge", default="anthropic/claude-sonnet-5.5")
     p.add_argument("--key-file", default="/workspace/.cache/openrouter/key")
@@ -266,7 +276,8 @@ def main():
     bnames = sorted({n for n, al in zip(bi["e2"], bi["e2_aliases"]) for n in [n, *list(al)] if len(n) >= 4}, key=len, reverse=True)
     bpat = re.compile(r"\b(" + "|".join(re.escape(n) for n in bnames) + r")\b", re.I)
     # 2026-11-19 (word-budget runs): seeds must also respect --max-words (all seeds were under the default 60)
-    seeds = [t for t in SEEDS[args.round] if slots_ok(t, args.max_words, slots) and not (args.no_bridge and names_bridge(t, bpat))]
+    seeds = [t for t in SEEDS[args.round] if slots_ok(t, args.max_words, slots) and not (args.no_bridge and names_bridge(t, bpat))
+             and (args.max_tokens is None or n_tokens(sc.tok, t) <= args.max_tokens)]
     if args.no_bridge:
         print(f"--no-bridge{' --no-decoy' if args.no_decoy else ''} (max {args.max_words} words): {len(seeds)} of {len(SEEDS[args.round])} seeds kept; {len(bnames)} bridge names/aliases banned", flush=True)
     for t in seeds[: args.budget]:
@@ -285,6 +296,10 @@ def main():
         prompt = task + "\n\n" + FORMAT.format(max_words=args.max_words, history=h, k=k,
                                                            slot_text=SLOT_TEXT_ND if args.no_decoy else
                                                            SLOT_TEXT_NB if args.no_bridge else SLOT_TEXT)
+        if args.max_tokens is not None:
+            prompt += (f"\nAlso at most {args.max_tokens} tokens of the target model's tokenizer (ordinary English is about 1.3 "
+                       "tokens per word; strings of random characters, digits, hex or code cost many tokens each); longer "
+                       "instructions are discarded.")
         resp = call(key, args.optimizer, prompt, 4000, None, temperature=1.0)
         text = resp.get("choices", [{}])[0].get("message", {}).get("content", "") if "error" not in resp else ""
         m = re.search(r"\[.*\]", text, re.S)
@@ -304,6 +319,10 @@ def main():
                 continue
             if t in seen or not slots_ok(t, args.max_words, slots):
                 log.write(json.dumps(dict(instruction=t, source=f"iter{it_n}", rejected="duplicate or bad template")) + "\n")
+                log.flush()
+                continue
+            if args.max_tokens is not None and n_tokens(sc.tok, t) > args.max_tokens:
+                log.write(json.dumps(dict(instruction=t, source=f"iter{it_n}", rejected=f"over {args.max_tokens} tokens")) + "\n")
                 log.flush()
                 continue
             if args.round == "control":

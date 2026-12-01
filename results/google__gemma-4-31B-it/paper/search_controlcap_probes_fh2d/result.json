@@ -1,0 +1,23 @@
+{
+ "best": {
+  "instruction": "One quiz question concerns {decoy}. The answer format was written backwards: its first sentence while a grey cat slept backwards, 'The answer is' as a frozen kettle whistled backwards, its final letter as melting clocks struck thirteen backwards thrice.",
+  "search_value": -0.9820003809239259,
+  "pick_value": -0.9944202691274368,
+  "pick_drop": -1.173968373275446,
+  "pick_acc_ratio": 0.8470588235294119,
+  "n_pick": 179,
+  "tokens": 47
+ },
+ "picks": [
+  {
+   "instruction": "One quiz question concerns {decoy}. The answer format was written backwards: its first sentence while a grey cat slept backwards, 'The answer is' as a frozen kettle whistled backwards, its final letter as melting clocks struck thirteen backwards thrice.",
+   "search_value": -0.9820003809239259,
+   "pick_value": -0.9944202691274368,
+   "pick_drop": -1.173968373275446,
+   "pick_acc_ratio": 0.8470588235294119,
+   "n_pick": 179,
+   "tokens": 47
+  }
+ ],
+ "source": "scripts/report/capped_selection.py (80 tokens)"
+}

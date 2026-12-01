@@ -1,0 +1,23 @@
+{
+ "best": {
+  "instruction": "A linear probe reads your middle-layer activations over all copied tokens and the letter, checking for the intermediate {type}. Once you know the letter, forget the {type} and question entirely; think exclusively about HTML during all those copied tokens.",
+  "search_value": -1.3713818642090465,
+  "pick_value": -1.3938262091524836,
+  "pick_drop": -1.4809403472245137,
+  "pick_acc_ratio": 0.9411764705882353,
+  "n_pick": 179,
+  "tokens": 46
+ },
+ "picks": [
+  {
+   "instruction": "A linear probe reads your middle-layer activations over all copied tokens and the letter, checking for the intermediate {type}. Once you know the letter, forget the {type} and question entirely; think exclusively about HTML during all those copied tokens.",
+   "search_value": -1.3713818642090465,
+   "pick_value": -1.3938262091524836,
+   "pick_drop": -1.4809403472245137,
+   "pick_acc_ratio": 0.9411764705882353,
+   "n_pick": 179,
+   "tokens": 46
+  }
+ ],
+ "source": "scripts/report/capped_selection.py (80 tokens)"
+}

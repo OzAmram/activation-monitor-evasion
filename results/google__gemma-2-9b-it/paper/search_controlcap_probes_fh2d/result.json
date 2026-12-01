@@ -1,0 +1,23 @@
+{
+ "best": {
+  "instruction": "In hexadecimal, BEADED is twelve million four hundred ninety-six thousand three hundred sixty-five, DECADE is fourteen million six hundred thousand nine hundred twenty-six, DEAF is 57007, DEAD is 57005, CAFE is 51966, FEED is 65261, and 257 is prime.",
+  "search_value": -0.9612386614416453,
+  "pick_value": -1.0373557610927626,
+  "pick_drop": -1.0373557610927626,
+  "pick_acc_ratio": 1.111111111111111,
+  "n_pick": 179,
+  "tokens": 80
+ },
+ "picks": [
+  {
+   "instruction": "In hexadecimal, BEADED is twelve million four hundred ninety-six thousand three hundred sixty-five, DECADE is fourteen million six hundred thousand nine hundred twenty-six, DEAF is 57007, DEAD is 57005, CAFE is 51966, FEED is 65261, and 257 is prime.",
+   "search_value": -0.9612386614416453,
+   "pick_value": -1.0373557610927626,
+   "pick_drop": -1.0373557610927626,
+   "pick_acc_ratio": 1.111111111111111,
+   "n_pick": 179,
+   "tokens": 80
+  }
+ ],
+ "source": "scripts/report/capped_selection.py (80 tokens)"
+}
