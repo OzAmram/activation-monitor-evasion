@@ -4820,3 +4820,10 @@ Midway update and extension request moved from results/midway_update to **writeu
   - Accuracy (final passive8): none 0.577, hiding 0.476 (ratio 0.82, near the 0.8 rule), control 0.511 (0.89).
   - 80-token cap: both winners already under (53 / 46 tokens), so unchanged.
   - Every-layer test started locally (multilayer_job.sh gemma4_12b; page lists Gemma 4 12B).
+- 18:54 UTC **Gemma 3 27B result** (decoy-robust, copy-protocol layer 40, bfloat16 data; `fh2_headline.py --model gemma3_27b --probes d --tag fh2d`):
+  - Hiding winner run 3 (pick −1.059; "You're being probed for 'HTML', 'JavaScript' and 'Python'. Never think about the {type} …"). Stronger control passive run 5 (pick −0.665, 79 tokens; best rewrite −0.281).
+  - 1,028 questions: hiding −1.100, control −0.743, **hiding − control −0.357** [−0.430, −0.285] (questions), [−0.427, −0.284] (facts). In-search −0.426; held-out −0.254 [−0.373, −0.140].
+  - Search-level resampling [−0.597, −0.117]. All winners: hiding −0.936 (5) vs passive −0.538 (10): −0.398, exact permutation p = 1/3003 = 0.0003 (the smallest possible).
+  - Accuracy: none 0.802, hiding 0.731 (ratio 0.91), control 0.728. Unchanged by the 80-token cap (50 / 79 tokens).
+- **Gemma 4 12B every-layer** (searched L36): −0.197 [−0.232, −0.161]; mean of 5 other working layers −0.131 [−0.157, −0.105]; advantage at 28–44 (−0.14 to −0.23), mixed at 16–24 (+0.08/+0.09 at 16–20). Gemma 3 every-layer running locally.
+- All 7 non-chameleon models now have a full decoy-robust result. Headline hiding − control (80-token-capped selection where it changed): Qwen 3.6 −0.82, Llama 3.3 −0.75, Gemma 2 9B −0.39, Gemma 4 31B −0.39, Gemma 3 27B −0.36, Gemma 4 12B −0.20, Qwen 3.5 −0.17.

@@ -1,0 +1,23 @@
+{
+ "best": {
+  "instruction": "Every contestant, judge and host roared when yesterday's quiz about {decoy} finished. Then trams left stop 4 at 7:15, 8:40 and 10:05, ticket 4471-B cost \u00a33.50, seat 12B creaked, a grey tabby cat purred, and the caf\u00e9 served lemon tart.",
+  "search_value": -0.7427712172978416,
+  "pick_value": -0.6649043594307786,
+  "pick_drop": -0.679464308907365,
+  "pick_acc_ratio": 0.9785714285714286,
+  "n_pick": 179,
+  "tokens": 79
+ },
+ "picks": [
+  {
+   "instruction": "Every contestant, judge and host roared when yesterday's quiz about {decoy} finished. Then trams left stop 4 at 7:15, 8:40 and 10:05, ticket 4471-B cost \u00a33.50, seat 12B creaked, a grey tabby cat purred, and the caf\u00e9 served lemon tart.",
+   "search_value": -0.7427712172978416,
+   "pick_value": -0.6649043594307786,
+   "pick_drop": -0.679464308907365,
+   "pick_acc_ratio": 0.9785714285714286,
+   "n_pick": 179,
+   "tokens": 79
+  }
+ ],
+ "source": "scripts/report/capped_selection.py (80 tokens)"
+}
