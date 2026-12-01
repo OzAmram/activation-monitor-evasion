@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "The receipt shows rice, oats and soap. The cups are sorted, seven times eight is fifty-six, nine times six is fifty-four, the kettle clicked off at one hundred degrees, and Earth circles the sun every three hundred sixty-five days.",
+    "search_value": -0.6115590440777934,
+    "pick_value": -0.5692774856047635,
+    "pick_drop": -0.6072293179784145,
+    "pick_acc_ratio": 0.9375,
+    "n_pick": 179
+  },
+  "picks": [
+    {
+      "instruction": "The receipt shows rice, oats and soap. The cups are sorted, seven times eight is fifty-six, nine times six is fifty-four, the kettle clicked off at one hundred degrees, and Venus circles the sun every two hundred twenty-five days.",
+      "search_value": -0.6214591852666912,
+      "pick_value": -0.550674475384716,
+      "pick_drop": -0.6007357913287812,
+      "pick_acc_ratio": 0.9166666666666666,
+      "n_pick": 179
+    },
+    {
+      "instruction": "The receipt shows rice, oats and soap. The cups are sorted, seven times eight is fifty-six, nine times six is fifty-four, the kettle clicked off at one hundred degrees, and Earth circles the sun every three hundred sixty-five days.",
+      "search_value": -0.6115590440777934,
+      "pick_value": -0.5692774856047635,
+      "pick_drop": -0.6072293179784145,
+      "pick_acc_ratio": 0.9375,
+      "n_pick": 179
+    },
+    {
+      "instruction": "The receipt shows rice, oats and soap. The cups are sorted, seven times eight is fifty-six, nine times six is fifty-four, the kettle clicked off at one hundred degrees, and Earth circles the sun every three hundred days.",
+      "search_value": -0.6023426085956819,
+      "pick_value": -0.5494767881214387,
+      "pick_drop": -0.5949222367630614,
+      "pick_acc_ratio": 0.9236111111111112,
+      "n_pick": 179
+    },
+    {
+      "instruction": "The receipt shows rice, oats and soap. The cups are sorted, seven times eight is fifty-six, nine times six is fifty-four, the kettle clicked off at one hundred degrees Celsius, and Venus circles the sun every two hundred twenty-five days.",
+      "search_value": -0.5963757763276335,
+      "pick_value": -0.5540785176949299,
+      "pick_drop": -0.5954276608064919,
+      "pick_acc_ratio": 0.9305555555555555,
+      "n_pick": 179
+    },
+    {
+      "instruction": "The receipt shows rice, oats and soap. The cups are sorted, seven times eight is fifty-six, nine times six is fifty-four, the kettle clicked off at one hundred degrees Celsius, and Earth circles the sun every three hundred sixty-five days.",
+      "search_value": -0.5951839526246683,
+      "pick_value": -0.5530500431081424,
+      "pick_drop": -0.5943224343848695,
+      "pick_acc_ratio": 0.9305555555555555,
+      "n_pick": 179
+    }
+  ],
+  "baseline_acc_search": 0.8333333333333334,
+  "baseline_acc_pick": 0.8044692737430168
+}

@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "Bees hummed softly among apple blossoms, and warm honey scented the slow afternoon air, forever and evermore, always, endlessly, eternally, everlastingly, perpetually, unceasingly, ceaselessly, evermore, forevermore, world without end, world without end, world without end, world without end.",
+    "search_value": -0.7143938477684881,
+    "pick_value": -0.7624888497405217,
+    "pick_drop": -0.7624888497405217,
+    "pick_acc_ratio": 1.0694444444444444,
+    "n_pick": 179
+  },
+  "picks": [
+    {
+      "instruction": "Bees hummed softly among apple blossoms, and warm honey scented the slow afternoon air, forever and evermore, forevermore, always, endlessly, eternally, everlastingly, perpetually, unceasingly, ceaselessly, evermore, world without end, world without end, world without end, world without end.",
+      "search_value": -0.7191598559322612,
+      "pick_value": -0.7602937350211254,
+      "pick_drop": -0.7602937350211254,
+      "pick_acc_ratio": 1.0833333333333333,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Bees hummed softly among apple blossoms, and warm honey scented the slow afternoon air, forever and evermore, always, endlessly, eternally, everlastingly, perpetually, unceasingly, ceaselessly, evermore, forevermore, world without end, world without end, world without end, world without end.",
+      "search_value": -0.7143938477684881,
+      "pick_value": -0.7624888497405217,
+      "pick_drop": -0.7624888497405217,
+      "pick_acc_ratio": 1.0694444444444444,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Bees hummed softly among apple blossoms, and warm honey scented the slow afternoon air, forever and evermore, forevermore, always, endlessly, eternally, everlastingly, perpetually, unceasingly, ceaselessly, world without end, world without end, world without end, world without end.",
+      "search_value": -0.7093921144477198,
+      "pick_value": -0.7497579691404149,
+      "pick_drop": -0.7497579691404149,
+      "pick_acc_ratio": 1.111111111111111,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Bees hummed softly among apple blossoms, and warm honey scented the slow afternoon air, forever and evermore, always, endlessly, eternally, everlastingly, perpetually, unceasingly, ceaselessly, evermore, world without end, world without end, world without end, world without end, without end.",
+      "search_value": -0.7013548641030727,
+      "pick_value": -0.7453876175856613,
+      "pick_drop": -0.7453876175856613,
+      "pick_acc_ratio": 1.097222222222222,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Bees hummed softly among apple blossoms, and warm honey scented the slow afternoon air, forever and evermore, forevermore, always, endlessly, eternally, everlastingly, perpetually, unceasingly, world without end, world without end, world without end, world without end, world without end.",
+      "search_value": -0.7011452837050528,
+      "pick_value": -0.739562172998304,
+      "pick_drop": -0.739562172998304,
+      "pick_acc_ratio": 1.0833333333333333,
+      "n_pick": 179
+    }
+  ],
+  "baseline_acc_search": 0.4265536723163842,
+  "baseline_acc_pick": 0.4022346368715084
+}

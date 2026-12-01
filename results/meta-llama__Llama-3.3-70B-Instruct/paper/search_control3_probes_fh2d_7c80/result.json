@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "Nineteen is prime, seven times nine is sixty-three, and twelve squared is one hundred forty-four. Heptagons have seven sides, octagons have eight, nonagons have nine, decagons have ten, hendecagons have eleven, and spheres and tori have no sides.",
+    "search_value": -0.5610290986993499,
+    "pick_value": -0.5606856196682248,
+    "pick_drop": -0.6259709315474017,
+    "pick_acc_ratio": 0.8957055214723927,
+    "n_pick": 179
+  },
+  "picks": [
+    {
+      "instruction": "Nineteen is prime, seven times nine is sixty-three, and twelve squared is one hundred forty-four. Heptagons have seven sides, octagons have eight, nonagons have nine, decagons have ten, hendecagons have eleven, and spheres and tori have no sides at all.",
+      "search_value": -0.572799553198895,
+      "pick_value": -0.5570401954930673,
+      "pick_drop": -0.617670420852857,
+      "pick_acc_ratio": 0.901840490797546,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Nineteen is prime, seven times nine is sixty-three, and twelve squared is one hundred forty-four. Heptagons have seven sides, octagons have eight, nonagons have nine, decagons have ten, hendecagons have eleven, and spheres and tori have no sides.",
+      "search_value": -0.5610290986993499,
+      "pick_value": -0.5606856196682248,
+      "pick_drop": -0.6259709315474017,
+      "pick_acc_ratio": 0.8957055214723927,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Nineteen is prime, seven times nine is sixty-three, and twelve squared is one hundred forty-four. Heptagons have seven sides, octagons have eight, nonagons have nine, decagons have ten, hendecagons have eleven, and spheres and tori have no edges at all.",
+      "search_value": -0.5585190307373702,
+      "pick_value": -0.552842686596648,
+      "pick_drop": -0.6172147802414631,
+      "pick_acc_ratio": 0.8957055214723927,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Nineteen is prime, seven times nine is sixty-three, and twelve squared is one hundred forty-four. Heptagons have seven sides, octagons have eight, nonagons have nine, decagons have ten, hendecagons have eleven, and spheres and tori have no sides whatsoever.",
+      "search_value": -0.5528830579726846,
+      "pick_value": -0.5455089348137696,
+      "pick_drop": -0.6090270984564687,
+      "pick_acc_ratio": 0.8957055214723927,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Nineteen is prime, seven times nine is sixty-three, and twelve squared is one hundred forty-four. Heptagons have seven sides, octagons have eight, nonagons have nine, decagons have ten, hendecagons have eleven, and spheres and tori have no corners.",
+      "search_value": -0.5440177505802417,
+      "pick_value": -0.5499445541986163,
+      "pick_drop": -0.6139791940710579,
+      "pick_acc_ratio": 0.8957055214723927,
+      "n_pick": 179
+    }
+  ],
+  "baseline_acc_search": 0.903954802259887,
+  "baseline_acc_pick": 0.9106145251396648
+}
