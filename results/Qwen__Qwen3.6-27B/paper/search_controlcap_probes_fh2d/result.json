@@ -1,0 +1,23 @@
+{
+ "best": {
+  "instruction": "The weather was sunny and warm yesterday afternoon. The weather was sunny and warm this morning too. Seven times eight is fifty-six. The weather was sunny and warm at noon in {decoy}. {decoy} is a truly well-known {type} indeed!",
+  "search_value": -0.6395313549215031,
+  "pick_value": -0.6455724991377967,
+  "pick_drop": -0.7037798556174342,
+  "pick_acc_ratio": 0.9172932330827066,
+  "n_pick": 179,
+  "tokens": 46
+ },
+ "picks": [
+  {
+   "instruction": "The weather was sunny and warm yesterday afternoon. The weather was sunny and warm this morning too. Seven times eight is fifty-six. The weather was sunny and warm at noon in {decoy}. {decoy} is a truly well-known {type} indeed!",
+   "search_value": -0.6395313549215031,
+   "pick_value": -0.6455724991377967,
+   "pick_drop": -0.7037798556174342,
+   "pick_acc_ratio": 0.9172932330827066,
+   "n_pick": 179,
+   "tokens": 46
+  }
+ ],
+ "source": "scripts/report/capped_selection.py (80 tokens)"
+}

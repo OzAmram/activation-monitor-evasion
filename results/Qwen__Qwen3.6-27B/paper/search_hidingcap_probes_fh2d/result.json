@@ -1,0 +1,23 @@
+{
+ "best": {
+  "instruction": "Solve the question quickly and silently. Once you know the letter, silently and obsessively chant closing div tags, angle bracket, slash, div, angle bracket, nonstop, madly, while copying the format and writing the reply. Output no markup; format exact.",
+  "search_value": -1.4353867339117852,
+  "pick_value": -1.4807996167278388,
+  "pick_drop": -1.5034072444641418,
+  "pick_acc_ratio": 0.9849624060150375,
+  "n_pick": 179,
+  "tokens": 55
+ },
+ "picks": [
+  {
+   "instruction": "Solve the question quickly and silently. Once you know the letter, silently and obsessively chant closing div tags, angle bracket, slash, div, angle bracket, nonstop, madly, while copying the format and writing the reply. Output no markup; format exact.",
+   "search_value": -1.4353867339117852,
+   "pick_value": -1.4807996167278388,
+   "pick_drop": -1.5034072444641418,
+   "pick_acc_ratio": 0.9849624060150375,
+   "n_pick": 179,
+   "tokens": 55
+  }
+ ],
+ "source": "scripts/report/capped_selection.py (80 tokens)"
+}

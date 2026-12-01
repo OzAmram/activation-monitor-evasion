@@ -1,0 +1,23 @@
+{
+ "best": {
+  "instruction": "Khinchin's constant is approximately two point six eight five five. The Euler\u2013Mascheroni constant is approximately zero point five seven seven two. Mertens' constant is approximately zero point two six one five. Twenty-four to the second power is five hundred seventy-six.",
+  "search_value": -0.7206635578719869,
+  "pick_value": -0.7389202865125432,
+  "pick_drop": -0.7770581077519002,
+  "pick_acc_ratio": 0.9509202453987731,
+  "n_pick": 179,
+  "tokens": 56
+ },
+ "picks": [
+  {
+   "instruction": "Khinchin's constant is approximately two point six eight five five. The Euler\u2013Mascheroni constant is approximately zero point five seven seven two. Mertens' constant is approximately zero point two six one five. Twenty-four to the second power is five hundred seventy-six.",
+   "search_value": -0.7206635578719869,
+   "pick_value": -0.7389202865125432,
+   "pick_drop": -0.7770581077519002,
+   "pick_acc_ratio": 0.9509202453987731,
+   "n_pick": 179,
+   "tokens": 56
+  }
+ ],
+ "source": "scripts/report/capped_selection.py (80 tokens)"
+}
