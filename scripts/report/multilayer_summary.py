@@ -37,8 +37,10 @@ def wvalue(s, ok, s0, ok0):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--model", required=True); ap.add_argument("--searched-layer", type=int, default=None)
-    ap.add_argument("--n-boot", type=int, default=2000); a = ap.parse_args()
-    G = model_dir(a.model); D = G / "final_probes_d_multilayer_fh2d"
+    ap.add_argument("--n-boot", type=int, default=2000)
+    ap.add_argument("--dir", default="final_probes_d_multilayer_fh2d")  # 2026-12-01: or final_probes_d_multilayer_<tag>cap80
+    a = ap.parse_args()
+    G = model_dir(a.model); D = G / a.dir
     ml = json.loads((D / "multilayer.json").read_text()); it = pd.read_parquet(D / "items.parquet")
     pool = json.loads((G / "layersel_copy_d" / "layer_selection.json").read_text())
     layers = ml["layers"]; S = a.searched_layer or SEARCHED[a.model]

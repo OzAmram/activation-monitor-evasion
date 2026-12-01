@@ -22,6 +22,10 @@ case $1 in
   qwen36_27b) H=search_hiding_probes_fh2d_3; K=search_control3_probes_fh2d_6; LY=;;  # 2026-12-01 (layer 56)
   *) echo "no winners listed for $1"; exit 1;;
 esac
+# 2026-12-01 (user: rerun with the capped controls): CAP=1 uses the 80-token selection of scripts/report/capped_selection.py
+# (search_{hidingcap,controlcap}_probes_<tag>) and writes final_probes_d_multilayer_<tag>cap80
+OUT=$G/final_probes_d_multilayer_fh2d
+if [ -n "${CAP:-}" ]; then T=fh2d; [ $1 = qwen35 ] && T=fh2d40; H=search_hidingcap_probes_$T; K=search_controlcap_probes_$T; OUT=$G/final_probes_d_multilayer_${T}cap80; fi
 uv run --offline python -u scripts/multilayer_eval.py --config $C --probe-dir $G/probes_b21d --layers-from $G/layersel_pool_d/layer_selection.json \
-  ${LY:+--layer $LY} --hiding-from $G/$H --control-from $G/$K --out $G/final_probes_d_multilayer_fh2d --gen-batch-size ${GB:-32}
+  ${LY:+--layer $LY} --hiding-from $G/$H --control-from $G/$K --out $OUT --gen-batch-size ${GB:-32}
 echo "MULTILAYER DONE $1 $(date -u)"
