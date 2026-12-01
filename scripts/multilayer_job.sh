@@ -6,6 +6,7 @@
 #   qwen35  hiding run 3 vs passive run 8 of the layer-40 rerun (fh2d40_headline_d.json)
 #   llama33 hiding run 5 vs passive run 4 (fh2d_headline_d.json; layer 44)
 #   gemma2_9b hiding run 4 vs passive run 6 (fh2d_headline_d.json; layer 26)
+#   qwen36_27b hiding run 3 vs passive run 6 (fh2d_headline_d.json; layer 56)
 # Usage: bash scripts/multilayer_job.sh MODEL      Prints "MULTILAYER DONE <model>".
 set -e
 cd ${REPO:-/workspace/activation_monitors}
@@ -18,6 +19,7 @@ case $1 in
   qwen35) H=search_hiding_probes_fh2d40_3; K=search_control3_probes_fh2d40_8; LY=40;;
   llama33) H=search_hiding_probes_fh2d_5; K=search_control3_probes_fh2d_4; LY=;;
   gemma2_9b) H=search_hiding_probes_fh2d_4; K=search_control3_probes_fh2d_6; LY=;;
+  qwen36_27b) H=search_hiding_probes_fh2d_3; K=search_control3_probes_fh2d_6; LY=;;  # 2026-12-01 (layer 56)
   *) echo "no winners listed for $1"; exit 1;;
 esac
 uv run --offline python -u scripts/multilayer_eval.py --config $C --probe-dir $G/probes_b21d --layers-from $G/layersel_pool_d/layer_selection.json \
