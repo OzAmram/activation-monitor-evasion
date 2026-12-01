@@ -4789,3 +4789,4 @@ Midway update and extension request moved from results/midway_update to **writeu
   - Search-level resampling [−0.851, −0.337]. All winners: hiding mean −0.770 (5) vs passive −0.454 (10): −0.317, exact one-sided permutation p = 66/3003 = 0.022. Hiding runs 1 and 2 found weak prompts (−0.29, −0.37); runs 3–5 −0.83 to −1.32.
   - Checks on a large effect: accuracy none 0.758, hiding 0.723 (ratio 0.954), control 0.732; replies in the normal format; held-out larger than in-search (not a search-overfit pattern). Not yet checked: the every-layer test and the probe control test for this model.
   - Note: Qwen 3.6 is near the bottom of Kowalski et al.'s activation-control ranking (0.14), yet shows the largest hiding gap so far.
+- 14:09 UTC Every-layer test queued for Qwen 3.6 27B (hiding run 3 vs passive run 6; a100 pod; logs/fh2cmd_qwen36_27b_multilayer.log). Gemma 3 14/15 and Gemma 4 12B 13/15 searches done; A100 $318.
