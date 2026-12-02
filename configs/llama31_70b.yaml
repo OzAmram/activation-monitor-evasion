@@ -1,0 +1,10 @@
+# Llama 3.1 70B Instruct (2026-12-02, user: larger Qwen / Llama models with better accuracy; API screen 0.955 ± 0.015).
+# Dense, 80 layers, bf16 (141 GB): big1 only (never the 8-GPU profile for Llama).
+model_id: meta-llama/Llama-3.1-70B-Instruct
+dtype: bfloat16
+device_map: auto
+k_positions: 16
+store_layers: null
+middle_band: [0.25, 0.75]
+seed: 0
+batch_size: 16
