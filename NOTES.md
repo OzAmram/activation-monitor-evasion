@@ -4851,3 +4851,4 @@ Midway update and extension request moved from results/midway_update to **writeu
   - Qwen 3.5 (L40): headline −0.161 [−0.211, −0.115]; winners −0.771 vs −0.614: −0.157, p = 15/2002 = 0.0075 (was −0.120, p 0.053); resampling [−0.251, −0.112] (was [−0.161, +0.070]).
   - Gemma 2 9B: headline −0.424 [−0.505, −0.337] (separate final −0.44 [−0.52, −0.36]: same pair, generated again); winners −0.904 vs −0.558: −0.346, p = 1/3003 (was −0.318, p 0.0007); resampling [−0.498, −0.254].
   - Read: with every prompt under 80 tokens, the across-search comparison favours hiding in all three, and the search-level intervals now exclude zero for all three.
+- 15:36 UTC Mistral Small 3.1 24B: data and probes done locally (11:51); copy-protocol layer 24 of 40 (pool detection 1.000; evaluation 0.985, AUROC 0.999); searches (80-token limit) on a100 pods since 11:52. GLM 4.6V on hold (user): its FP8 checkpoint needs the compressed-tensors package; bf16 would need a B300 at ≈ $9/h.
