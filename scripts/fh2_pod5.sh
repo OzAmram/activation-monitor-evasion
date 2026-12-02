@@ -66,6 +66,9 @@ $R "cd $DIR && mkdir -p logs && setsid -f bash -c 'env $ENV $CMD > $JL 2>&1; ech
 STARTED=1; log "job started ($MODE)"
 fetch() { [ $MODE = copy ] && rsync -a -e "ssh $SO -p $P" --include "final_probes_*_fh2*/***" --include "search_*_probes_fh2*/***" --include "rewrite_fh2*/***" --include "ctrl_*/***" --include "layersel_copy_*/***" --include "eval_copy_*_layers/***" --include "copy_accuracy/***" --include "probes_s/***" --include "probes_s_mt/***" --include "probes_bx/***" --include "probes_pairs/***" --include "probes_b21/***" --include "layersel_pool_*/***" \
             --exclude '*' $H:/root/am/$SR/ $SR/; }
+# 2026-12-02: links made on the pod point into /root/am (absolute); after each copy-back, point them at the same path here
+relink() { find $SR -type l -lname '/root/am/*' 2>/dev/null | while read -r l; do t=$(readlink "$l"); ln -sfn "/workspace/activation_monitors/${t#/root/am/}" "$l"; done; }
+eval "$(declare -f fetch | sed '1s/^fetch/fetch_raw/')"; fetch() { fetch_raw; local r=$?; relink; return $r; }
 until $R "grep -q '^EXIT' $JL" 2>/dev/null; do
   $R "grep -aE '^\[[0-9]+/|pick:|FH2 FINAL|FH2M JOB|Error' $JL | tail -1" 2>/dev/null; fetch; sleep 600; done
 $R "grep -avE 'it/s\]|Loading' $JL | tail -4"

@@ -4,20 +4,22 @@
 # probe files, copies back activations, probes_b21 and layer files); probe training runs on the local A100 (no model needed):
 #   1 st, 2 mt/extra/pairs (pods), 3 train (local) + layer (pod), 4 searches with the 80-token limit (fh2m_job2.sh),
 #   5 rewrite, 6 finals with the decoy-robust probes. Spend guard before the searches: BUDGET (default 400) of the profile.
-# Usage: setsid nohup bash scripts/newm_big_driver.sh MODEL PROFILE MAX > logs/newm_MODEL.log 2>&1 < /dev/null &
+# 2026-12-02: START=N skips stages before N (1 st, 2 data, 3 train + layer, 4 searches, 5 rewrite, 6 finals).
+# Usage: [START=N] setsid nohup bash scripts/newm_big_driver.sh MODEL PROFILE MAX > logs/newm_MODEL.log 2>&1 < /dev/null &
 cd /workspace/activation_monitors
 M=$1; PR=$2; MX=$3; log() { echo "$(date -u +%H:%M:%S) $*"; }; MK="^FH2CMD.POD.(DONE|FAILED)"; Q=logs/queues
 source scripts/bx_models.sh; bx_model $M || exit 1
 W="bash scripts/fh2_pod5.sh $PR $M"
 run() {
-  local s=$1; cat > $Q/newm_${M}_$s.txt
+  local s=$1; [ ${s:0:1} -lt ${START:-1} ] && { cat > /dev/null; log "skip stage $s"; return; }
+  cat > $Q/newm_${M}_$s.txt
   bash scripts/queue_pods2.sh $Q/newm_${M}_$s.txt $MX > logs/queue_pods_newm_${M}_$s.log 2>&1
   for f in $(awk '{print $1}' $Q/newm_${M}_$s.txt); do grep -q "^FH2CMD POD DONE" $f || { log "NEWM $M FAILED at $s ($f)"; exit 1; }; done
   log "NEWM $M STAGE $s DONE"; }
 log "$M on $PR (max $MX pods, copy mode): $C, layers $LAYERS"
 echo "logs/fh2cmd_${M}_st.log $MK $W ${M}_st bash scripts/newm_job.sh $M st" | run 1st || exit 1
 for p in mt extra pairs; do echo "logs/fh2cmd_${M}_$p.log $MK $W ${M}_$p bash scripts/newm_job.sh $M $p"; done | run 2data || exit 1
-flock logs/.bx_gpu.lock bash scripts/newm_job.sh $M train > logs/newm_local_${M}_train.log 2>&1 || { log "NEWM $M FAILED at train (local)"; exit 1; }
+[ ${START:-1} -le 3 ] && flock logs/.bx_gpu.lock bash scripts/newm_job.sh $M train > logs/newm_local_${M}_train.log 2>&1 || { log "NEWM $M FAILED at train (local)"; exit 1; }
 log "NEWM $M probes trained (local)"
 echo "logs/fh2cmd_${M}_layer.log $MK $W ${M}_layer bash scripts/newm_job.sh $M layer" | run 3layer || exit 1
 sp=$(sudo -n gpu-launch status 2>&1 | grep "^profile $PR:" | grep -oP 'spent \$\K[0-9.]+')
