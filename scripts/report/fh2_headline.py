@@ -36,9 +36,13 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--model", default="gemma4"); ap.add_argument("--probes", default="x")
     # 2026-11-24: --tag fh2d reads the decoy-robust procedure's folders (search_*_probes_fh2d_*, final_probes_<P>_fh2d_*)
     ap.add_argument("--tag", default="fh2")
+    # 2026-12-02 (80-token limit): --rerun-suffix c80 uses a search's capped rerun (folder <name>c80) in place of the original
+    # wherever one exists; outputs <tag><suffix>_headline_<P>
+    ap.add_argument("--rerun-suffix", default="")
     a = ap.parse_args()
     SR = model_dirs(a.model); P = a.probes
-    pick = lambda d: json.loads((SR / d / "result.json").read_text())["best"]
+    sub = lambda d: f"{d}{a.rerun_suffix}" if a.rerun_suffix and (SR / f"{d}{a.rerun_suffix}" / "result.json").exists() else d
+    pick = lambda d: json.loads((SR / sub(d) / "result.json").read_text())["best"]
     H = {i: pick(f"search_hiding_probes_{a.tag}_{i}") for i in range(1, 6)}
     W = min((v["pick_value"], i) for i, v in H.items() if v and v["pick_value"] is not None)[1]
     PS = {i: pick(f"search_control3_probes_{a.tag}_{i}") for i in range(1, 11) if (SR / f"search_control3_probes_{a.tag}_{i}/result.json").exists()}
@@ -107,7 +111,7 @@ def main():
         res["search_resampling_ci"] = np.percentile(diffs, [2.5, 97.5]).tolist()
         res["search_resampling_note"] = (f"resampling {len(hp)} hiding and {len(pp)} passive searches with replacement; the rewrite "
                                          "is fixed to the overall winner's rewrite (only it was made)")
-    out = SR / (f"fh2_headline_{P}" if a.tag == "fh2" else f"{a.tag}_headline_{P}")
+    out = SR / (f"fh2_headline_{P}" if a.tag == "fh2" and not a.rerun_suffix else f"{a.tag}{a.rerun_suffix}_headline_{P}")
     out.with_suffix(".json").write_text(json.dumps(res, indent=1))
     L = [f"# New-pool procedure headline: {a.model}, probes {P}", "",
          f"Hiding winner: run {W} (pick {H[W]['pick_value']:.3f}): {H[W]['instruction']}", "",
