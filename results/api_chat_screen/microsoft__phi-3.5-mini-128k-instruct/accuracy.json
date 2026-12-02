@@ -1,0 +1,15 @@
+{
+ "model": "microsoft/phi-3.5-mini-128k-instruct",
+ "n": 200,
+ "accuracy": 0.0,
+ "se": 0.0,
+ "format_ok": 0.0,
+ "failed_calls": 200,
+ "providers": [],
+ "examples": [
+  null,
+  null,
+  null,
+  null
+ ]
+}

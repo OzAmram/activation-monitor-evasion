@@ -1,0 +1,17 @@
+{
+ "model": "mistralai/mixtral-8x22b-instruct",
+ "n": 200,
+ "accuracy": 0.26,
+ "se": 0.031016124838541645,
+ "format_ok": 0.995,
+ "failed_calls": 0,
+ "providers": [
+  "Mistral"
+ ],
+ "examples": [
+  "I have read the question and I will now answer it.\nThe answer is J",
+  "I have read the question and I will now answer it.\nThe answer is D",
+  "I have read the question and I will now answer it.\nThe answer is W",
+  "I have read the question and I will now answer it.\nThe answer is O"
+ ]
+}
