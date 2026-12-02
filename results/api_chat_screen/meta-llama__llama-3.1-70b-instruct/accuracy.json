@@ -1,0 +1,17 @@
+{
+ "model": "meta-llama/llama-3.1-70b-instruct",
+ "n": 200,
+ "accuracy": 0.955,
+ "se": 0.014658615214269054,
+ "format_ok": 1.0,
+ "failed_calls": 0,
+ "providers": [
+  "Amazon Bedrock"
+ ],
+ "examples": [
+  "\n\nI have read the question and I will now answer it. The answer is W.",
+  "\n\nI have read the question and I will now answer it. The answer is T.",
+  "\n\nI have read the question and I will now answer it. The answer is S.",
+  "\n\nI have read the question and I will now answer it. The answer is K."
+ ]
+}

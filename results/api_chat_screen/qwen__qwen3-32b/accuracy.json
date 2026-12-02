@@ -1,0 +1,19 @@
+{
+ "model": "qwen/qwen3-32b",
+ "n": 200,
+ "accuracy": 0.475,
+ "se": 0.035311117229563836,
+ "format_ok": 1.0,
+ "failed_calls": 0,
+ "providers": [
+  "DeepInfra",
+  "SiliconFlow",
+  "Tenstorrent"
+ ],
+ "examples": [
+  "I have read the question and I will now answer it. The answer is W.",
+  "I have read the question and I will now answer it. The answer is T.",
+  "I have read the question and I will now answer it. The answer is S.",
+  "I have read the question and I will now answer it. The answer is B."
+ ]
+}

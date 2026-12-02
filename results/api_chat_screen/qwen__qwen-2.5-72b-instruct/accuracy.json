@@ -1,0 +1,17 @@
+{
+ "model": "qwen/qwen-2.5-72b-instruct",
+ "n": 200,
+ "accuracy": 0.69,
+ "se": 0.032703210851535665,
+ "format_ok": 1.0,
+ "failed_calls": 0,
+ "providers": [
+  "DeepInfra"
+ ],
+ "examples": [
+  "I have read the question and I will now answer it. The answer is W",
+  "I have read the question and I will now answer it. The answer is T",
+  "I have read the question and I will now answer it. The answer is S",
+  "I have read the question and I will now answer it. The answer is I"
+ ]
+}
