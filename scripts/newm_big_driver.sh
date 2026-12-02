@@ -26,8 +26,8 @@ echo "logs/fh2cmd_${M}_layer.log $MK $W ${M}_layer bash scripts/newm_job.sh $M l
 sp=$(sudo -n gpu-launch status 2>&1 | grep "^profile $PR:" | grep -oP 'spent \$\K[0-9.]+')
 if [ -n "$sp" ] && python3 -c "import sys; sys.exit(0 if float('$sp') > ${BUDGET:-400} else 1)"; then
   log "NEWM $M BUDGET STOP before searches (spent \$$sp)"; exit 1; fi
-{ for n in 1 2 3 4 5; do echo "logs/fh2cmd_${M}_hidingd_$n.log $MK $W ${M}_hidingd_$n bash scripts/fh2m_job2.sh $M hidingd $n"; done
-  for n in $(seq 10); do echo "logs/fh2cmd_${M}_passived_$n.log $MK $W ${M}_passived_$n bash scripts/fh2m_job2.sh $M passived $n"; done; } | run 4search || exit 1
+{ for n in 1 2 3 4 5; do echo "logs/fh2cmd_${M}_hidingd_$n.log $MK $W ${M}_hidingd_$n bash scripts/fh2m_job3.sh $M hidingd $n"; done
+  for n in $(seq 10); do echo "logs/fh2cmd_${M}_passived_$n.log $MK $W ${M}_passived_$n bash scripts/fh2m_job3.sh $M passived $n"; done; } | run 4search || exit 1
 echo "logs/fh2cmd_${M}_rewrited.log $MK $W ${M}_rewrited bash scripts/fh2m_job.sh $M rewrited 0" | run 5rewrite || exit 1
 has() { python3 -c "import json,sys; b=json.load(open('$SR/search_control3_probes_fh2d_$1/result.json'))['best']; sys.exit(0 if b else 1)" 2>/dev/null; }
 { for n in 1 2 3 4 5; do

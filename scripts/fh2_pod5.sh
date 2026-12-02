@@ -62,14 +62,22 @@ else
   ENV="$ENV REPO=/root/am HF_HOME=/root/hf KEY=/root/am/openrouter_key"
 fi
 JL=$DIR/logs/fh2cmd_${TAG}_job.log
-$R "cd $DIR && mkdir -p logs && setsid -f bash -c 'env $ENV $CMD > $JL 2>&1; echo EXIT \$? >> $JL' > /dev/null 2>&1 < /dev/null" || finish FAILED
+JP=$DIR/logs/fh2cmd_${TAG}_job.pid
+$R "cd $DIR && mkdir -p logs && setsid -f bash -c 'echo \$\$ > $JP; env $ENV $CMD > $JL 2>&1; echo EXIT \$? >> $JL' > /dev/null 2>&1 < /dev/null" || finish FAILED
 STARTED=1; log "job started ($MODE)"
 fetch() { [ $MODE = copy ] && rsync -a -e "ssh $SO -p $P" --include "final_probes_*_fh2*/***" --include "search_*_probes_fh2*/***" --include "rewrite_fh2*/***" --include "ctrl_*/***" --include "layersel_copy_*/***" --include "eval_copy_*_layers/***" --include "copy_accuracy/***" --include "probes_s/***" --include "probes_s_mt/***" --include "probes_bx/***" --include "probes_pairs/***" --include "probes_b21/***" --include "layersel_pool_*/***" \
             --exclude '*' $H:/root/am/$SR/ $SR/; }
 # 2026-12-02: links made on the pod point into /root/am (absolute); after each copy-back, point them at the same path here
 relink() { find $SR -type l -lname '/root/am/*' 2>/dev/null | while read -r l; do t=$(readlink "$l"); ln -sfn "/workspace/activation_monitors/${t#/root/am/}" "$l"; done; }
 eval "$(declare -f fetch | sed '1s/^fetch/fetch_raw/')"; fetch() { fetch_raw; local r=$?; relink; return $r; }
+# 2026-12-02: a pod that restarts kills the job without an EXIT line (three big1 pods restarted together on 2026-12-02 21:13 and
+# sat idle for 2 h). If the pod answers, has no EXIT line and the job's process is gone twice in a row, report JOB DIED and stop.
+GONE=0
 until $R "grep -q '^EXIT' $JL" 2>/dev/null; do
+  if $R true 2>/dev/null; then
+    if $R "kill -0 \$(cat $JP 2>/dev/null) 2>/dev/null || grep -q '^EXIT' $JL"; then GONE=0; else GONE=$((GONE + 1)); fi
+    if [ $GONE -ge 2 ]; then log "JOB DIED: no process and no EXIT line (pod restarted?)"; fetch; finish FAILED; fi
+  fi
   $R "grep -aE '^\[[0-9]+/|pick:|FH2 FINAL|FH2M JOB|Error' $JL | tail -1" 2>/dev/null; fetch; sleep 600; done
 $R "grep -avE 'it/s\]|Loading' $JL | tail -4"
 if [ $MODE = copy ]; then
