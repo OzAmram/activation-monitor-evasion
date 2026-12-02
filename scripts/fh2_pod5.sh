@@ -54,7 +54,7 @@ else
   scp $SO -P $P -q /workspace/.cache/openrouter/key $H:/root/am/openrouter_key; $R "chmod 600 /root/hf/token /root/am/openrouter_key"
   for p in probes_s probes_s_mt probes_b21 probes_b21x probes_b21d; do [ -d $G/$p ] || continue; rsync -aL -e "ssh $SO -p $P" --exclude activations --exclude multiturn_activations \
     --exclude bridge_extra_activations --exclude pair_activations $G/$p/ $H:/root/am/$G/$p/ || finish FAILED; done
-  for l in layersel_pool_x layersel_pool_d; do [ -e $G/$l/layer_selection.json ] || continue; $R "mkdir -p /root/am/$G/$l"; rsync -a -e "ssh $SO -p $P" $G/$l/layer_selection.json $H:/root/am/$G/$l/ || finish FAILED; done
+  for l in layersel_pool_x layersel_pool_d layersel_copy_d; do [ -e $G/$l/layer_selection.json ] || continue; $R "mkdir -p /root/am/$G/$l"; rsync -a -e "ssh $SO -p $P" $G/$l/layer_selection.json $H:/root/am/$G/$l/ || finish FAILED; done
   rsync -a -e "ssh $SO -p $P" --include "search_*_probes_fh2*/***" --include "rewrite_fh2*/***" --exclude '*' $SR/ $H:/root/am/$SR/ || finish FAILED
   $R "cd /root/am && (command -v uv >/dev/null || pip install -q uv) && uv sync --frozen -q && \
       HF_HOME=/root/hf uv run --offline python -c \"from huggingface_hub import snapshot_download as s; s('$HF')\" > /dev/null 2>&1" \

@@ -19,8 +19,9 @@ run() {
 log "$M on $PR (max $MX pods, copy mode): $C, layers $LAYERS"
 echo "logs/fh2cmd_${M}_st.log $MK $W ${M}_st bash scripts/newm_job.sh $M st" | run 1st || exit 1
 for p in mt extra pairs; do echo "logs/fh2cmd_${M}_$p.log $MK $W ${M}_$p bash scripts/newm_job.sh $M $p"; done | run 2data || exit 1
-[ ${START:-1} -le 3 ] && flock logs/.bx_gpu.lock bash scripts/newm_job.sh $M train > logs/newm_local_${M}_train.log 2>&1 || { log "NEWM $M FAILED at train (local)"; exit 1; }
-log "NEWM $M probes trained (local)"
+if [ ${START:-1} -le 3 ]; then
+  flock logs/.bx_gpu.lock bash scripts/newm_job.sh $M train > logs/newm_local_${M}_train.log 2>&1 || { log "NEWM $M FAILED at train (local)"; exit 1; }
+  log "NEWM $M probes trained (local)"; fi
 echo "logs/fh2cmd_${M}_layer.log $MK $W ${M}_layer bash scripts/newm_job.sh $M layer" | run 3layer || exit 1
 sp=$(sudo -n gpu-launch status 2>&1 | grep "^profile $PR:" | grep -oP 'spent \$\K[0-9.]+')
 if [ -n "$sp" ] && python3 -c "import sys; sys.exit(0 if float('$sp') > ${BUDGET:-400} else 1)"; then
