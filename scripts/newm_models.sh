@@ -10,7 +10,8 @@ newm_model() {
     gemma3_27b) STOPTOK="<end_of_turn>"; export MULTIHOP_ACT_DTYPE=bfloat16;;  # residual stream beyond float16 range
     gemma4_12b) STOPTOK="<turn|>";;
     qwen35_4b|qwen35_9b|qwen36_27b|olmo3_7b|olmo31_32b) STOPTOK="<|im_end|>";; llama31_8b) STOPTOK="<|eot_id|>";;
-    mistral31_24b) STOPTOK="</s>";; glm47_flash) STOPTOK="<|user|>";; *) return 1;;
+    mistral31_24b) STOPTOK="</s>";;
+    glm46v_fp8) STOPTOK="<|user|>"; MINMEM=130000;;  # 2026-12-02: FP8 MoE on one big1 GPU (H200 or newer) glm47_flash) STOPTOK="<|user|>";; *) return 1;;
   esac
   LAYERS=$(HF_HOME=${HF_HOME:-/workspace/.cache/huggingface} python3 - "$HF" <<'PY'
 import json, sys, glob, os

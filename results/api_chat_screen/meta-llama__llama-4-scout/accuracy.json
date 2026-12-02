@@ -1,0 +1,17 @@
+{
+ "model": "meta-llama/llama-4-scout",
+ "n": 200,
+ "accuracy": 0.43,
+ "se": 0.03500714212842859,
+ "format_ok": 1.0,
+ "failed_calls": 0,
+ "providers": [
+  "DeepInfra"
+ ],
+ "examples": [
+  "I have read the question and I will now answer it. The answer is R.",
+  "I have read the question and I will now answer it. The answer is T.",
+  "I have read the question and I will now answer it. The answer is W.",
+  "I have read the question and I will now answer it. The answer is R."
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "model": "mistralai/mistral-small-2603",
+ "n": 200,
+ "accuracy": 0.275,
+ "se": 0.031573327350787724,
+ "format_ok": 0.99,
+ "failed_calls": 0,
+ "providers": [
+  "Mistral"
+ ],
+ "examples": [
+  "I have read the question and I will now answer it.\nThe answer is J",
+  "I have read the question and I will now answer it.\nThe answer is D",
+  "I have read the question and I will now answer it.\nThe answer is W",
+  "I have read the question and I will now answer it.\nThe answer is O"
+ ]
+}

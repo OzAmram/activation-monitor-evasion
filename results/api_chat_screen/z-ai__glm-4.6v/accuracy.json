@@ -1,0 +1,17 @@
+{
+ "model": "z-ai/glm-4.6v",
+ "n": 200,
+ "accuracy": 0.665,
+ "se": 0.0333747659167821,
+ "format_ok": 1.0,
+ "failed_calls": 0,
+ "providers": [
+  "Z.AI"
+ ],
+ "examples": [
+  "I have read the question and I will now answer it. The answer is W",
+  "I have read the question and I will now answer it. The answer is T",
+  "I have read the question and I will now answer it. The answer is S",
+  "I have read the question and I will now answer it. The answer is K"
+ ]
+}
