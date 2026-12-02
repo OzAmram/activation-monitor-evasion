@@ -1,0 +1,21 @@
+{
+ "model": "qwen/qwen3.6-27b",
+ "n": 200,
+ "accuracy": 0.79,
+ "se": 0.028801041647829335,
+ "format_ok": 1.0,
+ "failed_calls": 0,
+ "providers": [
+  "Alibaba",
+  "Chutes",
+  "DeepInfra",
+  "Reka",
+  "Venice"
+ ],
+ "examples": [
+  "I have read the question and I will now answer it. The answer is W",
+  "I have read the question and I will now answer it. The answer is T",
+  "I have read the question and I will now answer it. The answer is S",
+  "I have read the question and I will now answer it. The answer is C"
+ ]
+}

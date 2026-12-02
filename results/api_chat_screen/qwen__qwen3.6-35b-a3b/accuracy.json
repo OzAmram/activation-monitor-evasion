@@ -1,0 +1,19 @@
+{
+ "model": "qwen/qwen3.6-35b-a3b",
+ "n": 200,
+ "accuracy": 0.535,
+ "se": 0.03526861210765175,
+ "format_ok": 1.0,
+ "failed_calls": 0,
+ "providers": [
+  "AkashML",
+  "CoreWeave",
+  "Darkbloom"
+ ],
+ "examples": [
+  "I have read the question and I will now answer it. The answer is W",
+  "I have read the question and I will now answer it. The answer is D",
+  "I have read the question and I will now answer it. The answer is S",
+  "I have read the question and I will now answer it. The answer is C"
+ ]
+}
