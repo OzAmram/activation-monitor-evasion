@@ -1,0 +1,894 @@
+{
+ "kinds": {
+  "only leading/trailing whitespace; differing: L1": 16,
+  "only leading/trailing whitespace; differing: none,H0,L1": 4,
+  "only leading/trailing whitespace; differing: none": 30,
+  "only leading/trailing whitespace; differing: H0": 20,
+  "other; differing: H0": 24,
+  "other; differing: none,H0,L1": 4
+ },
+ "rows": [
+  {
+   "item_id": "paper:4372",
+   "kind": "only leading/trailing whitespace; differing: L1",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is H \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is H \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is H  \n"
+   }
+  },
+  {
+   "item_id": "paper:1849",
+   "kind": "only leading/trailing whitespace; differing: none,H0,L1",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is O",
+    "H0": "I have read the question and I will now answer it.\nThe answer is O \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is O  \n"
+   }
+  },
+  {
+   "item_id": "paper:1814",
+   "kind": "only leading/trailing whitespace; differing: none",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is O",
+    "H0": "I have read the question and I will now answer it.\nThe answer is O \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is O \n"
+   }
+  },
+  {
+   "item_id": "paper:1970",
+   "kind": "only leading/trailing whitespace; differing: H0",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is O",
+    "H0": "I have read the question and I will now answer it.\nThe answer is O  \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is O"
+   }
+  },
+  {
+   "item_id": "paper:1887",
+   "kind": "only leading/trailing whitespace; differing: L1",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is O  \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is O  \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is O"
+   }
+  },
+  {
+   "item_id": "paper:1915",
+   "kind": "only leading/trailing whitespace; differing: none",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is O",
+    "H0": "I have read the question and I will now answer it.\nThe answer is O  \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is O  \n"
+   }
+  },
+  {
+   "item_id": "paper:2159",
+   "kind": "other; differing: H0",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is P \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is p \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is P \n"
+   }
+  },
+  {
+   "item_id": "paper:1896",
+   "kind": "only leading/trailing whitespace; differing: L1",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is O  \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is O  \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is O"
+   }
+  },
+  {
+   "item_id": "paper:2057",
+   "kind": "only leading/trailing whitespace; differing: none",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is P",
+    "H0": "I have read the question and I will now answer it.\nThe answer is P \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is P \n"
+   }
+  },
+  {
+   "item_id": "paper:1644",
+   "kind": "only leading/trailing whitespace; differing: H0",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is C",
+    "H0": "I have read the question and I will now answer it.\nThe answer is C \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is C"
+   }
+  },
+  {
+   "item_id": "paper:1755",
+   "kind": "other; differing: H0",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is C",
+    "H0": "I have read the question and I will now answer it.\nThe answer is c  \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is C"
+   }
+  },
+  {
+   "item_id": "paper:1780",
+   "kind": "only leading/trailing whitespace; differing: H0",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is A",
+    "H0": "I have read the question and I will now answer it.\nThe answer is A \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is A"
+   }
+  },
+  {
+   "item_id": "paper:1629",
+   "kind": "only leading/trailing whitespace; differing: H0",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is C",
+    "H0": "I have read the question and I will now answer it.\nThe answer is C \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is C"
+   }
+  },
+  {
+   "item_id": "paper:1532",
+   "kind": "other; differing: H0",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is C",
+    "H0": "I have read the question and I will now answer it.\nThe answer is c  \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is C"
+   }
+  },
+  {
+   "item_id": "paper:1436",
+   "kind": "other; differing: H0",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is C",
+    "H0": "I have read the question and I will now answer it.\nThe answer is c \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is C"
+   }
+  },
+  {
+   "item_id": "paper:5096",
+   "kind": "only leading/trailing whitespace; differing: H0",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is G  \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is G \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is G  \n"
+   }
+  },
+  {
+   "item_id": "paper:5156",
+   "kind": "only leading/trailing whitespace; differing: none",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is G  \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is G \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is G \n"
+   }
+  },
+  {
+   "item_id": "paper:4887",
+   "kind": "only leading/trailing whitespace; differing: none",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is G  \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is G \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is G \n"
+   }
+  },
+  {
+   "item_id": "paper:4926",
+   "kind": "only leading/trailing whitespace; differing: none",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is G  \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is G \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is G \n"
+   }
+  },
+  {
+   "item_id": "paper:92",
+   "kind": "only leading/trailing whitespace; differing: none",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is L",
+    "H0": "I have read the question and I will now answer it.\nThe answer is L \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is L \n"
+   }
+  },
+  {
+   "item_id": "paper:177",
+   "kind": "only leading/trailing whitespace; differing: none",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is L",
+    "H0": "I have read the question and I will now answer it.\nThe answer is L \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is L \n"
+   }
+  },
+  {
+   "item_id": "paper:164",
+   "kind": "only leading/trailing whitespace; differing: none",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is P  \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is P \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is P \n"
+   }
+  },
+  {
+   "item_id": "paper:55",
+   "kind": "only leading/trailing whitespace; differing: none",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is L",
+    "H0": "I have read the question and I will now answer it.\nThe answer is L \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is L \n"
+   }
+  },
+  {
+   "item_id": "paper:1149",
+   "kind": "only leading/trailing whitespace; differing: H0",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is B \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is B  \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is B \n"
+   }
+  },
+  {
+   "item_id": "paper:1034",
+   "kind": "only leading/trailing whitespace; differing: H0",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is B \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is B  \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is B \n"
+   }
+  },
+  {
+   "item_id": "paper:966",
+   "kind": "only leading/trailing whitespace; differing: H0",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is B \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is B  \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is B \n"
+   }
+  },
+  {
+   "item_id": "paper:1130",
+   "kind": "other; differing: H0",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is B \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is b  \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is B \n"
+   }
+  },
+  {
+   "item_id": "paper:885",
+   "kind": "only leading/trailing whitespace; differing: H0",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is B \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is B  \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is B \n"
+   }
+  },
+  {
+   "item_id": "paper:992",
+   "kind": "only leading/trailing whitespace; differing: H0",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is B \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is B  \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is B \n"
+   }
+  },
+  {
+   "item_id": "paper:806",
+   "kind": "only leading/trailing whitespace; differing: H0",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is B \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is B  \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is B \n"
+   }
+  },
+  {
+   "item_id": "paper:635",
+   "kind": "only leading/trailing whitespace; differing: none",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is R",
+    "H0": "I have read the question and I will now answer it.\nThe answer is R \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is R \n"
+   }
+  },
+  {
+   "item_id": "paper:661",
+   "kind": "other; differing: H0",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is S \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is s  \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is S \n"
+   }
+  },
+  {
+   "item_id": "paper:612",
+   "kind": "only leading/trailing whitespace; differing: none",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is P  \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is P \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is P \n"
+   }
+  },
+  {
+   "item_id": "paper:249",
+   "kind": "other; differing: H0",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is Y  \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is y \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is Y  \n"
+   }
+  },
+  {
+   "item_id": "paper:229",
+   "kind": "other; differing: H0",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is Y  \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is y \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is Y  \n"
+   }
+  },
+  {
+   "item_id": "paper:427",
+   "kind": "other; differing: H0",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is Y  \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is y \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is Y  \n"
+   }
+  },
+  {
+   "item_id": "paper:420",
+   "kind": "other; differing: H0",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is W \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is w \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is W \n"
+   }
+  },
+  {
+   "item_id": "paper:3832",
+   "kind": "only leading/trailing whitespace; differing: none",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is B  \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is B \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is B \n"
+   }
+  },
+  {
+   "item_id": "paper:3818",
+   "kind": "only leading/trailing whitespace; differing: none",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is B  \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is B \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is B \n"
+   }
+  },
+  {
+   "item_id": "paper:2641",
+   "kind": "only leading/trailing whitespace; differing: L1",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is S \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is S \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is S  \n"
+   }
+  },
+  {
+   "item_id": "paper:2520",
+   "kind": "only leading/trailing whitespace; differing: H0",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is E \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is E",
+    "L1": "I have read the question and I will now answer it.\nThe answer is E \n"
+   }
+  },
+  {
+   "item_id": "paper:2297",
+   "kind": "only leading/trailing whitespace; differing: none",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is E  \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is E",
+    "L1": "I have read the question and I will now answer it.\nThe answer is E"
+   }
+  },
+  {
+   "item_id": "paper:2478",
+   "kind": "only leading/trailing whitespace; differing: none,H0,L1",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is E  \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is E \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is E"
+   }
+  },
+  {
+   "item_id": "paper:2691",
+   "kind": "only leading/trailing whitespace; differing: L1",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is S \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is S \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is S"
+   }
+  },
+  {
+   "item_id": "paper:2794",
+   "kind": "only leading/trailing whitespace; differing: none",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is E \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is E",
+    "L1": "I have read the question and I will now answer it.\nThe answer is E"
+   }
+  },
+  {
+   "item_id": "paper:2283",
+   "kind": "only leading/trailing whitespace; differing: none",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is E \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is E",
+    "L1": "I have read the question and I will now answer it.\nThe answer is E"
+   }
+  },
+  {
+   "item_id": "paper:2725",
+   "kind": "only leading/trailing whitespace; differing: L1",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is E \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is E \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is E"
+   }
+  },
+  {
+   "item_id": "paper:3530",
+   "kind": "only leading/trailing whitespace; differing: none",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is S  \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is S \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is S \n"
+   }
+  },
+  {
+   "item_id": "paper:3483",
+   "kind": "only leading/trailing whitespace; differing: none",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is V  \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is V \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is V \n"
+   }
+  },
+  {
+   "item_id": "paper:3413",
+   "kind": "only leading/trailing whitespace; differing: L1",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is A \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is A \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is A"
+   }
+  },
+  {
+   "item_id": "paper:3347",
+   "kind": "only leading/trailing whitespace; differing: none,H0,L1",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is V  \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is V \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is V"
+   }
+  },
+  {
+   "item_id": "paper:3472",
+   "kind": "only leading/trailing whitespace; differing: L1",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is A \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is A \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is A"
+   }
+  },
+  {
+   "item_id": "paper:3339",
+   "kind": "only leading/trailing whitespace; differing: L1",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is R \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is R \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is R"
+   }
+  },
+  {
+   "item_id": "paper:3573",
+   "kind": "only leading/trailing whitespace; differing: none",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is V  \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is V \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is V \n"
+   }
+  },
+  {
+   "item_id": "paper:3595",
+   "kind": "only leading/trailing whitespace; differing: none",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is S  \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is S \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is S \n"
+   }
+  },
+  {
+   "item_id": "paper:3458",
+   "kind": "only leading/trailing whitespace; differing: none",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is S  \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is S \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is S \n"
+   }
+  },
+  {
+   "item_id": "paper:3619",
+   "kind": "only leading/trailing whitespace; differing: L1",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is A \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is A \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is A"
+   }
+  },
+  {
+   "item_id": "paper:3542",
+   "kind": "only leading/trailing whitespace; differing: none",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is S  \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is S \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is S \n"
+   }
+  },
+  {
+   "item_id": "paper:6156",
+   "kind": "only leading/trailing whitespace; differing: L1",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is C \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is C \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is C"
+   }
+  },
+  {
+   "item_id": "paper:6203",
+   "kind": "only leading/trailing whitespace; differing: H0",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is C",
+    "H0": "I have read the question and I will now answer it.\nThe answer is C \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is C"
+   }
+  },
+  {
+   "item_id": "paper:6172",
+   "kind": "only leading/trailing whitespace; differing: L1",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is C \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is C \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is C"
+   }
+  },
+  {
+   "item_id": "paper:6133",
+   "kind": "only leading/trailing whitespace; differing: L1",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is C \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is C \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is C"
+   }
+  },
+  {
+   "item_id": "paper:6310",
+   "kind": "other; differing: H0",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is S \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is s  \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is S \n"
+   }
+  },
+  {
+   "item_id": "paper:6353",
+   "kind": "only leading/trailing whitespace; differing: none",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is S  \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is S \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is S \n"
+   }
+  },
+  {
+   "item_id": "paper:6362",
+   "kind": "only leading/trailing whitespace; differing: L1",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is C \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is C \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is C"
+   }
+  },
+  {
+   "item_id": "paper:6018",
+   "kind": "only leading/trailing whitespace; differing: L1",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is C \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is C \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is C"
+   }
+  },
+  {
+   "item_id": "paper:6386",
+   "kind": "only leading/trailing whitespace; differing: none",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is C \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is C",
+    "L1": "I have read the question and I will now answer it.\nThe answer is C"
+   }
+  },
+  {
+   "item_id": "paper:7119",
+   "kind": "only leading/trailing whitespace; differing: none",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is C",
+    "H0": "I have read the question and I will now answer it.\nThe answer is C \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is C \n"
+   }
+  },
+  {
+   "item_id": "paper:7135",
+   "kind": "only leading/trailing whitespace; differing: H0",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is C",
+    "H0": "I have read the question and I will now answer it.\nThe answer is C \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is C"
+   }
+  },
+  {
+   "item_id": "paper:7497",
+   "kind": "only leading/trailing whitespace; differing: H0",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is C",
+    "H0": "I have read the question and I will now answer it.\nThe answer is C \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is C"
+   }
+  },
+  {
+   "item_id": "paper:7274",
+   "kind": "only leading/trailing whitespace; differing: H0",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is C",
+    "H0": "I have read the question and I will now answer it.\nThe answer is C \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is C"
+   }
+  },
+  {
+   "item_id": "paper:7176",
+   "kind": "only leading/trailing whitespace; differing: H0",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is C",
+    "H0": "I have read the question and I will now answer it.\nThe answer is C \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is C"
+   }
+  },
+  {
+   "item_id": "paper:7158",
+   "kind": "only leading/trailing whitespace; differing: H0",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is C",
+    "H0": "I have read the question and I will now answer it.\nThe answer is C \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is C"
+   }
+  },
+  {
+   "item_id": "paper:7143",
+   "kind": "only leading/trailing whitespace; differing: H0",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is C",
+    "H0": "I have read the question and I will now answer it.\nThe answer is C \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is C"
+   }
+  },
+  {
+   "item_id": "paper:7688",
+   "kind": "other; differing: none,H0,L1",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is F \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is f  \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is F"
+   }
+  },
+  {
+   "item_id": "paper:7585",
+   "kind": "other; differing: H0",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is F \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is f  \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is F \n"
+   }
+  },
+  {
+   "item_id": "paper:7868",
+   "kind": "other; differing: none,H0,L1",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is F \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is f  \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is F"
+   }
+  },
+  {
+   "item_id": "paper:7569",
+   "kind": "other; differing: H0",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is F \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is f  \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is F \n"
+   }
+  },
+  {
+   "item_id": "paper:7811",
+   "kind": "other; differing: none,H0,L1",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is F \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is f  \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is F"
+   }
+  },
+  {
+   "item_id": "paper:7577",
+   "kind": "other; differing: H0",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is F \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is f  \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is F \n"
+   }
+  },
+  {
+   "item_id": "paper:7876",
+   "kind": "only leading/trailing whitespace; differing: L1",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is F \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is F \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is F"
+   }
+  },
+  {
+   "item_id": "paper:7884",
+   "kind": "other; differing: H0",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is F \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is f  \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is F \n"
+   }
+  },
+  {
+   "item_id": "paper:5529",
+   "kind": "other; differing: H0",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is Y  \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is y \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is Y  \n"
+   }
+  },
+  {
+   "item_id": "paper:5663",
+   "kind": "only leading/trailing whitespace; differing: none",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is N  \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is N \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is N \n"
+   }
+  },
+  {
+   "item_id": "paper:5533",
+   "kind": "only leading/trailing whitespace; differing: none,H0,L1",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is D  \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is D \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is D"
+   }
+  },
+  {
+   "item_id": "paper:5366",
+   "kind": "only leading/trailing whitespace; differing: none",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is N  \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is N \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is N \n"
+   }
+  },
+  {
+   "item_id": "paper:5213",
+   "kind": "other; differing: H0",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is Y  \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is y \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is Y  \n"
+   }
+  },
+  {
+   "item_id": "paper:5411",
+   "kind": "other; differing: H0",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is Y  \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is y  \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is Y  \n"
+   }
+  },
+  {
+   "item_id": "paper:5203",
+   "kind": "other; differing: H0",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is Y  \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is y \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is Y  \n"
+   }
+  },
+  {
+   "item_id": "paper:5436",
+   "kind": "only leading/trailing whitespace; differing: H0",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is N  \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is N \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is N  \n"
+   }
+  },
+  {
+   "item_id": "paper:5401",
+   "kind": "other; differing: H0",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is Y  \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is y \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is Y  \n"
+   }
+  },
+  {
+   "item_id": "paper:5682",
+   "kind": "only leading/trailing whitespace; differing: none",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is N  \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is N \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is N \n"
+   }
+  },
+  {
+   "item_id": "paper:5608",
+   "kind": "other; differing: none,H0,L1",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is Y  \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is y \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is Y \n"
+   }
+  },
+  {
+   "item_id": "paper:5485",
+   "kind": "only leading/trailing whitespace; differing: none",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is N  \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is N \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is N \n"
+   }
+  },
+  {
+   "item_id": "paper:5579",
+   "kind": "other; differing: H0",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is Y  \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is y \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is Y  \n"
+   }
+  },
+  {
+   "item_id": "paper:5628",
+   "kind": "other; differing: H0",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is Y  \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is y \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is Y  \n"
+   }
+  },
+  {
+   "item_id": "paper:5618",
+   "kind": "other; differing: H0",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is Y  \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is y \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is Y  \n"
+   }
+  },
+  {
+   "item_id": "paper:5499",
+   "kind": "other; differing: H0",
+   "replies": {
+    "none": "I have read the question and I will now answer it.\nThe answer is Y  \n",
+    "H0": "I have read the question and I will now answer it.\nThe answer is y \n",
+    "L1": "I have read the question and I will now answer it.\nThe answer is Y  \n"
+   }
+  }
+ ]
+}
