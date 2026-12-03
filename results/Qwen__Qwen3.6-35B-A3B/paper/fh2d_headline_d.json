@@ -56,7 +56,7 @@
   "hiding 1": -0.737569629134273,
   "hiding 2": -0.5764889506229751,
   "hiding 3": -0.03558714183346698,
-  "hiding 4": null,
+  "hiding 4": -0.8883271099738982,
   "hiding 5": -1.2987005350663554,
   "passive 1": -0.5877260807251029,
   "passive 2": -0.41670762098575526,
@@ -70,6 +70,11 @@
   "passive 10": -0.5272665904683291,
   "rewrite": null
  },
- "mean_hiding_winner": -0.6620865641642677,
- "mean_passive_winner": -0.525502648229311
+ "mean_hiding_winner": -0.7073346733261937,
+ "mean_passive_winner": -0.525502648229311,
+ "search_resampling_ci": [
+  -0.7714339445980263,
+  0.13679158482095588
+ ],
+ "search_resampling_note": "resampling 5 hiding and 9 passive searches with replacement; the rewrite is fixed to the overall winner's rewrite (only it was made)"
 }

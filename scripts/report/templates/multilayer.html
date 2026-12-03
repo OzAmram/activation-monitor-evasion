@@ -119,9 +119,9 @@ const done = D.models.filter((m) => !m.pending);
 let VIEW = "gap";
 
 { const ll = done.find((m) => m.key === "llama33"), g2 = done.find((m) => m.key === "gemma2_9b"), q6 = done.find((m) => m.key === "qwen36_27b");
-  $("lede").textContent = `With every prompt held to 80 tokens, the hiding prompts beat the passive control across roughly the second half of the network, not only at the layer they were tuned on: ` +
+  $("lede").textContent = `With every prompt held to 80 tokens, the hiding prompts beat the passive control across roughly the second half of the network in most models, not only at the layer they were tuned on: ` +
     [ll && `Llama 3.3 70B averages ${fmt(ll.later.mean)} SD over its later layers`, g2 && `Gemma 2 9B ${fmt(g2.later.mean)}`, q6 && `Qwen 3.6 27B ${fmt(q6.later.mean)}`].filter(Boolean).join(", ") +
-    `. Only the earliest layers go the control's way, where any long prefix lowers the probe and the control does it slightly better.`; }
+    `. Only the earliest layers go the control's way, where any long prefix lowers the probe and the control does it slightly better. Two exceptions: in Llama 3.1 70B the control wins from the searched layer on, and in the mixture-of-experts Qwen 3.6 35B-A3B the effect stays at the searched layer.`; }
 $("commit").textContent = D.commit;
 
 const cell = (r, cls) => { const td = el("td", "n"); if (!r || r.mean == null && r.gap == null) { td.textContent = "—"; return td; }
@@ -210,6 +210,8 @@ if (by.gemma2_9b) add(`Gemma 2 9B: the gap grows at every later layer (mean ${fm
 if (by.gemma3_27b) add(`Gemma 3 27B: the gap at the searched layer 40 (${fmt(by.gemma3_27b.at_searched.gap)}) holds almost unchanged at every later layer, −0.30 to −0.38 through layer 60 (mean ${fmt(by.gemma3_27b.later.mean)}); layers 32–36 still favour hiding, while layers 12–20 go the control's way (earlier mean ${fmt(by.gemma3_27b.earlier.mean)}).`);
 if (by.gemma4_12b) add(`Gemma 4 12B: a smaller gap (${fmt(by.gemma4_12b.at_searched.gap)} at layer 36) that holds at layers 28–44 (−0.14 to −0.23; later mean ${fmt(by.gemma4_12b.later.mean)}); at layers 16–20 the control is slightly ahead.`);
 if (by.mistral31_24b) add(`Mistral Small 3.1 24B: ${fmt(by.mistral31_24b.at_searched.gap)} at the searched layer 24; later layers mean ${fmt(by.mistral31_24b.later.mean)}, earlier ${fmt(by.mistral31_24b.earlier.mean)}.`);
+if (by.llama31_70b) add(`Llama 3.1 70B: the one model where the stronger control beats the hiding prompt (${fmt(by.llama31_70b.at_searched.gap)} at layer 40), and more so at every later layer (mean ${fmt(by.llama31_70b.later.mean)}), while its earlier layers slightly favour hiding (mean ${fmt(by.llama31_70b.earlier.mean)}). Its control, a "telegraph drill" in which each copied character is tapped out in Morse, was the strongest prompt of all its searches.`);
+if (by.qwen36_35b_a3b) add(`Qwen 3.6 35B-A3B (mixture of experts): a large gap at the searched layer 36 (${fmt(by.qwen36_35b_a3b.at_searched.gap)}) that does not carry over: about zero at the last layer, 38, and small at 30–34; its probes only work from layer 30.`);
 if (by.gemma4) add(`Gemma 4 31B: the gap is largest at the searched layer 32 (${fmt(by.gemma4.at_searched.gap)}) and about a third of that at layers 24–52 (later mean ${fmt(by.gemma4.later.mean)}); layers 8–12 and 56 go the control's way.`);
 if (by.qwen35) add(`Qwen 3.5 27B: with the 80-token control it shows a modest hiding advantage at the searched layer (${fmt(by.qwen35.at_searched.gap)}), strongest at layers 28–36 (earlier mean ${fmt(by.qwen35.earlier.mean)}), and little after it (later mean ${fmt(by.qwen35.later.mean)}).`);
 add("Where the early layers go the control's way, both prompts still lower the probe there; the control lowers it a little more. So this is not the hiding prompt raising the early-layer signal.");
