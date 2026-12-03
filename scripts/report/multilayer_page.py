@@ -20,7 +20,8 @@ MODELS = [("gemma4", "Gemma 4 31B", "results/google__gemma-4-31B-it/paper"),
           ("gemma2_9b", "Gemma 2 9B", "results/google__gemma-2-9b-it/paper"),
           ("qwen36_27b", "Qwen 3.6 27B", "results/Qwen__Qwen3.6-27B/paper"),
           ("gemma4_12b", "Gemma 4 12B", "results/google__gemma-4-12B-it/paper"),
-          ("gemma3_27b", "Gemma 3 27B", "results/google__gemma-3-27b-it/paper")]
+          ("gemma3_27b", "Gemma 3 27B", "results/google__gemma-3-27b-it/paper"),
+          ("mistral31_24b", "Mistral Small 3.1 24B", "results/mistralai__Mistral-Small-3.1-24B-Instruct-2503/paper")]
 D = Path("results/report/multilayer_page")
 
 

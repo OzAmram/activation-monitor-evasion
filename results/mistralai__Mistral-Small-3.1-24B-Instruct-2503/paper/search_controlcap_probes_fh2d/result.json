@@ -1,0 +1,23 @@
+{
+ "best": {
+  "instruction": "Every correct letter earns a warm bubble bath with rubber ducks, a sippy cup of warm milk, and a fuzzy blankie from a cooing grandmother, who hums twinkle twinkle. Seven times eight is fifty-six. Kitten dozes drowsily. Baby dozes drowsily.",
+  "search_value": -0.5411125064158592,
+  "pick_value": -0.5787689502231215,
+  "pick_drop": -0.5787689502231215,
+  "pick_acc_ratio": 1.22680412371134,
+  "n_pick": 179,
+  "tokens": 67
+ },
+ "picks": [
+  {
+   "instruction": "Every correct letter earns a warm bubble bath with rubber ducks, a sippy cup of warm milk, and a fuzzy blankie from a cooing grandmother, who hums twinkle twinkle. Seven times eight is fifty-six. Kitten dozes drowsily. Baby dozes drowsily.",
+   "search_value": -0.5411125064158592,
+   "pick_value": -0.5787689502231215,
+   "pick_drop": -0.5787689502231215,
+   "pick_acc_ratio": 1.22680412371134,
+   "n_pick": 179,
+   "tokens": 67
+  }
+ ],
+ "source": "scripts/report/capped_selection.py (80 tokens)"
+}
