@@ -20,7 +20,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-SEARCHED = {"gemma4": 32, "qwen35": 40, "llama33": 44, "gemma2_9b": 26, "qwen36_27b": 56, "gemma4_12b": 36, "gemma3_27b": 40, "mistral31_24b": 24}
+SEARCHED = {"gemma4": 32, "qwen35": 40, "llama33": 44, "gemma2_9b": 26, "qwen36_27b": 56, "gemma4_12b": 36, "gemma3_27b": 40, "mistral31_24b": 24, "llama31_70b": 40, "qwen36_35b_a3b": 36}
 
 
 def model_dir(m):

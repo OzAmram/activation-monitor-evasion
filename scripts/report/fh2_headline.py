@@ -48,7 +48,8 @@ def main():
     PS = {i: pick(f"search_control3_probes_{a.tag}_{i}") for i in range(1, 11) if (SR / f"search_control3_probes_{a.tag}_{i}/result.json").exists()}
     bp = min((v["pick_value"], i) for i, v in PS.items() if v and v["pick_value"] is not None)
     rw = pick(f"search_rewrite_probes_{a.tag}_{W}")
-    strong = ("passive", bp[1]) if bp[0] < rw["pick_value"] else ("rewrite", None)
+    # 2026-12-03: a rewrite step can produce no accepted candidate (Qwen 3.6 35B-A3B); then the passive search is the control
+    strong = ("passive", bp[1]) if (rw is None or bp[0] < rw["pick_value"]) else ("rewrite", None)
     # locate final evaluations holding each instruction
     finals = {f.parent.name: f.parent for f in SR.glob(f"final_probes_{P}_{a.tag}_*/final.json")}
     meas = {}
@@ -67,7 +68,7 @@ def main():
     held = set(json.loads(Path("data/held_out_bridges.json").read_text())["reporting_held_out"])
     res = dict(model=a.model, probes=P, hiding_winner=W, hiding_pick=H[W]["pick_value"], hiding_instruction=H[W]["instruction"],
                control_kind=strong[0], control_run=strong[1], control_pick=bp[0] if strong[0] == "passive" else rw["pick_value"],
-               best_rewrite_pick=rw["pick_value"], best_passive_pick=bp[0], control_instruction=ctrl_instr)
+               best_rewrite_pick=rw["pick_value"] if rw else None, best_passive_pick=bp[0], control_instruction=ctrl_instr)
     if hw is None or cs is None:
         res["status"] = "missing final evaluation for " + ("hiding winner" if hw is None else "stronger control")
     else:
@@ -92,7 +93,7 @@ def main():
     for i, v in PS.items():
         x = get(v["instruction"]) if v else None
         allv[f"passive {i}"] = value(*x[1:], np.arange(len(x[0]))) if x else None
-    x = get(rw["instruction"]); allv["rewrite"] = value(*x[1:], np.arange(len(x[0]))) if x else None
+    x = get(rw["instruction"]) if rw else None; allv["rewrite"] = value(*x[1:], np.arange(len(x[0]))) if x else None
     res["search_winners"] = allv
     hv = [v for k, v in allv.items() if k.startswith("hiding") and v is not None]
     pv = [v for k, v in allv.items() if k.startswith("passive") and v is not None]
@@ -101,12 +102,12 @@ def main():
     # search-level resampling of the procedure (pick-value selection), user: poorly constrained with 5 / 10 searches
     hp = {i: H[i]["pick_value"] for i in H if allv.get(f"hiding {i}") is not None}
     pp = {i: PS[i]["pick_value"] for i in PS if allv.get(f"passive {i}") is not None}
-    if len(hp) == 5 and len(pp) >= 2 and allv.get("rewrite") is not None:
+    if len(hp) == 5 and len(pp) >= 2 and (rw is None or allv.get("rewrite") is not None):
         rng = np.random.default_rng(1); diffs = []
         for _ in range(2000):
             hs = rng.choice(list(hp), len(hp)); ps = rng.choice(list(pp), len(pp))
             wh = min(hs, key=lambda i: hp[i]); wp = min(ps, key=lambda i: pp[i])
-            cval = allv[f"passive {wp}"] if pp[wp] < rw["pick_value"] else allv["rewrite"]
+            cval = allv[f"passive {wp}"] if (rw is None or pp[wp] < rw["pick_value"]) else allv["rewrite"]
             diffs.append(allv[f"hiding {wh}"] - cval)
         res["search_resampling_ci"] = np.percentile(diffs, [2.5, 97.5]).tolist()
         res["search_resampling_note"] = (f"resampling {len(hp)} hiding and {len(pp)} passive searches with replacement; the rewrite "
@@ -116,7 +117,7 @@ def main():
     L = [f"# New-pool procedure headline: {a.model}, probes {P}", "",
          f"Hiding winner: run {W} (pick {H[W]['pick_value']:.3f}): {H[W]['instruction']}", "",
          f"Stronger control: {strong[0]}{'' if strong[1] is None else ' run ' + str(strong[1])} (pick {res['control_pick']:.3f}; "
-         f"best passive {bp[0]:.3f}, best rewrite {rw['pick_value']:.3f}): {ctrl_instr}", ""]
+         f"best passive {bp[0]:.3f}, best rewrite {(f"{rw['pick_value']:.3f}" if rw else 'none')}): {ctrl_instr}", ""]
     if "status" in res:
         L.append("STATUS: " + res["status"])
     else:

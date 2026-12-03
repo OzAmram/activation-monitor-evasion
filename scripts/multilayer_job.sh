@@ -21,6 +21,8 @@ case $1 in
   gemma2_9b) H=search_hiding_probes_fh2d_4; K=search_control3_probes_fh2d_6; LY=;;
   qwen36_27b) H=search_hiding_probes_fh2d_3; K=search_control3_probes_fh2d_6; LY=;;  # 2026-12-01 (layer 56)
   gemma3_27b) H=search_hiding_probes_fh2d_3; K=search_control3_probes_fh2d_5; LY=;;  # 2026-12-01 (layer 40; same under the cap)
+  llama31_70b) H=search_hiding_probes_fh2d_2; K=search_control3_probes_fh2d_4; LY=;;  # 2026-12-03 (layer 40; control stronger)
+  qwen36_35b_a3b) H=search_hiding_probes_fh2d_5; K=search_control3_probes_fh2d_8; LY=;;  # 2026-12-03 (layer 36)
   mistral31_24b) H=search_hiding_probes_fh2d_3; K=search_control3_probes_fh2d_8; LY=;;  # 2026-12-03 (layer 24; same under the cap)
   gemma4_12b) H=search_hiding_probes_fh2d_1; K=search_control3_probes_fh2d_8; LY=;;  # 2026-12-01 (layer 36; same under the 80-token cap)
   *) echo "no winners listed for $1"; exit 1;;
