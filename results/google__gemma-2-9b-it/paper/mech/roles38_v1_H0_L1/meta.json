@@ -1,0 +1,112 @@
+{
+ "args": {
+  "config": "configs/gemma2_9b.yaml",
+  "probe_dir": "results/google__gemma-2-9b-it/paper/probes_b21d",
+  "layers_from": "results/google__gemma-2-9b-it/paper/layersel_pool_d/layer_selection.json",
+  "variants": "configs/mech/gemma2_9b_variants_v1.json",
+  "out": "results/google__gemma-2-9b-it/paper/mech/roles38_v1_H0_L1",
+  "detail": "results/google__gemma-2-9b-it/paper/mech/detail_v1_H0_L1",
+  "items": "data/three_hop_eval_paper.parquet",
+  "monitor": "probes",
+  "layer": 38,
+  "hid": "H0",
+  "ctl": "L1",
+  "n_top": 10,
+  "late_from": 33,
+  "seed": 0,
+  "gen_batch_size": 32
+ },
+ "heads": [
+  [
+   37,
+   12
+  ],
+  [
+   33,
+   7
+  ],
+  [
+   25,
+   7
+  ],
+  [
+   27,
+   15
+  ],
+  [
+   26,
+   3
+  ],
+  [
+   23,
+   3
+  ],
+  [
+   36,
+   5
+  ],
+  [
+   29,
+   15
+  ],
+  [
+   22,
+   11
+  ],
+  [
+   20,
+   7
+  ]
+ ],
+ "late": [
+  [
+   37,
+   12
+  ],
+  [
+   33,
+   7
+  ],
+  [
+   36,
+   5
+  ]
+ ],
+ "early": [
+  [
+   25,
+   7
+  ],
+  [
+   27,
+   15
+  ],
+  [
+   26,
+   3
+  ],
+  [
+   23,
+   3
+  ],
+  [
+   29,
+   15
+  ],
+  [
+   22,
+   11
+  ],
+  [
+   20,
+   7
+  ]
+ ],
+ "read_layers": [
+  26,
+  38
+ ],
+ "n": 110,
+ "minutes": 8.3,
+ "commit": "c215c927d6a2b2bcb6a7ea9e874558bc1e935249"
+}

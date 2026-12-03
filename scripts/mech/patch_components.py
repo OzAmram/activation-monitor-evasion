@@ -1,6 +1,7 @@
 """Which attention layers, MLPs and attention heads carry the hiding effect? (2026-12-03, mechanism session, autonomous;
-user: "isolate the effect further to certain attention heads or MLPs or even neurons".) Gemma 2 decoder layout only
-(layer = x + post_attention_layernorm(attn(...)); then x + post_feedforward_layernorm(mlp(...))).
+user: "isolate the effect further to certain attention heads or MLPs or even neurons".) Gemma 2 decoder layout
+(layer = x + post_attention_layernorm(attn(...)); then x + post_feedforward_layernorm(mlp(...))) and, since 2026-12-03,
+Qwen 3.5 / 3.6 (see mods()).
 
 Items, prompts, generation, grading and probes as scripts/mech/patch_residual.py; conditions none, HID, CTL; items
 correct with identical replies under all three. Activation patching between the HID and CTL runs of the same question,
@@ -28,7 +29,20 @@ from patch_residual import build
 
 def mods(blocks, kind, l):
     b = blocks[l]
-    return {"attn": b.post_attention_layernorm, "mlp": b.post_feedforward_layernorm, "head": b.self_attn.o_proj}[kind]
+    if hasattr(b, "post_feedforward_layernorm"):  # Gemma 2: each sublayer's output passes a norm before it is added
+        return {"attn": b.post_attention_layernorm, "mlp": b.post_feedforward_layernorm, "head": b.self_attn.o_proj}[kind]
+    # Qwen 3.5 / 3.6 (2026-12-03): sublayer outputs are added as they are; the mixing sublayer is ordinary attention
+    # (self_attn) in every 4th layer and a gated-delta-rule "linear attention" (linear_attn) in the others
+    mix = b.self_attn.o_proj if hasattr(b, "self_attn") else b.linear_attn.out_proj
+    return {"attn": mix, "mlp": b.mlp.down_proj, "head": mix}[kind]
+
+
+def head_layout(blocks, l):
+    """(number of heads, head size) of layer l's mixing sublayer, as seen at the input of its output projection."""
+    b = blocks[l]
+    if hasattr(b, "self_attn"):
+        d = b.self_attn.head_dim; return b.self_attn.o_proj.in_features // d, d
+    d = b.linear_attn.head_v_dim; return b.linear_attn.out_proj.in_features // d, d
 
 
 @torch.no_grad()
@@ -56,8 +70,9 @@ def run(model, blocks, ids, specs, cap, read_layers, cap_from, tail_from, hd):
             got[key] = x[:, cap_from:].clone()
         if key in by:
             x = x.clone()
+            d = hd[key[1]] if isinstance(hd, dict) else hd  # head size, per layer if a dict
             for row, h, val in by[key]:
-                x[row, cap_from:, h * hd:(h + 1) * hd] = val.to(x.dtype)
+                x[row, cap_from:, h * d:(h + 1) * d] = val.to(x.dtype)
             return (x,)
 
     for key in set(by) | set(cap):
@@ -91,6 +106,7 @@ def main():
     p.add_argument("--read-layers", type=int, nargs="*", default=None)
     p.add_argument("--rows", type=int, default=48)  # rows per forward pass
     p.add_argument("--gen-batch-size", type=int, default=32); p.add_argument("--limit-items", type=int, default=0)
+    p.add_argument("--max-items", type=int, default=0); p.add_argument("--seed", type=int, default=0)  # random subsample of the usable questions
     args = p.parse_args()
     out = Path(args.out); out.mkdir(parents=True, exist_ok=True)
     instr = {v["name"]: v["instruction"] for v in json.loads(Path(args.variants).read_text())["variants"]}; instr["none"] = ""
@@ -98,12 +114,12 @@ def main():
     t0 = time.time()
     sc = si.Scorer(args); model, tok, it = sc.model, sc.tok, sc.items
     blocks = get_layers(model); L0 = sc.layer
-    nH = model.config.num_attention_heads; hd = blocks[0].self_attn.o_proj.in_features // nH
+    nH = {l: head_layout(blocks, l)[0] for l in range(len(blocks))}; hd = {l: head_layout(blocks, l)[1] for l in range(len(blocks))}
     read_layers = args.read_layers or [L0, L0 + 12]
     sub_layers = args.sub_layers if args.sub_layers is not None else list(range(0, max(read_layers) + 1))
     head_layers = args.head_layers if args.head_layers is not None else list(range(L0 - 14, L0 + 1))
     ws = {l: {k: v.cuda() for k, v in load_file(Path(args.probe_dir) / f"{args.monitor}_L{l}.safetensors").items()} for l in read_layers}
-    comps = [("attn", l, -1) for l in sub_layers] + [("mlp", l, -1) for l in sub_layers] + [("head", l, h) for l in head_layers for h in range(nH)]
+    comps = [("attn", l, -1) for l in sub_layers] + [("mlp", l, -1) for l in sub_layers] + [("head", l, h) for l in head_layers for h in range(nH[l])]
     capk = sorted({(k, l) for k, l, _ in comps})
     idx = list(range(args.limit_items or len(it)))
     P, G, OK, LET = {}, {}, {}, {}
@@ -116,6 +132,8 @@ def main():
             ok.append(bool(mt) and grade(mt.group(1), it.at[i, "letter"])); let.append(mt.group(1) if mt else "")
         OK[c], LET[c] = np.array(ok), let
     use = np.flatnonzero(np.all([OK[c] for c in conds], 0) & np.array([all(G[c][j] == G["none"][j] for c in conds) for j in range(len(idx))]))
+    if args.max_items and len(use) > args.max_items:
+        use = np.sort(np.random.default_rng(args.seed).choice(use, args.max_items, replace=False))
     nI, nK, nR = len(use), len(comps), len(read_layers)
     print(f"items used: {nI}; components: {nK}; {time.time() - t0:.0f}s", flush=True)
     dev = _input_device(model)
@@ -137,7 +155,7 @@ def main():
             lpos = len(P[dst][0][j]) + k - 1
             for s in range(0, nK, args.rows - 1):
                 part = comps[s:s + args.rows - 1]
-                specs = [(r + 1, kd, l, h, cache[src][(kd, l)] if kd != "head" else cache[src][(kd, l)][:, h * hd:(h + 1) * hd])
+                specs = [(r + 1, kd, l, h, cache[src][(kd, l)] if kd != "head" else cache[src][(kd, l)][:, h * hd[l]:(h + 1) * hd[l]])
                          for r, (kd, l, h) in enumerate(part)]
                 _, res, logits = run(model, blocks, torch.tensor([seq[dst]] * (len(part) + 1), device=dev), specs, [], read_layers, q0[dst], ts[dst], hd)
                 for ri, l in enumerate(read_layers):
