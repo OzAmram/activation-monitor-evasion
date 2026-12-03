@@ -4935,3 +4935,10 @@ Midway update and extension request moved from results/midway_update to **writeu
 - Gemma 4 31B variants written (configs/mech/gemma4_31b_variants_v1.json: H0, L1 reversed, L3 without the forgetting clause, L4 without the HTML clause, R2 searched control); scoring queued.
 - New: scripts/mech/mean_transplant.py, collect_item_means.py, decode_bridge.py, mech_model_job.sh (wrapper with a model argument), chain_qwen_v1.sh; data/three_hop_eval_paper_sub400_seed0.parquet (seeded 400-question subsample, used only for a Qwen smoke test).
 - **Running:** scripts/mech/chain_qwen_v1.sh (Qwen patching, cross-question and averaged transplants on the full evaluation set, then Gemma 4 scoring), logs/mech_qwen_*_v1.log, logs/mech_gemma4_variants_eval.log.
+
+## 2026-12-03 00:56 UTC — Inkling 2 Mini (looped transformer): screened, not started
+- User: try thinkingmachines/Inkling-2-Mini (looped; Goodfire write-up https://www.goodfire.com/research/interpreting-inkling-2-mini/, read by a fetch agent).
+- Model: Apache-2.0; 24 layers, hidden 2304, MoE (128 experts, 8 per token); layers 7–18 run 3 times (fixed); no single residual stream ("attention residuals": each sublayer reads a learned softmax mix of the token embedding and block sums; cross-loop gated messages); checkpoint ≈ 20 GB in NVFP4 + MXFP8; model type inkling2_loop not in our transformers 5.20.2 (latest on PyPI 5.25.1; Hugging Face support announced in its blog); also vLLM / SGLang.
+- API screen (`api_chat_accuracy.py`, 200 questions, providers Darkbloom / DeepInfra / PrimeIntellect, quantised): strict 0.16 then 0.12 on a repeat (format kept only 0.445: it adds notes after the answer); lenient grading of the letter 0.20 ± 0.03. Chance ≈ 0.10. Every model run so far had ≥ 0.47. (api_chat_accuracy.py now also saves replies and a lenient accuracy.)
+- Inkling 2 Small: not served on OpenRouter now (all calls failed); open weights 393 GB NVFP4, not looped. TML-d24-varloop-research: same 20 GB architecture with variable loop counts.
+- Not started; options put to the user.

@@ -54,8 +54,11 @@ def main():
     n = len(it); acc = sum(ok) / n
     out = dict(model=a.model, n=n, accuracy=acc, se=(acc * (1 - acc) / n) ** 0.5, format_ok=sum(fmt) / n, failed_calls=sum(t is None for t, _ in res),
                providers=sorted({str(p) for t, p in res if t is not None}), examples=[t for t, _ in res[:4]])
+    # 2026-12-03: lenient grade (first "The answer is X" anywhere, extra text allowed), for models that add notes
+    lo = [bool(m) and grade(m.group(1), L) for m, L in ((re.search(r"The answer is \**([A-Za-z])\b", t or ""), L) for (t, _), L in zip(res, it["letter"]))]
+    out["accuracy_lenient"] = sum(lo) / n; out["replies"] = [t for t, _ in res]
     Path(a.out).mkdir(parents=True, exist_ok=True); (Path(a.out) / "accuracy.json").write_text(json.dumps(out, indent=1))
-    print(json.dumps({k: v for k, v in out.items() if k != "examples"}), flush=True)
+    print(json.dumps({k: v for k, v in out.items() if k not in ("examples", "replies")}), flush=True)
     print(out["examples"])
 
 
