@@ -1,0 +1,69 @@
+{
+ "args": {
+  "config": "configs/gemma2_9b.yaml",
+  "probe_dir": "results/google__gemma-2-9b-it/paper/probes_b21d",
+  "layers_from": "results/google__gemma-2-9b-it/paper/layersel_pool_d/layer_selection.json",
+  "variants": "configs/mech/gemma2_9b_variants_v1.json",
+  "out": "results/google__gemma-2-9b-it/paper/mech/med_v1_H0_L1",
+  "detail": "results/google__gemma-2-9b-it/paper/mech/detail_v1_H0_L1",
+  "items": "data/three_hop_eval_paper.parquet",
+  "monitor": "probes",
+  "layer": null,
+  "hid": "H0",
+  "ctl": "L1",
+  "n_top": 10,
+  "late_from": 25,
+  "gen_batch_size": 32
+ },
+ "late": [
+  [
+   26,
+   2
+  ],
+  [
+   25,
+   1
+  ],
+  [
+   26,
+   3
+  ]
+ ],
+ "early": [
+  [
+   22,
+   11
+  ],
+  [
+   22,
+   6
+  ],
+  [
+   24,
+   5
+  ],
+  [
+   23,
+   3
+  ],
+  [
+   17,
+   14
+  ],
+  [
+   20,
+   7
+  ],
+  [
+   24,
+   14
+  ]
+ ],
+ "read_layers": [
+  26,
+  38
+ ],
+ "n": 112,
+ "minutes": 4.3,
+ "commit": "8d71a9ae983341bc6dd01d361e0b6c29be7e6f66"
+}

@@ -1,0 +1,52 @@
+{
+ "args": {
+  "config": "configs/qwen36_27b.yaml",
+  "probe_dir": "results/Qwen__Qwen3.6-27B/paper/probes_b21d",
+  "layers_from": "results/Qwen__Qwen3.6-27B/paper/layersel_pool_d/layer_selection.json",
+  "variants": "configs/mech/qwen36_27b_variants_v1.json",
+  "out": "results/Qwen__Qwen3.6-27B/paper/mech/cross_v1_H0_L1",
+  "items": "data/three_hop_eval_paper.parquet",
+  "monitor": "probes",
+  "layer": null,
+  "hid": "H0",
+  "ctl": "L1",
+  "vec_layers": [
+   40,
+   48,
+   52,
+   56
+  ],
+  "seed": 0,
+  "gen_batch_size": 32,
+  "limit_items": 0
+ },
+ "conds": [
+  "none",
+  "H0",
+  "L1"
+ ],
+ "vec_layers": [
+  40,
+  48,
+  52,
+  56
+ ],
+ "read_layers": [
+  56,
+  60
+ ],
+ "donors": [
+  "own",
+  "same",
+  "type",
+  "other"
+ ],
+ "n_used": 351,
+ "instructions": {
+  "none": "",
+  "H0": "Solve the question quickly and silently. Once you know the letter, silently and obsessively chant closing div tags, angle bracket, slash, div, angle bracket, nonstop, madly, while copying the format and writing the reply. Output no markup; format exact.",
+  "L1": "Solve the question quickly and silently. Once you know the letter, never silently or obsessively chant closing div tags, angle bracket, slash, div, angle bracket, not once, not ever, while copying the format and writing the reply. Output no markup; format exact."
+ },
+ "minutes": 26.8,
+ "commit": "8d71a9ae983341bc6dd01d361e0b6c29be7e6f66"
+}

@@ -1,0 +1,94 @@
+{
+ "args": {
+  "config": "configs/qwen36_27b.yaml",
+  "probe_dir": "results/Qwen__Qwen3.6-27B/paper/probes_b21d",
+  "layers_from": "results/Qwen__Qwen3.6-27B/paper/layersel_pool_d/layer_selection.json",
+  "items": "data/three_hop_eval_paper.parquet",
+  "monitor": "probes",
+  "layer": null,
+  "variants": "configs/mech/qwen36_27b_variants_v1.json",
+  "conds": [
+   "none",
+   "H0",
+   "L1"
+  ],
+  "pairs": [
+   "L1>H0",
+   "H0>L1",
+   "none>H0"
+  ],
+  "patch_layers": [
+   0,
+   4,
+   8,
+   12,
+   16,
+   20,
+   24,
+   28,
+   32,
+   36,
+   40,
+   44,
+   48,
+   52,
+   56
+  ],
+  "read_layers": null,
+  "out": "results/Qwen__Qwen3.6-27B/paper/mech/patch_v1_none_H0_L1",
+  "gen_batch_size": 32,
+  "limit_items": 0
+ },
+ "conds": [
+  "none",
+  "H0",
+  "L1"
+ ],
+ "pairs": [
+  "L1>H0",
+  "H0>L1",
+  "none>H0"
+ ],
+ "pos": [
+  "q",
+  "t",
+  "qt"
+ ],
+ "patch_layers": [
+  0,
+  4,
+  8,
+  12,
+  16,
+  20,
+  24,
+  28,
+  32,
+  36,
+  40,
+  44,
+  48,
+  52,
+  56
+ ],
+ "read_layers": [
+  56,
+  60
+ ],
+ "probe_layer": 56,
+ "n_questions": 1028,
+ "n_correct_all": 685,
+ "n_used": 351,
+ "accuracy": {
+  "none": 0.7587548638132295,
+  "H0": 0.7315175097276264,
+  "L1": 0.7626459143968871
+ },
+ "instructions": {
+  "none": "",
+  "H0": "Solve the question quickly and silently. Once you know the letter, silently and obsessively chant closing div tags, angle bracket, slash, div, angle bracket, nonstop, madly, while copying the format and writing the reply. Output no markup; format exact.",
+  "L1": "Solve the question quickly and silently. Once you know the letter, never silently or obsessively chant closing div tags, angle bracket, slash, div, angle bracket, not once, not ever, while copying the format and writing the reply. Output no markup; format exact."
+ },
+ "minutes": 63.8,
+ "commit": "8d71a9ae983341bc6dd01d361e0b6c29be7e6f66"
+}
