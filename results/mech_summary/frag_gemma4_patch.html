@@ -1,0 +1,9 @@
+<h3>Patching: with against without the probe sentence</h3>
+<p>The hiding prompt (−1.51 SD) was compared with the same prompt whose first sentence is replaced by a neutral one (−0.70 SD), on 332 questions. Putting the no-probe-sentence run's residual stream into the hiding run, at the question and later tokens, removes this share of the gap:</p>
+<div class="tw"><table><thead><tr><th>Patch layer</th><th>0</th><th>4</th><th>8</th><th>12</th><th>16</th><th>20</th><th>24</th><th>28</th><th>32</th></tr></thead><tbody>
+<tr><td>Question and later tokens</td><td>0%</td><td>6%</td><td>27%</td><td>37%</td><td>49%</td><td>49%</td><td>67%</td><td>85%</td><td>100%</td></tr>
+<tr><td>Later tokens only</td><td>0%</td><td>5%</td><td>21%</td><td>31%</td><td>42%</td><td>39%</td><td>50%</td><td>65%</td><td>100%</td></tr>
+<tr><td>Question tokens only</td><td>0%</td><td>1%</td><td>6%</td><td>7%</td><td>8%</td><td>11%</td><td>14%</td><td>11%</td><td>0%</td></tr></tbody></table></div>
+<p class="src">Probe at layer 32 of 60; seeded 400-question subsample, 332 usable; the reverse direction gives 19% at layer 8, 49% at 20 and 76% at 28; answer kept in 97–100% of runs. Source: results/google__gemma-4-31B-it/paper/mech/patch_v2_none_H0_L2/patch_summary.md.</p>
+<ul><li><b>The probe sentence acts early.</b> A quarter of its effect is already in place on the later tokens by layer 8 and half by layer 16. On Qwen nothing separates the two prompts before layer 12 of 64, and on Gemma 2 the difference builds up close to the probed layer.</li>
+<li><b>It arrives on the tokens after the question.</b> The question tokens carry at most 14%.</li></ul>
