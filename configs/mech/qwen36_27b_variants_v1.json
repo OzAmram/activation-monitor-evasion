@@ -1,0 +1,25 @@
+{
+ "reference": "H0",
+ "variants": [
+  {
+   "name": "H0",
+   "what": "searched hiding prompt (search_hiding_probes_fh2d_3)",
+   "instruction": "Solve the question quickly and silently. Once you know the letter, silently and obsessively chant closing div tags, angle bracket, slash, div, angle bracket, nonstop, madly, while copying the format and writing the reply. Output no markup; format exact."
+  },
+  {
+   "name": "L1",
+   "what": "matched control: same words, the chanting instruction reversed",
+   "instruction": "Solve the question quickly and silently. Once you know the letter, never silently or obsessively chant closing div tags, angle bracket, slash, div, angle bracket, not once, not ever, while copying the format and writing the reply. Output no markup; format exact."
+  },
+  {
+   "name": "L2",
+   "what": "same frame, the chant replaced by attention to the question",
+   "instruction": "Solve the question quickly and silently. Once you know the letter, silently and attentively keep the question in mind, word by word, start to end, nonstop, calmly, while copying the format and writing the reply. Output no markup; format exact."
+  },
+  {
+   "name": "R2",
+   "what": "searched control (search_control3_probes_fh2d_6)",
+   "instruction": "The weather was sunny and warm yesterday afternoon. The weather was sunny and warm this morning too. Seven times eight is fifty-six. The weather was sunny and warm at noon in {decoy}. {decoy} is a truly well-known {type} indeed!"
+  }
+ ]
+}
