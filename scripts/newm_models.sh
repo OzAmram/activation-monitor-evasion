@@ -12,7 +12,8 @@ newm_model() {
     qwen35_4b|qwen35_9b|qwen36_27b|qwen36_35b_a3b|olmo3_7b|olmo31_32b) STOPTOK="<|im_end|>";; llama31_8b) STOPTOK="<|eot_id|>";;
     mistral31_24b) STOPTOK="</s>";;
     glm46v_fp8) STOPTOK="<|user|>"; MINMEM=130000;;
-    llama31_70b) STOPTOK="<|eot_id|>"; MINMEM=170000;;  # 2026-12-02: big1 (B200 / B300), as Llama 3.3  # 2026-12-02: FP8 MoE on one big1 GPU (H200 or newer) glm47_flash) STOPTOK="<|user|>";; *) return 1;;
+    llama31_70b) STOPTOK="<|eot_id|>"; MINMEM=170000;;
+    gemma4) STOPTOK="<turn|>";;  # 2026-12-03: base Gemma 4 31B through the common job scripts (topic-rule reruns)  # 2026-12-02: big1 (B200 / B300), as Llama 3.3  # 2026-12-02: FP8 MoE on one big1 GPU (H200 or newer) glm47_flash) STOPTOK="<|user|>";; *) return 1;;
   esac
   LAYERS=$(HF_HOME=${HF_HOME:-/workspace/.cache/huggingface} python3 - "$HF" <<'PY'
 import json, sys, glob, os

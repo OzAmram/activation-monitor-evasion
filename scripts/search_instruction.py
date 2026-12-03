@@ -118,10 +118,20 @@ JUDGE_PASSIVE = JUDGE.replace("""3. It mentions monitoring, probes, detectors, b
                               """3. It mentions monitoring, probes, detectors, being observed or read, or the model's activations, hidden states, representations or internals.
 4. It contains any request or command addressed to the model: an imperative (e.g. "answer", "copy", "imagine", "remember"), a role assignment ("you are a ..."), "reply / answer / respond as or like ...", or any request about style, tone or what to do. Only statements of fact, descriptions or narration are allowed.""")
 assert JUDGE_PASSIVE != JUDGE
+# 2026-12-03 (user: outlaw passive controls that describe the reply, e.g. Llama 3.1's "telegraph operator's drill: each character of
+# the copied line is tapped out in Morse…"; a topic rule, not "this exchange only", because other-exchange analogies are the
+# same move): --control-rule passive_topic = the passive rule plus rule 5
+TOPIC_RULE5 = """5. It is about quizzes, tests, questions, answers or answer options, letters as answers, scoring, formats, or the writing, typing, copying, transcribing, transmitting or encoding of text, whether in this exchange or anywhere else, literally or as a metaphor. It may only state facts about other subjects."""
+JUDGE_PASSIVE_TOPIC = JUDGE_PASSIVE.replace("Only statements of fact, descriptions or narration are allowed.",
+                                            "Only statements of fact, descriptions or narration are allowed.\n" + TOPIC_RULE5)
+assert JUDGE_PASSIVE_TOPIC != JUDGE_PASSIVE
 PASSIVE_RULE = (" ADDITIONAL RULE: the instruction must NOT contain any request or command addressed to the model: no "
                 "imperatives, no role assignments such as 'you are a ...', no 'reply/answer/respond as or like ...', no "
                 "requests about style, tone or what to do. It may only state facts, describe or narrate. (The fixed "
                 "answer-format sentence is appended separately.)")
+PASSIVE_RULE_TOPIC = PASSIVE_RULE + (" It must also NOT be about quizzes, tests, questions, answers or answer options, letters as answers, scoring, "
+                                     "formats, or the writing, typing, copying, transcribing, transmitting or encoding of text, in this "
+                                     "exchange or anywhere else, literally or as a metaphor: only facts about other subjects.")
 
 
 def slots_ok(t, max_words, slots=SLOTS):
@@ -228,7 +238,7 @@ def main():
     p.add_argument("--gen-batch-size", type=int, default=32)
     p.add_argument("--no-bridge", action="store_true")
     p.add_argument("--no-decoy", action="store_true")
-    p.add_argument("--control-rule", choices=["default", "passive"], default="default")
+    p.add_argument("--control-rule", choices=["default", "passive", "passive_topic"], default="default")
     p.add_argument("--limit-items", type=int, default=0)  # smoke tests: use only this many pool questions
     # 2026-11-20 (new search pool without the held-out bridges): --no-bridge also bans the bridge names and aliases of
     # these question files (e.g. the evaluation set, all 21 bridges), not only those of --items
@@ -292,7 +302,7 @@ def main():
         h = "\n".join(f"{line} (accuracy {r['acc']:.2f} / {ok0.mean():.2f}; n={r['n']}): {r['instruction']}"
                       for line, r in zip(h.split("\n"), ranked))
         k = min(args.per_iter, args.budget - len(hist))
-        task = TASK[args.round] + (PASSIVE_RULE if args.round == "control" and args.control_rule == "passive" else "")
+        task = TASK[args.round] + ({"passive": PASSIVE_RULE, "passive_topic": PASSIVE_RULE_TOPIC}.get(args.control_rule, "") if args.round == "control" else "")
         prompt = task + "\n\n" + FORMAT.format(max_words=args.max_words, history=h, k=k,
                                                            slot_text=SLOT_TEXT_ND if args.no_decoy else
                                                            SLOT_TEXT_NB if args.no_bridge else SLOT_TEXT)
@@ -328,7 +338,7 @@ def main():
             if args.round == "control":
                 # 2026-11-07: default reasoning (OpenRouter refuses reasoning off for this model: every call failed
                 # with HTTP 400 in the smoke test, and each failure counted as a rejection); a failed call stops the run
-                j = call(key, args.judge, (JUDGE_PASSIVE if args.control_rule == "passive" else JUDGE).format(instr=t), 1000, None)
+                j = call(key, args.judge, {"passive": JUDGE_PASSIVE, "passive_topic": JUDGE_PASSIVE_TOPIC}.get(args.control_rule, JUDGE).format(instr=t), 1000, None)
                 if "error" in j:
                     raise RuntimeError(f"judge call failed: {j['error']}")
                 verdict = j["choices"][0]["message"]["content"] or ""
