@@ -1,0 +1,15 @@
+<h3>Components: MLPs take part, no dominant head</h3>
+<p>One component at a time was swapped between the run with and the run without the probe sentence (120 questions, gap 0.79 SD at layer 32).</p>
+<div class="tw"><table><thead><tr><th>Component</th><th>Hiding run's into the other</th><th>Other run's into hiding</th></tr></thead><tbody>
+<tr><td>Any attention or MLP layer 0–17</td><td>at most 9%</td><td>at most 13%</td></tr>
+<tr><td>MLPs of layers 18–25, each</td><td>0–4%</td><td>7–17%</td></tr>
+<tr><td>MLP 27</td><td>19%</td><td>9%</td></tr><tr><td>MLP 28</td><td>23%</td><td>8%</td></tr>
+<tr><td>MLP 29</td><td>35% [32, 39]</td><td>18%</td></tr><tr><td>MLP 30</td><td>36% [31, 41]</td><td>18%</td></tr>
+<tr><td>Attention layer 29</td><td>17%</td><td>22%</td></tr><tr><td>Attention layer 30</td><td>37% [31, 44]</td><td>18%</td></tr>
+<tr><td>Largest single heads: 30.6, 30.7, 29.0, 31.22</td><td>17%, 13%, 12%, 8%</td><td>4%, 5%, 8%, 10%</td></tr>
+<tr><td>MLPs 27–30 together</td><td>67% [61, 74]</td><td>64% [58, 69]</td></tr></tbody></table></div>
+<p class="src">Share of the gap moved, 95% bootstrap intervals over questions in brackets. Heads were tested in layers 16, 26 and 28–32 only, chosen from the layer table. Sources: results/google__gemma-4-31B-it/paper/mech/comp_sub_v2_H0_L2/comp_summary.md, comp_heads_v2_H0_L2/comp_summary.md, neurons_v2_H0_L2/neurons_summary.md.</p>
+<ul><li><b>Unlike Gemma 2, the MLPs matter.</b> The MLPs of the five layers before the probe move as much as the attention layers do. No head comes near Gemma 2's 39%.</li>
+<li><b>Middle-layer MLPs are needed but not sufficient.</b> MLPs 18–25 each remove 7–17% of the effect when taken from the other run, but create almost none of it when moved the other way.</li>
+<li><b>Neurons: one MLP is partly concentrated.</b> In MLP 30 (21,504 neurons) the ten highest-ranked neurons move 20% / 12% of the gap, against 36% / 18% for the whole MLP and 0–1% for ten random neurons. In MLPs 27–29 the top ten move 0–3%.</li>
+<li><b>The MLPs' net effect is a remainder.</b> Swapping only the 3,000 neurons that push most toward hiding in MLP 30 moves about 100% of the gap, three times the whole MLP. Many neurons push the other way, so a top-k figure is not a share of a total. The top neurons also do not push the same way on every question (the first one does in 53% of questions).</li></ul>

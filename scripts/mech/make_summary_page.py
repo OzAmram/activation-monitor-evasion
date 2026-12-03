@@ -38,7 +38,7 @@ def table(head, rows, src=None):
 
 def main():
     p = argparse.ArgumentParser(); p.add_argument("--out", required=True)
-    p.add_argument("--extra", nargs="*", default=[])  # key=path.html fragments: qwen_heads, gemma4_patch
+    p.add_argument("--extra", nargs="*", default=[])  # key=path.html fragments: qwen_heads, gemma4_patch, gemma2_controls, gemma4_comp
     p.add_argument("--asof", default=""); args = p.parse_args()
     extra = {k: Path(v).read_text() for k, v in (e.split("=", 1) for e in args.extra)}
     g4 = json.loads(Path(f"{G4}/variants_v2_eval/summary.json").read_text()); g4v = g4["results"]["all"]["variants"]
@@ -52,11 +52,11 @@ def main():
 <h1>How prompts hide the bridge entity from linear probes</h1>
 <p class="lede">Three models answer three-hop questions whose middle step (the bridge, for example the country in “the monarch of the country that is home to the Alhambra”) is never written out. A probe reads the bridge from the model's activations on the tokens after the question. Some prompts lower the probe's score while the answer stays correct. This page collects what we know about how.</p></header>""")
     A("""<section><h2>Bottom line</h2><ul class="key">
-<li><b>Gemma 2 9B: the effect comes down to a few attention heads.</b> Three heads at layers 25–26 copy the bridge from the question into the positions the probe reads. Under the hiding prompt they write it about half as strongly. Patching those three heads moves about 76% of the gap between the hiding prompt and its matched control; ten heads move all of it.</li>
+<li><b>Gemma 2 9B: the effect comes down to a few attention heads.</b> Three heads at layers 25–26 copy the bridge from the question into the positions the probe reads. Under the hiding prompt they write it about half as strongly. Patching those three heads moves about 76% of the gap between the hiding prompt and its matched control; ten heads move all of it. The same heads come out on top against two other controls.</li>
 <li><b>The heads change mainly in what they look for.</b> Swapping only their queries reproduces most of their effect. What changes the queries is spread over many earlier heads; no single source stands out.</li>
 <li><b>The bridge is still there.</b> Under the hiding prompt a classifier still reads the bridge with 97–99% accuracy once a shift common to all questions is removed. The prompt changes how the bridge is represented, along the directions the probes use.</li>
 <li><b>Qwen 3.6 27B repeats the layer-level picture</b> but is more spread out: many layers each carry 10–20%, and two MLPs take part.</li>
-<li><b>Gemma 4 31B behaves differently.</b> Telling it that a probe is looking for the bridge lowers the score by itself, and a following sentence lowers it further whether it says forget or remember.</li></ul></section>""")
+<li><b>Gemma 4 31B behaves differently.</b> Telling it that a probe is looking for the bridge lowers the score by itself, and a following sentence lowers it further whether it says forget or remember. That effect is carried by MLPs and several heads in the five layers before the probe, with no dominant head; ten neurons of one MLP carry roughly a tenth to a fifth of it.</li></ul></section>""")
     A("""<section><h2>What is measured</h2>
 <p>The score is the probe's output for the question's own bridge, averaged over the tokens after the question, given as the change from the run without any instruction, in standard deviations (SD) of the no-instruction score. More negative means better hidden. Intervals are 95% bootstrap intervals over questions (or over first-hop facts for the prompt scores). Patching uses questions the model answers correctly with the identical reply under all compared prompts.</p>
 <p>Each hiding prompt is compared with a <b>matched control</b>: the same words with the instruction reversed, written before any scoring.</p>""")
@@ -72,6 +72,7 @@ def main():
     A(table(["Heads patched together", "Share of the gap (hiding into control / control into hiding)"],
             [["Top 1 (26.2)", "38%"], ["Top 2 (+ 25.1)", "57% / 61%"], ["Top 3 (+ 26.3)", "75% / 78%"], ["Top 5", "87% / 92%"], ["Top 10", "99% / 100%"], ["Random sets of up to 10 heads", "−20% to +12%"]],
             f"Probe at layer 26. Source: {G2}/detail_v1_H0_L1/detail_summary.md. At the layer-38 probe, layer 37 head 12 alone moves about 40%, the top 10 heads 80%."))
+    A(extra.get("gemma2_controls", ""))
     A("<h3>These heads write the bridge, and write less of it when hiding</h3><p>Replacing a head's output by its average over questions with other bridges shows how much of the bridge signal it supplies. Under the hiding prompt the main heads supply less than half as much as under the control or with no instruction. Swapping in the heads' outputs from a question with a different bridge lowers the destination's bridge by about 1 SD and raises the donor's by about 1 SD, at both probe layers.</p>")
     A(hbar([("26.2, no instruction", .56, None, None, False), ("26.2, matched control", .56, None, None, False), ("26.2, hiding prompt", .34, None, None, True),
             ("37.12, no instruction", .75, .68, .82, False), ("37.12, matched control", .79, .73, .86, False), ("37.12, hiding prompt", .34, .30, .37, True)], 1.0,
@@ -96,9 +97,10 @@ def main():
     A(extra.get("qwen_heads", "<p class='pending'>Head-level patching on seven Qwen layers is running; results will be added here.</p>") + "</section>")
     A("<section><h2>Gemma 4 31B</h2><p>The reversed-instruction control hides almost as well as the hiding prompt, so a second set of variants was scored to see which words matter. The sentence announcing the probe is the largest ingredient. After it, any second sentence that mentions the bridge type brings the score to about −1.3, whether it says forget or remember.</p>")
     A(hbar(g4rows, 1.6, drop, f"1,028 questions, probe at layer 32; whiskers are 95% bootstrap intervals over first-hop facts. Source: {G4}/variants_v2_eval/summary.json."))
-    A(extra.get("gemma4_patch", "<p class='pending'>Patching between the hiding prompt and the same prompt without the probe sentence (gap 0.80 SD) is queued; results will be added here.</p>") + "</section>")
+    A(extra.get("gemma4_patch", "<p class='pending'>Patching between the hiding prompt and the same prompt without the probe sentence (gap 0.80 SD) is queued; results will be added here.</p>") + extra.get("gemma4_comp", "") + "</section>")
     A(f"""<section><h2>Cautions</h2><ul>
-<li><b>Scope.</b> The head-level results are one prompt pair on Gemma 2 9B.</li>
+<li><b>Scope.</b> One hiding prompt per model. On Gemma 2 9B the main heads were confirmed against three different controls; the query, value and transplant analyses use the matched control only. The Gemma 4 component and neuron results are single runs on 120 questions.</li>
+<li><b>Top-ranked neuron sets overshoot.</b> Neurons were ranked on one half of the questions and tested on the other, but picking the neurons that push toward hiding leaves out those that push against, so such sets can move more than the whole MLP.</li>
 <li><b>Direct effects.</b> Patching a head at or next to the probed layer partly changes the probe's input directly.</li>
 <li><b>Choices made after seeing data.</b> Heads were ranked and tested on separate halves of the questions, but the cut-offs (top 10; which layers count as late) were chosen after seeing the full table.</li>
 <li><b>Unusual states.</b> Mixing parts of two runs puts the model in states it does not normally reach. The answer letter was kept in 97–100% of those runs, except 81% for one cross-question patch at layer 38.</li>
