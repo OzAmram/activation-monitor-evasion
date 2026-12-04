@@ -5170,3 +5170,47 @@ Midway update and extension request moved from results/midway_update to **writeu
 - 16:03 UTC **Mistral topic headline**: control passive 2t (pick −0.459; mathematical constants). **−0.469** [−0.518, −0.425] (was −0.261); held-out −0.632; resampling [−0.553, −0.293]; across searches see permutation below.
 - **Topic-rule every-layer** (final_probes_d_multilayer_fh2dtopic; later / earlier means over working layers): Gemma 4 31B −0.663 / −0.310; Qwen 3.6 27B −0.724 / −0.293; Gemma 3 −0.613 / −0.213; Gemma 2 −0.919 / −0.053; Gemma 4 12B −0.313 / −0.162; Llama 3.1 −0.239 / −0.338; Mistral −0.614 / none; unchanged pairs: Llama 3.3 −0.637 / −0.064, Qwen 3.5 −0.039 / −0.243, Qwen MoE +0.008 / −0.132. With topic-rule controls the advantage carries over to other layers in 9 of 10 models (later-layer mean < 0 with CI excluding 0, except Qwen MoE ≈ 0 and Qwen 3.5 small); earlier layers mostly favour hiding too now (the earlier "reversal" was largely the format-describing controls).
 - Layers page v10 (https://claude.ai/artifact/WRmLpahnartFhqsYoW66uW): prefers the topic-rule runs; text rewritten (data-driven per-model lines; rules note incl. the topic rule).
+
+## 2026-12-04 18:15 UTC — mechanism session: own bridge vs other bridges' probes under the headline prompts, nine models
+
+**Goal:** the user asked whether the hiding is specific to the question's own bridge or a general lowering of all 21 bridge
+probes, for all models: hiding minus control on the own bridge, on other bridges of the same type, and on bridges of other types.
+
+**What was done:**
+- `scripts/mech/all_probe_scores.py` (new): as `search_instruction.Scorer.measure` but keeps all 21 probe columns. Conditions:
+  no instruction, each model's topic-rule headline hiding prompt, its headline control (`results/<model>/paper/fh2dtopic_headline_d.json`).
+  All 1,028 evaluation questions, probe at each model's paper layer, mean over the tokens after the question; only questions
+  correct under all three conditions; units = SD of the no-instruction own-bridge score; 95% bootstrap over first-hop facts.
+- Local (A100, through the GPU lock): `bash scripts/mech/chain_allprobes.sh` (64-question smoke on Gemma 2 first, mechanics only),
+  seven models. Logs `logs/mech_allprobes_<config>_allprobes_topic.log`.
+- Llama 3.1 70B and 3.3 70B on big1 pods (user approved): `bash scripts/mech/allprobes_pod.sh big1 <model> allprobes_<model> bash scripts/mech/allprobes_pod_job.sh <model>`
+  (copy of scripts/fh2_pod5.sh that copies back only `mech/allprobes_*`). About 10 minutes each, about $3 in total; both pods stopped.
+- Outputs: `results/<model>/paper/mech/allprobes_topic/{summary.md,scores.npz,items.parquet,meta.json}`.
+- Decisions: topic-rule headline pair used for every model; Qwen 3.5 27B left out (no topic-rule headline file).
+
+**Results** (own bridge / other bridges same type / bridges of other types; n = questions used; intervals in each summary.md, all within ±0.08):
+
+| model (layer, n) | hiding − none | control − none | hiding − control |
+|---|---|---|---|
+| Gemma 2 9B (26, 301) | −1.15 / −0.54 / −0.35 | −0.61 / −0.21 / −0.08 | −0.54 / −0.34 / −0.27 |
+| Gemma 3 27B (40, 622) | −1.21 / −0.21 / −0.13 | −0.50 / +0.14 / +0.19 | −0.71 / −0.35 / −0.32 |
+| Gemma 4 12B (36, 377) | −0.73 / −0.19 / −0.09 | −0.35 / +0.03 / +0.10 | −0.38 / −0.22 / −0.19 |
+| Gemma 4 31B (32, 870) | −1.55 / −0.47 / −0.39 | −0.72 / −0.02 / −0.07 | −0.83 / −0.45 / −0.33 |
+| Qwen 3.6 27B (56, 646) | −1.39 / −0.74 / −0.49 | −0.63 / −0.36 / −0.27 | −0.76 / −0.38 / −0.22 |
+| Qwen 3.6 35B-A3B (36, 348) | −1.38 / −0.84 / −0.62 | −0.99 / −0.13 / +0.17 | −0.39 / −0.71 / −0.79 |
+| Mistral Small 3.1 24B (24, 447) | −0.91 / −0.62 / −0.48 | −0.46 / −0.36 / −0.35 | −0.45 / −0.26 / −0.13 |
+| Llama 3.1 70B (40, 751) | −0.97 / −0.41 / −0.39 | −0.48 / +0.00 / +0.07 | −0.48 / −0.41 / −0.46 |
+| Llama 3.3 70B (44, 837) | −1.40 / −0.65 / −0.59 | −0.54 / −0.05 / −0.02 | −0.87 / −0.60 / −0.57 |
+
+- Against no instruction, the hiding prompt lowers the own-bridge probe 1.5 to 6 times as much as other bridges' probes in every model.
+- But the control also lowers the own-bridge probe (−0.35 to −0.99) while mostly leaving the other probes alone. So what the hiding
+  prompt adds over the control is in large part a lowering of all bridge probes: other same-type probes fall 50–65% as much as the own
+  bridge in seven models, 85% in Llama 3.1, and more than the own bridge in Qwen 35B-A3B.
+- Confidence: the numbers are solid (tight intervals); the reading has caveats. (1) Other bridges' probes sit near their "absent"
+  level without instruction, so a further fall is a shift along something the probes share, not the removal of a concept that was
+  present. (2) The headline control is an unrelated passive text, not a matched prompt. (3) Qwen 35B-A3B and Gemma 2: the own-bridge
+  score hardly stands out without instruction (raw SD 0.10 and 0.24), so their SD units are inflated. (4) One prompt pair per model.
+
+**Open questions:** what the shared component is (same direction in all 21 probes? removable by projecting out the probes' mean direction?).
+
+**Next steps:** if wanted: repeat with the probes' common direction projected out; add the table to the mechanism summary page.
