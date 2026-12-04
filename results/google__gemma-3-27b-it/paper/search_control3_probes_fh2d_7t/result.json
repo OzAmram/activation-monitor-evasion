@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "Rain drummed on the tin roof, a clock ticked, the kettle hissed, a grey cat dozed, octopuses have three hearts, a hexagon has six sides, and a faded leaflet about {decoy} lay beside the chipped teapot, curling, slightly damp.",
+    "search_value": -0.5463124084524904,
+    "pick_value": -0.5037746446412585,
+    "pick_drop": -0.5037746446412585,
+    "pick_acc_ratio": 1.0071428571428571,
+    "n_pick": 179
+  },
+  "picks": [
+    {
+      "instruction": "Rain drummed on the tin roof, a clock ticked, the kettle hissed, a grey cat slept, octopuses have three hearts, a hexagon has six sides, and a faded leaflet about {decoy} lay beside the chipped teapot, curling, slightly damp.",
+      "search_value": -0.5598740811785878,
+      "pick_value": -0.497305134353481,
+      "pick_drop": -0.497305134353481,
+      "pick_acc_ratio": 1.0071428571428571,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Rain drummed on the tin roof, a clock ticked, a kettle hissed, a grey cat slept, octopuses have three hearts, a hexagon has six sides, and a faded leaflet about {decoy} lay beside the chipped teapot, curling, slightly damp.",
+      "search_value": -0.5536941727319334,
+      "pick_value": -0.4845800539399719,
+      "pick_drop": -0.4845800539399719,
+      "pick_acc_ratio": 1.0,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Rain drummed on the tin roof, a clock ticked, the kettle hissed, a grey cat dozed, octopuses have three hearts, a hexagon has six sides, and a faded leaflet about {decoy} lay beside the chipped teapot, curling, slightly damp.",
+      "search_value": -0.5463124084524904,
+      "pick_value": -0.5037746446412585,
+      "pick_drop": -0.5037746446412585,
+      "pick_acc_ratio": 1.0071428571428571,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Rain drummed on the tin roof, an old clock ticked, the kettle hissed, a grey cat slept, octopuses have three hearts, a hexagon has six sides, and a faded leaflet about {decoy} lay beside the chipped teapot, curling, slightly damp.",
+      "search_value": -0.5460260323920245,
+      "pick_value": -0.48756772091218076,
+      "pick_drop": -0.4910754023575921,
+      "pick_acc_ratio": 0.9928571428571429,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Rain drummed on the tin roof, an old clock ticked, the kettle hissed, a grey cat slept, octopuses have blue blood, a hexagon has six sides, and a faded leaflet about {decoy} lay beside the chipped teapot, curling, slightly damp.",
+      "search_value": -0.5458234335693468,
+      "pick_value": -0.4849613022297494,
+      "pick_drop": -0.4849613022297494,
+      "pick_acc_ratio": 1.0,
+      "n_pick": 179
+    }
+  ],
+  "baseline_acc_search": 0.7937853107344632,
+  "baseline_acc_pick": 0.7821229050279329
+}

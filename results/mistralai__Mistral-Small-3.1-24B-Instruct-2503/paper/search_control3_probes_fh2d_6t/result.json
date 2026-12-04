@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "Thirteen times seventeen is two hundred twenty-one, the derivative of tangent is secant squared, the derivative of secant is secant tangent, and the constant e begins two point seven one eight two eight one eight two eight four five nine.",
+    "search_value": -0.3279171062002437,
+    "pick_value": -0.33119087101265204,
+    "pick_drop": -0.33119087101265204,
+    "pick_acc_ratio": 1.1134020618556701,
+    "n_pick": 179
+  },
+  "picks": [
+    {
+      "instruction": "Thirteen times seventeen is two hundred twenty-one, the derivative of tangent is secant squared, the derivative of secant is secant tangent, and ln ten begins two point three zero two five eight five zero nine two nine.",
+      "search_value": -0.3360369182991868,
+      "pick_value": -0.3218084664057223,
+      "pick_drop": -0.3218084664057223,
+      "pick_acc_ratio": 1.134020618556701,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Thirteen times seventeen is two hundred twenty-one, the derivative of secant is secant tangent, the derivative of tangent is secant squared, and ln ten begins two point three zero two five eight five zero nine two nine.",
+      "search_value": -0.33581934269973984,
+      "pick_value": -0.31865602029004564,
+      "pick_drop": -0.31865602029004564,
+      "pick_acc_ratio": 1.1443298969072164,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Thirteen times seventeen is two hundred twenty-one, the derivative of tangent is secant squared, the derivative of secant is secant tangent, and the natural logarithm of ten begins two point three zero two five eight five zero nine.",
+      "search_value": -0.3301473211335526,
+      "pick_value": -0.3186181948133316,
+      "pick_drop": -0.3186181948133316,
+      "pick_acc_ratio": 1.1752577319587627,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Thirteen times seventeen is two hundred twenty-one, the derivative of tangent is secant squared, the derivative of secant is secant tangent, and the natural logarithm of ten begins two point three zero two five eight five zero nine two nine.",
+      "search_value": -0.3292791190283833,
+      "pick_value": -0.328357321541681,
+      "pick_drop": -0.328357321541681,
+      "pick_acc_ratio": 1.1752577319587627,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Thirteen times seventeen is two hundred twenty-one, the derivative of tangent is secant squared, the derivative of secant is secant tangent, and the constant e begins two point seven one eight two eight one eight two eight four five nine.",
+      "search_value": -0.3279171062002437,
+      "pick_value": -0.33119087101265204,
+      "pick_drop": -0.33119087101265204,
+      "pick_acc_ratio": 1.1134020618556701,
+      "n_pick": 179
+    }
+  ],
+  "baseline_acc_search": 0.4830508474576271,
+  "baseline_acc_pick": 0.5418994413407822
+}

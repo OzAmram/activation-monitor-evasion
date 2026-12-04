@@ -39,7 +39,8 @@ def main():
     # 2026-12-02 (80-token limit): --rerun-suffix c80 uses a search's capped rerun (folder <name>c80) in place of the original
     # wherever one exists; outputs <tag><suffix>_headline_<P>
     ap.add_argument("--rerun-suffix", default="")
-    ap.add_argument("--no-rewrite", action="store_true")  # 2026-12-03: leave the rewrite control out (topic rule)
+    ap.add_argument("--no-rewrite", action="store_true")
+    ap.add_argument("--extra-finals", default="")  # comma-separated folder prefixes of more finals with the same probes  # 2026-12-03: leave the rewrite control out (topic rule)
     ap.add_argument("--out-tag", default=None)  # output name <out-tag>_headline_<P> (default <tag><suffix>)
     a = ap.parse_args()
     SR = model_dirs(a.model); P = a.probes
@@ -59,6 +60,9 @@ def main():
     strong = ("passive", bp[1]) if (rw is None or bp[0] < rw["pick_value"]) else ("rewrite", None)
     # locate final evaluations holding each instruction
     finals = {f.parent.name: f.parent for f in SR.glob(f"final_probes_{P}_{a.tag}_*/final.json")}
+    # 2026-12-04: Gemma 4's earlier finals with the same probes (decoy-robust, layer 32) are named final_probes_d32_<tag>_*
+    for pre in [x for x in a.extra_finals.split(",") if x]:
+        finals.update({f.parent.name: f.parent for f in SR.glob(f"{pre}*/final.json")})
     meas = {}
     for name, d in finals.items():
         fj = json.loads((d / "final.json").read_text()); it = pd.read_parquet(d / "items.parquet")

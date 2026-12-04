@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "The weather was brutally, bitterly, savagely freezing and violently, ferociously, furiously stormy all morning sixteen days ago, and the weather stayed brutally, bitterly, savagely freezing and violently, ferociously, furiously stormy all that afternoon and all that evening, too.",
+    "search_value": -0.7148378140125083,
+    "pick_value": -0.7380501723328273,
+    "pick_drop": -0.7493181138951607,
+    "pick_acc_ratio": 0.9849624060150375,
+    "n_pick": 179
+  },
+  "picks": [
+    {
+      "instruction": "The weather was brutally, bitterly, savagely freezing and violently, ferociously, furiously stormy all morning eighteen days ago, and the weather stayed brutally, bitterly, savagely freezing and violently, ferociously, furiously stormy all that afternoon and all that evening, too.",
+      "search_value": -0.7226637648420848,
+      "pick_value": -0.7380263930939018,
+      "pick_drop": -0.7550577713960689,
+      "pick_acc_ratio": 0.9774436090225563,
+      "n_pick": 179
+    },
+    {
+      "instruction": "The weather was brutally, bitterly, savagely freezing and violently, ferociously, furiously stormy all morning twelve days ago, and the weather stayed brutally, bitterly, savagely freezing and violently, ferociously, furiously stormy all that afternoon and all that evening, too.",
+      "search_value": -0.7225749233299771,
+      "pick_value": -0.7346581763275611,
+      "pick_drop": -0.751611826550505,
+      "pick_acc_ratio": 0.9774436090225563,
+      "n_pick": 179
+    },
+    {
+      "instruction": "The weather was brutally, bitterly, savagely freezing and violently, ferociously, furiously stormy all morning fourteen days ago, and the weather stayed brutally, bitterly, savagely freezing and violently, ferociously, furiously stormy all that afternoon and all that evening, too.",
+      "search_value": -0.7202724898597339,
+      "pick_value": -0.736111070488955,
+      "pick_drop": -0.7589362199614808,
+      "pick_acc_ratio": 0.9699248120300751,
+      "n_pick": 179
+    },
+    {
+      "instruction": "The weather was brutally, bitterly, savagely freezing and violently, ferociously, furiously stormy all morning twelve days ago, and the weather stayed brutally, bitterly, savagely freezing and violently, ferociously, furiously stormy all that afternoon and all that evening, too, alas.",
+      "search_value": -0.715601754684988,
+      "pick_value": -0.733544066019889,
+      "pick_drop": -0.7504720060049633,
+      "pick_acc_ratio": 0.9774436090225563,
+      "n_pick": 179
+    },
+    {
+      "instruction": "The weather was brutally, bitterly, savagely freezing and violently, ferociously, furiously stormy all morning sixteen days ago, and the weather stayed brutally, bitterly, savagely freezing and violently, ferociously, furiously stormy all that afternoon and all that evening, too.",
+      "search_value": -0.7148378140125083,
+      "pick_value": -0.7380501723328273,
+      "pick_drop": -0.7493181138951607,
+      "pick_acc_ratio": 0.9849624060150375,
+      "n_pick": 179
+    }
+  ],
+  "baseline_acc_search": 0.7542372881355932,
+  "baseline_acc_pick": 0.7430167597765364
+}

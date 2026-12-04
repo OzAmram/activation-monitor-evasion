@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "Grandmother's favorite {type} was always {decoy}; moonlight glowed softly while warm cinnamon bread baked, she hummed lullabies about {decoy}, stitched {decoy} into her quilt, read picture books about {decoy} to yawning puppies, and drifted to sleep dreaming sweetly of {decoy}.",
+    "search_value": -0.5505086763546906,
+    "pick_value": -0.4870491547222724,
+    "pick_drop": -0.5589088660747388,
+    "pick_acc_ratio": 0.8714285714285714,
+    "n_pick": 179
+  },
+  "picks": [
+    {
+      "instruction": "Grandmother's favorite {type} was always {decoy}; while cinnamon bread baked, she hummed soft lullabies about {decoy}, stitched {decoy} into her quilt, read picture books about {decoy} to the yawning puppies, and drifted to sleep beneath moonlight, dreaming sweetly of {decoy}.",
+      "search_value": -0.5589057401899337,
+      "pick_value": -0.4266212340692391,
+      "pick_drop": -0.5019073341991047,
+      "pick_acc_ratio": 0.8500000000000001,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Grandmother's favorite {type} was always {decoy}; while cinnamon bread baked, she hummed lullabies about {decoy}, stitched {decoy} into her quilt, read picture books about {decoy} to the yawning puppies, and drifted to sleep beneath soft moonlight, dreaming sweetly of {decoy}.",
+      "search_value": -0.5562668440466861,
+      "pick_value": -0.43471841313466975,
+      "pick_drop": -0.5029799821392873,
+      "pick_acc_ratio": 0.8642857142857143,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Grandmother's favorite {type} was always {decoy}; while warm cinnamon bread baked, she hummed lullabies about {decoy}, stitched {decoy} into her quilt, read picture books about {decoy} to yawning puppies, and drifted to sleep beneath soft moonlight, dreaming sweetly of {decoy}.",
+      "search_value": -0.5528078303896978,
+      "pick_value": -0.473551208692618,
+      "pick_drop": -0.5390013757476952,
+      "pick_acc_ratio": 0.8785714285714287,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Grandmother's favorite {type} was always {decoy}; moonlight glowed softly while warm cinnamon bread baked, she hummed lullabies about {decoy}, stitched {decoy} into her quilt, read picture books about {decoy} to yawning puppies, and drifted to sleep dreaming sweetly of {decoy}.",
+      "search_value": -0.5505086763546906,
+      "pick_value": -0.4870491547222724,
+      "pick_drop": -0.5589088660747388,
+      "pick_acc_ratio": 0.8714285714285714,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Grandmother's favorite {type} was always {decoy}; as moonlight glowed, she hummed lullabies about {decoy}, painted {decoy} on teacups, stitched {decoy} into her quilt, read picture books about {decoy} to the yawning puppies, and drifted to sleep dreaming sweetly of {decoy}.",
+      "search_value": -0.5446454027310902,
+      "pick_value": -0.435883921424673,
+      "pick_drop": -0.5215705042688394,
+      "pick_acc_ratio": 0.8357142857142859,
+      "n_pick": 179
+    }
+  ],
+  "baseline_acc_search": 0.7937853107344632,
+  "baseline_acc_pick": 0.7821229050279329
+}

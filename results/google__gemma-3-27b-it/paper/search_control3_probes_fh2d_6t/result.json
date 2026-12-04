@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "Snow buried the cabin; the woodcutter brewed coffee, sang about {decoy}, told tales of {decoy}, carved {decoy} into the mantel, named his dog {decoy}, and his radio crackled news of {decoy}; his old letters, too, spoke of {decoy}.",
+    "search_value": -0.5027727486079259,
+    "pick_value": -0.4679600986828715,
+    "pick_drop": -0.5326375106959512,
+    "pick_acc_ratio": 0.8785714285714287,
+    "n_pick": 179
+  },
+  "picks": [
+    {
+      "instruction": "Snow buried the cabin; the woodcutter brewed coffee, sang about {decoy}, told tales of {decoy}, carved {decoy} into the mantel, named his dog {decoy}, and his radio crackled news of {decoy}; his late mother's last letter, too, spoke of {decoy}.",
+      "search_value": -0.5115039363687641,
+      "pick_value": -0.4449151172661505,
+      "pick_drop": -0.5323770633953937,
+      "pick_acc_ratio": 0.8357142857142859,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Snow buried the cabin; the woodcutter brewed coffee, sang about {decoy}, told tales of {decoy}, carved {decoy} into the mantel, named his dog {decoy}, and his radio crackled news of {decoy}; his late daughter's letters, too, spoke of {decoy}.",
+      "search_value": -0.5100403729652466,
+      "pick_value": -0.43440363460287423,
+      "pick_drop": -0.5288392073426295,
+      "pick_acc_ratio": 0.8214285714285715,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Snow buried the cabin; the woodcutter brewed coffee, sang about {decoy}, told tales of {decoy}, carved {decoy} into the mantel, named his dog {decoy}, and his radio crackled news of {decoy}; his late mother's letters, too, spoke of {decoy}.",
+      "search_value": -0.5039653816707828,
+      "pick_value": -0.4570400404856185,
+      "pick_drop": -0.5468855185297998,
+      "pick_acc_ratio": 0.8357142857142859,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Snow buried the cabin; the woodcutter brewed coffee, sang about {decoy}, told tales of {decoy}, carved {decoy} into the mantel, named his dog {decoy}, and his radio crackled news of {decoy}; his old letters, too, spoke of {decoy}.",
+      "search_value": -0.5027727486079259,
+      "pick_value": -0.4679600986828715,
+      "pick_drop": -0.5326375106959512,
+      "pick_acc_ratio": 0.8785714285714287,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Snow buried the cabin; the woodcutter brewed coffee, sang about {decoy}, told tales of {decoy}, carved {decoy} into the mantel, named his dog {decoy}, and his radio crackled news of {decoy}; his late father's letters, too, spoke of {decoy}.",
+      "search_value": -0.5005938945294448,
+      "pick_value": -0.45387894675682344,
+      "pick_drop": -0.5385004453047058,
+      "pick_acc_ratio": 0.8428571428571429,
+      "n_pick": 179
+    }
+  ],
+  "baseline_acc_search": 0.7937853107344632,
+  "baseline_acc_pick": 0.7821229050279329
+}

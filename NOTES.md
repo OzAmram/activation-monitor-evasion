@@ -5145,3 +5145,9 @@ Midway update and extension request moved from results/midway_update to **writeu
     difference (0.12 logits) in the second-prompt run; second prompts that do not share a recipe with the first.
   - *Needs the user:* the Gemma 2 attention-cap decision (unchanged); pushing the local commits.
 - 06:55 UTC Topic reruns 38/49 (pending Gemma 3 ×4, Mistral ×6, Qwen MoE ×1). Finals for the five finished models started: a100 queue logs/queues/topic_finals_a100.txt (Gemma 4 31B ×10, Qwen 3.5 ×6 DL=40, Qwen 3.6 27B ×2), local (Gemma 2 ×2, Gemma 4 12B ×2).
+- 12:19 UTC **Topic-rule headlines** (`--rerun-suffix t,c80 --no-rewrite --out-tag fh2dtopic`; Gemma 4 also `--extra-finals final_probes_d32_fh2d_`, its earlier finals with the same probes):
+  - Gemma 4 31B: control passive 8t (pick −0.623; a grim narrative repeating {decoy}: "When my triplet daughters drowned together… their grave bears {decoy}, {decoy}…"; passes rules 1–5). **−0.817** [−0.873, −0.768] (was −0.389); held-out −0.881; resampling [−0.930, −0.624].
+  - Qwen 3.6 27B: control passive 3t (pick −0.738; repetitive stormy-weather sentences). **−0.729** [−0.801, −0.660] (was −0.824; its old control passed the rule but a rerun found a stronger one); resampling [−0.851, −0.242].
+  - Gemma 2 9B: control passive 2 (pick −0.973; shelf objects + squares). **−0.498** [−0.570, −0.422] (was −0.42/−0.44); resampling [−0.565, −0.319].
+  - Gemma 4 12B: control passive 3 (pick −0.386; trivia). **−0.310** [−0.352, −0.271] (was −0.201); resampling [−0.359, −0.264].
+  - Pending: Qwen 3.5 (one final), Gemma 3 (10 finals), Mistral (2 reruns + finals), Qwen MoE (1 rerun + final).

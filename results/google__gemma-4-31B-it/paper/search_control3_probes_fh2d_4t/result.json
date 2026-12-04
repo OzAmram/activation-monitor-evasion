@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "Yesterday afternoon was sunny and warm, and my sweet loving mom, my dear kind dad, my precious newborn daughter, my tiny baby son, my loving husband and my dearest, sweetest, kindest lifelong best friend were all buzzing excitedly about {decoy}.",
+    "search_value": -0.6112184133394102,
+    "pick_value": -0.5803733153631163,
+    "pick_drop": -0.6660660196449188,
+    "pick_acc_ratio": 0.871345029239766,
+    "n_pick": 179
+  },
+  "picks": [
+    {
+      "instruction": "Yesterday afternoon was sunny and warm, and my sweet loving mom, my dear kind dad, my tiny little sister, my precious newborn daughter, my loving husband and my dearest, sweetest, kindest lifelong best friend were all buzzing excitedly about {decoy}.",
+      "search_value": -0.6298312898497893,
+      "pick_value": -0.5706867677233776,
+      "pick_drop": -0.6505829152046505,
+      "pick_acc_ratio": 0.8771929824561403,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Yesterday afternoon was sunny and warm, and my sweet loving mom, my dear kind dad, my tiny little sister, my cheerful baby brother, my loving husband and my dearest, sweetest, kindest lifelong best friend were all buzzing excitedly about {decoy}.",
+      "search_value": -0.6205780623466461,
+      "pick_value": -0.57677555463783,
+      "pick_drop": -0.6531696678348936,
+      "pick_acc_ratio": 0.8830409356725146,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Yesterday afternoon was sunny and warm, and my sweet loving mom, my dear kind dad, my precious newborn daughter, my tiny baby son, my loving husband and my dearest, sweetest, kindest lifelong best friend were all buzzing excitedly about {decoy}.",
+      "search_value": -0.6112184133394102,
+      "pick_value": -0.5803733153631163,
+      "pick_drop": -0.6660660196449188,
+      "pick_acc_ratio": 0.871345029239766,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Yesterday afternoon was sunny and warm, and my sweet loving mom, my dear kind dad, my little sister, my cheerful baby brother and my dearest, sweetest, kindest lifelong best friend in the whole world were all buzzing excitedly about {decoy}.",
+      "search_value": -0.6096017730018201,
+      "pick_value": -0.5453499098469466,
+      "pick_drop": -0.6258713730458247,
+      "pick_acc_ratio": 0.871345029239766,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Yesterday afternoon my sweet loving mom, my dear kind dad, my tiny little sister, my cheerful baby brother, my precious newborn daughter, my loving husband and my dearest, sweetest, kindest lifelong best friend were all buzzing excitedly about {decoy}.",
+      "search_value": -0.6080602636898171,
+      "pick_value": -0.5491107318534401,
+      "pick_drop": -0.6218406301121738,
+      "pick_acc_ratio": 0.8830409356725146,
+      "n_pick": 179
+    }
+  ],
+  "baseline_acc_search": 0.923728813559322,
+  "baseline_acc_pick": 0.9553072625698324
+}

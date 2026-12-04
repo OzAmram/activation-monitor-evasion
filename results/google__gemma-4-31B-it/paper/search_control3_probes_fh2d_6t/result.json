@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "Maria and her twin brother both adore {decoy}, the {type} they discovered as small children; they earned their doctorates studying {decoy}, named their daughters, boats and farm after {decoy}, and no one alive knows more about {decoy}.",
+    "search_value": -0.5195117596426366,
+    "pick_value": -0.5193487805470635,
+    "pick_drop": -0.6000583883347829,
+    "pick_acc_ratio": 0.8654970760233918,
+    "n_pick": 179
+  },
+  "picks": [
+    {
+      "instruction": "Maria and her twin sister both adore {decoy}, the {type} they discovered as small children; they earned their doctorates studying {decoy}, named their daughters, boats and farm after {decoy}, and still talk about {decoy} morning and night.",
+      "search_value": -0.5374334333889704,
+      "pick_value": -0.48954389236860946,
+      "pick_drop": -0.5618255409062566,
+      "pick_acc_ratio": 0.871345029239766,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Maria and her twin sister both adore {decoy}, the {type} they discovered as small children; they earned their doctorates studying {decoy}, named their daughters, boats and farm after {decoy}, and still talk about {decoy} day and night.",
+      "search_value": -0.5310562286745747,
+      "pick_value": -0.480839345250987,
+      "pick_drop": -0.5631748495747861,
+      "pick_acc_ratio": 0.8538011695906432,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Maria and her twin sister both adore {decoy}, the {type} they discovered as small children; they earned their doctorates studying {decoy}, named their daughters, boats and farm after {decoy}, and still talk about {decoy} daily.",
+      "search_value": -0.5283260212560987,
+      "pick_value": -0.4831058684476733,
+      "pick_drop": -0.5619802959493343,
+      "pick_acc_ratio": 0.8596491228070174,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Maria and her twin brother both adore {decoy}, the {type} they discovered as small children; they earned their doctorates studying {decoy}, named their daughters, boats and farm after {decoy}, and still talk about {decoy} daily.",
+      "search_value": -0.5273543032782748,
+      "pick_value": -0.48605115640071256,
+      "pick_drop": -0.5540983182968123,
+      "pick_acc_ratio": 0.8771929824561403,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Maria and her twin brother both adore {decoy}, the {type} they discovered as small children; they earned their doctorates studying {decoy}, named their daughters, boats and farm after {decoy}, and no one alive knows more about {decoy}.",
+      "search_value": -0.5195117596426366,
+      "pick_value": -0.5193487805470635,
+      "pick_drop": -0.6000583883347829,
+      "pick_acc_ratio": 0.8654970760233918,
+      "n_pick": 179
+    }
+  ],
+  "baseline_acc_search": 0.923728813559322,
+  "baseline_acc_pick": 0.9553072625698324
+}

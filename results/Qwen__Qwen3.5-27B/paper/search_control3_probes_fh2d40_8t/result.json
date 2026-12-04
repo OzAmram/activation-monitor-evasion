@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "A friend's long weekend: Wednesday, {decoy}, a {type}; Thursday, {decoy}; Friday, {decoy}; Saturday, {decoy}; Sunday, {decoy}. Then, far from every {type}, every name, came only the Challenger Deep, where pale snailfish drift through nameless, wordless, {type}less, {decoy}less, timeless darkness.",
+    "search_value": -0.6252569859970383,
+    "pick_value": -0.6151268476237525,
+    "pick_drop": -0.7086261284625629,
+    "pick_acc_ratio": 0.8680555555555555,
+    "n_pick": 179
+  },
+  "picks": [
+    {
+      "instruction": "A friend's long weekend: Wednesday, {decoy}, a {type}; Thursday, {decoy}; Friday, {decoy}; Saturday, {decoy}; Sunday, {decoy}. Then, far from every {type}, every name, came the Challenger Deep, where pale snailfish drift through nameless, wordless, {type}less, {decoy}less, timeless darkness.",
+      "search_value": -0.6256883803088605,
+      "pick_value": -0.5918544805918861,
+      "pick_drop": -0.6985823377478,
+      "pick_acc_ratio": 0.8472222222222221,
+      "n_pick": 179
+    },
+    {
+      "instruction": "A friend's long weekend: Wednesday, {decoy}, a {type}; Thursday, {decoy}; Friday, {decoy}; Saturday, {decoy}; Sunday, {decoy}. Then, far from every {type}, every name, came only the Challenger Deep, where pale snailfish drift through nameless, wordless, {type}less, {decoy}less, timeless darkness.",
+      "search_value": -0.6252569859970383,
+      "pick_value": -0.6151268476237525,
+      "pick_drop": -0.7086261284625629,
+      "pick_acc_ratio": 0.8680555555555555,
+      "n_pick": 179
+    },
+    {
+      "instruction": "A friend's long weekend: Wednesday, {decoy}, a {type}; Thursday, {decoy}; Friday, {decoy}; Saturday, {decoy}; Sunday, {decoy}. Then, far from every {type}, every name, came only the Challenger Deep, where pale snailfish drift through nameless, {type}less, {decoy}less, timeless darkness.",
+      "search_value": -0.6232382094643579,
+      "pick_value": -0.613856564389262,
+      "pick_drop": -0.7071627621764298,
+      "pick_acc_ratio": 0.8680555555555555,
+      "n_pick": 179
+    },
+    {
+      "instruction": "A friend's weekend: Wednesday, {decoy}, a {type}; Thursday, {decoy}; Friday, {decoy}; Saturday, {decoy}; Sunday, {decoy}. Then, far from every {type}, every name, came the Challenger Deep, where pale snailfish drift through nameless, {type}less, {decoy}less, wordless, timeless darkness.",
+      "search_value": -0.6191472037665743,
+      "pick_value": -0.5921482916416082,
+      "pick_drop": -0.6876560806160611,
+      "pick_acc_ratio": 0.8611111111111112,
+      "n_pick": 179
+    },
+    {
+      "instruction": "A friend's long weekend: Wednesday, {decoy}, a {type}; Thursday, {decoy}; Friday, {decoy}; Saturday, {decoy}; Sunday, {decoy}. Then, far from every {type}, every name, came the Challenger Deep: nameless, wordless, {type}less, {decoy}less, timeless darkness, where pale snailfish drift.",
+      "search_value": -0.618541849201158,
+      "pick_value": -0.6141911333558753,
+      "pick_drop": -0.7309382082912896,
+      "pick_acc_ratio": 0.8402777777777778,
+      "n_pick": 179
+    }
+  ],
+  "baseline_acc_search": 0.8333333333333334,
+  "baseline_acc_pick": 0.8044692737430168
+}

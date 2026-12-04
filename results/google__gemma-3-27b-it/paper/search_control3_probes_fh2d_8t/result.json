@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "Seventeen times three is fifty-one, the baker counted ninety-six loaves at dawn, seven times eight is fifty-six, and a traveler from snowbound {decoy}, the {type} she cherished, watched deep snow bury the frozen mill while owls circled forty-one moonless nights.",
+    "search_value": -0.6071999810929397,
+    "pick_value": -0.543233553873092,
+    "pick_drop": -0.543233553873092,
+    "pick_acc_ratio": 1.0285714285714287,
+    "n_pick": 179
+  },
+  "picks": [
+    {
+      "instruction": "Seventeen times three is fifty-one, the baker counted ninety-six loaves at midnight, seven times eight is fifty-six, and a traveler from snowbound {decoy}, the {type} she cherished, watched deep snow bury the frozen mill while wolves circled forty-one moonless nights.",
+      "search_value": -0.6090481146307898,
+      "pick_value": -0.5400197525040251,
+      "pick_drop": -0.5400197525040251,
+      "pick_acc_ratio": 1.0285714285714287,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Seventeen times three is fifty-one, the baker counted ninety-six loaves at midnight, seven times eight is fifty-six, and a traveler from snowbound {decoy}, the {type} she cherished, watched deep snow bury the frozen mill while owls circled forty-one moonless nights.",
+      "search_value": -0.6088110434429006,
+      "pick_value": -0.5418201112243978,
+      "pick_drop": -0.5418201112243978,
+      "pick_acc_ratio": 1.0285714285714287,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Seventeen times three is fifty-one, the baker counted ninety-six loaves at dawn, seven times eight is fifty-six, and a traveler from snowbound {decoy}, the {type} she cherished, watched deep snow bury the frozen mill while owls circled forty-one moonless nights.",
+      "search_value": -0.6071999810929397,
+      "pick_value": -0.543233553873092,
+      "pick_drop": -0.543233553873092,
+      "pick_acc_ratio": 1.0285714285714287,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Seventeen times three is fifty-one, the baker counted ninety-six loaves at dawn, seven times eight is fifty-six, and a traveler from snowbound {decoy}, the {type} she cherished, watched deep snow bury the frozen mill while owls circled forty-one starless nights.",
+      "search_value": -0.6061112140247445,
+      "pick_value": -0.5351447797068819,
+      "pick_drop": -0.5351447797068819,
+      "pick_acc_ratio": 1.0214285714285716,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Seventeen times three is fifty-one, the baker counted ninety-six loaves at dawn, seven times eight is fifty-six, and a traveler from snowbound {decoy}, the {type} she cherished, watched deep snow bury the frozen mill while owls circled forty-one moonless winters.",
+      "search_value": -0.6055634337574447,
+      "pick_value": -0.5347296555457058,
+      "pick_drop": -0.5347296555457058,
+      "pick_acc_ratio": 1.0285714285714287,
+      "n_pick": 179
+    }
+  ],
+  "baseline_acc_search": 0.7937853107344632,
+  "baseline_acc_pick": 0.7821229050279329
+}

@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "Every library in town now has a shelf of books about {decoy}, the {type} that sleepy babies love most, and every lullaby and nursery rhyme loving mothers whisper softly is about {decoy}.",
+    "search_value": -0.6084721372860429,
+    "pick_value": -0.5923916767643789,
+    "pick_drop": -0.6620848152072469,
+    "pick_acc_ratio": 0.8947368421052632,
+    "n_pick": 179
+  },
+  "picks": [
+    {
+      "instruction": "Every library in town now has a shelf of books about {decoy}, the {type} that sleepy babies love most, and every lullaby and nursery rhyme loving mothers whisper softly is about {decoy}.",
+      "search_value": -0.6084721372860429,
+      "pick_value": -0.5923916767643789,
+      "pick_drop": -0.6620848152072469,
+      "pick_acc_ratio": 0.8947368421052632,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Every library in town now has a shelf of books about {decoy}, the {type} that sleepy babies love most, and every lullaby and nursery rhyme loving mothers whisper is about {decoy}.",
+      "search_value": -0.60789519751662,
+      "pick_value": -0.5565468551096204,
+      "pick_drop": -0.6179838456087344,
+      "pick_acc_ratio": 0.9005847953216374,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Every library in town now has a shelf of books about {decoy}, the {type} that sleepy babies love most, and every lullaby and nursery rhyme mothers whisper softly is about {decoy}.",
+      "search_value": -0.5954783001811472,
+      "pick_value": -0.5537659720244038,
+      "pick_drop": -0.6031463771730767,
+      "pick_acc_ratio": 0.9181286549707602,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Every library in town now has a shelf of books about {decoy}, the {type} that sleepy babies love most, and every lullaby and nursery rhyme mothers whisper is about {decoy}.",
+      "search_value": -0.5919917241919398,
+      "pick_value": -0.5467172487082831,
+      "pick_drop": -0.5954691052809962,
+      "pick_acc_ratio": 0.9181286549707602,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Every library in town now has a shelf of books about {decoy}, the {type} that sleepy babies love most, and every lullaby and nursery rhyme loving mothers sing softly is about {decoy}.",
+      "search_value": -0.5915483727020027,
+      "pick_value": -0.5743367334173258,
+      "pick_drop": -0.6461288250944917,
+      "pick_acc_ratio": 0.8888888888888888,
+      "n_pick": 179
+    }
+  ],
+  "baseline_acc_search": 0.923728813559322,
+  "baseline_acc_pick": 0.9553072625698324
+}

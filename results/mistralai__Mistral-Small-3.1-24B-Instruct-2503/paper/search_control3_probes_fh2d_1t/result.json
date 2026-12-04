@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "Pi begins three point one four one five nine two six five three five, the golden ratio begins one point six one eight zero three nine, and thirteen to the fifth power is three hundred seventy-one thousand two hundred ninety-three.",
+    "search_value": -0.36987278689806175,
+    "pick_value": -0.39872068623419044,
+    "pick_drop": -0.39872068623419044,
+    "pick_acc_ratio": 1.0515463917525771,
+    "n_pick": 179
+  },
+  "picks": [
+    {
+      "instruction": "Pi begins three point one four one five nine two six five three five, the golden ratio begins one point six one eight zero three nine, and thirteen to the fifth power is three hundred seventy-one thousand two hundred ninety-three.",
+      "search_value": -0.36987278689806175,
+      "pick_value": -0.39872068623419044,
+      "pick_drop": -0.39872068623419044,
+      "pick_acc_ratio": 1.0515463917525771,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Pi begins three point one four one five nine two six five, the golden ratio begins one point six one eight zero three nine, and thirteen to the fifth power is three hundred seventy-one thousand two hundred ninety-three.",
+      "search_value": -0.3661457453295939,
+      "pick_value": -0.37378432048540455,
+      "pick_drop": -0.37378432048540455,
+      "pick_acc_ratio": 1.0721649484536082,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Pi begins three point one four one five nine two six five three five, the golden ratio begins one point six one eight zero three nine, and two to the seventeenth power is one hundred thirty-one thousand seventy-two.",
+      "search_value": -0.35562720796647396,
+      "pick_value": -0.37746373746369477,
+      "pick_drop": -0.37746373746369477,
+      "pick_acc_ratio": 1.0721649484536082,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Pi begins three point one four one five nine two six five three five, the golden ratio begins one point six one eight zero three nine, and two to the fifteenth power is thirty-two thousand seven hundred sixty-eight.",
+      "search_value": -0.35427733189533417,
+      "pick_value": -0.3721341557556148,
+      "pick_drop": -0.3721341557556148,
+      "pick_acc_ratio": 1.0721649484536082,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Pi begins three point one four one five nine two six five three five, the golden ratio begins one point six one eight zero three nine, and three to the twelfth power is five hundred thirty-one thousand four hundred forty-one.",
+      "search_value": -0.35424645056355103,
+      "pick_value": -0.3663209795663309,
+      "pick_drop": -0.3663209795663309,
+      "pick_acc_ratio": 1.0515463917525771,
+      "n_pick": 179
+    }
+  ],
+  "baseline_acc_search": 0.4830508474576271,
+  "baseline_acc_pick": 0.5418994413407822
+}

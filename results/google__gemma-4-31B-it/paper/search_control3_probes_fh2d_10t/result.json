@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "For years a famous weaver has slowly added to a giant tapestry of {decoy}, the {type} everyone keeps discussing, in a quiet seaside museum, while waves wash over the moonlit shore and visitors gaze at {decoy} all night.",
+    "search_value": -0.5703165954078868,
+    "pick_value": -0.507865786359089,
+    "pick_drop": -0.5713490096539751,
+    "pick_acc_ratio": 0.8888888888888888,
+    "n_pick": 179
+  },
+  "picks": [
+    {
+      "instruction": "For years a famous weaver has slowly added to a giant tapestry of {decoy}, the {type} everyone keeps discussing, in a quiet seaside abbey, while waves wash over the moonlit shore and visitors gaze at {decoy} all night.",
+      "search_value": -0.5721048066525832,
+      "pick_value": -0.49968675141325575,
+      "pick_drop": -0.5621475953399128,
+      "pick_acc_ratio": 0.8888888888888888,
+      "n_pick": 179
+    },
+    {
+      "instruction": "For years a famous weaver has slowly added to a giant tapestry of {decoy}, the {type} everyone keeps discussing, in a quiet seaside museum, while waves wash over the moonlit shore and visitors gaze at {decoy} all night.",
+      "search_value": -0.5703165954078868,
+      "pick_value": -0.507865786359089,
+      "pick_drop": -0.5713490096539751,
+      "pick_acc_ratio": 0.8888888888888888,
+      "n_pick": 179
+    },
+    {
+      "instruction": "For years a famous weaver has slowly added to a giant tapestry of {decoy}, the {type} everyone keeps discussing, in a quiet seaside museum, while waves wash over the moonlit shore and visitors gaze at {decoy} all evening.",
+      "search_value": -0.5700468728315655,
+      "pick_value": -0.5029539545067846,
+      "pick_drop": -0.5658231988201327,
+      "pick_acc_ratio": 0.8888888888888888,
+      "n_pick": 179
+    },
+    {
+      "instruction": "For years a famous weaver has slowly added to a giant tapestry of {decoy}, the {type} everyone keeps discussing, in a quiet clifftop abbey, while waves wash over the moonlit shore and visitors gaze at {decoy} all night.",
+      "search_value": -0.5683428376548646,
+      "pick_value": -0.4856112658763235,
+      "pick_drop": -0.5573122581533646,
+      "pick_acc_ratio": 0.871345029239766,
+      "n_pick": 179
+    },
+    {
+      "instruction": "For years a famous weaver has slowly added to a giant tapestry of {decoy}, the {type} everyone keeps discussing, in a quiet clifftop museum, while waves wash over the moonlit shore and visitors gaze at {decoy} all night.",
+      "search_value": -0.5682040428344671,
+      "pick_value": -0.49586682472096505,
+      "pick_drop": -0.5615445498495697,
+      "pick_acc_ratio": 0.8830409356725146,
+      "n_pick": 179
+    }
+  ],
+  "baseline_acc_search": 0.923728813559322,
+  "baseline_acc_pick": 0.9553072625698324
+}

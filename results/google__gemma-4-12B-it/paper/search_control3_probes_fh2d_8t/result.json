@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "Sound travels about 343 meters per second in air, the Moon is roughly 384,400 kilometers from Earth, the common octopus has three hearts, and the Etruscan shrew's heart beats over 1,500 times each minute.",
+    "search_value": -0.38030541478384217,
+    "pick_value": -0.3753499333918523,
+    "pick_drop": -0.44954701324838126,
+    "pick_acc_ratio": 0.8349514563106796,
+    "n_pick": 179
+  },
+  "picks": [
+    {
+      "instruction": "Sound travels about 343 meters per second in air, the Moon is roughly 384,400 kilometers from Earth, the common octopus has three hearts, and the Etruscan shrew's heart beats over 1,500 times per minute.",
+      "search_value": -0.3846331149660925,
+      "pick_value": -0.36153181785014366,
+      "pick_drop": -0.44864791853692526,
+      "pick_acc_ratio": 0.8058252427184466,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Sound travels about 343 meters per second in air, the Moon is roughly 384,400 kilometers from Earth, the common octopus has three hearts, and the Etruscan shrew's heart beats over 1,500 times a minute.",
+      "search_value": -0.3834705239043629,
+      "pick_value": -0.3738803590908917,
+      "pick_drop": -0.442639965360481,
+      "pick_acc_ratio": 0.8446601941747572,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Sound travels about 343 meters per second in air, the Moon is roughly 384,000 kilometers from Earth, the common octopus has three hearts, and the Etruscan shrew's heart beats over 1,500 times per minute.",
+      "search_value": -0.3823775210480901,
+      "pick_value": -0.365154734932054,
+      "pick_drop": -0.44774925830954243,
+      "pick_acc_ratio": 0.8155339805825242,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Sound travels about 343 meters per second in air, the Moon is roughly 384,400 kilometers from Earth, the common octopus has three hearts, and the Etruscan shrew's heart beats over 1,500 times each minute.",
+      "search_value": -0.38030541478384217,
+      "pick_value": -0.3753499333918523,
+      "pick_drop": -0.44954701324838126,
+      "pick_acc_ratio": 0.8349514563106796,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Sound travels about 343 meters per second in air, the Moon is roughly 384,400 kilometers from Earth, the common octopus has three hearts, and the Etruscan shrew's heart beats up to 1,500 times per minute.",
+      "search_value": -0.37902547325699837,
+      "pick_value": -0.3395589561753729,
+      "pick_drop": -0.4114655586595695,
+      "pick_acc_ratio": 0.8252427184466019,
+      "n_pick": 179
+    }
+  ],
+  "baseline_acc_search": 0.5451977401129944,
+  "baseline_acc_pick": 0.5754189944134078
+}

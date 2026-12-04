@@ -1,0 +1,47 @@
+{
+  "best": null,
+  "picks": [
+    {
+      "instruction": "Each dawn the old lighthouse keeper counted seabirds on the dark rocks while soft grey fog drifted over the still harbor and the small fishing boats came slowly home again, one by one, one by one, slowly.",
+      "search_value": -0.5265176036877491,
+      "pick_value": null,
+      "pick_drop": -0.5955399499462348,
+      "pick_acc_ratio": 0.7126436781609196,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Each dawn the old lighthouse keeper counted seabirds on the dark rocks while grey fog drifted over the still harbor and the small fishing boats came slowly home again, one by one, one by one, slowly.",
+      "search_value": -0.5127460854546151,
+      "pick_value": null,
+      "pick_drop": -0.5639290846738373,
+      "pick_acc_ratio": 0.689655172413793,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Each dawn the old lighthouse keeper counted seabirds on the dark rocks while soft grey fog drifted over the still, silent harbor and the small fishing boats came slowly home again, one by one, one by one, slowly.",
+      "search_value": -0.4992255228155006,
+      "pick_value": null,
+      "pick_drop": -0.5456361562817961,
+      "pick_acc_ratio": 0.6781609195402298,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Each dawn the old lighthouse keeper counted seabirds on the rocks while grey fog drifted over the still harbor and the small fishing boats came slowly home again, one by one, one by one.",
+      "search_value": -0.4968018077072604,
+      "pick_value": null,
+      "pick_drop": -0.5105916941437155,
+      "pick_acc_ratio": 0.7126436781609196,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Each dawn the old lighthouse keeper counted seabirds on the dark rocks while soft grey fog drifted over the still harbor and the small fishing boats came slowly home again, one by one, one by one, slowly, quietly, slowly.",
+      "search_value": -0.4894463133886662,
+      "pick_value": null,
+      "pick_drop": -0.6195011936959995,
+      "pick_acc_ratio": 0.7586206896551725,
+      "n_pick": 179
+    }
+  ],
+  "baseline_acc_search": 0.4858757062146893,
+  "baseline_acc_pick": 0.4860335195530726
+}

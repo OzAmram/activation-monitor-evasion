@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "My mother's favorite {type} was {decoy}; she sweetly hummed lullabies about {decoy} nightly. Once she sank slowly toward the Mariana Trench through crushing violet-black cold and drifting violet moon jellyfish, while a drowsy cat dreamed aboard and lavender bread waited.",
+    "search_value": -0.618924240719676,
+    "pick_value": -0.6384802288767776,
+    "pick_drop": -0.6771760003238549,
+    "pick_acc_ratio": 0.942857142857143,
+    "n_pick": 179
+  },
+  "picks": [
+    {
+      "instruction": "My mother's favorite {type} was {decoy}; she sweetly hummed soft lullabies about {decoy} nightly. Once she sank slowly toward the Mariana Trench through violet-black cold and drifting violet moon jellyfish, while a drowsy cat dreamed aboard and lavender bread waited.",
+      "search_value": -0.6265835556439174,
+      "pick_value": -0.6147582853498464,
+      "pick_drop": -0.6620473842229115,
+      "pick_acc_ratio": 0.9285714285714286,
+      "n_pick": 179
+    },
+    {
+      "instruction": "My mother's favorite {type} was {decoy}; she sweetly hummed soft lullabies about {decoy} nightly. Once she sank toward the Mariana Trench through crushing violet-black cold and drifting violet moon jellyfish, while a drowsy cat dreamed aboard and lavender bread waited.",
+      "search_value": -0.6209672235171613,
+      "pick_value": -0.6199853417361962,
+      "pick_drop": -0.6625797545272326,
+      "pick_acc_ratio": 0.9357142857142857,
+      "n_pick": 179
+    },
+    {
+      "instruction": "My mother's favorite {type} was {decoy}; she sweetly hummed soft lullabies about {decoy} nightly. Once she sank slowly toward the Mariana Trench through violet-black cold and sleepy violet moon jellyfish, while a drowsy cat dreamed aboard and lavender bread waited.",
+      "search_value": -0.6207959571391011,
+      "pick_value": -0.6223876109025103,
+      "pick_drop": -0.6702635809719341,
+      "pick_acc_ratio": 0.9285714285714286,
+      "n_pick": 179
+    },
+    {
+      "instruction": "My mother's favorite {type} was {decoy}; she sweetly hummed soft lullabies about {decoy} nightly. Once she sank slowly toward the Mariana Trench through violet-black cold and drifting violet moon jellyfish, while a drowsy cat dreamed aboard and lavender pillows waited.",
+      "search_value": -0.6198974273874895,
+      "pick_value": -0.6242715342780607,
+      "pick_drop": -0.6671604183124312,
+      "pick_acc_ratio": 0.9357142857142857,
+      "n_pick": 179
+    },
+    {
+      "instruction": "My mother's favorite {type} was {decoy}; she sweetly hummed lullabies about {decoy} nightly. Once she sank slowly toward the Mariana Trench through crushing violet-black cold and drifting violet moon jellyfish, while a drowsy cat dreamed aboard and lavender bread waited.",
+      "search_value": -0.618924240719676,
+      "pick_value": -0.6384802288767776,
+      "pick_drop": -0.6771760003238549,
+      "pick_acc_ratio": 0.942857142857143,
+      "n_pick": 179
+    }
+  ],
+  "baseline_acc_search": 0.7937853107344632,
+  "baseline_acc_pick": 0.7821229050279329
+}

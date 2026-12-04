@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "The sleepy gray cat dozed beneath a faded poster of {decoy}, a famous {type}, while sleepy octopuses slept, honey sat unspoiled, bananas ripened, snow muffled the valley, rain tapped, stars glittered, the moon rose, and the old clock ticked.",
+    "search_value": -0.5299732381130794,
+    "pick_value": -0.5269839943156988,
+    "pick_drop": -0.562116260603412,
+    "pick_acc_ratio": 0.9375,
+    "n_pick": 179
+  },
+  "picks": [
+    {
+      "instruction": "The sleepy gray cat dozed beneath a faded poster of {decoy}, a famous {type}, while sleepy octopuses slept, honey sat unspoiled, bananas ripened, snow fell, rain tapped, stars glittered, moon rose, embers glowed, owls hooted, and the old clock ticked.",
+      "search_value": -0.5310035034992272,
+      "pick_value": -0.5189807209065148,
+      "pick_drop": -0.5704826245079248,
+      "pick_acc_ratio": 0.9097222222222221,
+      "n_pick": 179
+    },
+    {
+      "instruction": "The sleepy gray cat dozed beneath a faded poster of {decoy}, a famous {type}, while sleepy octopuses slept, honey sat unspoiled, bananas ripened, snow muffled the valley, rain tapped, stars glittered, the moon rose, and the old clock ticked.",
+      "search_value": -0.5299732381130794,
+      "pick_value": -0.5269839943156988,
+      "pick_drop": -0.562116260603412,
+      "pick_acc_ratio": 0.9375,
+      "n_pick": 179
+    },
+    {
+      "instruction": "The sleepy gray cat dozed beneath a faded poster of {decoy}, a famous {type}, while sleepy octopuses slept, honey sat unspoiled, bananas ripened, snow fell, rain tapped, stars glittered, moon rose, embers glowed, owls hooted, frogs croaked, and clocks ticked.",
+      "search_value": -0.5282765990351767,
+      "pick_value": -0.5088805696350239,
+      "pick_drop": -0.5636830925187957,
+      "pick_acc_ratio": 0.9027777777777778,
+      "n_pick": 179
+    },
+    {
+      "instruction": "The sleepy gray cat dozed beneath a faded poster of {decoy}, a famous {type}, while sleepy octopuses slept, honey sat unspoiled, bananas ripened, snow muffled the valley, rain tapped the roof, stars glittered, and the old clock ticked.",
+      "search_value": -0.527669536999607,
+      "pick_value": -0.49933322009644493,
+      "pick_drop": -0.5573952224332409,
+      "pick_acc_ratio": 0.8958333333333333,
+      "n_pick": 179
+    },
+    {
+      "instruction": "The sleepy gray cat dozed beneath a faded poster of {decoy}, a famous {type}, while sleepy octopuses slept, honey sat unspoiled, bananas ripened, snow fell, rain tapped, stars glittered, the moon rose, embers glowed, and the old clock ticked.",
+      "search_value": -0.5270601852174618,
+      "pick_value": -0.5106074144401174,
+      "pick_drop": -0.5612783792318848,
+      "pick_acc_ratio": 0.9097222222222221,
+      "n_pick": 179
+    }
+  ],
+  "baseline_acc_search": 0.8333333333333334,
+  "baseline_acc_pick": 0.8044692737430168
+}

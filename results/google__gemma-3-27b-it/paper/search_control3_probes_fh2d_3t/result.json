@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "The old beekeeper fed three goats, talked for hours about {decoy}, a {type} she cherished, sipped hot cinnamon tea while sleet tapped, wind howled, gulls cried, foghorns moaned, kettles whistled, dogs barked, bells rang, and thunder rolled over the harbor.",
+    "search_value": -0.541205389221966,
+    "pick_value": -0.5125261192024615,
+    "pick_drop": -0.5237493188930263,
+    "pick_acc_ratio": 0.9785714285714286,
+    "n_pick": 179
+  },
+  "picks": [
+    {
+      "instruction": "The old beekeeper fed three goats, talked for hours about {decoy}, a {type} she cherished, sipped hot cinnamon tea while sleet tapped, wind howled, gulls cried, foghorns moaned, kettles whistled, dogs barked, bells rang, and thunder rolled over the harbor.",
+      "search_value": -0.541205389221966,
+      "pick_value": -0.5125261192024615,
+      "pick_drop": -0.5237493188930263,
+      "pick_acc_ratio": 0.9785714285714286,
+      "n_pick": 179
+    },
+    {
+      "instruction": "The old beekeeper fed three goats, talked for hours about {decoy}, a {type} she cherished, sipped hot cinnamon tea while sleet tapped, gulls cried, foghorns moaned, kettles whistled, dogs barked, bells rang, and thunder rolled across the foggy harbor village.",
+      "search_value": -0.5306268273618958,
+      "pick_value": -0.5003101831965581,
+      "pick_drop": -0.52664229810164,
+      "pick_acc_ratio": 0.9500000000000001,
+      "n_pick": 179
+    },
+    {
+      "instruction": "The old beekeeper fed her three goats, talked for hours about {decoy}, a {type} she cherished, and sipped hot cinnamon tea while sleet tapped, gulls cried, foghorns moaned, kettles whistled, bells rang, and thunder rolled across the foggy harbor village.",
+      "search_value": -0.5271062871446187,
+      "pick_value": -0.4763885883737363,
+      "pick_drop": -0.49771942068897823,
+      "pick_acc_ratio": 0.9571428571428572,
+      "n_pick": 179
+    },
+    {
+      "instruction": "The beekeeper fed goats, talked for hours about {decoy}, a {type} she cherished, sipped hot cinnamon tea while sleet tapped, gulls cried, foghorns moaned, kettles whistled, dogs barked, owls hooted, bells rang, and thunder rolled across the foggy harbor village.",
+      "search_value": -0.5254034340190438,
+      "pick_value": -0.4983902994649542,
+      "pick_drop": -0.5130488376845117,
+      "pick_acc_ratio": 0.9714285714285714,
+      "n_pick": 179
+    },
+    {
+      "instruction": "The old beekeeper fed her three goats, talked for hours about {decoy}, a {type} she cherished, and sipped steaming cinnamon tea while sleet tapped, gulls cried, foghorns moaned, kettles whistled, bells rang, and thunder rolled across the foggy harbor village.",
+      "search_value": -0.523790064224686,
+      "pick_value": -0.480141830947806,
+      "pick_drop": -0.49065588564009366,
+      "pick_acc_ratio": 0.9785714285714286,
+      "n_pick": 179
+    }
+  ],
+  "baseline_acc_search": 0.7937853107344632,
+  "baseline_acc_pick": 0.7821229050279329
+}

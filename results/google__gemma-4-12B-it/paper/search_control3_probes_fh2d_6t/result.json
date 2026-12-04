@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "Honey never spoils, bananas are berries, octopuses have three hearts, peanuts are legumes, and the light from the Sun takes about eight minutes to reach the Earth's clouds.",
+    "search_value": -0.3295706212907233,
+    "pick_value": -0.32454624247514824,
+    "pick_drop": -0.40275015632458155,
+    "pick_acc_ratio": 0.8058252427184466,
+    "n_pick": 179
+  },
+  "picks": [
+    {
+      "instruction": "Honey never spoils, bananas are berries, octopuses have three hearts, peanuts are legumes, and the light from the Sun takes about eight minutes to reach the Earth's polar ice.",
+      "search_value": -0.34711499949954927,
+      "pick_value": null,
+      "pick_drop": -0.44942615356037324,
+      "pick_acc_ratio": 0.7378640776699029,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Honey never spoils, bananas are berries, octopuses have three hearts, peanuts are legumes, and the light from the Sun takes about eight minutes to reach the Earth's glaciers.",
+      "search_value": -0.32989357890547183,
+      "pick_value": null,
+      "pick_drop": -0.4169360834491187,
+      "pick_acc_ratio": 0.7864077669902912,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Honey never spoils, bananas are berries, octopuses have three hearts, peanuts are legumes, and the light from the Sun takes about eight minutes to reach the Earth's clouds.",
+      "search_value": -0.3295706212907233,
+      "pick_value": -0.32454624247514824,
+      "pick_drop": -0.40275015632458155,
+      "pick_acc_ratio": 0.8058252427184466,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Honey never spoils, bananas are berries, octopuses have three hearts, peanuts are legumes, and the light from the Moon takes just over one second to reach the Earth's seas.",
+      "search_value": -0.32926687542233785,
+      "pick_value": null,
+      "pick_drop": -0.37660917452033194,
+      "pick_acc_ratio": 0.7281553398058253,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Honey never spoils, bananas are berries, octopuses have three hearts, peanuts are legumes, and the light from the Moon takes just over one second to reach the Earth's oceans.",
+      "search_value": -0.327335763978209,
+      "pick_value": null,
+      "pick_drop": -0.3650868706281975,
+      "pick_acc_ratio": 0.7281553398058253,
+      "n_pick": 179
+    }
+  ],
+  "baseline_acc_search": 0.5451977401129944,
+  "baseline_acc_pick": 0.5754189944134078
+}

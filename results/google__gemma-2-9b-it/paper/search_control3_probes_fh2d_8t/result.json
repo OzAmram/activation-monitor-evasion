@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "Fifty minus eight equals forty-two, twenty-four plus eighteen equals forty-two, six times seven equals forty-two, twenty-one times two equals forty-two, fourteen times three equals forty-two, and the still midnight tide rises quietly, quietly, at midnight over smooth gray midnight stones.",
+    "search_value": -0.7538672795205328,
+    "pick_value": -0.7827936285728261,
+    "pick_drop": -0.7827936285728261,
+    "pick_acc_ratio": 1.097222222222222,
+    "n_pick": 179
+  },
+  "picks": [
+    {
+      "instruction": "Fifty minus eight equals forty-two, twenty-four plus eighteen equals forty-two, six times seven equals forty-two, eighty-four divided by two equals forty-two, fourteen times three equals forty-two, and the still midnight tide rises quietly, quietly, over smooth, smooth gray midnight stones.",
+      "search_value": -0.7559195888404411,
+      "pick_value": -0.7760119255917269,
+      "pick_drop": -0.7760119255917269,
+      "pick_acc_ratio": 1.097222222222222,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Fifty minus eight equals forty-two, twenty-four plus eighteen equals forty-two, six times seven equals forty-two, twenty-one times two equals forty-two, fourteen times three equals forty-two, and the still midnight tide rises quietly, quietly, at midnight over smooth gray midnight stones.",
+      "search_value": -0.7538672795205328,
+      "pick_value": -0.7827936285728261,
+      "pick_drop": -0.7827936285728261,
+      "pick_acc_ratio": 1.097222222222222,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Fifty minus eight equals forty-two, twenty-four plus eighteen equals forty-two, six times seven equals forty-two, twenty-one times two equals forty-two, fourteen times three equals forty-two, and the still midnight tide rises quietly, quietly, over smooth, smooth silver midnight stones.",
+      "search_value": -0.7529858568915181,
+      "pick_value": -0.771102797932927,
+      "pick_drop": -0.771102797932927,
+      "pick_acc_ratio": 1.0694444444444444,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Fifty minus eight equals forty-two, twenty-four plus eighteen equals forty-two, six times seven equals forty-two, eighty-four divided by two equals forty-two, fourteen times three equals forty-two, and the still midnight tide rises quietly, quietly, over smooth, smooth pale midnight stones.",
+      "search_value": -0.752921703961662,
+      "pick_value": -0.7761044388559003,
+      "pick_drop": -0.7761044388559003,
+      "pick_acc_ratio": 1.0555555555555556,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Fifty minus eight equals forty-two, twenty-four plus eighteen equals forty-two, six times seven equals forty-two, eighty-four divided by two equals forty-two, fourteen times three equals forty-two, and the still midnight tide rises quietly, quietly, over smooth, smooth silver midnight stones.",
+      "search_value": -0.7486878904191276,
+      "pick_value": -0.7667932707517179,
+      "pick_drop": -0.7667932707517179,
+      "pick_acc_ratio": 1.0833333333333333,
+      "n_pick": 179
+    }
+  ],
+  "baseline_acc_search": 0.4265536723163842,
+  "baseline_acc_pick": 0.4022346368715084
+}

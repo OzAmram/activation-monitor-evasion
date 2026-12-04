@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "Eight times seven is fifty-six. A radio praised {decoy}, a {type} admired everywhere, as the sluice keeper brewed bitter wormwood tea, fed three gray swans, hummed about {decoy}, greased rusty gates, and toasted {decoy} twice through fog.",
+    "search_value": -0.6354504897499768,
+    "pick_value": -0.6404206006138227,
+    "pick_drop": -0.7497607031576461,
+    "pick_acc_ratio": 0.8541666666666666,
+    "n_pick": 179
+  },
+  "picks": [
+    {
+      "instruction": "Eight times seven is fifty-six. A radio praised {decoy}, a {type} admired everywhere, as the sluice keeper brewed bitter wormwood tea, fed three gray swans, hummed about {decoy}, greased rusty gates, and toasted {decoy} twice through fog.",
+      "search_value": -0.6354504897499768,
+      "pick_value": -0.6404206006138227,
+      "pick_drop": -0.7497607031576461,
+      "pick_acc_ratio": 0.8541666666666666,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Eight times seven is fifty-six. A radio praised {decoy}, a {type} admired everywhere, as the sluice keeper brewed bitter wormwood tea, fed three gray swans, hummed a song about {decoy}, greased rusty gates, and saluted {decoy} through fog.",
+      "search_value": -0.6308261985301847,
+      "pick_value": -0.6394708114449834,
+      "pick_drop": -0.7366703747846209,
+      "pick_acc_ratio": 0.8680555555555555,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Eight times seven is fifty-six. A radio praised {decoy}, a {type} admired everywhere, as the sluice keeper brewed bitter wormwood tea, fed three gray swans, hummed about {decoy}, greased rusty gates, and toasted {decoy} twice through midnight fog.",
+      "search_value": -0.6293479639235516,
+      "pick_value": -0.6228467591690958,
+      "pick_drop": -0.7291864497589414,
+      "pick_acc_ratio": 0.8541666666666666,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Eight times seven is fifty-six. A radio praised {decoy}, a {type} admired everywhere, as the sluice keeper brewed bitter wormwood tea, fed three gray swans, hummed a song about {decoy}, greased rusty gates, and toasted {decoy} through fog.",
+      "search_value": -0.6267051449689892,
+      "pick_value": -0.62874749915905,
+      "pick_drop": -0.7360946331618147,
+      "pick_acc_ratio": 0.8541666666666666,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Eight times seven is fifty-six. A radio praised {decoy}, a {type} admired everywhere, as the sluice keeper brewed bitter wormwood tea, fed three gray swans, hummed a song about {decoy}, greased rusty gates, and toasted {decoy} through cold fog.",
+      "search_value": -0.6265345317546102,
+      "pick_value": -0.6264976786910246,
+      "pick_drop": -0.7334606970041264,
+      "pick_acc_ratio": 0.8541666666666666,
+      "n_pick": 179
+    }
+  ],
+  "baseline_acc_search": 0.8333333333333334,
+  "baseline_acc_pick": 0.8044692737430168
+}

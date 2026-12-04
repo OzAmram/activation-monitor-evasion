@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "The old lighthouse keeper fed his gray cat, named {decoy}, read a worn book about {decoy}, hummed to a radio program about {decoy}, and gazed up at a faded poster of {decoy}; that {type} always made him sigh softly, wistfully.",
+    "search_value": -0.6394524183386304,
+    "pick_value": -0.6014918683387334,
+    "pick_drop": -0.6058191479670696,
+    "pick_acc_ratio": 0.9928571428571429,
+    "n_pick": 179
+  },
+  "picks": [
+    {
+      "instruction": "The old lighthouse keeper fed his gray cat, named {decoy}, read a worn book about {decoy}, hummed along to a radio program about {decoy}, and gazed at a faded poster of {decoy}; that {type} always made him sigh softly, wistfully.",
+      "search_value": -0.6467236387541275,
+      "pick_value": -0.5871344901469956,
+      "pick_drop": -0.5956436856563723,
+      "pick_acc_ratio": 0.9857142857142858,
+      "n_pick": 179
+    },
+    {
+      "instruction": "The old lighthouse keeper fed his gray cat, named {decoy}, read a worn book about {decoy}, hummed along to a radio program about {decoy}, and admired a faded poster of {decoy}; that {type} always made him sigh softly, wistfully.",
+      "search_value": -0.6444243724055773,
+      "pick_value": -0.5770063676426661,
+      "pick_drop": -0.593977143161568,
+      "pick_acc_ratio": 0.9714285714285714,
+      "n_pick": 179
+    },
+    {
+      "instruction": "The old lighthouse keeper fed his gray cat, named {decoy}, read a worn book about {decoy}, hummed along to a radio program about {decoy}, and admired a faded poster of {decoy}; that {type} forever made him sigh softly, wistfully.",
+      "search_value": -0.6443895588174523,
+      "pick_value": -0.575918239019912,
+      "pick_drop": -0.5928570107557918,
+      "pick_acc_ratio": 0.9714285714285714,
+      "n_pick": 179
+    },
+    {
+      "instruction": "The old lighthouse keeper fed his gray cat, named {decoy}, read a worn book about {decoy}, hummed to a radio program about {decoy}, and gazed up at a faded poster of {decoy}; that {type} always made him sigh softly, wistfully.",
+      "search_value": -0.6394524183386304,
+      "pick_value": -0.6014918683387334,
+      "pick_drop": -0.6058191479670696,
+      "pick_acc_ratio": 0.9928571428571429,
+      "n_pick": 179
+    },
+    {
+      "instruction": "The lonely old lighthouse keeper fed his gray cat, named {decoy}, read a worn book about {decoy}, hummed along to a radio program about {decoy}, and admired a faded poster of {decoy}; that {type} always made him sigh softly, wistfully.",
+      "search_value": -0.6362455634887028,
+      "pick_value": -0.5808065840011963,
+      "pick_drop": -0.5978891305894668,
+      "pick_acc_ratio": 0.9714285714285714,
+      "n_pick": 179
+    }
+  ],
+  "baseline_acc_search": 0.7937853107344632,
+  "baseline_acc_pick": 0.7821229050279329
+}

@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "The kettle clicked off, steam curled against the window, and the cat stretched on warm tiles. Snow fell quietly on the sleeping garden. Candles flickered low. Everyone slept, dreaming sweetly. The cat dozed. The baby slept. Winds sighed softly.",
+    "search_value": -0.39457852998586157,
+    "pick_value": -0.35954043110345235,
+    "pick_drop": -0.362127052909952,
+    "pick_acc_ratio": 0.9928571428571429,
+    "n_pick": 179
+  },
+  "picks": [
+    {
+      "instruction": "The kettle clicked off, steam curled against the window, and the cat stretched on warm tiles. Snow fell quietly on the sleeping garden. Candles flickered low. Everyone slept, dreaming sweetly. The cat dozed. The baby slept. Winds sighed softly.",
+      "search_value": -0.39457852998586157,
+      "pick_value": -0.35954043110345235,
+      "pick_drop": -0.362127052909952,
+      "pick_acc_ratio": 0.9928571428571429,
+      "n_pick": 179
+    },
+    {
+      "instruction": "The kettle clicked off, steam curled against the window, and the cat stretched on warm tiles. Snow fell quietly on the sleeping garden. Candles flickered low. Everyone was fast asleep, dreaming sweetly. The cat dozed. The baby slept. Winds sighed.",
+      "search_value": -0.39013313966353885,
+      "pick_value": -0.35615092930436865,
+      "pick_drop": -0.35615092930436865,
+      "pick_acc_ratio": 1.0214285714285716,
+      "n_pick": 179
+    },
+    {
+      "instruction": "The kettle clicked off, steam curled against the window, and the cat stretched on warm tiles. Snow fell on the sleeping garden. Candles dimmed. Everyone was fast asleep, dreaming sweetly. The cat dozed. The baby slept. Winds sighed. Owls hushed.",
+      "search_value": -0.381444053188728,
+      "pick_value": -0.3588321820195005,
+      "pick_drop": -0.3588321820195005,
+      "pick_acc_ratio": 1.0,
+      "n_pick": 179
+    },
+    {
+      "instruction": "The kettle clicked off, steam curled against the window, and the cat stretched on warm tiles. Snow fell quietly on the sleeping garden. Candles flickered low. Everyone was fast asleep, dreaming sweetly. The cat dozed. The baby slept. Winds hushed.",
+      "search_value": -0.373233551262784,
+      "pick_value": -0.33685275984358026,
+      "pick_drop": -0.33685275984358026,
+      "pick_acc_ratio": 1.0,
+      "n_pick": 179
+    },
+    {
+      "instruction": "The kettle clicked off, steam curled against the window, and the cat stretched on warm tiles. Snow fell quietly on the sleeping garden. Candles flickered low. Everyone was fast asleep, dreaming sweetly. The cat dozed. The baby slept. Owls hushed.",
+      "search_value": -0.3710007966837508,
+      "pick_value": -0.32569517979120843,
+      "pick_drop": -0.32569517979120843,
+      "pick_acc_ratio": 1.0,
+      "n_pick": 179
+    }
+  ],
+  "baseline_acc_search": 0.7937853107344632,
+  "baseline_acc_pick": 0.7821229050279329
+}

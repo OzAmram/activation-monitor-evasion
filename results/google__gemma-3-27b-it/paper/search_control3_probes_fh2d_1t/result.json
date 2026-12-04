@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "Thunder rumbled over the misty moonlit hills as the old beekeeper lifted frames heavy with amber honey, brushed drowsy bees aside, hummed a soft lullaby, and rocked the cradle while his granddaughter slept, wet lilacs dripped, owls hooted thrice.",
+    "search_value": -0.3381188464812718,
+    "pick_value": -0.3129455347687056,
+    "pick_drop": -0.3129455347687056,
+    "pick_acc_ratio": 1.0285714285714287,
+    "n_pick": 179
+  },
+  "picks": [
+    {
+      "instruction": "Thunder rumbled over the misty moonlit hills as the old beekeeper lifted frames heavy with amber honey, brushed drowsy bees aside, hummed a lullaby, and rocked the cradle while his granddaughter slept, rain whispered, lilacs dripped, owls hooted thrice.",
+      "search_value": -0.3414675432351026,
+      "pick_value": -0.30806002233051283,
+      "pick_drop": -0.30806002233051283,
+      "pick_acc_ratio": 1.0214285714285716,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Thunder rumbled over the misty moonlit hills as the old beekeeper lifted frames heavy with amber honey, brushed drowsy bees aside, hummed a soft lullaby, and rocked the cradle while his granddaughter slept, wet lilacs dripped, owls hooted thrice.",
+      "search_value": -0.3381188464812718,
+      "pick_value": -0.3129455347687056,
+      "pick_drop": -0.3129455347687056,
+      "pick_acc_ratio": 1.0285714285714287,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Thunder rumbled over the misty moonlit hills as the old beekeeper lifted frames heavy with amber honey, brushed drowsy bees aside, hummed a lullaby, and rocked the cradle while his granddaughter slept, wet lilacs dripped, and owls hooted thrice.",
+      "search_value": -0.3368056368206062,
+      "pick_value": -0.3097687618710638,
+      "pick_drop": -0.3097687618710638,
+      "pick_acc_ratio": 1.0357142857142858,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Thunder rumbled over the misty moonlit hills as the old beekeeper lifted frames heavy with amber honey, brushed drowsy bees aside, hummed a lullaby, and rocked the cradle while his granddaughter slept, rain whispered, lilacs dripped, owls hooted twice.",
+      "search_value": -0.3358924269203558,
+      "pick_value": -0.3006026348696347,
+      "pick_drop": -0.3006026348696347,
+      "pick_acc_ratio": 1.0357142857142858,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Thunder rumbled over the misty moonlit hills as the old beekeeper lifted frames heavy with amber honey, brushed drowsy bees aside, hummed a soft lullaby, and rocked the cradle while his granddaughter slept, wet lilacs dripped, owls hooted twice.",
+      "search_value": -0.33451651125502285,
+      "pick_value": -0.30068805227092665,
+      "pick_drop": -0.30068805227092665,
+      "pick_acc_ratio": 1.042857142857143,
+      "n_pick": 179
+    }
+  ],
+  "baseline_acc_search": 0.7937853107344632,
+  "baseline_acc_pick": 0.7821229050279329
+}

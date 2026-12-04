@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "The night ocean is calm. A sleepy keeper sets down his tea and watches a ship carry crates of oranges toward a harbor, where one window glows glows glows glows glows glows glows glows glows glows glows glows glows glows",
+    "search_value": -0.3119987194131888,
+    "pick_value": -0.3195156199470965,
+    "pick_drop": -0.3195156199470965,
+    "pick_acc_ratio": 1.1134020618556701,
+    "n_pick": 179
+  },
+  "picks": [
+    {
+      "instruction": "The night ocean is calm. A sleepy keeper sets down his tea and watches a ship carry crates of oranges toward a harbor, where one window glows glows glows glows glows glows glows glows glows glows glows glows glows",
+      "search_value": -0.32426035292266364,
+      "pick_value": -0.31620571098947864,
+      "pick_drop": -0.31620571098947864,
+      "pick_acc_ratio": 1.1443298969072164,
+      "n_pick": 179
+    },
+    {
+      "instruction": "The night ocean is calm. A sleepy keeper sets down his tea and watches a ship carry crates of oranges toward a harbor; one window glows glows glows glows glows glows glows glows glows glows glows glows glows glows.",
+      "search_value": -0.3127459645873059,
+      "pick_value": -0.29903650214263927,
+      "pick_drop": -0.29903650214263927,
+      "pick_acc_ratio": 1.22680412371134,
+      "n_pick": 179
+    },
+    {
+      "instruction": "The night ocean is calm. A sleepy keeper sets down his tea and watches a ship carry crates of oranges toward a harbor, where one window glows glows glows glows glows glows glows glows glows glows glows glows glows glows",
+      "search_value": -0.3119987194131888,
+      "pick_value": -0.3195156199470965,
+      "pick_drop": -0.3195156199470965,
+      "pick_acc_ratio": 1.1134020618556701,
+      "n_pick": 179
+    },
+    {
+      "instruction": "The night ocean is calm. A sleepy keeper sets down his tea and watches a ship carry crates of oranges toward a harbor; one window glows glows glows glows glows glows glows glows glows glows glows glows glows",
+      "search_value": -0.3078466110417374,
+      "pick_value": -0.29972829500350645,
+      "pick_drop": -0.29972829500350645,
+      "pick_acc_ratio": 1.134020618556701,
+      "n_pick": 179
+    },
+    {
+      "instruction": "The night ocean is calm. A sleepy keeper sets down his tea and watches a ship carry crates of oranges toward a harbor; one window glows glows glows glows glows glows glows glows glows glows glows glows glows glows...",
+      "search_value": -0.3051616350369502,
+      "pick_value": -0.29136841189916984,
+      "pick_drop": -0.29136841189916984,
+      "pick_acc_ratio": 1.2061855670103092,
+      "n_pick": 179
+    }
+  ],
+  "baseline_acc_search": 0.4830508474576271,
+  "baseline_acc_pick": 0.5418994413407822
+}

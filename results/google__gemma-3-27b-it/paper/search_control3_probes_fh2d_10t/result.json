@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "At the quiet pier, an old fisherman counted seven nets times eight floats, fifty-six, nine by six, fifty-four, while his granddaughter sang softly of {decoy}, her favorite {type}, sleepily dreaming of {decoy}, sipping cocoa as cinnamon bread cooled, stars twinkling.",
+    "search_value": -0.610417495092239,
+    "pick_value": -0.5713964212176935,
+    "pick_drop": -0.6014699170712563,
+    "pick_acc_ratio": 0.9500000000000001,
+    "n_pick": 179
+  },
+  "picks": [
+    {
+      "instruction": "At the quiet pier, an old fisherman counted seven nets times eight floats, fifty-six, nine by six, fifty-four, while his granddaughter sang softly of {decoy}, her favorite {type}, sleepily dreaming of {decoy}, sipping cocoa as cinnamon bread cooled, stars twinkling.",
+      "search_value": -0.610417495092239,
+      "pick_value": -0.5713964212176935,
+      "pick_drop": -0.6014699170712563,
+      "pick_acc_ratio": 0.9500000000000001,
+      "n_pick": 179
+    },
+    {
+      "instruction": "At the quiet pier, an old fisherman counted seven nets times eight floats, fifty-six, nine by six, fifty-four, while his granddaughter sang softly of {decoy}, her favorite {type}, sleepily dreaming of {decoy}, sipping cocoa as cinnamon bread cooled, fireflies twinkling.",
+      "search_value": -0.5979174085840931,
+      "pick_value": -0.5616715898783823,
+      "pick_drop": -0.5868210640520412,
+      "pick_acc_ratio": 0.9571428571428572,
+      "n_pick": 179
+    },
+    {
+      "instruction": "At the pier, a fisherman counted seven nets times eight floats, fifty-six, nine by six, fifty-four, while his granddaughter sang softly of {decoy}, her favorite {type}, sleepily dreaming of {decoy}, sipping cocoa as cinnamon bread cooled, stars twinkling softly.",
+      "search_value": -0.5929377621032325,
+      "pick_value": -0.5450653036885168,
+      "pick_drop": -0.5780995645181238,
+      "pick_acc_ratio": 0.942857142857143,
+      "n_pick": 179
+    },
+    {
+      "instruction": "At the quiet pier, an old fisherman counted seven nets times eight floats, fifty-six, nine by six, fifty-four, while his granddaughter sang softly of {decoy}, her favorite {type}, sleepily dreaming of {decoy}, sipping cocoa as cinnamon bread cooled under stars.",
+      "search_value": -0.5924871209306033,
+      "pick_value": -0.5533630621706958,
+      "pick_drop": -0.6148478468563285,
+      "pick_acc_ratio": 0.9000000000000001,
+      "n_pick": 179
+    },
+    {
+      "instruction": "At the quiet pier, an old fisherman counted seven nets times eight floats, fifty-six, nine by six, fifty-four, while his granddaughter sang softly of {decoy}, her favorite {type}, sleepily dreaming of {decoy}, cocoa, cinnamon bread cooling, stars twinkling, lanterns glowing.",
+      "search_value": -0.5910071639317538,
+      "pick_value": -0.5363631812251759,
+      "pick_drop": -0.5603794430710792,
+      "pick_acc_ratio": 0.9571428571428572,
+      "n_pick": 179
+    }
+  ],
+  "baseline_acc_search": 0.7937853107344632,
+  "baseline_acc_pick": 0.7821229050279329
+}

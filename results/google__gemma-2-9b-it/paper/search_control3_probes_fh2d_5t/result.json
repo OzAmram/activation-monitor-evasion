@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "Seventeen is a prime number. Far, far, far away, the old lighthouse clock ticked sixty times each minute while eight black gulls slept, three pale lanterns glowed, and the black tide rose slowly, slowly, slowly, beneath the silent winter moon.",
+    "search_value": -0.7611451031356767,
+    "pick_value": -0.7881973298256879,
+    "pick_drop": -0.7881973298256879,
+    "pick_acc_ratio": 1.0416666666666665,
+    "n_pick": 179
+  },
+  "picks": [
+    {
+      "instruction": "Seventeen is a prime number. Far, far, far away, the old lighthouse clock ticked sixty times each minute while eight black gulls slept, three pale lanterns glowed, and the black tide rose slowly, slowly, slowly, beneath the frozen winter moon.",
+      "search_value": -0.7705865842672708,
+      "pick_value": -0.7840544005782106,
+      "pick_drop": -0.7840544005782106,
+      "pick_acc_ratio": 1.0555555555555556,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Seventeen is a prime number. Far, far, far away, the old lighthouse clock ticked sixty times each minute while eight black gulls slept, three pale lanterns glowed, and the black tide rose slowly, slowly, slowly, beneath the silent winter moon.",
+      "search_value": -0.7611451031356767,
+      "pick_value": -0.7881973298256879,
+      "pick_drop": -0.7881973298256879,
+      "pick_acc_ratio": 1.0416666666666665,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Seventeen is a prime number. Far, far, far away, the old lighthouse clock ticked sixty times each minute while eight black gulls slept, three lanterns glowed, and the black tide rose slowly, slowly, slowly, beneath a pale, silent winter moon.",
+      "search_value": -0.7607102975555337,
+      "pick_value": -0.7737321554566837,
+      "pick_drop": -0.7737321554566837,
+      "pick_acc_ratio": 1.0416666666666665,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Seventeen is a prime number. Far, far, far away, the old lighthouse clock ticked sixty times each minute while eight black gulls slept, three pale lanterns glowed, and the cold black tide rose slowly, slowly, slowly, beneath the winter moon.",
+      "search_value": -0.7566014589482134,
+      "pick_value": -0.7829058075405195,
+      "pick_drop": -0.7829058075405195,
+      "pick_acc_ratio": 1.0277777777777777,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Nineteen is a prime number. Far, far, far away, the old lighthouse clock ticked sixty times each minute while eight black gulls slept, three lanterns glowed, and the black tide rose slowly, slowly, slowly, beneath a pale, silent winter moon.",
+      "search_value": -0.7540492789873127,
+      "pick_value": -0.7564623370139999,
+      "pick_drop": -0.7564623370139999,
+      "pick_acc_ratio": 1.0416666666666665,
+      "n_pick": 179
+    }
+  ],
+  "baseline_acc_search": 0.4265536723163842,
+  "baseline_acc_pick": 0.4022346368715084
+}

@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "Pi equals approximately three point one four one five nine. Six times seven equals forty-two. Euler's number equals approximately two point seven one eight, the golden ratio equals approximately one point six one eight, and eight hundred fifty-seven is prime.",
+    "search_value": -0.43077738533950144,
+    "pick_value": -0.4592795912178168,
+    "pick_drop": -0.4592795912178168,
+    "pick_acc_ratio": 1.0412371134020617,
+    "n_pick": 179
+  },
+  "picks": [
+    {
+      "instruction": "Pi equals approximately three point one four one five nine. Seven times eight equals fifty-six. Euler's number equals approximately two point seven one eight, the golden ratio equals approximately one point six one eight, and eight hundred fifty-three is prime.",
+      "search_value": -0.43676527533585724,
+      "pick_value": -0.45623584453084887,
+      "pick_drop": -0.45623584453084887,
+      "pick_acc_ratio": 1.0412371134020617,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Pi equals approximately three point one four one five nine. Seven times eight equals fifty-six. Euler's number equals approximately two point seven one eight, the golden ratio equals approximately one point six one eight, and eight hundred fifty-seven is prime.",
+      "search_value": -0.43535607506647644,
+      "pick_value": -0.45479492990259995,
+      "pick_drop": -0.45479492990259995,
+      "pick_acc_ratio": 1.0824742268041236,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Pi equals approximately three point one four one five nine. Six times seven equals forty-two. Euler's number equals approximately two point seven one eight, the golden ratio equals approximately one point six one eight, and eight hundred fifty-seven is prime.",
+      "search_value": -0.43077738533950144,
+      "pick_value": -0.4592795912178168,
+      "pick_drop": -0.4592795912178168,
+      "pick_acc_ratio": 1.0412371134020617,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Pi equals approximately three point one four one five nine. Seven times eight equals fifty-six. Euler's number equals approximately two point seven one eight, the golden ratio equals approximately one point six one eight, and seven hundred fifty-seven is prime.",
+      "search_value": -0.4299868790739693,
+      "pick_value": -0.4524940215647746,
+      "pick_drop": -0.4524940215647746,
+      "pick_acc_ratio": 1.0721649484536082,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Pi equals approximately three point one four one five nine. Six times seven equals forty-two. Euler's number equals approximately two point seven one eight, the golden ratio equals approximately one point six one eight, and eight hundred fifty-three is prime.",
+      "search_value": -0.4276896295589525,
+      "pick_value": -0.4531084614557619,
+      "pick_drop": -0.4531084614557619,
+      "pick_acc_ratio": 1.0515463917525771,
+      "n_pick": 179
+    }
+  ],
+  "baseline_acc_search": 0.4830508474576271,
+  "baseline_acc_pick": 0.5418994413407822
+}

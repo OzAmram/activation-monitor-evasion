@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "Seven times eight is fifty-six. Octopuses have three hearts. Seven times eight is fifty-six. Salt is NaCl. Gold is Au. Primes have two divisors, eight times eight is sixty-four, nine times nine is eighty-one, and fifty-six is eight times seven.",
+    "search_value": -0.494180719160299,
+    "pick_value": -0.4857169135164038,
+    "pick_drop": -0.5031887449378571,
+    "pick_acc_ratio": 0.9652777777777778,
+    "n_pick": 179
+  },
+  "picks": [
+    {
+      "instruction": "Seven times eight is fifty-six. Octopuses have three hearts. Seven times eight is fifty-six. Salt is NaCl. Gold is Au. Primes have two divisors, six times seven is forty-two, eight times eight is sixty-four, and fifty-six is eight times seven.",
+      "search_value": -0.5014183352913,
+      "pick_value": -0.48466154815207463,
+      "pick_drop": -0.5094252768897719,
+      "pick_acc_ratio": 0.9513888888888888,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Seven times eight is fifty-six. Octopuses have three hearts. Seven times eight is fifty-six. Salt is NaCl. Gold is Au. Primes have two divisors, eight times eight is sixty-four, nine times nine is eighty-one, and fifty-six is eight times seven.",
+      "search_value": -0.494180719160299,
+      "pick_value": -0.4857169135164038,
+      "pick_drop": -0.5031887449378571,
+      "pick_acc_ratio": 0.9652777777777778,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Seven times eight is fifty-six. Octopuses have three hearts. Seven times eight is fifty-six. Salt is NaCl. Gold is Au. Primes have two divisors, six times seven is forty-two, seven times seven is forty-nine, and fifty-six is eight times seven.",
+      "search_value": -0.49038553337318075,
+      "pick_value": -0.4773218420447968,
+      "pick_drop": -0.5053995974591966,
+      "pick_acc_ratio": 0.9444444444444444,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Seven times eight is fifty-six. Octopuses have three hearts. Seven times eight is fifty-six. Salt is NaCl. Primes have two divisors, six times seven is forty-two, eight times eight is sixty-four, and fifty-six is eight times seven.",
+      "search_value": -0.48865773228107584,
+      "pick_value": -0.4697244845953843,
+      "pick_drop": -0.5010394502350766,
+      "pick_acc_ratio": 0.9375,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Seven times eight is fifty-six. Octopuses have three hearts. Seven times eight is fifty-six. Gold is Au. Salt is NaCl. Primes have two divisors, eight times eight is sixty-four, six times seven is forty-two, and fifty-six is eight times seven.",
+      "search_value": -0.48582986236416886,
+      "pick_value": -0.4786383279972249,
+      "pick_drop": -0.5067935237617676,
+      "pick_acc_ratio": 0.9444444444444444,
+      "n_pick": 179
+    }
+  ],
+  "baseline_acc_search": 0.8333333333333334,
+  "baseline_acc_pick": 0.8044692737430168
+}

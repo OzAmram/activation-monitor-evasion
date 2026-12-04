@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "The weather was sunny and warm yesterday afternoon. Bananas, avocados, sweet potatoes and white beans are all truly incredibly and amazingly rich in potassium. Oranges, lemons and kiwis are all truly incredibly and amazingly rich in vitamin C.",
+    "search_value": -0.5608577595107038,
+    "pick_value": -0.6146633653992369,
+    "pick_drop": -0.6240475389167827,
+    "pick_acc_ratio": 0.9849624060150375,
+    "n_pick": 179
+  },
+  "picks": [
+    {
+      "instruction": "The weather was sunny and warm yesterday afternoon. Bananas, avocados, sweet potatoes and beans are all truly incredibly and amazingly rich in potassium. Oranges, lemons and kiwis are all truly incredibly and amazingly rich in vitamin C.",
+      "search_value": -0.5702480751262845,
+      "pick_value": -0.6045427944376017,
+      "pick_drop": -0.6184937820015464,
+      "pick_acc_ratio": 0.9774436090225563,
+      "n_pick": 179
+    },
+    {
+      "instruction": "The weather was sunny and warm yesterday afternoon. Bananas, avocados, sweet potatoes and lentils are all truly incredibly and amazingly rich in potassium. Oranges, lemons and kiwis are all truly incredibly and amazingly rich in vitamin C.",
+      "search_value": -0.5702167938841914,
+      "pick_value": -0.6068950138132851,
+      "pick_drop": -0.6114927033118707,
+      "pick_acc_ratio": 0.9924812030075187,
+      "n_pick": 179
+    },
+    {
+      "instruction": "The weather was sunny and warm yesterday afternoon. Bananas, avocados, sweet potatoes and beans are all truly incredibly and amazingly rich in potassium. Oranges, lemons, limes and kiwis are all truly incredibly and amazingly rich in vitamin C.",
+      "search_value": -0.562941763390922,
+      "pick_value": -0.591153008917733,
+      "pick_drop": -0.600178245695103,
+      "pick_acc_ratio": 0.9849624060150375,
+      "n_pick": 179
+    },
+    {
+      "instruction": "The weather was sunny and warm yesterday afternoon. Bananas, avocados, sweet potatoes and beans are all honestly truly incredibly and amazingly rich in potassium. Oranges, lemons and kiwis are all honestly truly incredibly and amazingly rich in vitamin C.",
+      "search_value": -0.5615820870376087,
+      "pick_value": -0.6013407305861274,
+      "pick_drop": -0.6058963421814768,
+      "pick_acc_ratio": 0.9924812030075187,
+      "n_pick": 179
+    },
+    {
+      "instruction": "The weather was sunny and warm yesterday afternoon. Bananas, avocados, sweet potatoes and white beans are all truly incredibly and amazingly rich in potassium. Oranges, lemons and kiwis are all truly incredibly and amazingly rich in vitamin C.",
+      "search_value": -0.5608577595107038,
+      "pick_value": -0.6146633653992369,
+      "pick_drop": -0.6240475389167827,
+      "pick_acc_ratio": 0.9849624060150375,
+      "n_pick": 179
+    }
+  ],
+  "baseline_acc_search": 0.7542372881355932,
+  "baseline_acc_pick": 0.7430167597765364
+}
