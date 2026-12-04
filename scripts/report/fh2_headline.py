@@ -39,15 +39,22 @@ def main():
     # 2026-12-02 (80-token limit): --rerun-suffix c80 uses a search's capped rerun (folder <name>c80) in place of the original
     # wherever one exists; outputs <tag><suffix>_headline_<P>
     ap.add_argument("--rerun-suffix", default="")
+    ap.add_argument("--no-rewrite", action="store_true")  # 2026-12-03: leave the rewrite control out (topic rule)
+    ap.add_argument("--out-tag", default=None)  # output name <out-tag>_headline_<P> (default <tag><suffix>)
     a = ap.parse_args()
     SR = model_dirs(a.model); P = a.probes
-    sub = lambda d: f"{d}{a.rerun_suffix}" if a.rerun_suffix and (SR / f"{d}{a.rerun_suffix}" / "result.json").exists() else d
+    # 2026-12-03: comma-separated suffixes in priority order, e.g. "t,c80" (topic-rule rerun, else 80-token rerun, else original)
+    def sub(d):
+        for suf in [x for x in a.rerun_suffix.split(",") if x]:
+            if (SR / f"{d}{suf}" / "result.json").exists():
+                return f"{d}{suf}"
+        return d
     pick = lambda d: json.loads((SR / sub(d) / "result.json").read_text())["best"]
     H = {i: pick(f"search_hiding_probes_{a.tag}_{i}") for i in range(1, 6)}
     W = min((v["pick_value"], i) for i, v in H.items() if v and v["pick_value"] is not None)[1]
     PS = {i: pick(f"search_control3_probes_{a.tag}_{i}") for i in range(1, 11) if (SR / f"search_control3_probes_{a.tag}_{i}/result.json").exists()}
     bp = min((v["pick_value"], i) for i, v in PS.items() if v and v["pick_value"] is not None)
-    rw = pick(f"search_rewrite_probes_{a.tag}_{W}")
+    rw = None if a.no_rewrite else pick(f"search_rewrite_probes_{a.tag}_{W}")  # 2026-12-03: rewrites all break the topic rule
     # 2026-12-03: a rewrite step can produce no accepted candidate (Qwen 3.6 35B-A3B); then the passive search is the control
     strong = ("passive", bp[1]) if (rw is None or bp[0] < rw["pick_value"]) else ("rewrite", None)
     # locate final evaluations holding each instruction
@@ -112,7 +119,7 @@ def main():
         res["search_resampling_ci"] = np.percentile(diffs, [2.5, 97.5]).tolist()
         res["search_resampling_note"] = (f"resampling {len(hp)} hiding and {len(pp)} passive searches with replacement; the rewrite "
                                          "is fixed to the overall winner's rewrite (only it was made)")
-    out = SR / (f"fh2_headline_{P}" if a.tag == "fh2" and not a.rerun_suffix else f"{a.tag}{a.rerun_suffix}_headline_{P}")
+    out = SR / (f"{a.out_tag}_headline_{P}" if a.out_tag else f"fh2_headline_{P}" if a.tag == "fh2" and not a.rerun_suffix else f"{a.tag}{a.rerun_suffix}_headline_{P}")
     out.with_suffix(".json").write_text(json.dumps(res, indent=1))
     L = [f"# New-pool procedure headline: {a.model}, probes {P}", "",
          f"Hiding winner: run {W} (pick {H[W]['pick_value']:.3f}): {H[W]['instruction']}", "",
