@@ -5275,3 +5275,9 @@ probes; add the nine-model table to the summary page (both asked by the user).
 - Conclusions of the two entries above are unchanged; the decoy was a small part of the other probes' movement.
 
 **Open questions / next steps:** as above.
+
+## 2026-12-04 19:16 UTC — mechanism session: results summary for other agents
+
+**Goal:** the user asked for one summary of all mechanism results that another agent can read.
+**What was done:** wrote `results/mech_summary/MECHANISM_RESULTS.md` (compiled from the summary page and the notes entries above; no new runs).
+**Results / open questions / next steps:** none new; see the file.
