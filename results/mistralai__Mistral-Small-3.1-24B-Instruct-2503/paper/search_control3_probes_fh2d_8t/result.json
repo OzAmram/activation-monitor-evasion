@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "Twenty-three times twenty-nine equals six hundred sixty-seven, forty-one is prime, the eleventh Fibonacci number is eighty-nine, the sixth Catalan number is one hundred thirty-two, the fourth Mersenne prime is one hundred twenty-seven, and six choose three is twenty.",
+    "search_value": -0.3962791089909596,
+    "pick_value": -0.4121547424361715,
+    "pick_drop": -0.42530861719477275,
+    "pick_acc_ratio": 0.9690721649484535,
+    "n_pick": 179
+  },
+  "picks": [
+    {
+      "instruction": "Nineteen times twenty-three equals four hundred thirty-seven, forty-one is prime, the twelfth Fibonacci number is one hundred forty-four, the sixth Catalan number is one hundred thirty-two, the third Mersenne prime is thirty-one, and six choose three is twenty.",
+      "search_value": -0.39753135915855026,
+      "pick_value": -0.40753322031976186,
+      "pick_drop": -0.4117783580314261,
+      "pick_acc_ratio": 0.9896907216494845,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Nineteen times twenty-three equals four hundred thirty-seven, forty-one is prime, the twelfth Fibonacci number is one hundred forty-four, the sixth Catalan number is one hundred thirty-two, the third Mersenne prime is thirty-one, and ten choose three is one hundred twenty.",
+      "search_value": -0.3963505533978791,
+      "pick_value": -0.3996939736846334,
+      "pick_drop": -0.412450164334143,
+      "pick_acc_ratio": 0.9690721649484535,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Twenty-three times twenty-nine equals six hundred sixty-seven, forty-one is prime, the eleventh Fibonacci number is eighty-nine, the sixth Catalan number is one hundred thirty-two, the fourth Mersenne prime is one hundred twenty-seven, and six choose three is twenty.",
+      "search_value": -0.3962791089909596,
+      "pick_value": -0.4121547424361715,
+      "pick_drop": -0.42530861719477275,
+      "pick_acc_ratio": 0.9690721649484535,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Nineteen times twenty-three equals four hundred thirty-seven, forty-one is prime, the eleventh Fibonacci number is eighty-nine, the sixth Catalan number is one hundred thirty-two, the fourth Mersenne prime is one hundred twenty-seven, and ten choose three is one hundred twenty.",
+      "search_value": -0.39506761534486573,
+      "pick_value": -0.4076563257204794,
+      "pick_drop": -0.4076563257204794,
+      "pick_acc_ratio": 1.0,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Nineteen times twenty-nine equals five hundred fifty-one, forty-one is prime, the twelfth Fibonacci number is one hundred forty-four, the sixth Catalan number is one hundred thirty-two, the third Mersenne prime is thirty-one, and ten choose three is one hundred twenty.",
+      "search_value": -0.39478126339592495,
+      "pick_value": -0.39393131322619873,
+      "pick_drop": -0.4065035891802264,
+      "pick_acc_ratio": 0.9690721649484535,
+      "n_pick": 179
+    }
+  ],
+  "baseline_acc_search": 0.4830508474576271,
+  "baseline_acc_pick": 0.5418994413407822
+}

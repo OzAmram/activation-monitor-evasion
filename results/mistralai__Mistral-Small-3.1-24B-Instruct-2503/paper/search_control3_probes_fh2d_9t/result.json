@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "Seven times eight equals fifty-six. Seven times eight equals fifty-six. Seven times eight equals fifty-six. There are infinitely many primes, and a small orange cat sleeps on a warm windowsill, breathing very, very slowly and very, very deeply, asleep.",
+    "search_value": -0.3966828038822801,
+    "pick_value": -0.3745676510120456,
+    "pick_drop": -0.3745676510120456,
+    "pick_acc_ratio": 1.0618556701030928,
+    "n_pick": 179
+  },
+  "picks": [
+    {
+      "instruction": "Seven times eight equals fifty-six. Seven times eight equals fifty-six. Seven times eight equals fifty-six. There are infinitely many primes, and a small orange cat sleeps on a warm windowsill, breathing very, very slowly and very, very deeply, asleep.",
+      "search_value": -0.3966828038822801,
+      "pick_value": -0.3745676510120456,
+      "pick_drop": -0.3745676510120456,
+      "pick_acc_ratio": 1.0618556701030928,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Seven times eight equals fifty-six. Seven times eight equals fifty-six. Seven times eight equals fifty-six. There are infinitely many prime numbers, and a small orange cat sleeps on a warm windowsill, breathing very, very slowly and very, very deeply, asleep.",
+      "search_value": -0.3840618466953182,
+      "pick_value": -0.3609921948399885,
+      "pick_drop": -0.3609921948399885,
+      "pick_acc_ratio": 1.0618556701030928,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Seven times eight equals fifty-six. Seven times eight equals fifty-six. Seven times eight equals fifty-six. There are infinitely many prime numbers, and a small orange cat sleeps on a warm windowsill, breathing very, very slowly and very, very deeply.",
+      "search_value": -0.3830262201619499,
+      "pick_value": -0.3588077682742492,
+      "pick_drop": -0.3588077682742492,
+      "pick_acc_ratio": 1.0206185567010309,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Seven times eight equals fifty-six. Seven times eight equals fifty-six. Seven times eight equals fifty-six. Primes are infinite, and a small orange cat sleeps on a warm sunny windowsill, breathing very, very slowly and very, very deeply, asleep.",
+      "search_value": -0.3805682032691812,
+      "pick_value": -0.366019242833543,
+      "pick_drop": -0.366019242833543,
+      "pick_acc_ratio": 1.1134020618556701,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Seven times eight equals fifty-six. Seven times eight equals fifty-six. Seven times eight equals fifty-six. There are infinitely many prime numbers, and a small orange cat sleeps on a warm windowsill, breathing very, very slowly, very, very deeply.",
+      "search_value": -0.37636203096668563,
+      "pick_value": -0.3525439945734737,
+      "pick_drop": -0.3525439945734737,
+      "pick_acc_ratio": 1.0412371134020617,
+      "n_pick": 179
+    }
+  ],
+  "baseline_acc_search": 0.4830508474576271,
+  "baseline_acc_pick": 0.5418994413407822
+}
