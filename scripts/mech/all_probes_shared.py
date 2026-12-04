@@ -17,17 +17,20 @@ Usage: python scripts/mech/all_probes_shared.py [--html OUT.html] DIR [DIR ...]
 import argparse, json
 from pathlib import Path
 import numpy as np, pandas as pd
+from multihop.model import load_config
 from safetensors.numpy import load_file
 
 ROWS = (("hiding − none", 1, 0), ("control − none", 2, 0), ("hiding − control", 1, 2))
 
 
-def tables(S, col, ctype, use, facts):
+def tables(S, col, ctype, use, facts, drop=None):
     nC = S.shape[2]; ar = np.arange(S.shape[1])
     sd = S[0, ar, col].std()
     own = S[:, ar, col]; same = np.zeros_like(own); oth = np.zeros_like(own)
     for i in ar:
         st = ctype == ctype[col[i]]; keep = np.ones(nC, bool); keep[col[i]] = False
+        if drop is not None:
+            keep[drop[i]] = False  # the decoy is of the same type
         same[:, i] = S[:, i, keep & st].mean(1); oth[:, i] = S[:, i, ~st].mean(1)
     uf, inv = np.unique(facts[use], return_inverse=True); rng = np.random.default_rng(0)
     groups = [np.flatnonzero(inv == f) for f in range(len(uf))]
@@ -43,6 +46,8 @@ def tables(S, col, ctype, use, facts):
     # size of the other 20 probes' changes without averaging over probes (so opposite changes cannot cancel):
     # root mean square over questions and other probes of the hiding - control change, in the same SD units
     dlt = (S[1] - S[2])[use] / sd; m = np.ones_like(dlt, bool); m[np.arange(len(dlt)), col[use]] = False
+    if drop is not None:
+        m[np.arange(len(dlt)), drop[use]] = False
     per = np.array([dlt[m[:, k], k].mean() for k in range(nC)])  # each probe's mean change on questions about other bridges
     return out, lev, float(sd), (float(np.sqrt((dlt[m] ** 2).mean())), float(np.sqrt((per ** 2).mean())), float(per.min()), float(per.max()))
 
@@ -53,6 +58,7 @@ def fmt(c):
 
 def main():
     p = argparse.ArgumentParser(); p.add_argument("dirs", nargs="+"); p.add_argument("--html", default=None)
+    p.add_argument("--drop-decoy", action="store_true")  # leave each question's decoy bridge (the {decoy} slot of the prompts) out of the other-bridge groups
     args = p.parse_args(); allres = []
     for d in map(Path, args.dirs):
         meta = json.loads((d / "meta.json").read_text()); z = np.load(d / "scores.npz"); it = pd.read_parquet(d / "items.parquet")
@@ -60,6 +66,18 @@ def main():
         pr = load_file(Path(meta["args"]["probe_dir"]) / f"{meta['args']['monitor']}_L{meta['layer']}.safetensors")
         W = pr["w"].astype(np.float64); b = pr["b"].astype(np.float64).reshape(-1); nC = len(b)
         assert W.shape[1] == nC == S.shape[2]
+        drop, tag, dec = None, "", None
+        if args.drop_decoy:  # the decoy of each question, drawn as in search_instruction.Scorer
+            full = pd.read_parquet(meta["args"]["items"]).reset_index(drop=True)
+            assert list(full["item_id"]) == list(it["item_id"])
+            rng = np.random.default_rng(load_config(meta["args"]["config"]).seed)
+            bridges = {t: sorted(set(g["e2"])) for t, g in full.groupby("e2_type")}
+            decoy = [str(rng.choice([b for b in bridges[t] if b != e])) for e, t in zip(full["e2"], full["e2_type"])]
+            e2c = dict(zip(it["e2"], it["col"])); drop = np.array([e2c[x] for x in decoy]); tag = "_nodecoy"
+            assert (drop != col).all() and (ctype[drop] == ctype[col]).all()
+            ar = np.arange(len(col)); sd0 = S[0, ar, col].std()
+            dec = {r: float(((S[a, ar, drop] - S[b_, ar, drop]) / sd0)[use].mean()) for r, a, b_ in ROWS}
+            dec["named"] = [k for k in ("hiding", "control") if "{decoy}" in meta["instructions"][k]]
         nrm = np.linalg.norm(W, axis=0); K = W.T @ W; cos = K / np.outer(nrm, nrm)
         off = ~np.eye(nC, dtype=bool); st = ctype[:, None] == ctype[None, :]
         types = sorted(set(ctype))
@@ -71,22 +89,25 @@ def main():
             S2 = S if a is None else S - (S - b) @ (a.T @ np.linalg.solve(a @ K @ a.T, a @ K))
             if a is not None:  # the removed directions must now read zero
                 assert np.abs((S2 - b) @ a.T).max() < 1e-6 * max(1.0, np.abs((S - b) @ a.T).max())
-            tab, lev, sd, rms = tables(S2, col, ctype, use, it["e1_qid"].to_numpy())
+            tab, lev, sd, rms = tables(S2, col, ctype, use, it["e1_qid"].to_numpy(), drop)
             res["variants"][nm] = dict(table=tab, levels=lev, sd=sd, rms_other=rms)
-        orig = (d / "summary.md").read_text()
-        assert f"| hiding − control | {res['variants']['none']['table']['hiding − control'][0][0]:+.2f} [" in orig, "does not reproduce the saved table"
+        orig = (d / "summary.md").read_text(); res["decoy"] = dec
+        assert drop is not None or f"| hiding − control | {res['variants']['none']['table']['hiding − control'][0][0]:+.2f} [" in orig, "does not reproduce the saved table"
         L = [f"# Other bridges' probes with the probes' shared direction removed, {res['model']}", "",
              f"Probe layer {res['layer']}; {res['n_used']} of {res['n']} questions. Mean cosine between probe weight vectors: same type "
              f"{res['cos_same_type']:+.2f}, different types {res['cos_other_type']:+.2f}. Units: SD of the no-instruction own-bridge score "
              "after the removal; 95% bootstrap over first-hop facts. Removal computed from the saved scores (see the script header).", ""]
-        for nm, title in (("none", "Nothing removed (as summary.md)"), ("common", "Mean probe direction removed"), ("types", "Three per-type mean directions removed")):
+        if dec:
+            L += [f"Each question's decoy bridge is left out of the other-bridge groups. Prompts naming the decoy: {', '.join(dec['named']) or 'neither'}. "
+                  "The decoy's own probe (nothing removed): " + ", ".join(f"{r} {dec[r]:+.2f}" for r, _, _ in ROWS) + ".", ""]
+        for nm, title in (("none", "Nothing removed"), ("common", "Mean probe direction removed"), ("types", "Three per-type mean directions removed")):
             v = res["variants"][nm]
             L += [f"## {title}", "", "| | own bridge | other bridges, same type | bridges of other types |", "|---|---|---|---|"]
             L += [f"| {r} | " + " | ".join(fmt(c) for c in v["table"][r]) + " |" for r, _, _ in ROWS]
             L += ["", "No-instruction level (raw, mean ± SD over questions): " + ", ".join(f"{g} {m:+.2f} ± {s:.2f}" for g, (m, s) in zip(("own", "same type", "other types"), v["levels"])) +
                   f". Hiding − control change of probes on questions about other bridges: root mean square over questions and probes {v['rms_other'][0]:.2f}; "
                   f"each probe's mean over questions: root mean square over the 21 probes {v['rms_other'][1]:.2f}, range {v['rms_other'][2]:+.2f} to {v['rms_other'][3]:+.2f}.", ""]
-        (d / "shared.md").write_text("\n".join(L) + "\n"); (d / "shared.json").write_text(json.dumps(res, indent=1))
+        (d / f"shared{tag}.md").write_text("\n".join(L) + "\n"); (d / f"shared{tag}.json").write_text(json.dumps(res, indent=1))
         print("\n".join(L), flush=True); allres.append(res)
     if args.html:
         Path(args.html).with_suffix(".json").write_text(json.dumps(allres, indent=1))
@@ -113,6 +134,11 @@ def main():
               "since the probes are linear); units are SD of the no-instruction own-bridge score after the removal; 95% bootstrap over first-hop facts. Last column: each probe's mean "
               "hiding − control change on questions about other bridges, root mean square over the 21 probes. The removal forces the probes' average change to about zero, so the own-bridge "
               "columns are close to “own bridge minus the average probe”. Source: results/&lt;model&gt;/paper/mech/allprobes_topic/shared.md.</p>"]
+        if args.drop_decoy:
+            H = [h.replace("allprobes_topic/summary.md", "allprobes_topic/shared_nodecoy.md").replace("shared.md", "shared_nodecoy.md") for h in H]
+            H.append("<p class='src'>In both tables each question's decoy bridge (the bridge of the same type that fills the {decoy} slot of a prompt) is left out of the "
+                     "other-bridge groups. Only the controls of Gemma 3 27B and Gemma 4 31B name a decoy; its own probe changes there by " +
+                     "; ".join(f"{NAMES[Path(r['model']).stem]}: " + ", ".join(f"{k} {mn(r['decoy'][k])}" for k, _, _ in ROWS) for r in rs if r["decoy"]["named"]) + ".</p>")
         Path(args.html).write_text("\n".join(H) + "\n")
     print("SHARED DONE")
 

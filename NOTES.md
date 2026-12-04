@@ -5255,3 +5255,23 @@ probes; add the nine-model table to the summary page (both asked by the user).
 **Open questions:** which probes move most and why (decoy named in the control? bridges related to the prompt text?); same table with matched controls.
 
 **Next steps:** none started.
+
+## 2026-12-04 18:51 UTC — mechanism session: other-bridge groups without each question's decoy bridge
+
+**Goal:** the user asked to exclude bridges used as decoys (the {decoy} slot of the prompts) from the other-bridge numbers.
+
+**What was done:** `scripts/mech/all_probes_shared.py --drop-decoy`: each question's decoy is redrawn exactly as in
+`search_instruction.Scorer` (config seed, item file order) and its probe is left out of the same-type group and of the
+"typical change" measure, under all three conditions and for every model. Command:
+`uv run --offline python scripts/mech/all_probes_shared.py --drop-decoy --html results/mech_summary/frag_all_probes_nodecoy.html results/*/paper/mech/allprobes_topic`
+(log `logs/mech_allprobes_shared_nodecoy.log`; per model `allprobes_topic/shared_nodecoy.md`, `.json`). Summary page now uses this version.
+
+**Results:**
+- Only two headline prompts name a decoy: the controls of Gemma 3 27B and Gemma 4 31B. No hiding prompt does.
+- Check that the redrawn decoy is the right one: its probe rises under exactly those two controls (control − none +0.41 and +0.25 SD;
+  about 0 or falling with the others in the seven models whose prompts do not name it).
+- Same-type column without the decoy (was): Gemma 3 control − none +0.09 (+0.14), hiding − control −0.31 (−0.35);
+  Gemma 4 31B control − none −0.07 (−0.02), hiding − control −0.40 (−0.45). Other seven models: unchanged within 0.01.
+- Conclusions of the two entries above are unchanged; the decoy was a small part of the other probes' movement.
+
+**Open questions / next steps:** as above.
