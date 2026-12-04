@@ -5061,3 +5061,33 @@ Midway update and extension request moved from results/midway_update to **writeu
   - Llama 3.1 70B: control now passive 3t (pick −0.458; "Nothing exists anywhere: no people, no places, no names… a blank white room… Time does not pass"). Hiding − control **−0.376** [−0.421, −0.336] (was +0.242 with the Morse control); in-search −0.288, held-out −0.685. All winners: hiding −0.682 vs passive −0.266: −0.416, permutation p = 1/3003; search-level resampling [−0.497, −0.261].
   - Llama 3.3 70B: control unchanged (passive 10, constants; passes the rule): −0.747 [−0.819, −0.678]; across searches −0.509 → see below; resampling [−0.804, −0.442].
   - Note: Llama 3.1's new control describes an empty world with no names or entities; it passes rules 1–5 (no request, not about text or answers) but is a content-level "absence" prompt.
+
+- **05:17 UTC (2026-12-04) — Gemma 4 head ablation; second hiding prompts patched (Qwen, Gemma 4).**
+  - *Gemma 4, are the top heads bridge writers that write less under the hiding prompt?* New script `scripts/mech/head_ablate.py`
+    (run by `scripts/mech/chain_g4_ablate.sh`; output `results/google__gemma-4-31B-it/paper/mech/ablate_v2_H0_L2/`, log
+    `logs/mech_gemma4_ablate_v2.log`; smoke run on 60 questions in `ablate_smoke`, mechanics only). 332 usable questions of the
+    400-question subsample, top ten heads from the joint-patch ranking. Each head's output at the tokens after the question is replaced by
+    its mean over other-bridge questions (same prompt, same length). Fall in the own-bridge probe at layer 32 (SD of the no-instruction
+    score, 95% bootstrap over questions), under none / H0 / L2:
+    30.6 −0.43 / −0.12 / −0.25; 30.7 −0.19 / −0.05 / −0.13; 28.15 −0.12 / −0.03 / −0.07; 31.27 −0.07 / −0.03 / −0.04; the other six
+    ≤0.03 in size. All ten at once: −0.85 [−0.89, −0.81] / −0.25 [−0.26, −0.24] / −0.55 [−0.58, −0.52]. The 20 other-bridge probes move
+    ≤0.06. Taking all ten heads' outputs from a question with another bridge: destination's probe −0.97, donor's probe +0.78 under none
+    (−0.62 / +0.50 under L2); answer letter kept in 87%.
+    Reading: three or four of the ten heads (30.6, 30.7, 28.15, 31.27) carry bridge-specific information to the layer-32 probe, and they
+    carry less of it under the hiding prompt (0.25) than under the same prompt without the probe sentence (0.55) or no instruction (0.85).
+    That difference (0.30 SD) is about 37% of the 0.81 SD gap, less than the 73/70% that swapping the ten heads' full outputs moves, so the
+    rest of the heads' effect is either not bridge-specific or acts through later components; not separated. The other six heads (29.0,
+    31.22, 26.19, 29.2, 28.11, 32.2) matter in patching but write almost nothing bridge-specific: they must act some other way (not tested).
+    At layer 44 mean-ablating these heads does nothing (−0.03): the layer-44 probe's bridge signal does not pass through them, although
+    H0 lowers that probe too (−1.08 vs −0.68).
+  - *Qwen 3.6 27B, second prompt H5 vs C5 sublayers* (`.../Qwen__Qwen3.6-27B/paper/mech/comp_sub_v3_H5_C5/`, 120 questions, gap −0.77 SD at
+    layer 56; batching check 0.12 logits, larger than the other runs, not investigated). Attention layers by mean of induce and reduce
+    share, first prompt (H0 vs L1) / second: 35 17% / 46%; 55 21 / 18; 52 18 / 16; 51 16 / 16; 56 11 / 25; 27 12 / 12; 48 12 / 11;
+    31 5 / 21; 33 14 / 5. Correlation over the 57 attention layers 0.59. MLPs do not repeat (correlation −0.07; MLP 51 19% / 0%, MLP 47
+    18% / −12%). So on Qwen the same attention layers recur (35 and 51–56), with different weights; the MLP part is prompt-specific.
+  - *Gemma 4, second prompt H4 vs N4 (same prompt without the probe sentence)* (`.../comp_v3_H4_N4/`, 120 questions, gap −0.80 SD at 32).
+    Mean share, first prompt pair (H0 vs L2) / second: attention 30 28% / 25%, 29 19 / 12, 32 15 / 19, 31 13 / 13; MLP 30 27 / 24,
+    29 27 / 23, 28 15 / 19, 27 14 / 14. Heads: 30.6 10 / 12, 30.7 9 / 9, 29.0 10 / 6, 31.22 9 / 6, 29.2 6 / 7, 26.19 7 / 6. Correlations
+    over components: attention 0.83 (17 layers), MLP 0.91 (17), heads 0.86 (192). Same components for a differently worded hiding prompt.
+    Caution: accuracy under N4 was 0.72, and both prompts were found by the same search, so they are not independent in style.
+  - Gemma 4 H4 vs C4 (reversed control) is still running.
