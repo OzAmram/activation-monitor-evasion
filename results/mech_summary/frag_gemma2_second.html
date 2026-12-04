@@ -1,0 +1,9 @@
+<h3>Two more hiding prompts use the same heads</h3>
+<p>Two further hiding prompts for Gemma 2 were written and scored, each with a reversed control fixed before scoring: “do not think about the {type}; visualize only lines of HTML source code instead” (drop 0.91 SD against 0.34 for its control) and a version naming Python tokens (1.04 against 0.10; 1,028 questions each). Single heads were then swapped as before, on 120 questions per pair.</p>
+<div class="tw"><table><thead><tr><th>Head</th><th>First prompt</th><th>HTML source prompt</th><th>Python tokens prompt</th></tr></thead><tbody>
+<tr><td>26.2 (layer-26 probe)</td><td>39% / 38%</td><td>37% / 37%</td><td>31% / 32%</td></tr>
+<tr><td>25.1</td><td>17% / 23%</td><td>21% / 33%</td><td>17% / 26%</td></tr>
+<tr><td>26.3</td><td>19% / 18%</td><td>21% / 20%</td><td>11% / 12%</td></tr>
+<tr><td>37.12 (layer-38 probe)</td><td>39% / 41%</td><td>39% / 41%</td><td>21% / 21%</td></tr>
+<tr><td>33.7</td><td>12% / 11%</td><td>12% / 12%</td><td>9% / 9%</td></tr></tbody></table></div>
+<p class="src">Share of the gap between each hiding prompt and its own control (hiding run's head into the control run / the reverse). The three prompts share one recipe (name the bridge type, then tell the model to think of code), so this shows the heads are not tied to one wording, not that every hiding prompt uses them. Sources: results/google__gemma-2-9b-it/paper/mech/comp_v3_H2_C2/comp_summary.md, comp_v3_H5_C5/comp_summary.md, variants_v3_eval/.</p>

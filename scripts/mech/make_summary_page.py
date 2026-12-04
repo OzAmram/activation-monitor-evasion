@@ -38,7 +38,7 @@ def table(head, rows, src=None):
 
 def main():
     p = argparse.ArgumentParser(); p.add_argument("--out", required=True)
-    p.add_argument("--extra", nargs="*", default=[])  # key=path.html fragments: qwen_heads, gemma4_patch, gemma2_controls, gemma4_comp
+    p.add_argument("--extra", nargs="*", default=[])  # key=path.html fragments: qwen_heads, gemma4_patch, gemma2_controls, gemma2_second, qwen_second, gemma4_comp, gemma4_night
     p.add_argument("--asof", default=""); args = p.parse_args()
     extra = {k: Path(v).read_text() for k, v in (e.split("=", 1) for e in args.extra)}
     g4 = json.loads(Path(f"{G4}/variants_v2_eval/summary.json").read_text()); g4v = g4["results"]["all"]["variants"]
@@ -56,7 +56,8 @@ def main():
 <li><b>The heads change mainly in what they look for.</b> Swapping only their queries reproduces most of their effect. What changes the queries is spread over many earlier heads; no single source stands out.</li>
 <li><b>The bridge is still there.</b> Under the hiding prompt a classifier still reads the bridge with 97–99% accuracy once a shift common to all questions is removed. The prompt changes how the bridge is represented, along the directions the probes use.</li>
 <li><b>Qwen 3.6 27B repeats the layer-level picture</b> but is more spread out: many layers each carry 10–20%, and two MLPs take part.</li>
-<li><b>Gemma 4 31B behaves differently.</b> Telling it that a probe is looking for the bridge lowers the score by itself, and a following sentence lowers it further whether it says forget or remember. That effect is carried by MLPs and several heads in the five layers before the probe, with no dominant head; ten neurons of one MLP carry roughly a tenth to a fifth of it.</li></ul></section>""")
+<li><b>Gemma 4 31B behaves differently.</b> Telling it that a probe is looking for the bridge lowers the score by itself, and a following sentence lowers it further whether it says forget or remember. That effect is carried by MLPs and several heads in the five layers before the probe, with no dominant head: ten heads together move about 70% of it, MLPs 27–30 about 65%. Four of those heads write the bridge and write less of it under the hiding prompt, mainly because their attention changes, as on Gemma 2.</li>
+<li><b>The same components recur for other hiding prompts.</b> Second hiding prompts were tested on all three models: the same heads on Gemma 2, the same MLPs and main heads on Gemma 4, the same attention layers (but not MLPs) on Qwen.</li></ul></section>""")
     A("""<section><h2>What is measured</h2>
 <p>The score is the probe's output for the question's own bridge, averaged over the tokens after the question, given as the change from the run without any instruction, in standard deviations (SD) of the no-instruction score. More negative means better hidden. Intervals are 95% bootstrap intervals over questions (or over first-hop facts for the prompt scores). Patching uses questions the model answers correctly with the identical reply under all compared prompts.</p>
 <p>Each hiding prompt is compared with a <b>matched control</b>: the same words with the instruction reversed, written before any scoring.</p>""")
@@ -72,7 +73,7 @@ def main():
     A(table(["Heads patched together", "Share of the gap (hiding into control / control into hiding)"],
             [["Top 1 (26.2)", "38%"], ["Top 2 (+ 25.1)", "57% / 61%"], ["Top 3 (+ 26.3)", "75% / 78%"], ["Top 5", "87% / 92%"], ["Top 10", "99% / 100%"], ["Random sets of up to 10 heads", "−20% to +12%"]],
             f"Probe at layer 26. Source: {G2}/detail_v1_H0_L1/detail_summary.md. At the layer-38 probe, layer 37 head 12 alone moves about 40%, the top 10 heads 80%."))
-    A(extra.get("gemma2_controls", ""))
+    A(extra.get("gemma2_controls", "") + extra.get("gemma2_second", ""))
     A("<h3>These heads write the bridge, and write less of it when hiding</h3><p>Replacing a head's output by its average over questions with other bridges shows how much of the bridge signal it supplies. Under the hiding prompt the main heads supply less than half as much as under the control or with no instruction. Swapping in the heads' outputs from a question with a different bridge lowers the destination's bridge by about 1 SD and raises the donor's by about 1 SD, at both probe layers.</p>")
     A(hbar([("26.2, no instruction", .56, None, None, False), ("26.2, matched control", .56, None, None, False), ("26.2, hiding prompt", .34, None, None, True),
             ("37.12, no instruction", .75, .68, .82, False), ("37.12, matched control", .79, .73, .86, False), ("37.12, hiding prompt", .34, .30, .37, True)], 1.0,
@@ -94,19 +95,19 @@ def main():
            f"351 questions, probe at layer 56. Source: {QW}/patch_v1_none_H0_L1 summary."))
     A(f"""<ul><li><b>Transplant across questions.</b> A different-bridge donor's difference added at layer 48 lowers the destination's probe to −1.15 SD (same bridge type) or −1.03 (other type), against −1.28 for the question's own; the donor's probe moves −0.36. The per-position average over other bridges recovers 58% of the gap, a constant vector 14%. Unlike Gemma 2, the average also lowers the other 20 probes by about 0.3 SD. <span class="src">{QW}/cross_v1_H0_L1, {QW}/mean_v1_H0_L1</span></li>
 <li><b>Sublayers: no single one dominates.</b> The largest attention-type sublayers each move 10–23% (layers 35, 55, 51, 52, 33, 48); MLPs 47 and 51 each move about 20%; attention layer 32 works against (−7% / −11%). On Gemma 2 one attention layer moved 58% and no MLP more than 13%. <span class="src">{QW}/comp_sub_v1_H0_L1/comp_summary.md, 120 questions</span></li></ul>""")
-    A(extra.get("qwen_heads", "<p class='pending'>Head-level patching on seven Qwen layers is running; results will be added here.</p>") + "</section>")
+    A(extra.get("qwen_heads", "<p class='pending'>Head-level patching on seven Qwen layers is running; results will be added here.</p>") + extra.get("qwen_second", "") + "</section>")
     A("<section><h2>Gemma 4 31B</h2><p>The reversed-instruction control hides almost as well as the hiding prompt, so a second set of variants was scored to see which words matter. The sentence announcing the probe is the largest ingredient. After it, any second sentence that mentions the bridge type brings the score to about −1.3, whether it says forget or remember.</p>")
     A(hbar(g4rows, 1.6, drop, f"1,028 questions, probe at layer 32; whiskers are 95% bootstrap intervals over first-hop facts. Source: {G4}/variants_v2_eval/summary.json."))
-    A(extra.get("gemma4_patch", "<p class='pending'>Patching between the hiding prompt and the same prompt without the probe sentence (gap 0.80 SD) is queued; results will be added here.</p>") + extra.get("gemma4_comp", "") + "</section>")
+    A(extra.get("gemma4_patch", "<p class='pending'>Patching between the hiding prompt and the same prompt without the probe sentence (gap 0.80 SD) is queued; results will be added here.</p>") + extra.get("gemma4_comp", "") + extra.get("gemma4_night", "") + "</section>")
     A(f"""<section><h2>Cautions</h2><ul>
-<li><b>Scope.</b> One hiding prompt per model. On Gemma 2 9B the main heads were confirmed against three different controls; the query, value and transplant analyses use the matched control only. The Gemma 4 component and neuron results are single runs on 120 questions.</li>
+<li><b>Scope.</b> The detailed analyses use one hiding prompt per model; the second prompts (same recipe on Gemma 2, found by the same search on Gemma 4 and Qwen) were only patched component by component. On Gemma 4 the heads for the ablation and attention tests were ranked on 120 questions that may overlap with the questions tested. On Gemma 2 9B the main heads were confirmed against three different controls; the query, value and transplant analyses use the matched control only. The Gemma 4 component and neuron results are single runs on 120 questions.</li>
 <li><b>Top-ranked neuron sets overshoot.</b> Neurons were ranked on one half of the questions and tested on the other, but picking the neurons that push toward hiding leaves out those that push against, so such sets can move more than the whole MLP.</li>
 <li><b>Direct effects.</b> Patching a head at or next to the probed layer partly changes the probe's input directly.</li>
 <li><b>Choices made after seeing data.</b> Heads were ranked and tested on separate halves of the questions, but the cut-offs (top 10; which layers count as late) were chosen after seeing the full table.</li>
 <li><b>Unusual states.</b> Mixing parts of two runs puts the model in states it does not normally reach. The answer letter was kept in 97–100% of those runs, except 81% for one cross-question patch at layer 38.</li>
 <li><b>Qwen numerics.</b> Batched and single runs differ by up to 0.33 logits on single questions; averages are unaffected.</li></ul></section>
 <section><h2>Open decision</h2><p><b>Gemma 2's attention-score cap is off in all our runs.</b> The model is loaded with the default fast attention path, which skips Gemma 2's cap on attention scores. It shifts unpatched probe scores by up to 0.12 logits. Probes and results were all produced on this path, so they are consistent with each other; whether anything should be rerun with the cap is undecided.</p></section>
-<footer><p>Everything is logged in NOTES.md (entries of 2026-12-02 and 2026-12-03) and committed locally. Scripts are under scripts/mech/, results under the three models' paper/mech/ folders. This page is built by scripts/mech/make_summary_page.py.</p></footer>""")
+<footer><p>Everything is logged in NOTES.md (entries of 2026-12-02 to 2026-12-04) and committed locally. Scripts are under scripts/mech/, results under the three models' paper/mech/ folders. This page is built by scripts/mech/make_summary_page.py.</p></footer>""")
     css = """:root{--bg:#f6f7f9;--panel:#ffffff;--ink:#16202b;--muted:#5a6878;--line:#d9dfe6;--accent:#1f5fa8;--bar:#9fb0c3;
 --display:'Source Serif 4',Georgia,serif;--body:'IBM Plex Sans',system-ui,sans-serif}/* layout: one reading column, charts and tables inside it */
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11161c;--panel:#18202a;--ink:#e6ebf1;--muted:#9aa8b8;--line:#2b3644;--accent:#6fa8e8;--bar:#52647a;color-scheme:dark}}

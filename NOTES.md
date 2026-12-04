@@ -5091,3 +5091,32 @@ Midway update and extension request moved from results/midway_update to **writeu
     over components: attention 0.83 (17 layers), MLP 0.91 (17), heads 0.86 (192). Same components for a differently worded hiding prompt.
     Caution: accuracy under N4 was 0.72, and both prompts were found by the same search, so they are not independent in style.
   - Gemma 4 H4 vs C4 (reversed control) is still running.
+
+- **06:17 UTC (2026-12-04) — Gemma 4 second prompt against its reversed control (H4 vs C4).** `.../gemma-4-31B-it/paper/mech/comp_v3_H4_C4/`,
+  log `logs/mech_gemma4_comp_v3_H4_C4.log`, 120 questions, gap only −0.48 SD at layer 32 (so shares are noisier than for the other
+  pairs). Mean share, H0 vs L2 / H4 vs C4: MLP 30 27% / 31%, 29 27 / 31, 28 15 / 24, 27 14 / 25 (correlation over 17 MLPs 0.92);
+  attention 30 28 / 28, 29 19 / 32, 26 8 / 28, 28 9 / 27, 32 15 / 26 (correlation 0.73); heads 30.6 10 / 9, 29.0 10 / 11, 30.7 9 / 7,
+  29.2 6 / 12, but 31.22 9 / −1 and 26.19 7 / 2 (correlation over 192 heads 0.43). So the same MLPs (27–30) carry the gap whatever the
+  comparison; at head level 30.6, 30.7, 29.0 and 29.2 recur while others depend on the control. Comparison script (scratch, not
+  saved in the repo): correlation of the mean of induce and reduce shares from the two comp.npz files.
+- Decision: next test on Gemma 4 is attention-or-values for the bridge-writing heads (new `scripts/mech/head_av_any.py`, chain
+  `scripts/mech/chain_g4_av.sh`), since the ablation showed 30.6, 30.7, 28.15, 31.27 write the bridge and write less of it under H0.
+  Note for both this and the ablation run: the heads were ranked on the 120-question component run, whose questions may overlap with
+  the 400-question subsample used here, so the tested questions are not fully held out from the head choice.
+
+- **06:32 UTC (2026-12-04) — Gemma 4: attention or values for the top heads.** `scripts/mech/head_av_any.py` via `scripts/mech/chain_g4_av.sh`;
+  output `.../gemma-4-31B-it/paper/mech/av_v2_H0_L2/` (smoke: `av_smoke`, 40 questions), logs `logs/mech_gemma4_av_{smoke,v2}.log`.
+  200 questions of the 400 subsample (seed 0), run on the "eager" attention path (needed to get attention weights; unpatched gap −0.81,
+  as on the default path). Head outputs rebuilt from attention weights × values match the recorded ones to 0.03 (absolute, max).
+  Hybrid outputs put into the L2 run, change in the layer-32 own-bridge probe (SD, 95% bootstrap over questions):
+  writers (30.6, 30.7, 28.15, 31.27): whole H0 output −0.30 [−0.32, −0.27]; H0 attention weights with L2 values −0.22 [−0.24, −0.20];
+  H0 values with L2 attention −0.11 [−0.12, −0.10]; only the part read from the differing first sentence −0.01.
+  Others (29.0, 31.22, 26.19, 29.2, 28.11, 32.2): −0.20 / −0.11 / −0.05 / −0.01. Answer kept 97–100%.
+  Removing the part of the writers' output read from one group of source tokens (none / H0 / L2): the question −0.34 / −0.12 / −0.24;
+  the tokens after the question −0.29 / −0.04 / −0.16; text before the question ≤0.04; instruction tokens ≤0.03.
+  Reading: as on Gemma 2, most of these heads' change is in where they attend (about 70% of their effect), less in what the attended
+  tokens contain (about 35%; the two do not add up exactly), and nothing is read directly from the probe sentence. The writers read
+  the bridge from the question tokens and from the tokens after the question; under H0 the part read from the tokens after the
+  question almost vanishes (−0.04 vs −0.16). Mean attention shares change only slightly (30.6 to the after-question tokens 0.09 /
+  0.03 / 0.06), so the change is in which tokens within a group, not a wholesale move to the instruction. At layer 44 nothing moves.
+  Not done: splitting attention into queries and keys (as head_qk.py on Gemma 2), and what feeds the change.

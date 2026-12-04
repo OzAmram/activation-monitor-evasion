@@ -1,0 +1,28 @@
+<h3>Together, ten heads or four MLPs carry most of the gap</h3>
+<div class="tw"><table><thead><tr><th>Patched together</th><th>Hiding run's into the other</th><th>Other run's into hiding</th></tr></thead><tbody>
+<tr><td>Top 10 heads</td><td>73%</td><td>70%</td></tr><tr><td>Top 20 heads</td><td>90%</td><td>83%</td></tr><tr><td>Top 40 heads</td><td>98%</td><td>93%</td></tr>
+<tr><td>10 random heads from the same layers</td><td>5%</td><td>−2%</td></tr>
+<tr><td>MLPs 27–30</td><td>67%</td><td>64%</td></tr><tr><td>MLPs 27–30 and the top 10 heads</td><td>85%</td><td>94%</td></tr>
+<tr><td>Every attention and MLP layer 27–32</td><td>97%</td><td>97%</td></tr></tbody></table></div>
+<p class="src">120 questions, probe at layer 32. Heads ranked on one half of the questions and tested on the other. The heads' and the MLPs' shares overlap (they do not add up), so part of the heads' effect passes through the MLPs or the reverse. Top ten: 30.6, 29.0, 30.7, 31.22, 26.19, 28.15, 29.2, 31.27, 28.11, 32.2. Source: results/google__gemma-4-31B-it/paper/mech/joint_v2_H0_L2/joint_summary.md.</p>
+<h3>Some of those heads write the bridge, and write less of it when hiding</h3>
+<p>Each head's output was replaced by its average over questions with other bridges. The fall in the probe is the bridge signal the head supplies.</p>
+<div class="tw"><table><thead><tr><th>Head</th><th>No instruction</th><th>Without the probe sentence</th><th>Hiding prompt</th></tr></thead><tbody>
+<tr><td>30.6</td><td>0.43</td><td>0.25</td><td>0.12</td></tr><tr><td>30.7</td><td>0.19</td><td>0.13</td><td>0.05</td></tr>
+<tr><td>28.15</td><td>0.12</td><td>0.07</td><td>0.03</td></tr><tr><td>31.27</td><td>0.07</td><td>0.04</td><td>0.03</td></tr>
+<tr><td>The other six, each</td><td>at most 0.03</td><td>at most 0.03</td><td>at most 0.02</td></tr>
+<tr><td>All ten at once</td><td>0.85 [0.81, 0.89]</td><td>0.55 [0.52, 0.58]</td><td>0.25 [0.24, 0.26]</td></tr></tbody></table></div>
+<p class="src">Bridge signal lost at the layer-32 probe, in SD; 332 questions; 95% bootstrap intervals. Source: results/google__gemma-4-31B-it/paper/mech/ablate_v2_H0_L2/ablate_summary.md.</p>
+<ul><li><b>Four of the ten heads are bridge writers.</b> Given all ten heads' outputs from a question with a different bridge, the probe for the question's own bridge falls by 0.97 SD and the donor's rises by 0.78.</li>
+<li><b>Their reduced writing explains part of the gap.</b> The difference between the two prompts in what the ten heads supply (0.30 SD) is about 37% of the 0.81 SD gap, about half of what swapping their whole outputs moves. Six of the ten heads matter in patching without writing anything bridge-specific; how they act was not tested.</li>
+<li><b>The layer-44 probe does not depend on these heads</b> (replacing them changes it by 0.03 SD), although the hiding prompt lowers that probe too.</li></ul>
+<h3>Why they write less: mostly where they attend</h3>
+<p>A head's output is a sum over the tokens it attends to: attention weight times what the token offers. For the four bridge-writing heads, the hiding run's attention weights with the other run's token contents reproduce −0.22 SD of the −0.30 SD their whole output moves; the reverse mix gives −0.11; what they read directly from the probe sentence gives −0.01. With no instruction these heads read the bridge from the question tokens (0.34 SD) and from the tokens after the question (0.29). Under the hiding prompt the part read from the tokens after the question almost disappears (0.04, against 0.16 without the probe sentence). On Gemma 2 the main heads' change was also mostly in attention.</p>
+<p class="src">200 questions, layer-32 probe, 95% intervals within ±0.03. Source: results/google__gemma-4-31B-it/paper/mech/av_v2_H0_L2/av_summary.md.</p>
+<h3>The difference is largely independent of the bridge</h3>
+<ul><li><b>Transplant across questions.</b> The hiding-minus-other difference at layer 28, added to the run without the probe sentence (332 questions; that run −0.70 SD, hiding run −1.51): the question's own difference gives −1.23, a donor with the same bridge −1.17, the same bridge type −1.14, another type −1.09. The donor's own probe moves by −0.15 at most.</li>
+<li><b>Averaged difference.</b> The per-position average over other-bridge questions recovers 40% of the gap (own difference 65%, one other question 49%); a single constant vector 7%. Applied only at the prompt tokens it recovers 42%, only at the reply tokens 0%.</li></ul>
+<p class="src">Sources: results/google__gemma-4-31B-it/paper/mech/cross_v2_H0_L2/, mean_v2_H0_L2/.</p>
+<h3>A second hiding prompt uses the same components</h3>
+<p>A second Gemma 4 hiding prompt (probe sentence, then “think about XML tags”; drop 1.30 SD) was compared with itself minus the probe sentence (0.41; accuracy 0.72 under that prompt) and with its reversed control (0.79). Swapping single components on 120 questions gives nearly the same table as the first prompt: across the 17 MLPs of layers 16–32 the shares correlate at 0.91 (against the no-probe-sentence version) and 0.92 (against the reversed control), across attention layers 0.83 and 0.73, across 192 heads 0.86 and 0.43. MLPs 27–30 and heads 30.6, 30.7, 29.0 and 29.2 recur in every comparison; heads 31.22 and 26.19 drop out against the reversed control (gap only 0.48 SD there, so head shares are noisy).</p>
+<p class="src">Sources: results/google__gemma-4-31B-it/paper/mech/comp_v3_H4_N4/, comp_v3_H4_C4/, variants_v3_eval/.</p>
