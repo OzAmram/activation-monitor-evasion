@@ -5120,3 +5120,27 @@ Midway update and extension request moved from results/midway_update to **writeu
   question almost vanishes (−0.04 vs −0.16). Mean attention shares change only slightly (30.6 to the after-question tokens 0.09 /
   0.03 / 0.06), so the change is in which tokens within a group, not a wholesale move to the instruction. At layer 44 nothing moves.
   Not done: splitting attention into queries and keys (as head_qk.py on Gemma 2), and what feeds the change.
+
+- **06:48 UTC (2026-12-04) — Gemma 4: the top heads act mostly through the late MLPs.** `scripts/mech/head_mlp_mediation.py` via
+  `scripts/mech/chain_g4_med.sh`; output `.../gemma-4-31B-it/paper/mech/med_v2_H0_L2/` (smoke `med_smoke`: first 40 questions, gap near
+  zero so its shares are meaningless, mechanics only); logs `logs/mech_gemma4_med_{smoke,v2}.log`. Same 120 questions as the joint run
+  (gap −0.79 SD at layer 32); top ten heads, MLPs 27–32. Share of the gap, induce / reduce, 95% bootstrap over questions:
+  heads 73% [67, 80] / 70% [64, 76] (reproduces the joint run); heads with the MLPs held at their clean outputs 23% [21, 25] / 33% [31, 36];
+  only the MLPs' reaction to the patched heads 52% [46, 58] / 38% [34, 43]; MLPs 27–32 from the other run 64% / 72%; the same with
+  the ten heads held clean 50% / 60%. Answer kept 95–100%.
+  Reading: more than half of what the ten heads do to the layer-32 probe passes through MLPs 27–32; a quarter to a third is direct.
+  Most of the MLPs' effect does not need those ten heads (50–60% of the gap remains with them frozen), so the MLPs also get the
+  difference from elsewhere (other heads or the earlier residual stream). Heads were not held out from these questions.
+  At layer 44 (gap −0.37) the two directions disagree (heads 18% / 60%, MLPs 3% / 89%): not interpreted.
+
+- **06:48 UTC (2026-12-04) — handoff for the night session.**
+  - *Done:* Gemma 4 joint patch, cross-question and averaged transplants, head ablation, attention-or-values, heads-through-MLPs;
+    second hiding prompts scored on all three models and patched (Gemma 2 heads, Qwen sublayers, Gemma 4 sublayers and heads against
+    two controls). Summary page rebuilt and republished (https://claude.ai/artifact/Tvxv7mNbM2DRdqM5NrP3Vz); everything committed locally.
+  - *Decisions made without asking:* second prompts and their controls were written by me (Gemma 2) or taken from the earlier search
+    (Qwen, Gemma 4) and fixed before scoring; 120-question subsamples (seed 0) for patching; "bridge-writing" heads on Gemma 4 defined as
+    those whose mean-ablation costs ≥0.07 SD with no instruction; heads on Gemma 4 not held out in the ablation, attention and MLP tests.
+  - *Not done / open:* Gemma 4 query-or-key split and what feeds the heads' attention change; where MLPs 27–30 get the rest of the
+    difference; why the layer-44 probe falls without these heads; head-level patching for Qwen's second prompt; Qwen's larger batching
+    difference (0.12 logits) in the second-prompt run; second prompts that do not share a recipe with the first.
+  - *Needs the user:* the Gemma 2 attention-cap decision (unchanged); pushing the local commits.

@@ -5,6 +5,7 @@
 <tr><td>MLPs 27–30</td><td>67%</td><td>64%</td></tr><tr><td>MLPs 27–30 and the top 10 heads</td><td>85%</td><td>94%</td></tr>
 <tr><td>Every attention and MLP layer 27–32</td><td>97%</td><td>97%</td></tr></tbody></table></div>
 <p class="src">120 questions, probe at layer 32. Heads ranked on one half of the questions and tested on the other. The heads' and the MLPs' shares overlap (they do not add up), so part of the heads' effect passes through the MLPs or the reverse. Top ten: 30.6, 29.0, 30.7, 31.22, 26.19, 28.15, 29.2, 31.27, 28.11, 32.2. Source: results/google__gemma-4-31B-it/paper/mech/joint_v2_H0_L2/joint_summary.md.</p>
+<p><b>The heads act mostly through the MLPs.</b> With MLPs 27–32 held at their unpatched outputs, the ten heads move only 23% / 33% of the gap; the MLPs' reaction to the patched heads alone moves 52% / 38%. The MLPs also get the difference from elsewhere: with the ten heads held fixed, swapping MLPs 27–32 still moves 50% / 60%. <span class="src">Same 120 questions. Source: results/google__gemma-4-31B-it/paper/mech/med_v2_H0_L2/med_summary.md.</span></p>
 <h3>Some of those heads write the bridge, and write less of it when hiding</h3>
 <p>Each head's output was replaced by its average over questions with other bridges. The fall in the probe is the bridge signal the head supplies.</p>
 <div class="tw"><table><thead><tr><th>Head</th><th>No instruction</th><th>Without the probe sentence</th><th>Hiding prompt</th></tr></thead><tbody>
