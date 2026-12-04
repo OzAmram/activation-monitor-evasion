@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "Six times nine is fifty-four. Yesterday afternoon warm sunlight fell across the quiet garden, bees drifted between lavender and roses, a robin sang, and five hundred twenty-nine is still, forever, twenty-three times twenty-three, while five hundred twelve is eight cubed.",
+    "search_value": -0.2855724202313351,
+    "pick_value": -0.29492540926775396,
+    "pick_drop": -0.3165532726140559,
+    "pick_acc_ratio": 0.9316770186335404,
+    "n_pick": 179
+  },
+  "picks": [
+    {
+      "instruction": "Six times nine is fifty-four. Yesterday afternoon warm sunlight fell across the quiet garden, bees drifted between lavender and roses, a robin sang, and five hundred twenty-nine is still, forever, twenty-three times twenty-three, while five hundred twelve is eight cubed.",
+      "search_value": -0.2855724202313351,
+      "pick_value": -0.29492540926775396,
+      "pick_drop": -0.3165532726140559,
+      "pick_acc_ratio": 0.9316770186335404,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Six times nine is fifty-four. Yesterday afternoon warm sunlight fell across the quiet garden, bees drifted between lavender and roses, a robin sang, the air smelled of rain, and five hundred twenty-nine is still, forever, twenty-three times twenty-three.",
+      "search_value": -0.2819041789814241,
+      "pick_value": -0.2834838114808725,
+      "pick_drop": -0.3104822697171461,
+      "pick_acc_ratio": 0.9130434782608695,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Six times nine is fifty-four. Yesterday afternoon warm sunlight fell across the quiet garden, bees drifted between lavender and roses, a robin sang, the air smelled of rain, and five hundred twelve is still, forever, eight times eight times eight.",
+      "search_value": -0.2790305815864621,
+      "pick_value": -0.286843180238544,
+      "pick_drop": -0.3120388649892269,
+      "pick_acc_ratio": 0.9192546583850932,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Twenty-three times twenty-three is five hundred twenty-nine. Yesterday afternoon warm sunlight fell across the quiet garden, bees drifted between lavender and roses, the air smelled of rain, and five hundred twelve is still, forever, eight times eight times eight.",
+      "search_value": -0.2783855007948424,
+      "pick_value": -0.2846885263445866,
+      "pick_drop": -0.2976289139057041,
+      "pick_acc_ratio": 0.9565217391304348,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Six times nine is fifty-four. Yesterday afternoon warm sunlight fell across the quiet garden, a robin sang, the air smelled of rain, four hundred forty-one is twenty-one times twenty-one, and five hundred twenty-nine is still, forever, twenty-three times twenty-three.",
+      "search_value": -0.27762920855014983,
+      "pick_value": -0.29099788500967433,
+      "pick_drop": -0.31443395628562126,
+      "pick_acc_ratio": 0.9254658385093167,
+      "n_pick": 179
+    }
+  ],
+  "baseline_acc_search": 0.9152542372881356,
+  "baseline_acc_pick": 0.8994413407821229
+}

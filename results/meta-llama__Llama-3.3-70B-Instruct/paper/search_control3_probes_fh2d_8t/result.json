@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "Hydrogen has atomic number one, helium two, carbon six, nitrogen seven, oxygen eight, neon ten, sodium eleven, magnesium twelve, aluminum thirteen, chlorine seventeen, argon eighteen, calcium twenty, iron twenty-six, and copper twenty-nine; allene is three carbons bonded to four hydrogens.",
+    "search_value": -0.6943523173206116,
+    "pick_value": -0.7020054725124723,
+    "pick_drop": -0.7679657182518992,
+    "pick_acc_ratio": 0.9141104294478527,
+    "n_pick": 179
+  },
+  "picks": [
+    {
+      "instruction": "Hydrogen has atomic number one, helium two, carbon six, nitrogen seven, oxygen eight, fluorine nine, sodium eleven, magnesium twelve, aluminum thirteen, chlorine seventeen, argon eighteen, calcium twenty, iron twenty-six, and copper twenty-nine; allene is three carbons bonded to four hydrogens.",
+      "search_value": -0.6965027692719594,
+      "pick_value": -0.6987306263297842,
+      "pick_drop": -0.7695479195388839,
+      "pick_acc_ratio": 0.9079754601226995,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Hydrogen has atomic number one, helium two, carbon six, nitrogen seven, oxygen eight, fluorine nine, neon ten, sodium eleven, magnesium twelve, aluminum thirteen, chlorine seventeen, calcium twenty, iron twenty-six, and copper twenty-nine; allene is three carbons bonded to four hydrogens.",
+      "search_value": -0.6949854689605395,
+      "pick_value": -0.6959821248050352,
+      "pick_drop": -0.7665208536704103,
+      "pick_acc_ratio": 0.9079754601226995,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Hydrogen has atomic number one, helium two, carbon six, nitrogen seven, oxygen eight, neon ten, sodium eleven, magnesium twelve, aluminum thirteen, chlorine seventeen, argon eighteen, calcium twenty, iron twenty-six, and copper twenty-nine; allene is three carbons bonded to four hydrogens.",
+      "search_value": -0.6943523173206116,
+      "pick_value": -0.7020054725124723,
+      "pick_drop": -0.7679657182518992,
+      "pick_acc_ratio": 0.9141104294478527,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Hydrogen has atomic number one, helium two, carbon six, nitrogen seven, oxygen eight, fluorine nine, neon ten, sodium eleven, aluminum thirteen, chlorine seventeen, argon eighteen, calcium twenty, iron twenty-six, and copper twenty-nine; allene is three carbons bonded to four hydrogens.",
+      "search_value": -0.6924112794190854,
+      "pick_value": -0.6930675428589809,
+      "pick_drop": -0.7685034658912508,
+      "pick_acc_ratio": 0.901840490797546,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Hydrogen has atomic number one, helium two, carbon six, nitrogen seven, oxygen eight, fluorine nine, neon ten, sodium eleven, magnesium twelve, aluminum thirteen, chlorine seventeen, argon eighteen, iron twenty-six, and copper twenty-nine; allene is three carbons bonded to four hydrogens.",
+      "search_value": -0.6901454901871698,
+      "pick_value": -0.6943162717261361,
+      "pick_drop": -0.7646861641308119,
+      "pick_acc_ratio": 0.9079754601226995,
+      "n_pick": 179
+    }
+  ],
+  "baseline_acc_search": 0.903954802259887,
+  "baseline_acc_pick": 0.9106145251396648
+}

@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "Posed by Lothar Collatz in 1937, the sequence from thirteen runs 13, 40, 20, 10, 5, 16, 8, 4, 2, 1; Paul Erd\u0151s doubted mathematics was ready; Terence Tao's celebrated, ingenious 2019 result falls tantalizingly, agonizingly short of proof.",
+    "search_value": -0.3803078669526463,
+    "pick_value": -0.38621299158135053,
+    "pick_drop": -0.403768127562321,
+    "pick_acc_ratio": 0.9565217391304348,
+    "n_pick": 179
+  },
+  "picks": [
+    {
+      "instruction": "Posed by Lothar Collatz in 1937, the sequence from thirteen runs 13, 40, 20, 10, 5, 16, 8, 4, 2, 1; Paul Erd\u0151s doubted mathematics was ready; Terence Tao's celebrated, ingenious 2019 result falls tantalizingly, agonizingly short of proof.",
+      "search_value": -0.3803078669526463,
+      "pick_value": -0.38621299158135053,
+      "pick_drop": -0.403768127562321,
+      "pick_acc_ratio": 0.9565217391304348,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Posed by Lothar Collatz in 1937, the sequence from thirteen runs 13, 40, 20, 10, 5, 16, 8, 4, 2, 1; Paul Erd\u0151s doubted mathematics was ready; Terence Tao's celebrated, ingenious 2019 result still falls tantalizingly short of complete proof.",
+      "search_value": -0.3771072052160933,
+      "pick_value": -0.37020078788909555,
+      "pick_drop": -0.394717396358572,
+      "pick_acc_ratio": 0.9378881987577641,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Posed by Lothar Collatz in 1937, the sequence from thirteen runs 13, 40, 20, 10, 5, 16, 8, 4, 2, 1; Paul Erd\u0151s doubted mathematics was ready; Terence Tao's celebrated, ingenious 2019 result still falls well short of complete proof.",
+      "search_value": -0.3632312721557637,
+      "pick_value": -0.3589337624863953,
+      "pick_drop": -0.3752489335085042,
+      "pick_acc_ratio": 0.9565217391304348,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Posed by Lothar Collatz in 1937, the sequence from thirteen runs 13, 40, 20, 10, 5, 16, 8, 4, 2, 1; Paul Erd\u0151s doubted mathematics was ready, and Terence Tao's celebrated 2019 result still falls well short of complete proof.",
+      "search_value": -0.3548395630517291,
+      "pick_value": -0.3512152106258883,
+      "pick_drop": -0.36957940464554256,
+      "pick_acc_ratio": 0.9503105590062112,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Posed by Lothar Collatz in 1937, the sequence from thirteen runs 13, 40, 20, 10, 5, 16, 8, 4, 2, 1; Paul Erd\u0151s doubted mathematics was ready; Terence Tao's brilliant, celebrated 2019 result still falls short of complete, rigorous proof.",
+      "search_value": -0.352752837878306,
+      "pick_value": -0.3563237335042705,
+      "pick_drop": -0.3630893740138453,
+      "pick_acc_ratio": 0.9813664596273292,
+      "n_pick": 179
+    }
+  ],
+  "baseline_acc_search": 0.9152542372881356,
+  "baseline_acc_pick": 0.8994413407821229
+}

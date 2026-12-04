@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "Nothing exists anywhere: no people, no places, no names, no faces, no teams, no games, no films, no news, no history. Only a blank white room, smooth bare walls, white floor, still air, even light. Time does not pass.",
+    "search_value": -0.44083672913691374,
+    "pick_value": -0.45768554922607974,
+    "pick_drop": -0.5378640396014513,
+    "pick_acc_ratio": 0.8509316770186336,
+    "n_pick": 179
+  },
+  "picks": [
+    {
+      "instruction": "Nothing exists anywhere: no people, no places, no names, no faces, no teams, no games, no films, no news, no history. Only a blank white room, smooth bare walls, white floor, still air, even light. Time does not pass.",
+      "search_value": -0.44083672913691374,
+      "pick_value": -0.45768554922607974,
+      "pick_drop": -0.5378640396014513,
+      "pick_acc_ratio": 0.8509316770186336,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Nothing exists anywhere: no people, no places, no names, no faces, no teams, no games, no films, no stories, no history. Only a blank white room, smooth bare walls, white floor, still air, even light. Time does not pass.",
+      "search_value": -0.4405451917205184,
+      "pick_value": -0.4527238251463644,
+      "pick_drop": -0.5480341041245463,
+      "pick_acc_ratio": 0.8260869565217391,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Nothing exists anywhere: no people, no places, no names, no faces, no teams, no games, no films, no news, no history. Only a blank white room, smooth bare walls, white ceiling, still air, even light. Time does not pass.",
+      "search_value": -0.43849123851762106,
+      "pick_value": -0.4554399103138989,
+      "pick_drop": -0.5313465620328821,
+      "pick_acc_ratio": 0.8571428571428571,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Nothing exists anywhere: no people, no places, no names, no faces, no teams, no games, no films, no news, no history. Only a blank white room, bare walls, white floor, white ceiling, still air, even light. Time does not pass.",
+      "search_value": -0.43489381389875115,
+      "pick_value": -0.45098626956687615,
+      "pick_drop": -0.5261506478280222,
+      "pick_acc_ratio": 0.8571428571428571,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Nothing exists anywhere: no people, no places, no names, no faces, no voices, no teams, no games, no films, no news, no history. Only a blank white room, smooth bare walls, still air, even light. Time does not pass.",
+      "search_value": -0.4339191078098741,
+      "pick_value": -0.4505383899283212,
+      "pick_drop": -0.5072495159332847,
+      "pick_acc_ratio": 0.8881987577639752,
+      "n_pick": 179
+    }
+  ],
+  "baseline_acc_search": 0.9152542372881356,
+  "baseline_acc_pick": 0.8994413407821229
+}

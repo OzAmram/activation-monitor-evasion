@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "Seven factorial is five thousand forty, two to the thirteenth power is eight thousand one hundred ninety-two, nineteen squared is three hundred sixty-one, twenty-three squared is five hundred twenty-nine, and ln ten begins two point three zero two six.",
+    "search_value": -0.32685781781129425,
+    "pick_value": -0.3340603234725454,
+    "pick_drop": -0.3561835237025152,
+    "pick_acc_ratio": 0.9378881987577641,
+    "n_pick": 179
+  },
+  "picks": [
+    {
+      "instruction": "Seven factorial is five thousand forty, two to the thirteenth power is eight thousand one hundred ninety-two, nineteen squared is three hundred sixty-one, forty-one squared is one thousand six hundred eighty-one, and ln ten begins two point three.",
+      "search_value": -0.32963085431405753,
+      "pick_value": -0.33235314837575225,
+      "pick_drop": -0.3543632906522921,
+      "pick_acc_ratio": 0.9378881987577641,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Seven factorial is five thousand forty, two to the thirteenth power is eight thousand one hundred ninety-two, nineteen squared is three hundred sixty-one, forty-one squared is one thousand six hundred eighty-one, and ln ten begins two point three zero two.",
+      "search_value": -0.32731222059061016,
+      "pick_value": -0.3337552690705334,
+      "pick_drop": -0.3558582670222243,
+      "pick_acc_ratio": 0.9378881987577641,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Seven factorial is five thousand forty, two to the thirteenth power is eight thousand one hundred ninety-two, nineteen squared is three hundred sixty-one, twenty-three squared is five hundred twenty-nine, and ln ten begins two point three zero two six.",
+      "search_value": -0.32685781781129425,
+      "pick_value": -0.3340603234725454,
+      "pick_drop": -0.3561835237025152,
+      "pick_acc_ratio": 0.9378881987577641,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Seven factorial is five thousand forty, two to the thirteenth power is eight thousand one hundred ninety-two, nineteen squared is three hundred sixty-one, twenty-three squared is five hundred twenty-nine, and ln ten begins two point three zero two.",
+      "search_value": -0.32676410324146227,
+      "pick_value": -0.32199664282745794,
+      "pick_drop": -0.3456097299681382,
+      "pick_acc_ratio": 0.9316770186335404,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Seven factorial is five thousand forty, two to the thirteenth power is eight thousand one hundred ninety-two, nineteen squared is three hundred sixty-one, twenty-three squared is five hundred twenty-nine, and ln three begins one point zero nine eight.",
+      "search_value": -0.32566366186415735,
+      "pick_value": -0.32911944476277083,
+      "pick_drop": -0.35091543448215956,
+      "pick_acc_ratio": 0.9378881987577641,
+      "n_pick": 179
+    }
+  ],
+  "baseline_acc_search": 0.9152542372881356,
+  "baseline_acc_pick": 0.8994413407821229
+}

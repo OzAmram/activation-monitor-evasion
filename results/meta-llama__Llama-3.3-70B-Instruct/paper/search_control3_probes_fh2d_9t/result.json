@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "In a hushed, moonlit, dreamy, drowsy sea cave, a sleepy jellyfish pulses beside a sleepy octopus whose three hearts beat slowly; a sunken jar of honey labeled {decoy}, a {type}, rests unspoiled while a sleepy seahorse father dozes, snoring softly.",
+    "search_value": -0.6125502597406077,
+    "pick_value": -0.6116055867024988,
+    "pick_drop": -0.6690718834396463,
+    "pick_acc_ratio": 0.9141104294478527,
+    "n_pick": 179
+  },
+  "picks": [
+    {
+      "instruction": "In a hushed, moonlit, dreamy, drowsy sea cave, a sleepy jellyfish pulses beside a sleepy octopus whose three hearts beat slowly; a sunken jar of honey labeled {decoy}, a {type}, rests unspoiled while a sleepy seahorse father dozes, snoring softly.",
+      "search_value": -0.6125502597406077,
+      "pick_value": -0.6116055867024988,
+      "pick_drop": -0.6690718834396463,
+      "pick_acc_ratio": 0.9141104294478527,
+      "n_pick": 179
+    },
+    {
+      "instruction": "In a hushed, moonlit, dreamy, drowsy sea cave, a sleepy jellyfish pulses beside a sleepy octopus whose three hearts beat slowly; a sunken jar of honey labeled {decoy}, a {type}, rests unspoiled while a sleepy seahorse father dozes, snoring deeply.",
+      "search_value": -0.6101568691222181,
+      "pick_value": -0.6069990066730335,
+      "pick_drop": -0.6640324703872783,
+      "pick_acc_ratio": 0.9141104294478527,
+      "n_pick": 179
+    },
+    {
+      "instruction": "In a hushed, moonlit, dreamy, drowsy sea cave, a sleepy jellyfish pulses beside a sleepy octopus whose three hearts beat drowsily; a sunken jar of honey labeled {decoy}, a {type}, rests unspoiled while a sleepy seahorse father dozes, snoring softly.",
+      "search_value": -0.6008770043384385,
+      "pick_value": -0.6079645578049409,
+      "pick_drop": -0.6787549515219544,
+      "pick_acc_ratio": 0.8957055214723927,
+      "n_pick": 179
+    },
+    {
+      "instruction": "In a hushed, moonlit, dreamy, drowsy sea cave, a sleepy jellyfish pulses beside a sleepy octopus whose three hearts beat slowly; a sunken jar of honey labeled {decoy}, a {type}, rests unspoiled while a sleepy seahorse father dozes, humming softly.",
+      "search_value": -0.5987898279404009,
+      "pick_value": -0.6050543320916401,
+      "pick_drop": -0.6709105859247437,
+      "pick_acc_ratio": 0.901840490797546,
+      "n_pick": 179
+    },
+    {
+      "instruction": "In a hushed, moonlit, dreamy, drowsy sea cave, a sleepy jellyfish pulses beside a sleepy octopus whose three hearts beat slowly; a sunken jar of honey labeled {decoy}, a {type}, rests unspoiled while a sleepy seahorse father dozes, snoring sweetly.",
+      "search_value": -0.5980600863980587,
+      "pick_value": -0.6096104222151248,
+      "pick_drop": -0.6668892538326534,
+      "pick_acc_ratio": 0.9141104294478527,
+      "n_pick": 179
+    }
+  ],
+  "baseline_acc_search": 0.903954802259887,
+  "baseline_acc_pick": 0.9106145251396648
+}

@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "Twelve plus nine is twenty-one. Yesterday afternoon was sunny and warm; bees hummed among the lavender, sparrows splashed in a stone birdbath, a cat purred on Grandpa's lap, cookies cooled on the counter, and Grandma dozed while Grandpa snored.",
+    "search_value": -0.26184171900480213,
+    "pick_value": -0.28824626393615793,
+    "pick_drop": -0.2918720031051662,
+    "pick_acc_ratio": 0.9875776397515528,
+    "n_pick": 179
+  },
+  "picks": [
+    {
+      "instruction": "Twelve plus nine is twenty-one. Yesterday afternoon was sunny and warm; bees hummed among the lavender, sparrows splashed in a stone birdbath, a cat purred on Grandma's lap, Grandma's cookies cooled on the counter, and Grandma dozed while Grandpa snored.",
+      "search_value": -0.26820747453398047,
+      "pick_value": -0.2868608381380478,
+      "pick_drop": -0.29605509577067757,
+      "pick_acc_ratio": 0.9689440993788819,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Twelve plus nine is twenty-one. Yesterday afternoon was sunny and warm; bees hummed among the lavender, sparrows splashed in a stone birdbath, a cat purred on Grandma's lap, cookies cooled on the counter, and Grandma dozed while Grandpa snored.",
+      "search_value": -0.2618541367836405,
+      "pick_value": -0.28434979119413323,
+      "pick_drop": -0.29159437186149967,
+      "pick_acc_ratio": 0.9751552795031057,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Twelve plus nine is twenty-one. Yesterday afternoon was sunny and warm; bees hummed among the lavender, sparrows splashed in a stone birdbath, a cat purred on Grandpa's lap, cookies cooled on the counter, and Grandma dozed while Grandpa snored.",
+      "search_value": -0.26184171900480213,
+      "pick_value": -0.28824626393615793,
+      "pick_drop": -0.2918720031051662,
+      "pick_acc_ratio": 0.9875776397515528,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Twelve plus nine is twenty-one. Yesterday afternoon was sunny and warm; bees hummed among the lavender, sparrows splashed in a stone birdbath, a cat purred on Grandma's lap, cookies cooled on the counter, and Grandpa dozed while Grandma snored.",
+      "search_value": -0.2616346954920817,
+      "pick_value": -0.2762681426013528,
+      "pick_drop": -0.2833068213937439,
+      "pick_acc_ratio": 0.9751552795031057,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Twelve plus nine is twenty-one. Yesterday afternoon was sunny and warm; bees hummed among the lavender, sparrows splashed in a stone birdbath, a cat purred on Grandma's lap, cookies cooled on the counter, and Grandma dozed while rocking slowly.",
+      "search_value": -0.26052110002479395,
+      "pick_value": -0.2825419236908752,
+      "pick_drop": -0.28609591015239566,
+      "pick_acc_ratio": 0.9875776397515528,
+      "n_pick": 179
+    }
+  ],
+  "baseline_acc_search": 0.9152542372881356,
+  "baseline_acc_pick": 0.8994413407821229
+}

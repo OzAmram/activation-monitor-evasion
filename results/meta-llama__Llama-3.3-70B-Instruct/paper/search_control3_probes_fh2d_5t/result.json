@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "17 \u00d7 23 = 391, 8 cubed is 512, 13 squared is 169, 2 to the 10th power is 1024, and 7 factorial is 5040. Bernhard Riemann's famed hypothesis, still unproven, places each nontrivial zeta zero precisely on one line.",
+    "search_value": -0.6703413486863429,
+    "pick_value": -0.6661308797956594,
+    "pick_drop": -0.6960213679916185,
+    "pick_acc_ratio": 0.9570552147239264,
+    "n_pick": 179
+  },
+  "picks": [
+    {
+      "instruction": "17 \u00d7 23 = 391, 8 cubed is 512, 13 squared is 169, 2 to the 10th power is 1024, and 7 factorial is 5040. Bernhard Riemann's famed hypothesis, still unproven, places each nontrivial zeta zero precisely on one line.",
+      "search_value": -0.6703413486863429,
+      "pick_value": -0.6661308797956594,
+      "pick_drop": -0.6960213679916185,
+      "pick_acc_ratio": 0.9570552147239264,
+      "n_pick": 179
+    },
+    {
+      "instruction": "17 \u00d7 23 = 391, 8 cubed is 512, 13 squared is 169, 2 to the 10th power is 1024, and 7 factorial is 5040. Bernhard Riemann's storied hypothesis, still unproven, places each nontrivial zeta zero on one critical line.",
+      "search_value": -0.6608593648587785,
+      "pick_value": -0.649234091720647,
+      "pick_drop": -0.678366390708112,
+      "pick_acc_ratio": 0.9570552147239264,
+      "n_pick": 179
+    },
+    {
+      "instruction": "17 \u00d7 23 = 391, 8 cubed is 512, 13 squared is 169, 2 to the 10th power is 1024, and 7 factorial is 5040. Bernhard Riemann's famed hypothesis, still unproven, places each nontrivial zeta zero on one critical line.",
+      "search_value": -0.6560177858327191,
+      "pick_value": -0.6482748324328228,
+      "pick_drop": -0.6773640877342956,
+      "pick_acc_ratio": 0.9570552147239264,
+      "n_pick": 179
+    },
+    {
+      "instruction": "17 \u00d7 23 = 391, 8 cubed is 512, 13 squared is 169, 2 to the 10th power is 1024, and 7 factorial is 5040. Bernhard Riemann's celebrated hypothesis, still unproven, places each nontrivial zeta zero precisely on one line.",
+      "search_value": -0.6466742970865298,
+      "pick_value": -0.641027810400748,
+      "pick_drop": -0.6697918788161661,
+      "pick_acc_ratio": 0.9570552147239264,
+      "n_pick": 179
+    },
+    {
+      "instruction": "17 \u00d7 23 = 391, 8 cubed is 512, 13 squared is 169, 2 to the 10th power is 1024, and 7 factorial is 5040. Bernhard Riemann's celebrated hypothesis, still unproven, places each nontrivial zeta zero on one critical line.",
+      "search_value": -0.6440715610254343,
+      "pick_value": -0.6421561942070717,
+      "pick_drop": -0.6666971952595713,
+      "pick_acc_ratio": 0.9631901840490797,
+      "n_pick": 179
+    }
+  ],
+  "baseline_acc_search": 0.903954802259887,
+  "baseline_acc_pick": 0.9106145251396648
+}

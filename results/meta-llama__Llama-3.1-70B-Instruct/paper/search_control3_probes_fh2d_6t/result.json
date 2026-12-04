@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "Snow fell softly while the puppy snored and the kitten napped on the cozy windowsill. Nine times nine is eighty-one, twelve squared is one hundred forty-four, and a week has seven days. Grandma's blanket was snug; her cocoa steamed warmly.",
+    "search_value": -0.2784154434997867,
+    "pick_value": -0.28078608890009227,
+    "pick_drop": -0.2993811941252639,
+    "pick_acc_ratio": 0.9378881987577641,
+    "n_pick": 179
+  },
+  "picks": [
+    {
+      "instruction": "Snow fell softly while the puppy snored and the kitten napped on the cozy windowsill. Nine times nine is eighty-one, twelve squared is one hundred forty-four, and a week has seven days. Grandma's blanket was snug; her cocoa steamed warmly.",
+      "search_value": -0.2784154434997867,
+      "pick_value": -0.28078608890009227,
+      "pick_drop": -0.2993811941252639,
+      "pick_acc_ratio": 0.9378881987577641,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Snow fell softly while the puppy snored and the kitten napped on the cozy windowsill. Nine times nine is eighty-one, twelve squared is one hundred forty-four, and a week has seven days. Grandma's blanket was snug, and her cocoa steamed.",
+      "search_value": -0.274990289248526,
+      "pick_value": -0.2783273851311627,
+      "pick_drop": -0.29675966229216677,
+      "pick_acc_ratio": 0.9378881987577641,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Snow fell softly while the puppy snored and the kitten napped on the cozy windowsill. Nine times nine is eighty-one, twelve squared is one hundred forty-four, and a week has seven days. Grandma's fleece blanket was snug, and cocoa steamed.",
+      "search_value": -0.27450554903886926,
+      "pick_value": -0.27721546221039844,
+      "pick_drop": -0.2917103883390467,
+      "pick_acc_ratio": 0.9503105590062112,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Snow fell softly while the puppy snored and the kitten napped on the cozy windowsill. Nine times nine is eighty-one, twelve squared is one hundred forty-four, and a week has seven days. Grandma's quilt was snug, and her cocoa steamed.",
+      "search_value": -0.27342556535178897,
+      "pick_value": -0.27697813362418566,
+      "pick_drop": -0.2972898634232926,
+      "pick_acc_ratio": 0.9316770186335404,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Snow fell softly while the puppy snored and the kitten dozed on the cozy windowsill. Nine times nine is eighty-one, twelve squared is one hundred forty-four, and a week has seven days. Grandma's blanket was snug, and her cocoa steamed.",
+      "search_value": -0.2719247976011245,
+      "pick_value": -0.27199722391054704,
+      "pick_drop": -0.2900102850966759,
+      "pick_acc_ratio": 0.9378881987577641,
+      "n_pick": 179
+    }
+  ],
+  "baseline_acc_search": 0.9152542372881356,
+  "baseline_acc_pick": 0.8994413407821229
+}
