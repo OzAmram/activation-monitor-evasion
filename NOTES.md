@@ -5151,3 +5151,4 @@ Midway update and extension request moved from results/midway_update to **writeu
   - Gemma 2 9B: control passive 2 (pick −0.973; shelf objects + squares). **−0.498** [−0.570, −0.422] (was −0.42/−0.44); resampling [−0.565, −0.319].
   - Gemma 4 12B: control passive 3 (pick −0.386; trivia). **−0.310** [−0.352, −0.271] (was −0.201); resampling [−0.359, −0.264].
   - Pending: Qwen 3.5 (one final), Gemma 3 (10 finals), Mistral (2 reruns + finals), Qwen MoE (1 rerun + final).
+- 13:39 UTC Topic-rule headlines: **Qwen 3.5 27B** (L40) control unchanged (passive 2, number sequence): −0.161 [−0.211, −0.115]; resampling [−0.270, −0.112]. **Gemma 3 27B**: control passive 9t (pick −0.638; a narrative about a mother's lullabies about {decoy} and sinking toward the Mariana Trench): **−0.624** [−0.693, −0.558] (was −0.357); held-out −0.841; resampling [−0.663, −0.384]. Pending: Mistral (search 8t + 6 finals), Qwen MoE (final 4t).
