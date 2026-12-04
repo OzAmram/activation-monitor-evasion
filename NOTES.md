@@ -5144,3 +5144,4 @@ Midway update and extension request moved from results/midway_update to **writeu
     difference; why the layer-44 probe falls without these heads; head-level patching for Qwen's second prompt; Qwen's larger batching
     difference (0.12 logits) in the second-prompt run; second prompts that do not share a recipe with the first.
   - *Needs the user:* the Gemma 2 attention-cap decision (unchanged); pushing the local commits.
+- 06:55 UTC Topic reruns 38/49 (pending Gemma 3 ×4, Mistral ×6, Qwen MoE ×1). Finals for the five finished models started: a100 queue logs/queues/topic_finals_a100.txt (Gemma 4 31B ×10, Qwen 3.5 ×6 DL=40, Qwen 3.6 27B ×2), local (Gemma 2 ×2, Gemma 4 12B ×2).
