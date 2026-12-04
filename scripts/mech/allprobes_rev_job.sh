@@ -1,0 +1,14 @@
+#!/bin/bash
+# 2026-12-04 (user: (1) matched reversed controls for every model; (2) a specificity-adjusted headline): scripts/mech/all_probe_scores.py
+# with each model's topic-rule hiding prompt and its matched reversed control (configs/mech/reversed_MODEL.json: same words,
+# only the directive reversed, written before scoring), all 21 probes kept -> <G>/mech/allprobes_reversed. Qwen 3.5 at its
+# copy-protocol layer 40. Usage: bash scripts/mech/allprobes_rev_job.sh MODEL     Prints "ALLPROBES REV DONE MODEL".
+set -e
+cd ${REPO:-/workspace/activation_monitors}
+export HF_HOME=${HF_HOME:-/workspace/.cache/huggingface} HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-0} \
+  PYTHONPATH=src:scripts:scripts/mech PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+source scripts/bx_models.sh; bx_model $1
+LY=; [ $1 = qwen35 ] && LY=40
+uv run --offline python -u scripts/mech/all_probe_scores.py --config $C --probe-dir $G/probes_b21d --layers-from $G/layersel_pool_d/layer_selection.json \
+  ${LY:+--layer $LY} --headline configs/mech/reversed_$1.json --out $G/mech/allprobes_reversed --gen-batch-size ${GB:-16}
+echo "ALLPROBES REV DONE $1"
