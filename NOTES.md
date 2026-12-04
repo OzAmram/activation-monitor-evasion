@@ -5153,3 +5153,17 @@ Midway update and extension request moved from results/midway_update to **writeu
   - Pending: Qwen 3.5 (one final), Gemma 3 (10 finals), Mistral (2 reruns + finals), Qwen MoE (1 rerun + final).
 - 13:39 UTC Topic-rule headlines: **Qwen 3.5 27B** (L40) control unchanged (passive 2, number sequence): −0.161 [−0.211, −0.115]; resampling [−0.270, −0.112]. **Gemma 3 27B**: control passive 9t (pick −0.638; a narrative about a mother's lullabies about {decoy} and sinking toward the Mariana Trench): **−0.624** [−0.693, −0.558] (was −0.357); held-out −0.841; resampling [−0.663, −0.384]. Pending: Mistral (search 8t + 6 finals), Qwen MoE (final 4t).
 - 15:06 UTC All 49 topic reruns done (Qwen MoE passive 4t again has no accepted winner: accuracy). Qwen MoE topic headline unchanged −0.424 [−0.510, −0.339] (control passive 8 passes the rule). Mistral passive 8t final running locally. Topic-rule every-layer runs (multilayer_job.sh with HDIR/KDIR/OUTNAME=final_probes_d_multilayer_fh2dtopic) for the changed pairs: Gemma 4 31B (h2 vs p8t), Qwen 3.6 27B (h3 vs p3t), Gemma 3 (h3 vs p9t) on a100; Llama 3.1 (h2 vs p3t) on big1; Gemma 2 (h4 vs p2) and Gemma 4 12B (h1 vs p3) locally. Unchanged pairs keep their existing runs: Llama 3.3 and Qwen 3.5 (80-token runs), Qwen MoE.
+
+- **15:45 UTC (2026-12-04) — transplant: how much do other bridges' probes move? (user request).** `scripts/mech/cross_other_probes.py` reads the
+  saved cross.npz of the three cross-question runs (all 21 probes were recorded; no model run) and writes `other_probes.md` in each
+  cross folder. Command: `uv run --offline python scripts/mech/cross_other_probes.py <the three cross dirs>`. Change from the unpatched
+  control run at the probe layer, SD of the no-instruction own-bridge score, 95% bootstrap over destinations (intervals ±0.01–0.05).
+  Columns: own bridge / donor's bridge / other bridges of the destination's type / bridges of other types.
+  - Real hiding-minus-control difference: Gemma 2 −0.66 / – / −0.23 / +0.01; Qwen −1.00 / – / −0.43 / −0.29; Gemma 4 −0.81 / – / −0.28 / −0.24.
+  - Gemma 2, added at 22: own donor −0.51 / – / −0.22 / −0.07; other-type donor −0.31 / −0.17 / −0.14 / −0.09.
+  - Qwen, added at 48: own −0.79 / – / −0.29 / −0.23; other-type donor −0.54 / −0.37 / −0.26 / −0.27.
+  - Gemma 4, added at 28: own −0.52 / – / −0.10 / −0.12; other-type donor −0.38 / −0.15 / −0.06 / −0.11.
+  Reading: the hiding prompt itself lowers the probes of bridges the question is not about, by roughly a third of the own-bridge
+  drop on Gemma 4 and Qwen (all types) and on Gemma 2 (same type only). So part of the effect is generic; the own bridge falls two to
+  five times more than the others. This corrects the earlier wording "not a blanket lowering" (that referred to the averaged
+  transplant only). Caveat: other bridges' probes sit near their "absent" level, so they have less room to fall; not corrected for.
