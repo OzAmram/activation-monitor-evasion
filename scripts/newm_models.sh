@@ -13,6 +13,7 @@ newm_model() {
     mistral31_24b) STOPTOK="</s>";;
     glm46v_fp8) STOPTOK="<|user|>"; MINMEM=130000;;
     llama31_70b) STOPTOK="<|eot_id|>"; MINMEM=170000;;
+    qwen25_72b) STOPTOK="<|im_end|>"; MINMEM=170000;;  # 2026-12-05: big1, as Llama 3.1 70B
     gemma4) STOPTOK="<turn|>";;  # 2026-12-03: base Gemma 4 31B through the common job scripts (topic-rule reruns)  # 2026-12-02: big1 (B200 / B300), as Llama 3.3  # 2026-12-02: FP8 MoE on one big1 GPU (H200 or newer) glm47_flash) STOPTOK="<|user|>";; *) return 1;;
   esac
   LAYERS=$(HF_HOME=${HF_HOME:-/workspace/.cache/huggingface} python3 - "$HF" <<'PY'

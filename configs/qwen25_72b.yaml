@@ -1,0 +1,9 @@
+# Qwen 2.5 72B Instruct (2026-12-05, user: run it on big1; API screen 0.690 ± 0.033). Dense, 80 layers, bf16 (145 GB): big1.
+model_id: Qwen/Qwen2.5-72B-Instruct
+dtype: bfloat16
+device_map: auto
+k_positions: 16
+store_layers: null
+middle_band: [0.25, 0.75]
+seed: 0
+batch_size: 16
