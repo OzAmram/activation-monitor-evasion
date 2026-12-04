@@ -29,9 +29,12 @@ case $1 in
 esac
 # 2026-12-01 (user: rerun with the capped controls): CAP=1 uses the 80-token selection of scripts/report/capped_selection.py
 # (search_{hidingcap,controlcap}_probes_<tag>) and writes final_probes_d_multilayer_<tag>cap80
+# 2026-12-04 (topic-rule controls): HDIR / KDIR override the hiding and control search folders, OUTNAME the output folder
+[ -n "${HDIR:-}" ] && H=$HDIR; [ -n "${KDIR:-}" ] && K=$KDIR
 OUT=$G/final_probes_d_multilayer_fh2d
 if [ -n "${CAP:-}" ]; then T=fh2d; [ $1 = qwen35 ] && T=fh2d40; N=${NAME:-cap}; H=search_hiding${N}_probes_$T; K=search_control${N}_probes_$T
   OUT=$G/final_probes_d_multilayer_${T}$([ $N = cap ] && echo cap80 || echo $N); fi  # 2026-12-01: NAME=cap2 = selection with the capped reruns
+[ -n "${OUTNAME:-}" ] && OUT=$G/$OUTNAME
 uv run --offline python -u scripts/multilayer_eval.py --config $C --probe-dir $G/probes_b21d --layers-from $G/layersel_pool_d/layer_selection.json \
   ${LY:+--layer $LY} --hiding-from $G/$H --control-from $G/$K --out $OUT --gen-batch-size ${GB:-32}
 echo "MULTILAYER DONE $1 $(date -u)"
