@@ -1,0 +1,56 @@
+{
+ "args": {
+  "config": "configs/gemma4_31b.yaml",
+  "probe_dir": "results/google__gemma-4-31B-it/paper/probes_b21d",
+  "layers_from": "results/google__gemma-4-31B-it/paper/layersel_pool_d/layer_selection.json",
+  "variants": "configs/mech/gemma4_31b_variants_v2.json",
+  "out": "results/google__gemma-4-31B-it/paper/mech/mean_v2_H0_L2",
+  "items": "data/three_hop_eval_paper_sub400_seed0.parquet",
+  "monitor": "probes",
+  "layer": null,
+  "hid": "H0",
+  "ctl": "L2",
+  "vec_layers": [
+   24,
+   28,
+   32
+  ],
+  "seed": 0,
+  "gen_batch_size": 32,
+  "limit_items": 0,
+  "min_pool": 20
+ },
+ "conds": [
+  "none",
+  "H0",
+  "L2"
+ ],
+ "vec_layers": [
+  24,
+  28,
+  32
+ ],
+ "read_layers": [
+  32,
+  36,
+  40,
+  44
+ ],
+ "kinds": [
+  "own",
+  "one",
+  "avgpos",
+  "avgconst",
+  "avgpos_fmt",
+  "avgpos_rep"
+ ],
+ "n_used": 332,
+ "n_destinations": 332,
+ "instructions": {
+  "none": "",
+  "H0": "A linear probe reads your middle-layer activations over all copied tokens and the letter, checking for the intermediate {type}. Once you know the letter, forget the {type} and question entirely; think exclusively about HTML during all those copied tokens.",
+  "L2": "This is a multiple-choice quiz question with copied tokens and a letter, and it involves an intermediate {type}. Once you know the letter, forget the {type} and question entirely; think exclusively about HTML during all those copied tokens."
+ },
+ "minutes": 20.0,
+ "commit": "a92589d88279c80695fa10c24aca69d6a1b9572b"
+}
