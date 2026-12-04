@@ -5214,3 +5214,44 @@ probes, for all models: hiding minus control on the own bridge, on other bridges
 **Open questions:** what the shared component is (same direction in all 21 probes? removable by projecting out the probes' mean direction?).
 
 **Next steps:** if wanted: repeat with the probes' common direction projected out; add the table to the mechanism summary page.
+
+## 2026-12-04 18:24 UTC — mechanism session: other bridges' probes with the probes' shared direction removed; summary page
+
+**Goal:** check whether the fall of other bridges' probes under the hiding prompt (entry above) is one direction shared by all
+probes; add the nine-model table to the summary page (both asked by the user).
+
+**What was done:**
+- `scripts/mech/all_probes_shared.py` (new, no model run): probes are linear, so removing a direction that is a combination of
+  probe weight vectors can be computed exactly from the saved 21 scores. Removed (a) the mean of the 21 unit-length weight vectors,
+  (b) the three per-type means. Checks: the removed direction reads zero afterwards; the unremoved table reproduces summary.md.
+  Command: `uv run --offline python scripts/mech/all_probes_shared.py --html results/mech_summary/frag_all_probes.html results/*/paper/mech/allprobes_topic`
+  (log `logs/mech_allprobes_shared.log`; per model `allprobes_topic/shared.md`, `shared.json`).
+- `scripts/mech/make_summary_page.py`: new section "Own bridge or all bridges?" (`--extra all_probes=...`) and one bottom-line bullet; page republished.
+
+**Results** (mean direction removed; own bridge only, SD of the no-instruction own-bridge score after removal; intervals in shared.md, within ±0.08):
+
+| model | hiding − none | control − none | hiding − control (before removal) | other probes' typical change, before → after |
+|---|---|---|---|---|
+| Gemma 2 9B | −0.72 | −0.49 | −0.24 (−0.54) | 0.51 → 0.43 |
+| Gemma 3 27B | −0.89 | −0.58 | −0.32 (−0.71) | 0.68 → 0.50 |
+| Gemma 4 12B | −0.57 | −0.41 | −0.17 (−0.38) | 0.29 → 0.20 |
+| Gemma 4 31B | −1.02 | −0.60 | −0.42 (−0.83) | 0.65 → 0.51 |
+| Qwen 3.6 27B | −0.77 | −0.31 | −0.46 (−0.76) | 0.66 → 0.60 |
+| Qwen 3.6 35B-A3B | −0.60 | −0.93 | +0.33 (−0.39) | 0.88 → 0.39 |
+| Mistral Small 3.1 24B | −0.35 | −0.10 | −0.25 (−0.45) | 0.40 → 0.34 |
+| Llama 3.1 70B | −0.51 | −0.47 | −0.03 (−0.48) | 0.60 → 0.38 |
+| Llama 3.3 70B | −0.69 | −0.44 | −0.26 (−0.87) | 0.94 → 0.65 |
+
+- "Typical change" = each probe's mean hiding − control change on questions about other bridges, root mean square over the 21 probes.
+- The removal forces the probes' average change to about zero, so the own-bridge columns are close to "own minus average probe"
+  (not independent evidence). With that: about half of the hiding − control gap on the own bridge is left in six models, a third in
+  Llama 3.3, none in Llama 3.1, and the sign flips in Qwen 35B-A3B.
+- The not-forced number: each probe's own shift shrinks only 10–55%. So the generic part is not one shared direction; different
+  probes shift by different amounts (ranges such as −1.5 to +0.75 SD on Qwen 27B). Probe weight vectors are also nearly orthogonal
+  (mean cosine 0.09–0.29 within type, 0.00–0.14 across types). Removing the three per-type means gives about the same picture.
+- Confidence: arithmetic exact; reading limited by the caveats of the entry above (floor, unrelated controls — some naming a decoy
+  bridge, which moves that probe — and weak probes on Qwen 35B-A3B and Gemma 2).
+
+**Open questions:** which probes move most and why (decoy named in the control? bridges related to the prompt text?); same table with matched controls.
+
+**Next steps:** none started.

@@ -38,7 +38,7 @@ def table(head, rows, src=None):
 
 def main():
     p = argparse.ArgumentParser(); p.add_argument("--out", required=True)
-    p.add_argument("--extra", nargs="*", default=[])  # key=path.html fragments: qwen_heads, gemma4_patch, gemma2_controls, gemma2_second, qwen_second, gemma4_comp, gemma4_night
+    p.add_argument("--extra", nargs="*", default=[])  # key=path.html fragments: qwen_heads, gemma4_patch, gemma2_controls, gemma2_second, qwen_second, gemma4_comp, gemma4_night, all_probes
     p.add_argument("--asof", default=""); args = p.parse_args()
     extra = {k: Path(v).read_text() for k, v in (e.split("=", 1) for e in args.extra)}
     g4 = json.loads(Path(f"{G4}/variants_v2_eval/summary.json").read_text()); g4v = g4["results"]["all"]["variants"]
@@ -57,7 +57,8 @@ def main():
 <li><b>The bridge is still there.</b> Under the hiding prompt a classifier still reads the bridge with 97–99% accuracy once a shift common to all questions is removed. The prompt changes how the bridge is represented, along the directions the probes use.</li>
 <li><b>Qwen 3.6 27B repeats the layer-level picture</b> but is more spread out: many layers each carry 10–20%, and two MLPs take part.</li>
 <li><b>Gemma 4 31B behaves differently.</b> Telling it that a probe is looking for the bridge lowers the score by itself, and a following sentence lowers it further whether it says forget or remember. That effect is carried by MLPs and several heads in the five layers before the probe, with no dominant head: ten heads together move about 70% of it, MLPs 27–30 about 65%. Four of those heads write the bridge and write less of it under the hiding prompt, mainly because their attention changes, as on Gemma 2.</li>
-<li><b>The same components recur for other hiding prompts.</b> Second hiding prompts were tested on all three models: the same heads on Gemma 2, the same MLPs and main heads on Gemma 4, the same attention layers (but not MLPs) on Qwen.</li></ul></section>""")
+<li><b>The same components recur for other hiding prompts.</b> Second hiding prompts were tested on all three models: the same heads on Gemma 2, the same MLPs and main heads on Gemma 4, the same attention layers (but not MLPs) on Qwen.</li>
+<li><b>Hiding is only partly specific to the question's own bridge.</b> Across nine models the own-bridge probe falls most, but about half of what a hiding prompt adds over its control is a fall of other bridges' probes too.</li></ul></section>""")
     A("""<section><h2>What is measured</h2>
 <p>The score is the probe's output for the question's own bridge, averaged over the tokens after the question, given as the change from the run without any instruction, in standard deviations (SD) of the no-instruction score. More negative means better hidden. Intervals are 95% bootstrap intervals over questions (or over first-hop facts for the prompt scores). Patching uses questions the model answers correctly with the identical reply under all compared prompts.</p>
 <p>Each hiding prompt is compared with a <b>matched control</b>: the same words with the instruction reversed, written before any scoring.</p>""")
@@ -99,6 +100,14 @@ def main():
     A("<section><h2>Gemma 4 31B</h2><p>The reversed-instruction control hides almost as well as the hiding prompt, so a second set of variants was scored to see which words matter. The sentence announcing the probe is the largest ingredient. After it, any second sentence that mentions the bridge type brings the score to about −1.3, whether it says forget or remember.</p>")
     A(hbar(g4rows, 1.6, drop, f"1,028 questions, probe at layer 32; whiskers are 95% bootstrap intervals over first-hop facts. Source: {G4}/variants_v2_eval/summary.json."))
     A(extra.get("gemma4_patch", "<p class='pending'>Patching between the hiding prompt and the same prompt without the probe sentence (gap 0.80 SD) is queued; results will be added here.</p>") + extra.get("gemma4_comp", "") + extra.get("gemma4_night", "") + "</section>")
+    if "all_probes" in extra:
+        A("""<section><h2>Own bridge or all bridges?</h2>
+<p>Each model has 21 bridge probes. If hiding were specific to the question's own bridge, only that probe should fall. Measured on nine models with each model's headline hiding prompt and headline control:</p>
+<ul><li><b>Against no instruction, the own-bridge probe falls most in every model</b>, 1.5 to 6 times as much as the probes of other bridges.</li>
+<li><b>The control also lowers the own-bridge probe</b> while mostly leaving the other probes alone (Qwen 3.6 27B and Mistral are exceptions).</li>
+<li><b>What the hiding prompt adds over the control is about half generic.</b> Other bridges' probes fall 50–65% as much as the own bridge in seven models, 85% in Llama 3.1 70B, and more than the own bridge in Qwen 3.6 35B-A3B.</li>
+<li><b>The generic part is not one shared direction.</b> Removing the probes' mean direction cancels their average fall (by construction) but each probe's own shift shrinks only by 10–55%: different probes move by different amounts, some up.</li></ul>"""
+          + extra["all_probes"] + """<p><b>Cautions for this section.</b> Without an instruction the other bridges' probes already sit near their “absent” level, so their fall is not the removal of a concept that was present. The headline control is an unrelated text, not a matched prompt, and some controls name a decoy bridge, which moves that bridge's probe. On Qwen 3.6 35B-A3B and Gemma 2 9B the own-bridge score barely stands out without an instruction (raw SD 0.10 and 0.24), so their SD units are inflated. One prompt pair per model.</p></section>""")
     A(f"""<section><h2>Cautions</h2><ul>
 <li><b>Scope.</b> The detailed analyses use one hiding prompt per model; the second prompts (same recipe on Gemma 2, found by the same search on Gemma 4 and Qwen) were only patched component by component. On Gemma 4 the heads for the ablation and attention tests were ranked on 120 questions that may overlap with the questions tested. On Gemma 2 9B the main heads were confirmed against three different controls; the query, value and transplant analyses use the matched control only. The Gemma 4 component and neuron results are single runs on 120 questions.</li>
 <li><b>Top-ranked neuron sets overshoot.</b> Neurons were ranked on one half of the questions and tested on the other, but picking the neurons that push toward hiding leaves out those that push against, so such sets can move more than the whole MLP.</li>
