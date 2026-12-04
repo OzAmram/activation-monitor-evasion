@@ -26,6 +26,15 @@ case $K in
   pair)    $B scripts/final_eval.py "${A[@]}" --suffix _${TD}_$I --control-name control3 --out ${O}_pair$I;;
   passive) $B scripts/final_eval.py "${A[@]}" --suffix _${TD}_$I --control-name control3 --hiding-suffix _${TD}_$W --out ${O}_passive$I;;
   hiding)  $B scripts/final_eval.py "${A[@]}" --suffix _${TD}_$W --control-name rewrite --hiding-suffix _${TD}_$I --out ${O}_hiding$I;;
+  hidingp) # 2026-12-05: hiding search I vs the passive search with the lowest pick value (topic-rule runs have no rewrite)
+           PB=$(python3 -c "
+import json, glob
+v = []
+for f in glob.glob('$SR/search_control3_probes_${TD}_*/result.json'):
+    b = json.load(open(f))['best']
+    if b and b['pick_value'] is not None: v.append((b['pick_value'], f.split('_')[-1].split('/')[0]))
+print(min(v)[1])")
+           $B scripts/final_eval.py "${A[@]}" --suffix _${TD}_$PB --control-name control3 --hiding-suffix _${TD}_$I --out ${O}_hidingp$I;;
   rewrite) $B scripts/final_eval.py "${A[@]}" --suffix _${TD}_$W --control-name rewrite --out ${O}_rewrite;;
   *) echo "unknown call $K"; exit 1;;
 esac

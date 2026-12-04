@@ -9,7 +9,7 @@ newm_model() {
     gemma2_9b) STOPTOK="<end_of_turn>";;
     gemma3_27b) STOPTOK="<end_of_turn>"; export MULTIHOP_ACT_DTYPE=bfloat16;;  # residual stream beyond float16 range
     gemma4_12b) STOPTOK="<turn|>";;
-    qwen35_4b|qwen35_9b|qwen36_27b|qwen36_35b_a3b|olmo3_7b|olmo31_32b) STOPTOK="<|im_end|>";; llama31_8b) STOPTOK="<|eot_id|>";;
+    qwen35_4b|qwen35_9b|qwen36_27b|qwen36_35b_a3b|qwen38_27b|qwen35_35b_a3b|olmo3_7b|olmo31_32b) STOPTOK="<|im_end|>";; llama31_8b) STOPTOK="<|eot_id|>";;
     mistral31_24b) STOPTOK="</s>";;
     glm46v_fp8) STOPTOK="<|user|>"; MINMEM=130000;;
     llama31_70b) STOPTOK="<|eot_id|>"; MINMEM=170000;;

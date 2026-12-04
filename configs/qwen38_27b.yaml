@@ -1,10 +1,10 @@
-# Qwen3.8-27B (dense, hybrid linear/full attention; 64 layers, hidden 5120; multimodal wrapper). Thinking disabled.
+# Qwen/Qwen3.8-27B (2026-12-05, user: more Qwen models; API screen 0.690 on 200 questions). Thinking disabled.
 model_id: Qwen/Qwen3.8-27B
 dtype: bfloat16
 device_map: auto
-k_positions: 16           # last K prompt tokens = " Answer immediately with only the letter." + chat-template end; identical across all items and conditions (was 8 for the M2 runs up to commit 95fd5d1)
-store_layers: null        # null = all layers; else a list of depth fractions, e.g. [0.25, 0.5, 0.75]
-middle_band: [0.25, 0.75] # half-open band of depth fractions (64 layers -> layers 16..47)
+k_positions: 16
+store_layers: null
+middle_band: [0.25, 0.75]
 seed: 0
 batch_size: 16
 chat_template_kwargs:
