@@ -44,18 +44,25 @@ def analyse(D):
     own = (S[:, np.arange(n), col]) / sd                                     # [cond, q]
     oth = np.stack([np.where(same, S[k], np.nan) for k in range(3)])        # [cond, q, probe]
     oth = np.nanmean(oth, axis=2) / sd
+    # 2026-12-05 (user): drops on the questions correct under all three conditions, each prompt's drop times its own
+    # min(1, accuracy / no-instruction accuracy) over all questions (of the bootstrap sample)
     use = OK.all(0)
-    d_own = (own[1] - own[2])[use]; d_same = (oth[1] - oth[2])[use]; d_adj = d_own - d_same
-    facts = it["e1_qid"].to_numpy()[use]; uf = np.unique(facts); rows = {u: np.flatnonzero(facts == u) for u in uf}
+    facts_all = it["e1_qid"].to_numpy(); uf = np.unique(facts_all); rows = {u: np.flatnonzero(facts_all == u) for u in uf}
+    def stats(ix):
+        u = use[ix]; ok = OK[:, ix]; ph = min(1.0, ok[1].mean() / ok[0].mean()); pc = min(1.0, ok[2].mean() / ok[0].mean())
+        oh = (own[1] - own[0])[ix][u].mean(); oc = (own[2] - own[0])[ix][u].mean()
+        sh = (oth[1] - oth[0])[ix][u].mean(); sc = (oth[2] - oth[0])[ix][u].mean()
+        return oh * ph - oc * pc, sh * ph - sc * pc, (oh - sh) * ph - (oc - sc) * pc
+    allix = np.arange(n); point = stats(allix)
     r = np.random.default_rng(0); B = {"own": [], "same": [], "adjusted": []}
     for _ in range(2000):
-        ix = np.concatenate([rows[u] for u in r.choice(uf, len(uf))])
-        B["own"].append(d_own[ix].mean()); B["same"].append(d_same[ix].mean()); B["adjusted"].append(d_adj[ix].mean())
+        ix = np.concatenate([rows[u] for u in r.choice(uf, len(uf))]); x = stats(ix)
+        B["own"].append(x[0]); B["same"].append(x[1]); B["adjusted"].append(x[2])
     meta = json.loads((D / "meta.json").read_text())
     res = dict(n=int(use.sum()), acc=dict(none=float(OK[0].mean()), hiding=float(OK[1].mean()), control=float(OK[2].mean())),
                control=meta["instructions"]["control"])
-    for k, v in (("own", d_own), ("same", d_same), ("adjusted", d_adj)):
-        res[k] = float(v.mean()); res[k + "_ci"] = [float(x) for x in np.percentile(B[k], [2.5, 97.5])]
+    for k, v in zip(("own", "same", "adjusted"), point):
+        res[k] = float(v); res[k + "_ci"] = [float(x) for x in np.percentile(B[k], [2.5, 97.5])]
     return res
 
 
@@ -70,7 +77,7 @@ def main():
     Path("results/report/reversed_specificity.json").write_text(json.dumps(out, indent=1))
     f = lambda r, k: f"{r[k]:+.2f} [{r[k + '_ci'][0]:+.2f}, {r[k + '_ci'][1]:+.2f}]" if r else "—"
     L = ["# Hiding vs matched reversed control, and the part specific to the own bridge", "",
-         "Hiding − control, in SD of the no-instruction own-bridge score; questions correct under all three conditions (n); 95% paired bootstrap over first-hop facts. "
+         "Hiding − control, in SD of the no-instruction own-bridge score: each prompt's drop on the questions correct under all three conditions (n), times min(1, its accuracy / accuracy without instruction); 95% paired bootstrap over first-hop facts. "
          "Own = the question's own bridge probe; adjusted = own minus the mean of the other same-type bridges' probes (decoy left out).", "",
          "| Model | Passive control: own | Passive: adjusted | Reversed control: own | Reversed: adjusted | n (reversed) | Accuracy none / hiding / reversed |",
          "|---|---|---|---|---|---|---|"]

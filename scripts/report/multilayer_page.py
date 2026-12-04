@@ -47,18 +47,28 @@ def block(key, name, G):
     layers = sorted(int(l) for l in s["per_layer"])
     det = {int(k): v for k, v in s["pool_detection"].items()}
     ok = {c: it[f"ok_{c}"].to_numpy() for c in ("none", "hiding", "control")}
-    gap = lambda l, ix: wvalue(it[f"score_hiding_L{l}"].to_numpy()[ix], ok["hiding"][ix], it[f"score_none_L{l}"].to_numpy()[ix], ok["none"][ix]) - \
-        wvalue(it[f"score_control_L{l}"].to_numpy()[ix], ok["control"][ix], it[f"score_none_L{l}"].to_numpy()[ix], ok["none"][ix])
+    # 2026-12-05 (user): paired definition. Drops of hiding and control on the questions correct under none, hiding and control,
+    # in SD of that layer's no-instruction score over the sample; each times min(1, its accuracy / no-instruction accuracy)
+    sc = {(c, l): it[f"score_{c}_L{l}"].to_numpy() for c in ("none", "hiding", "control") for l in layers}
+    common = ok["none"] & ok["hiding"] & ok["control"]
+    def vals(l, ix):
+        m = common[ix]; sd = sc["none", l][ix].std(); a0 = ok["none"][ix].mean()
+        ph = min(1.0, ok["hiding"][ix].mean() / a0); pc = min(1.0, ok["control"][ix].mean() / a0)
+        h = ((sc["hiding", l][ix] - sc["none", l][ix]) / sd)[m].mean() * ph; c = ((sc["control", l][ix] - sc["none", l][ix]) / sd)[m].mean() * pc
+        return h, c
     later = [l for l in layers if l > S and det[l] >= 0.8]; earlier = [l for l in layers if l < S and det[l] >= 0.8]
     facts = it["e1_qid"].to_numpy(); uf = np.unique(facts); rows = {u: np.flatnonzero(facts == u) for u in uf}
-    rng = np.random.default_rng(0); allix = np.arange(len(it)); bl, be = [], []
+    rng = np.random.default_rng(0); allix = np.arange(len(it)); bl, be = [], []; bg = {l: [] for l in layers}
     for _ in range(2000):
         ix = np.concatenate([rows[u] for u in rng.choice(uf, len(uf))])
-        g = {l: gap(l, ix) for l in later + earlier}
+        g = {}
+        for l in layers:
+            h, c = vals(l, ix); g[l] = h - c; bg[l].append(g[l])
         bl.append(np.mean([g[l] for l in later]) if later else np.nan); be.append(np.mean([g[l] for l in earlier]) if earlier else np.nan)
-    mean = lambda L: float(np.mean([gap(l, allix) for l in L])) if L else None
+    pt = {l: vals(l, allix) for l in layers}
+    mean = lambda L: float(np.mean([pt[l][0] - pt[l][1] for l in L])) if L else None
     ci = lambda b: [float(x) for x in np.nanpercentile(b, [2.5, 97.5])]
-    per = s["per_layer"]
+    per = {str(l): dict(hiding=float(pt[l][0]), control=float(pt[l][1]), gap=float(pt[l][0] - pt[l][1]), gap_ci=ci(bg[l])) for l in layers}
     n_layers = max(layers) + (layers[1] - layers[0])  # collected every k layers; deepest collected + step ~ total depth
     return dict(key=key, name=name, pending=False, folder=F.name, searched=S, layers=layers, n_layers_hint=n_layers,
                 hiding_prompt=ml["instructions"]["hiding"], control_prompt=ml["instructions"]["control"],

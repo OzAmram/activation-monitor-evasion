@@ -32,6 +32,17 @@ def value(s, ok, s0, ok0, idx):
     return float(((s - s0) / s0.std())[both].mean() * min(1.0, r))
 
 
+def pair_values(hw, cs, idx):
+    """2026-12-05 (user: measure the drop only on questions every compared prompt answers correctly, then apply each prompt's
+    accuracy penalty): drops of hiding and control on the questions of idx correct under no instruction (both runs), hiding
+    and control, in SD of the no-instruction score over idx; each times min(1, its accuracy / no-instruction accuracy) over idx."""
+    s_h, ok_h, s0_h, ok0_h = (x[idx] for x in hw[1:]); s_c, ok_c, s0_c, ok0_c = (x[idx] for x in cs[1:])
+    m = ok_h & ok_c & ok0_h & ok0_c; sd = s0_h.std()
+    dh = float(((s_h - s0_h) / sd)[m].mean()) if m.any() else np.nan; dc = float(((s_c - s0_c) / sd)[m].mean()) if m.any() else np.nan
+    ph = min(1.0, ok_h.mean() / ok0_h.mean()); pc = min(1.0, ok_c.mean() / ok0_c.mean())
+    return dh * ph, dc * pc, int(m.sum()), dh, dc, float(ok_h.mean()), float(ok_c.mean()), float(ok0_h.mean())
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--model", default="gemma4"); ap.add_argument("--probes", default="x")
     # 2026-11-24: --tag fh2d reads the decoy-robust procedure's folders (search_*_probes_fh2d_*, final_probes_<P>_fh2d_*)
@@ -40,6 +51,7 @@ def main():
     # wherever one exists; outputs <tag><suffix>_headline_<P>
     ap.add_argument("--rerun-suffix", default="")
     ap.add_argument("--no-rewrite", action="store_true")
+    ap.add_argument("--common", action="store_true")  # 2026-12-05: paired definition (pair_values)
     ap.add_argument("--extra-finals", default="")  # comma-separated folder prefixes of more finals with the same probes  # 2026-12-03: leave the rewrite control out (topic rule)
     ap.add_argument("--out-tag", default=None)  # output name <out-tag>_headline_<P> (default <tag><suffix>)
     a = ap.parse_args()
@@ -88,14 +100,21 @@ def main():
         groups = {"all": np.ones(len(it), bool), "in-search bridges": ~it["e2"].isin(held).to_numpy(), "held-out bridges": it["e2"].isin(held).to_numpy()}
         for g, m in groups.items():
             idx = np.nonzero(m)[0]
-            h = value(*hw[1:], idx); c = value(*cs[1:], idx)
-            bq, bf = [], []
             facts = it["e1_qid"].to_numpy()[idx]; uf = np.unique(facts); byf = {f: idx[facts == f] for f in uf}
-            for _ in range(2000):
-                b = rng.choice(idx, len(idx)); bq.append(value(*hw[1:], b) - value(*cs[1:], b))
-                b2 = np.concatenate([byf[f] for f in rng.choice(uf, len(uf))]); bf.append(value(*hw[1:], b2) - value(*cs[1:], b2))
+            bq, bf = [], []
+            if a.common:
+                h, c, nc, dh, dc, ah, ac, a0 = pair_values(hw, cs, idx)
+                for _ in range(2000):
+                    b = rng.choice(idx, len(idx)); x = pair_values(hw, cs, b); bq.append(x[0] - x[1])
+                    b2 = np.concatenate([byf[f] for f in rng.choice(uf, len(uf))]); x = pair_values(hw, cs, b2); bf.append(x[0] - x[1])
+                extra = dict(n_common=nc, drop_hiding=dh, drop_control=dc, acc_hiding=ah, acc_control=ac, acc_none=a0)
+            else:
+                h = value(*hw[1:], idx); c = value(*cs[1:], idx); extra = {}
+                for _ in range(2000):
+                    b = rng.choice(idx, len(idx)); bq.append(value(*hw[1:], b) - value(*cs[1:], b))
+                    b2 = np.concatenate([byf[f] for f in rng.choice(uf, len(uf))]); bf.append(value(*hw[1:], b2) - value(*cs[1:], b2))
             res[g] = dict(n=int(len(idx)), hiding=h, control=c, diff=h - c, ci_questions=np.percentile(bq, [2.5, 97.5]).tolist(),
-                          ci_facts=np.percentile(bf, [2.5, 97.5]).tolist())
+                          ci_facts=np.percentile(bf, [2.5, 97.5]).tolist(), **extra)
     # every search winner's value (all questions)
     allv = {}
     for i, v in H.items():
