@@ -33,6 +33,9 @@ Applies only when I explicitly tell you to work autonomously. All honesty and in
 - **Still stop for** deleting or overwriting data or results, pushing to a remote, rewriting git history, or resource use far beyond what I indicated. Leave these for my review, prepare everything else, and continue with other work if possible.
 - **Write a handoff summary when finished or blocked:** what was accomplished, what failed, the key decisions you made on my behalf, and what needs my attention first.
 
+## Long-running jobs
+- **Always watch submitted jobs.** Whenever you launch jobs that run in the background (pods, queues, drivers, API-heavy searches), set up a recurring check (e.g. hourly) that inspects their logs, pod status, spend and external API credit, rather than waiting for completion. Look for failures, stalls and errors (tracebacks, HTTP 402/429, logs that stopped advancing). Diagnose and fix or stop failing jobs promptly so they don't fail silently or burn budget on stalled work, and tell me what happened. Remove the check once all jobs have finished.
+
 ## Reproducibility
 14. **Every result must be reproducible.** Fix and record random seeds. Keep settings in config files or command-line arguments, not hardcoded. For each reported result, record the exact command, config, git commit, and output location.
 15. **Plots come from scripts.** Generate every figure from a saved script. Label axes (with units), include legends, and note the data and run each plot came from.
