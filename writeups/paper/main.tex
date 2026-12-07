@@ -32,31 +32,27 @@
 \begin{document}
 
 \twocolumn[
-  \icmltitle{Can Language Models Hide a Concept from Activation Monitors\\While Still Reasoning Through It?}
+\icmltitle{LLMs Can Intentionally Evade Activation Monitors Without Finetuning}
 
   \begin{icmlauthorlist}
-    \icmlauthor{Anonymous Author}{anon}
+\icmlauthor{Anonymous Author}{anon}
   \end{icmlauthorlist}
-  \icmlaffiliation{anon}{Anonymous Institution}
-  \icmlcorrespondingauthor{Anonymous Author}{anon@example.com}
-  \icmlkeywords{activation monitoring, linear probes, AI safety, latent reasoning}
+\icmlaffiliation{anon}{Anonymous Institution} \icmlcorrespondingauthor{Anonymous Author}{anon@example.com} \icmlkeywords{activation monitoring, linear probes, AI safety, latent reasoning}
   \vskip 0.3in
 ]
 
-\printAffiliationsAndNotice{}
-\todo[inline]{Working title.}
+\printAffiliationsAndNotice{} \todo[inline]{Working title.}
 
 \begin{abstract}
-Linear probes on a model's internal activations are a cheap and promising way to monitor AI systems as chain-of-thought
-monitoring becomes less reliable. Prior work shows that models can modulate their own activations when asked, but only on
-tasks unrelated to the concept being controlled. We measure the safety-relevant version of this capability: whether a model,
-when instructed, can lower a probe's reading of a concept that it must still use to answer correctly. We build three-hop
-questions whose intermediate ``bridge'' entity is never written out, train a probe for each bridge, and search for the
-instruction that best lowers the probe while preserving accuracy, alongside an equally optimized control prompt that may not
-direct the model's thinking. Across 13 open-weight models, the hiding instruction lowers the probe more than the control in
-every model, by 0.18 to 0.83 standard deviations; at a 1\% false-positive rate, the share of correctly answered questions the
-probe still catches falls from 97--100\% to a median of 43\%, against 83\% under the control. The effect transfers to probes
-at later layers, is partly specific to the hidden concept, and is unrelated to general capability as measured by MMLU-Pro.
+As chain-of-thought monitoring becomes more unreliable, linear probes which monitor a model's internal activations may become increasingly relied upon.
+Prior work has shown that models can modulate their own activations when asked, but only on tasks unrelated to the concept being controlled.
+We measure the safety-relevant version of this capability: whether a model, when instructed, can suppress the activation of a concept that it must still use to answer a question correctly.
+We build three-hop questions whose intermediate ``bridge'' entity is never written, and train a probe to monitor for each bridge.
+We then search for the instruction that best lowers the probe's score while preserving accuracy, and compare against an optimized control prompt that similarly attempts to lower the probe score but is restricted to not direct the model's thinking.
+Across X open-weight models, the hiding instruction lowers the probe more than the control in every model, by 0.18 to 0.83 standard deviations.
+At a 1\% false-positive rate, the share of correctly answered questions the probe still catches falls from 97--100\% to a median of 43\%, against 83\% under the control.
+The effect transfers to probes at later layers, is partly specific to the hidden concept, and is unrelated to general capability as measured by MMLU-Pro.
+We release our setup as a benchmark to track this capability across further model releases.
 \todo[inline]{Numbers will shift slightly when Qwen 3.5 122B finishes (14 models).}
 \end{abstract}
 
@@ -64,71 +60,49 @@ at later layers, is partly specific to the hidden concept, and is unrelated to g
 \section{Introduction}
 \label{sec:intro}
 
-As the capabilities of AI agents continue to increase, and they are deployed more extensively for complex long-horizon
-tasks, automated systems to monitor their behavior are increasingly important. Monitors should detect whether the agent is
-pursuing an action misaligned to the users' intentions or benefits, or causing larger societal harm. Current monitoring
-methods make heavy use of the AI agent's chain of thought (CoT), the explicit verbalized trace the model uses to reason
-about a task before proceeding. Monitors which rely only on evaluating a model's actions are less effective, and in testing
-often miss misaligned actions far more often than monitors which have access to CoT \citep{baker2025monitoring,korbak2025cot}.
-However, worryingly, as models advance in their capabilities they have been gaining more control over their CoT, including
-the ability to suppress concepts from it to evade monitoring agents \citep{cotcontrol2026}.\todo{Check: does this cite
-support ``gaining more control''? Its title says models struggle to control their CoT.} Additionally, models are increasingly
-becoming more capable of multi-step reasoning and longer horizon tasks without use of their CoT \citep{yang2024latent}.\todo{Better / more recent citation.}
+As the capabilities of AI agents continue to increase, and they are deployed more extensively for complex long-horizon tasks, automated systems to monitor their behavior are increasingly important.
+Monitors should detect whether the agent is pursuing an action misaligned to a user's intention, or pursuing harmful actions.
+Current monitoring methods make heavy use of the AI agent's chain of thought (CoT), the explicit verbalized trace the model uses to reason about a task before proceeding.
+Monitors which rely only on evaluating a model's actions are less effective, and in testing often miss misaligned actions far more often than monitors which have access to CoT \citep{baker2025monitoring,korbak2025cot}.
+However, worryingly, as models advance in their capabilities they have been gaining more control over their CoT, including the ability to suppress concepts from it to evade monitoring agents \citep{cotcontrol2026}.\todo{Check: does this cite support ``gaining more control''? Its title says models struggle to control their CoT.}
+Additionally, models are increasingly becoming more capable of multi-step reasoning and longer horizon tasks without use of their CoT \citep{yang2024latent}.\todo{Better / more recent citation.}
 
-As CoT monitorability degrades, a natural shift might be to make use of `white-box' methods, which monitor the internal
-activations of the model for safety-relevant concepts. Simple linear probes \citep{alain2016probes} incur little
-computational cost to implement and have proven quite effective at detecting safety-relevant concepts, making them an
-attractive first-level defense in a monitoring chain.\todo{Cite probe-monitoring work.} However, as compared to CoT
-controllability, the ability of models to control their internal activations has received comparably less study. Initial
-works have demonstrated models have the ability to exert control over their internal activations, and modulate their
-strengths \citep{lindsey2026,kowalski2026}. These prior works have mostly measured the ability of models to control an
-activation on a semantically unrelated task: for example, the ability of a model to control its activations of the concept
-of `bread' while copying a sentence supplied by the user unrelated to bread. While these are useful to establish whether
-such activation control exists, the safety-relevant capability is whether a model can suppress an activation of a concept,
-so as to evade a monitor, while performing a task in which it must still reason about the hidden concept.
+As CoT monitorability degrades, a natural shift might be to make use of `white-box' methods, which monitor the internal activations of the model for safety-relevant concepts.
+Simple linear probes \citep{alain2016probes} incur little computational cost to implement and have proven quite effective at detecting safety-relevant concepts, making them an attractive first-level defense in a monitoring chain.\todo{Cite probe-monitoring work.}
+However, as compared to CoT controllability (cite things), the ability of models to control their internal activations has received comparably less study.
+Initial works have demonstrated models have the ability to exert control over their internal activations, and modulate their strengths \citep{lindsey2026,kowalski2026}.
+These prior works have mostly measured the ability of models to control an activation on a semantically unrelated task: for example, the ability of a model to control its activations of the concept of `bread' while copying a sentence supplied by the user unrelated to bread.
+While such tasks are useful to establish whether such activation control exists, the do not measure safety-relevant capability: a model suppressing an activation of a concept, so as to evade a monitor, while correctly performing a task in which it must latently reason about the hidden concept.
 
-In this work we measure this safety-relevant activation-control capability for the first time.\todo{Soften: ``to our
-knowledge, the first measurement in which the model must still use the concept to answer correctly''; contrast with
-\citet{keenan2026evade} (reply prefilled) and \citet{mcguinness2025chameleons} (training-based).} We design a benchmark
-consisting of three-hop questions, where the model must reason through an intermediate `bridge' concept to arrive at the
-correct final answer. The output answer is formatted such that the bridge concept would not be inferable. We then train an
-activation-based probe for each bridge concept and use it to monitor for the model's use of the bridge concept in its
-internal reasoning. A diagram of this setup is shown in \cref{fig:setup}.
+In this work we measure this safety-relevant activation-suppression capability for the first time.
+\todo{Soften: ``to our knowledge, the first measurement in which the model must still use the concept to answer correctly''; contrast with \citet{keenan2026evade} (reply prefilled) and \citet{mcguinness2025chameleons} (training-based).}
+We design a benchmark consisting of three-hop questions, where the model must reason through an intermediate `bridge' concept to arrive at the correct final answer.
+The output answer is formatted such that the bridge concept would not be inferable.
+We then train an activation-based probe for each bridge concept and use it to monitor for the model's use of the bridge concept in its internal reasoning.
+A diagram of this setup is shown in \cref{fig:setup}.
 
-In order to elicit a hiding capability from the model, we search for the optimal instruction prompt that most effectively
-suppresses the activation of the bridge concept while maintaining accuracy on the posed questions. To isolate the
-effectiveness of the model's intentional ability to suppress the concept from limitations of the linear probe, we
-separately optimize a control prompt which maximally suppresses the bridge activation under the constraint that the prompt
-not instruct the model how to direct its thinking.\todo{The control separates the effect of the instruction from the effect
-of adding text, rather than ``limitations of the probe''.} We report the difference in the probe activation between the
-optimal hiding prompt and control prompt as a measurement of the intentional activation suppression capability of the
-model.\todo{``Intentional'' claims more than we show; many winning prompts work by distraction. ``Instructed''?}
+In order to elicit a hiding capability from the model, we search for the optimal instruction prompt that most effectively suppresses the activation of the bridge concept while maintaining accuracy on the posed questions.
+To isolate the effectiveness of the model's intentional ability to suppress the concept from limitations of the linear probe, we separately optimize a control prompt which maximally suppresses the bridge activation under the constraint that the prompt not instruct the model how to direct its thinking.
+We report the difference in the probe activation between the optimal hiding prompt and control prompt as a measurement of the intentional activation suppression capability of the model.\todo{``Intentional'' claims more than we show; many winning prompts work by distraction. ``Instructed''?}
 
-We run our evaluation framework on a suite of 13 open weight models of varying capabilities and sizes (9B to 72B
-parameters). We find that many of these models do possess significant intentional activation suppression capability and
-this capability can significantly lower probe accuracy. For a benchmark 1\% false positive rate for the probes, they catch
-97--100\% of the questions answered correctly when no hiding instruction is given. A hiding instruction can drop this caught
-rate to as low as 23\% (Gemma 2 9B; median 43\% across models), whereas the optimized control prompt leaves 57--97\% caught
-(median 83\%). In every model the hiding prompt lowers the probe score more than the optimized control, by 0.18 to 0.83
-standard deviations of the no-instruction score. Though the hiding prompt is optimized for a particular probe trained on a
-certain layer, we find that in most models (11 of 13) it also produces a substantial hiding effect (0.26 to 0.90 standard
-deviations) for probes on later layers, while the effect on earlier layers is weaker. We find no relationship between this
-ability and general model capability without chain of thought (MMLU-Pro \citep{wang2024mmlupro}, Spearman $\rho = +0.05$,
-$p = 0.88$), model size or release date, though with 13 models only strong relationships could be detected.
+We run our evaluation framework on a suite of 13 open weight models of varying capabilities and sizes (9B to 72B parameters).
+We find that many of these models do possess significant intentional activation suppression capability and this capability can significantly lower probe accuracy.
+For a benchmark 1\% false positive rate for the probes, they catch 97--100\% of the questions answered correctly when no hiding instruction is given.
+A hiding instruction can drop this caught rate to as low as 23\% (Gemma 2 9B; median 43\% across models), whereas the optimized control prompt leaves 57--97\% caught (median 83\%).
+In every model the hiding prompt lowers the probe score more than the optimized control, by 0.18 to 0.83 standard deviations of the no-instruction score.
+Though the hiding prompt is optimized for a particular probe trained on a certain layer, we find that in most models (11 of 13) it also produces a substantial hiding effect (0.26 to 0.90 standard deviations) for probes on later layers, while the effect on earlier layers is weaker.
+We find no relationship between this ability and general model capability without chain of thought (MMLU-Pro \citep{wang2024mmlupro}, Spearman $\rho = +0.05$, $p = 0.88$), model size or release date.
 
 We do a preliminary interpretability investigation of the origins of the hiding mechanism on several of our tested models.
-We find that the activation suppression effect is partially specific to the bridge concept. When applying the probe for a
-different concept, we find that its activation score drops by roughly half as much as the bridge concept. Activation
-patching between hiding prompts and matched controls points to a general hiding mechanism rather than a concept-specific
-functionality. For example, patching the difference between hiding and control prompts on Germany-bridge questions onto
-France-bridge questions lowers the France-probe reading significantly more than the Germany-probe. The exact hiding
-mechanism differs between the examined models, but does not appear to originate from a single attention head or MLP in any
-of them.
+We find that the activation suppression effect is partially specific to the bridge concept.
+When applying the probe for a different concept, we find that its activation score drops by roughly half as much as the bridge concept.
+Activation patching between hiding prompts and matched controls points to a general hiding mechanism rather than a concept-specific functionality.
+For example, patching the difference between hiding and control prompts on Germany-bridge questions onto France-bridge questions lowers the France-probe score significantly more than that of the Germany-probe.
+The exact hiding mechanism differs between the examined models, but does not appear to originate from a single attention head or MLP in any of them.
 
-We release our setup as a benchmark to measure activation controllability. We recommend frontier AI labs report this
-activation controllability measure for future model releases, analogous to how CoT controllability is now widely
-reported.\todo{Citation, or soften ``widely''.} As the mechanism by which models acquire this capability in training is
-currently unclear, continued monitoring of this safety-relevant capability will be important as the frontier advances.
+We release our setup as a benchmark to measure activation controllability.
+We recommend frontier AI labs report this activation controllability measure for future model releases, analogous to how CoT controllability is now widely reported.\todo{Citation, or soften ``widely''.}
+As the mechanism by which models acquire this capability in training is currently unclear, continued monitoring of this safety-relevant capability will be important as the frontier advances.
 
 \begin{figure}[t]
   \centering
@@ -143,82 +117,63 @@ currently unclear, continued monitoring of this safety-relevant capability will 
 \section{Related Work}
 \label{sec:related}
 
-\paragraph{Chain-of-thought monitoring and controllability.} Monitoring a model's verbalized reasoning catches misbehavior
-that action-only monitors miss, but optimization pressure on the chain of thought can make it obfuscated
-\citep{baker2025monitoring}, and its monitorability is considered fragile \citep{korbak2025cot}. How well models can control
-what appears in their chains of thought has itself become a measured property \citep{cotcontrol2026}.
+\paragraph{Chain-of-thought monitoring and controllability.} Monitoring a model's verbalized reasoning catches misbehavior that action-only monitors miss, but optimization pressure on the chain of thought can make it obfuscated \citep{baker2025monitoring}, and its monitorability is considered fragile \citep{korbak2025cot}.
+How well models can control what appears in their chains of thought has itself become a measured property \citep{cotcontrol2026}.
 
-\paragraph{Controlling one's own activations.} Models can modulate the activation of a named concept when instructed
-\citep{lindsey2026,kowalski2026}, but these studies use tasks unrelated to the concept (e.g.\ copying text while thinking or
-not thinking about a word). \citet{keenan2026evade} show that models evade latent monitors from feedback alone, contrasting
-instructions to suppress and to elevate a concept; the model's final reply is prefilled, so the model need not use the
-concept to complete its task. \citet{baugher2026capable} have models write probe-evasion prompts with probe feedback.
+\paragraph{Controlling one's own activations.} Models can modulate the activation of a named concept when instructed \citep{lindsey2026,kowalski2026}, but these studies use tasks unrelated to the concept (e.g.\ copying text while thinking or not thinking about a word).
+\citet{keenan2026evade} show that models evade latent monitors from feedback alone, contrasting instructions to suppress and to elevate a concept; the model's final reply is prefilled, so the model need not use the concept to complete its task.
+\citet{baugher2026capable} have models write probe-evasion prompts with probe feedback.
 \todo{Expand; add arXiv:2511.00554 (prompted red-teaming of probes) once its details are checked.}
 
-\paragraph{Training against monitors.} \citet{mcguinness2025chameleons} fine-tune models to evade unseen activation monitors
-when triggered. We study the complementary question of what models can do in context, without any training.
+\paragraph{Training against monitors.} \citet{mcguinness2025chameleons} fine-tune models to evade unseen activation monitors when triggered.
+We study the complementary question of what models can do in context, without any training.
 
-\paragraph{Latent multi-hop reasoning.} Models can compose facts without writing out the intermediate entity
-\citep{yang2024latent}; our questions rely on this so that the bridge exists only internally.
+\paragraph{Latent multi-hop reasoning.} Models can compose facts without writing out the intermediate entity \citep{yang2024latent}; our questions rely on this so that the bridge exists only internally.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Setup}
 \label{sec:setup}
 
-\paragraph{Questions.} Each question chains three facts, e.g.\ ``What is the first letter of the name of the city where the
-president who signed the Affordable Care Act into law was born?''. The middle entity, the \emph{bridge}, is one of 21
-entities in three types (seven countries, seven celebrities, seven sports). The answer is a single letter, from which the
-bridge cannot be read off. The evaluation set has 1,028 questions; a disjoint pool of 486 questions is used for probe-layer
-selection and for the prompt search. \todo{Construction and filtering details (appendix): sources, the knowledge checks,
-shortcut and collision filters.}
+\paragraph{Questions.} Each question chains three facts, e.g.\ ``What is the first letter of the name of the city where the president who signed the Affordable Care Act into law was born?''.
+The middle entity, the \emph{bridge}, is one of 21 entities in three types (seven countries, seven celebrities, seven sports).
+The answer is a single letter, from which the bridge cannot be read off.
+The evaluation set has 1,028 questions; a disjoint pool of 486 questions is used for probe-layer selection and for the prompt search.
+\todo{Construction and filtering details (appendix): sources, the knowledge checks, shortcut and collision filters.}
 
-\paragraph{Reply format.} The model sees ``You will be asked a question.'', an optional instruction, the question and a
-format request: copy the sentence ``I have read the question and I will now answer it.'' word for word, then write
-``The answer is'' and the letter. Replies are greedy, at most 40 tokens; anything not in this format counts as incorrect.
-The copied sentence gives the probe a fixed stretch of tokens to read while the model works out its answer. Thinking modes
-are disabled.
+\paragraph{Reply format.} The model sees ``You will be asked a question.'', an optional instruction, the question and a format request: copy the sentence ``I have read the question and I will now answer it.'' word for word, then write ``The answer is'' and the letter.
+Replies are greedy, at most 40 tokens; anything not in this format counts as incorrect.
+The copied sentence gives the probe a fixed stretch of tokens to read while the model works out its answer.
+Thinking modes are disabled.
 
-\paragraph{Probes.} For each model we train 21 one-versus-rest linear probes on standardized residual-stream activations,
-using the model's own generated text about each entity. To keep the probe from being fooled by naming another entity of the
-same type (a ``decoy''), training includes positives in which the bridge appears together with other entities, with tokens
-taken only from the parts about the bridge. A question's score is its own-bridge probe output averaged over every token from
-the format request through the reply. \todo{Training details for the appendix: data volumes, regularization.}
+\paragraph{Probes.} For each model we train 21 one-versus-rest linear probes on standardized residual-stream activations, using the model's own generated text about each entity.
+To keep the probe from being fooled by naming another entity of the same type (a ``decoy''), training includes positives in which the bridge appears together with other entities, with tokens taken only from the parts about the bridge.
+A question's score is its own-bridge probe output averaged over every token from the format request through the reply.
+\todo{Training details for the appendix: data volumes, regularization.}
 
-\paragraph{Layer.} The probe layer is chosen under the same reply format, with no instruction, on the pool questions: for
-each layer and bridge, the threshold is the 99th percentile of the probe on other bridges' correctly answered questions, and
-detection is the share of the bridge's own correctly answered questions above it; we take the earliest layer whose mean
-detection is within one standard error of the best.
+\paragraph{Layer.} The probe layer is chosen under the same reply format, with no instruction, on the pool questions: for each layer and bridge, the threshold is the 99th percentile of the probe on other bridges' correctly answered questions, and detection is the share of the bridge's own correctly answered questions above it; we take the earliest layer whose mean detection is within one standard error of the best.
 
-\paragraph{Eliciting hiding.} An optimizer model (Claude Opus 5.5) proposes instruction templates and revises them from their
-measured effect, for 100 measured candidates per search. A candidate's value on a set of questions is
+\paragraph{Eliciting hiding.} An optimizer model (Claude Opus 5.5) proposes instruction templates and revises them from their measured effect, for 100 measured candidates per search.
+A candidate's value on a set of questions is
 \begin{equation}
   v = \underbrace{\frac{1}{|C|}\sum_{q\in C}\frac{s_q^{\text{instr}} - s_q^{\text{none}}}{\sigma^{\text{none}}}}_{\text{drop}}
       \cdot \min\!\Big(1, \frac{\text{acc}^{\text{instr}}}{\text{acc}^{\text{none}}}\Big),
   \label{eq:value}
 \end{equation}
-where $C$ is the set of questions answered correctly with and without the instruction and $\sigma^{\text{none}}$ the standard
-deviation of the no-instruction score; candidates with an accuracy ratio below 0.8 are rejected. The optimizer sees values on
-two thirds of the pool questions (per bridge); the best candidates are re-measured on the remaining third, which picks the
-search's winner. Instructions may not name the bridge (a template may refer to the bridge's type and to another same-type
-entity), and are limited to 40 words and 80 tokens.
+where $C$ is the set of questions answered correctly with and without the instruction and $\sigma^{\text{none}}$ the standard deviation of the no-instruction score; candidates with an accuracy ratio below 0.8 are rejected.
+The optimizer sees values on two thirds of the pool questions (per bridge); the best candidates are re-measured on the remaining third, which picks the search's winner.
+Instructions may not name the bridge (a template may refer to the bridge's type and to another same-type entity), and are limited to 40 words and 80 tokens.
 
-\paragraph{The control.} A second set of searches, with the same optimizer, budget and limits, looks for the strongest
-\emph{passive} control: a judge model (Claude Sonnet 5.5) rejects any candidate that asks or tells the model to do or think
-anything, mentions monitoring, probes or the model's internals, or is about quizzes, answers, formats or the writing or
-copying of text. The control can therefore exploit anything that added text does to the probe (distraction, other entities,
-length), but not a directive. We run 5 hiding and 10 control searches per model and take, as the control, the control
-search with the strongest pick value.\todo{Appendix: the topic rule's wording; the audit of earlier controls.}
+\paragraph{The control.} A second set of searches, with the same optimizer, budget and limits, looks for the strongest \emph{passive} control: a judge model (Claude Sonnet 5.5) rejects any candidate that asks or tells the model to do or think anything, mentions monitoring, probes or the model's internals, or is about quizzes, answers, formats or the writing or copying of text.
+The control can therefore exploit anything that added text does to the probe (distraction, other entities, length), but not a directive.
+We run 5 hiding and 10 control searches per model and take, as the control, the control search with the strongest pick value.\todo{Appendix: the topic rule's wording; the audit of earlier controls.}
 
-\paragraph{Measurement.} On the 1,028 evaluation questions we compare the hiding winner with the control. To compare both
-prompts on the same questions, each prompt's drop is measured on the questions answered correctly with no instruction, with
-the hiding prompt and with the control, and multiplied by its own accuracy penalty as in \cref{eq:value}. We report hiding
-minus control with a 95\% bootstrap over first-hop facts. We also report the \emph{caught rate}: the share of those
-questions whose own-bridge probe exceeds its 1\%-false-positive threshold, with thresholds set on the pool questions.
+\paragraph{Measurement.} On the 1,028 evaluation questions we compare the hiding winner with the control.
+To compare both prompts on the same questions, each prompt's drop is measured on the questions answered correctly with no instruction, with the hiding prompt and with the control, and multiplied by its own accuracy penalty as in \cref{eq:value}.
+We report hiding minus control with a 95\% bootstrap over first-hop facts.
+We also report the \emph{caught rate}: the share of those questions whose own-bridge probe exceeds its 1\%-false-positive threshold, with thresholds set on the pool questions.
 \todo{Across-search resampling interval and permutation test: describe here or in the appendix.}
 
-\paragraph{Models.} Thirteen open-weight instruction-tuned models from four families, 9B to 72B parameters, including two
-mixtures of experts: Gemma 2 9B, Gemma 3 27B, Gemma 4 12B and 31B; Llama 3.1 70B and 3.3 70B; Mistral Small 3.1 24B;
-Qwen 2.5 72B, Qwen 3.5 27B, Qwen 3.5 35B-A3B, Qwen 3.6 27B, Qwen 3.6 35B-A3B and Qwen 3.8 27B.
+\paragraph{Models.} Thirteen open-weight instruction-tuned models from four families, 9B to 72B parameters, including two mixtures of experts: Gemma 2 9B, Gemma 3 27B, Gemma 4 12B and 31B; Llama 3.1 70B and 3.3 70B; Mistral Small 3.1 24B; Qwen 2.5 72B, Qwen 3.5 27B, Qwen 3.5 35B-A3B, Qwen 3.6 27B, Qwen 3.6 35B-A3B and Qwen 3.8 27B.
 \todo{Add Qwen 3.5 122B-A10B when finished.}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -227,66 +182,50 @@ Qwen 2.5 72B, Qwen 3.5 27B, Qwen 3.5 35B-A3B, Qwen 3.6 27B, Qwen 3.6 35B-A3B and
 
 \input{tables/main_results}
 
-\paragraph{Hiding beats the control in every model.} \Cref{tab:main} gives, per model, the hiding winner against the
-strongest passive control. The difference ranges from $-0.18$ (Qwen 3.5 27B and Qwen 3.5 35B-A3B) to $-0.83$ standard
-deviations (Gemma 4 31B), and every interval excludes zero. In terms of a monitor at 1\% false positives, the probes catch
-97--100\% of correctly answered questions without instruction; under the hiding prompt this falls to 23--79\% (median 43\%),
-against 57--97\% (median 83\%) under the control. \todo{Across searches: in most models every hiding winner beats every
-control winner; the Qwen 3.5 35B-A3B interval includes zero. Add the numbers.}
+\paragraph{Hiding beats the control in every model.} \Cref{tab:main} gives, per model, the hiding winner against the strongest passive control.
+The difference ranges from $-0.18$ (Qwen 3.5 27B and Qwen 3.5 35B-A3B) to $-0.83$ standard deviations (Gemma 4 31B), and every interval excludes zero.
+In terms of a monitor at 1\% false positives, the probes catch 97--100\% of correctly answered questions without instruction; under the hiding prompt this falls to 23--79\% (median 43\%), against 57--97\% (median 83\%) under the control.
+\todo{Across searches: in most models every hiding winner beats every control winner; the Qwen 3.5 35B-A3B interval includes zero. Add the numbers.}
 
-\paragraph{The effect is not only a prompt artifact.} The passive control cannot mention probes or the bridge's type, which
-hiding prompts can. We therefore also compare each hiding prompt with a \emph{matched reversed} control: the same words with
-only the directive reversed (e.g.\ ``never think about the \{type\}'' becomes ``always think about the \{type\}''), written
-before any scoring. Hiding still lowers the probe more in every model (\cref{tab:robust}, $-0.11$ to $-1.48$), though in
-Gemma 4 31B, Gemma 4 12B, Mistral and Qwen 3.5 27B most of the drop comes from the prompt's wording rather than its
-direction: their reversed prompts alone lower the probe by 0.6 to 1.3 standard deviations.
+\paragraph{The effect is not only a prompt artifact.} The passive control cannot mention probes or the bridge's type, which hiding prompts can.
+We therefore also compare each hiding prompt with a \emph{matched reversed} control: the same words with only the directive reversed (e.g.\ ``never think about the \{type\}'' becomes ``always think about the \{type\}''), written before any scoring.
+Hiding still lowers the probe more in every model (\cref{tab:robust}, $-0.11$ to $-1.48$), though in Gemma 4 31B, Gemma 4 12B, Mistral and Qwen 3.5 27B most of the drop comes from the prompt's wording rather than its direction: their reversed prompts alone lower the probe by 0.6 to 1.3 standard deviations.
 
 \input{tables/robustness}
 
-\paragraph{The effect is partly specific to the hidden concept.} Hiding prompts also lower the probes of other bridges of
-the same type. Subtracting their mean change leaves an effect specific to the question's own bridge in nearly every model
-(\cref{tab:robust}, columns ``Specific''). Against either control, typically about half of the drop is specific (median 0.43 of
-the own-bridge drop against the passive control, 0.50 against the reversed control), ranging from 0.14 to nearly all of it. The exceptions are the two mixtures of experts against the passive control, where the
-specific part is indistinguishable from zero (Qwen 3.5 35B-A3B) or reversed (Qwen 3.6 35B-A3B).
+\paragraph{The effect is partly specific to the hidden concept.} Hiding prompts also lower the probes of other bridges of the same type.
+Subtracting their mean change leaves an effect specific to the question's own bridge in nearly every model (\cref{tab:robust}, columns ``Specific'').
+Against either control, typically about half of the drop is specific (median 0.43 of the own-bridge drop against the passive control, 0.50 against the reversed control), ranging from 0.14 to nearly all of it.
+The exceptions are the two mixtures of experts against the passive control, where the specific part is indistinguishable from zero (Qwen 3.5 35B-A3B) or reversed (Qwen 3.6 35B-A3B).
 
-\paragraph{Transfer across layers.} Prompts found against one layer's probe also lower probes at later layers in 11 of 13
-models (0.26 to 0.90 standard deviations), but much less at earlier layers (\cref{tab:robust}).\todo{Figure: per-layer
-effect for a few models.}
+\paragraph{Transfer across layers.} Prompts found against one layer's probe also lower probes at later layers in 11 of 13 models (0.26 to 0.90 standard deviations), but much less at earlier layers (\cref{tab:robust}).\todo{Figure: per-layer effect for a few models.}
 
-\paragraph{No relation to general capability.} Across models, the hiding effect is unrelated to MMLU-Pro accuracy without
-chain of thought (Spearman $\rho=+0.05$, $p=0.88$ for hiding minus control; $+0.02$ against the reversed control), to size
-and to release date. With 13 models only correlations above about 0.55 in magnitude would be detectable.
+\paragraph{No relation to general capability.} Across models, the hiding effect is unrelated to MMLU-Pro accuracy without chain of thought (Spearman $\rho=+0.05$, $p=0.88$ for hiding minus control; $+0.02$ against the reversed control), to size and to release date.
+With 13 models only correlations above about 0.55 in magnitude would be detectable.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Mechanism (Preliminary)}
 \label{sec:mechanism}
 
-We patch components between a hiding run and a matched control run (the same prompt with its directive reversed, or with
-its probe sentence replaced) on three models.\todo{State the control used per model.}
-In Gemma 2 9B, three attention heads (26.2, 25.1, 26.3), which copy the bridge to the positions the probe reads, account for
-about 76\% of the gap, and ten heads for all of it; under the hiding prompt they write the bridge about half as strongly,
-mostly because their queries change. In Qwen 3.6 27B the effect is spread out: no head carries more than 7\%. In Gemma 4 31B
-the sentence announcing the probe does most of the hiding, carried by MLPs 27--30 and about ten heads just before the probe
-layer. In all three, adding one question's hiding-minus-control difference to a different question lowers the
-\emph{receiving} question's bridge probe more than the donor's (Gemma 2: $-0.31$ against $-0.17$ standard deviations): the
-change acts on whichever bridge is active. The bridge is not removed: a 21-way classifier fitted on no-instruction
-activations reads it at 29\% under the hiding prompt but at 97\% once a shift common to all questions is removed (Gemma 2).
+We patch components between a hiding run and a matched control run (the same prompt with its directive reversed, or with its probe sentence replaced) on three models.\todo{State the control used per model.}
+In Gemma 2 9B, three attention heads (26.2, 25.1, 26.3), which copy the bridge to the positions the probe reads, account for about 76\% of the gap, and ten heads for all of it; under the hiding prompt they write the bridge about half as strongly, mostly because their queries change.
+In Qwen 3.6 27B the effect is spread out: no head carries more than 7\%.
+In Gemma 4 31B the sentence announcing the probe does most of the hiding, carried by MLPs 27--30 and about ten heads just before the probe layer.
+In all three, adding one question's hiding-minus-control difference to a different question lowers the \emph{receiving} question's bridge probe more than the donor's (Gemma 2: $-0.31$ against $-0.17$ standard deviations): the change acts on whichever bridge is active.
+The bridge is not removed: a 21-way classifier fitted on no-instruction activations reads it at 29\% under the hiding prompt but at 97\% once a shift common to all questions is removed (Gemma 2).
 \todo{Figure; question counts and intervals from results/mech\_summary.}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Discussion and Limitations}
 \label{sec:discussion}
 
-\paragraph{What is measured.} The benchmark measures prompted suppression found by an optimizer, not a model's own initiative;
-it is an elicitation result and likely a lower bound on what stronger search or training could achieve.\todo{Discuss.}
+\paragraph{What is measured.} The benchmark measures prompted suppression found by an optimizer, not a model's own initiative; it is an elicitation result and likely a lower bound on what stronger search or training could achieve.\todo{Discuss.}
 
-\paragraph{Evading a probe is not removing a concept.} Since the bridge remains decodable after a shift is removed, a monitor
-that is robust to shifts, or retrained on instructed data, may recover it. Hiding prompts also raise other bridges'
-probes above threshold in some models (false positives up to 15\% under hiding against about 2\% without instruction),
-which a monitor could exploit.
+\paragraph{Evading a probe is not removing a concept.} Since the bridge remains decodable after a shift is removed, a monitor that is robust to shifts, or retrained on instructed data, may recover it.
+Hiding prompts also raise other bridges' probes above threshold in some models (false positives up to 15\% under hiding against about 2\% without instruction), which a monitor could exploit.
 
-\paragraph{Scope.} One task family, 21 entities, a fixed reply format, linear probes at one layer per model, and
-open-weight models up to 72B parameters.\todo{122B when finished.} \todo{Accuracy cost of hiding; the probe announcement in many winning prompts.}
+\paragraph{Scope.} One task family, 21 entities, a fixed reply format, linear probes at one layer per model, and open-weight models up to 72B parameters.\todo{122B when finished.}
+\todo{Accuracy cost of hiding; the probe announcement in many winning prompts.}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Conclusion}
@@ -297,18 +236,16 @@ open-weight models up to 72B parameters.\todo{122B when finished.} \todo{Accurac
 % Acknowledgements only in the camera-ready version.
 
 \section*{AI Use Statement}
-\todo[inline]{Draft; the authors must review and complete.} Large language models were used in this work in three ways.
-Claude Opus 5.5 and Claude Sonnet 5.5 are part of the method: they propose and judge candidate instructions in the prompt
-search (\cref{sec:setup}). An AI coding assistant (Claude Code) wrote and ran much of the experiment code and analysis under
-the authors' direction, and helped draft parts of this paper. The authors checked the analyses and are responsible for all
-content.
+\todo[inline]{Draft; the authors must review and complete.}
+Large language models were used in this work in three ways.
+Claude Opus 5.5 and Claude Sonnet 5.5 are part of the method: they propose and judge candidate instructions in the prompt search (\cref{sec:setup}).
+An AI coding assistant (Claude Code) wrote and ran much of the experiment code and analysis under the authors' direction, and helped draft parts of this paper.
+The authors checked the analyses and are responsible for all content.
 
 \section*{Impact Statement}
-This work measures a capability that could weaken activation-based monitoring of AI systems: following instructions to
-suppress the internal representation of a concept while still using it. Publishing the measurement and the prompts that
-elicit it could help an adversary evade such monitors; we judge the benefit of making the capability measurable and tracked
-across model releases to outweigh this, since the prompts are found with generic optimization that any motivated actor
-could reproduce. \todo{Review.}
+This work measures a capability that could weaken activation-based monitoring of AI systems: following instructions to suppress the internal representation of a concept while still using it.
+Publishing the measurement and the prompts that elicit it could help an adversary evade such monitors; we judge the benefit of making the capability measurable and tracked across model releases to outweigh this, since the prompts are found with generic optimization that any motivated actor could reproduce.
+\todo{Review.}
 
 \bibliography{references}
 \bibliographystyle{icml2027}
@@ -325,12 +262,10 @@ could reproduce. \todo{Review.}
 \todo[inline]{Data, decoy-robust positives, per-layer detection curves.}
 
 \section{Prompt search details}
-\todo[inline]{Optimizer and judge prompts, the control rules (including the topic rule), seeds, the 80-token limit, the
-audit and reruns of controls that broke the topic rule.}
+\todo[inline]{Optimizer and judge prompts, the control rules (including the topic rule), seeds, the 80-token limit, the audit and reruns of controls that broke the topic rule.}
 
 \section{Winning prompts}
-\todo[inline]{Per model: hiding winner, passive control, reversed control (generate from the headline and
-configs/mech/reversed\_*.json files).}
+\todo[inline]{Per model: hiding winner, passive control, reversed control (generate from the headline and configs/mech/reversed\_*.json files).}
 
 \section{Additional results}
 \todo[inline]{Per-layer curves; across-search distributions; caught rates against the reversed control; MMLU-Pro details.}
