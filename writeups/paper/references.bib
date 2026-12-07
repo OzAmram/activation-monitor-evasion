@@ -1,5 +1,10 @@
-% Entries marked "TODO verify" have an arXiv ID recorded in NOTES.md (checked to exist earlier in the project) but
-% fields written here from memory or left blank; check every field against the arXiv page before submission.
+% All arXiv entries below were checked against the arXiv API / abstract page on 2026-12-07 (title, full author list,
+% year of first submission). System cards, blog and forum posts were checked against the fetched pages on the same
+% date. See lit_search.md for sources and what each entry supports.
+
+%% ---------------------------------------------------------------------------------------------------------------
+%% Existing entries (keys used in main.tex)
+%% ---------------------------------------------------------------------------------------------------------------
 
 @article{wang2024mmlupro,
   title   = {{MMLU-Pro}: A More Robust and Challenging Multi-Task Language Understanding Benchmark},
@@ -10,66 +15,61 @@
 
 @article{baker2025monitoring,
   title   = {Monitoring Reasoning Models for Misbehavior and the Risks of Promoting Obfuscation},
-  author  = {Baker, Bowen and others},
+  author  = {Baker, Bowen and Huizinga, Joost and Gao, Leo and Dou, Zehao and Guan, Melody Y. and Madry, Aleksander and Zaremba, Wojciech and Pachocki, Jakub and Farhi, David},
   journal = {arXiv preprint arXiv:2503.11926},
-  year    = {2025},
-  note    = {TODO verify ID and author list}
+  year    = {2025}
 }
 
 @article{korbak2025cot,
   title   = {Chain of Thought Monitorability: A New and Fragile Opportunity for {AI} Safety},
-  author  = {Korbak, Tomek and others},
+  author  = {Korbak, Tomek and Balesni, Mikita and Barnes, Elizabeth and Bengio, Yoshua and Benton, Joe and Bloom, Joseph and Chen, Mark and Cooney, Alan and Dafoe, Allan and Dragan, Anca and Emmons, Scott and Evans, Owain and Farhi, David and Greenblatt, Ryan and Hendrycks, Dan and Hobbhahn, Marius and Hubinger, Evan and Irving, Geoffrey and Jenner, Erik and Kokotajlo, Daniel and Krakovna, Victoria and Legg, Shane and Lindner, David and Luan, David and M{\k{a}}dry, Aleksander and Michael, Julian and Nanda, Neel and Orr, Dave and Pachocki, Jakub and Perez, Ethan and Phuong, Mary and Roger, Fabien and Saxe, Joshua and Shlegeris, Buck and Soto, Mart{\'\i}n and Steinberger, Eric and Wang, Jasmine and Zaremba, Wojciech and Baker, Bowen and Shah, Rohin and Mikulik, Vlad},
   journal = {arXiv preprint arXiv:2507.11473},
-  year    = {2025},
-  note    = {TODO verify ID and author list}
+  year    = {2025}
 }
 
 @article{cotcontrol2026,
   title   = {Reasoning Models Struggle to Control their Chains of Thought},
-  author  = {TODO},
+  author  = {Yueh-Han, Chen and McCarthy, Robert and Lee, Bruce W. and He, He and Kivlichan, Ian and Baker, Bowen and Carroll, Micah and Korbak, Tomek},
   journal = {arXiv preprint arXiv:2603.05706},
-  year    = {2026},
-  note    = {TODO authors}
+  year    = {2026}
 }
 
 @article{kowalski2026,
-  title   = {TODO title (activation control: models modulating their own activations while copying text)},
-  author  = {Kowalski, TODO and others},
+  title   = {Measuring Activation Control in Large Language Models},
+  author  = {Kowalski, Marek Mateusz and Fonseca Rivera, Joshua and Macar, Uzay and Africa, David Demitri},
   journal = {arXiv preprint arXiv:2608.21664},
-  year    = {2026},
-  note    = {TODO verify}
+  year    = {2026}
 }
 
 @article{lindsey2026,
-  title   = {TODO title},
+  title   = {Emergent Introspective Awareness in Large Language Models},
   author  = {Lindsey, Jack},
   journal = {arXiv preprint arXiv:2601.01828},
-  year    = {2026},
-  note    = {TODO verify}
+  year    = {2026}
 }
 
 @article{keenan2026evade,
   title   = {{LLMs} Learn to Evade Latent Monitors from Prior Feedback Alone},
-  author  = {Keenan, TODO and Leckie, TODO and Erfani, TODO},
+  author  = {Keenan, Hugo Lyons and Leckie, Christopher and Erfani, Sarah},
   journal = {arXiv preprint arXiv:2609.36490},
-  year    = {2026},
-  note    = {TODO first names}
+  year    = {2026}
 }
 
 @article{mcguinness2025chameleons,
-  title   = {Neural Chameleons: TODO verify full title},
-  author  = {McGuinness, TODO and Serrano, TODO and Bailey, TODO and Emmons, TODO},
+  title   = {{Neural Chameleons}: Language Models Can Learn to Hide Their Thoughts from Unseen Activation Monitors},
+  author  = {McGuinness, Max and Serrano, Alex and Bailey, Luke and Emmons, Scott},
   journal = {arXiv preprint arXiv:2512.11949},
-  year    = {2025},
-  note    = {TODO verify}
+  year    = {2025}
 }
 
 @misc{baugher2026capable,
   title        = {More Capable Models Write Better Probe Evasion Prompts},
-  author       = {Baugher, TODO and Lucassen, TODO},
+  author       = {Baugher, Nabil and Lucassen, James},
   howpublished = {LessWrong},
   year         = {2026},
-  note         = {Posted 2026-10-19. TODO URL and first names}
+  month        = oct,
+  url          = {https://www.lesswrong.com/posts/fX3FA4ensmsdcZfcD/more-capable-models-write-better-probe-evasion-prompts},
+  note         = {Posted 2026-10-19}
 }
 
 @article{alain2016probes,
@@ -83,5 +83,263 @@
   title   = {Do Large Language Models Latently Perform Multi-Hop Reasoning?},
   author  = {Yang, Sohee and Gribovskaya, Elena and Kassner, Nora and Geva, Mor and Riedel, Sebastian},
   journal = {arXiv preprint arXiv:2402.16837},
+  year    = {2024}
+}
+
+%% ---------------------------------------------------------------------------------------------------------------
+%% Frontier-lab system cards / safety reports (Task 2)
+%% ---------------------------------------------------------------------------------------------------------------
+
+@misc{openai2026astra,
+  author       = {{OpenAI}},
+  title        = {{GPT-6 Astra} System Card},
+  howpublished = {OpenAI Deployment Safety Hub},
+  year         = {2026},
+  month        = sep,
+  url          = {https://deploymentsafety.openai.com/gpt-6-astra},
+  note         = {Published September 3, 2026; see Section 9, Monitorability}
+}
+
+@misc{openai2026gpt62,
+  author       = {{OpenAI}},
+  title        = {{GPT-6.2} System Card},
+  howpublished = {OpenAI Deployment Safety Hub},
+  year         = {2026},
+  month        = nov,
+  url          = {https://deploymentsafety.openai.com/gpt-6-2-astra-sol},
+  note         = {Published November 17, 2026; covers GPT-6.2 Astra and GPT-6.2 Sol; see Section 4.2, Monitorability}
+}
+
+@misc{gdm2026gemini4,
+  author       = {{Google DeepMind}},
+  title        = {{Gemini 4 Argon} Safety \& Security Report},
+  year         = {2026},
+  month        = oct,
+  url          = {https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf},
+  note         = {See Section 3.4.5, Chain-of-Thought Transparency Assessment}
+}
+
+%% ---------------------------------------------------------------------------------------------------------------
+%% New citations from the literature search (Task 3); ranked in lit_search.md
+%% ---------------------------------------------------------------------------------------------------------------
+
+@article{blandfort2025redteaming,
+  title   = {Red-teaming Activation Probes using Prompted {LLMs}},
+  author  = {Blandfort, Phil and Graham, Robert},
+  journal = {arXiv preprint arXiv:2511.00554},
+  year    = {2025}
+}
+
+@article{jian2025metacognitive,
+  title   = {Language Models Are Capable of Metacognitive Monitoring and Control of Their Internal Activations},
+  author  = {Ji-An, Li and Xiong, Hua-Dong and Wilson, Robert C. and Mattar, Marcelo G. and Benna, Marcus K.},
+  journal = {arXiv preprint arXiv:2505.13763},
+  year    = {2025}
+}
+
+@article{bailey2024obfuscated,
+  title   = {Obfuscated Activations Bypass {LLM} Latent-Space Defenses},
+  author  = {Bailey, Luke and Serrano, Alex and Sheshadri, Abhay and Seleznyov, Mikhail and Taylor, Jordan and Jenner, Erik and Hilton, Jacob and Casper, Stephen and Guestrin, Carlos and Emmons, Scott},
+  journal = {arXiv preprint arXiv:2412.09565},
+  year    = {2024}
+}
+
+@article{gupta2025rlobfuscation,
+  title   = {{RL-Obfuscation}: Can Language Models Learn to Evade Latent-Space Monitors?},
+  author  = {Gupta, Rohan and Jenner, Erik},
+  journal = {arXiv preprint arXiv:2506.14261},
+  year    = {2025}
+}
+
+@misc{someya2026chameleonsanswer,
+  title        = {Models Trained to Evade Topic Probes Struggle to Answer Questions about Those Topics},
+  author       = {Someya, Taiga and Lucassen, James},
+  howpublished = {LessWrong},
+  year         = {2026},
+  month        = oct,
+  url          = {https://www.lesswrong.com/posts/2qnLtNiBph5EjBf6c/models-trained-to-evade-topic-probes-struggle-to-answer},
+  note         = {Posted 2026-10-19}
+}
+
+@misc{cairns2026internalstate,
+  title        = {Internal State Control is a General Property of {LLMs}},
+  author       = {Cairns, Finn and Hao, Yixiong and Roe, Zephaniah},
+  howpublished = {LessWrong},
+  year         = {2026},
+  month        = jul,
+  url          = {https://www.lesswrong.com/posts/Dvqmgfeu2KDF7uMkx/internal-state-control-is-a-general-property-of-llms},
+  note         = {Posted 2026-07-30}
+}
+
+@article{goldowskydill2025deception,
+  title   = {Detecting Strategic Deception Using Linear Probes},
+  author  = {Goldowsky-Dill, Nicholas and Chughtai, Bilal and Heimersheim, Stefan and Hobbhahn, Marius},
+  journal = {arXiv preprint arXiv:2502.03407},
+  year    = {2025}
+}
+
+@article{kramar2026gemini,
+  title   = {Building Production-Ready Probes For {Gemini}},
+  author  = {Kram{\'a}r, J{\'a}nos and Engels, Joshua and Wang, Zheng and Chughtai, Bilal and Shah, Rohin and Nanda, Neel and Conmy, Arthur},
+  journal = {arXiv preprint arXiv:2601.11516},
+  year    = {2026}
+}
+
+@article{cunningham2026cc,
+  title   = {{Constitutional Classifiers++}: Efficient Production-Grade Defenses against Universal Jailbreaks},
+  author  = {Cunningham, Hoagy and Wei, Jerry and Wang, Zihan and Persic, Andrew and Peng, Alwin and Abderrachid, Jordan and Agarwal, Raj and Chen, Bobby and Cohen, Austin and Dau, Andy and Dimitriev, Alek and Gilson, Rob and Howard, Logan and Hua, Yijin and Kaplan, Jared and Leike, Jan and Lin, Mu and Liu, Christopher and Mikulik, Vladimir and Mittapalli, Rohit and O'Hara, Clare and Pan, Jin and Saxena, Nikhil and Silverstein, Alex and Song, Yue and Yu, Xunjie and Zhou, Giulio and Perez, Ethan and Sharma, Mrinank},
+  journal = {arXiv preprint arXiv:2601.04603},
+  year    = {2026}
+}
+
+@article{mckenzie2025highstakes,
+  title   = {Detecting High-Stakes Interactions with Activation Probes},
+  author  = {McKenzie, Alex and Pawar, Urja and Blandfort, Phil and Bankes, William and Krueger, David and Lubana, Ekdeep Singh and Krasheninnikov, Dmitrii},
+  journal = {arXiv preprint arXiv:2506.10805},
+  year    = {2025}
+}
+
+@misc{macdiarmid2024sleeperprobes,
+  title  = {Simple probes can catch sleeper agents},
+  author = {MacDiarmid, Monte and Maxwell, Timothy and Schiefer, Nicholas and Mu, Jesse and Kaplan, Jared and Duvenaud, David and Bowman, Sam and Tamkin, Alex and Perez, Ethan and Sharma, Mrinank and Denison, Carson and Hubinger, Evan},
+  year   = {2024},
+  month  = apr,
+  url    = {https://www.anthropic.com/research/probes-catch-sleeper-agents},
+  note   = {Anthropic research post, 2024-04-23}
+}
+
+@article{gould2026thinkfast,
+  title   = {Think Fast: Estimating No-{CoT} Task-Completion Time Horizons of Frontier {AI} Models},
+  author  = {Gould, Dewi and Ward, Francis Rhys and Woodruff, Anders Cairns and Arike, Rauno and Hills, Josh and Serrano, Alex and Caspary, Ida and Brown, Jason Ross and Jiao, Jo J. and Leask, Patrick and Stone, Twm and Potham, Ram and Stan, Ionut Gabriel and Mayne, Harry and Hellsten, Simeon and Biswas, Shubhorup and Azarbal, Ariana and Anderson, William L. and Najt, Elle and Greenblatt, Ryan and Stastny, Julian},
+  journal = {arXiv preprint arXiv:2606.07157},
+  year    = {2026}
+}
+
+@misc{greenblatt2025nocot,
+  title        = {Measuring no {CoT} math time horizon (single forward pass)},
+  author       = {Greenblatt, Ryan},
+  howpublished = {Redwood Research blog},
+  year         = {2025},
+  month        = dec,
+  url          = {https://blog.redwoodresearch.org/p/measuring-no-cot-math-time-horizon},
+  note         = {Posted 2025-12-26}
+}
+
+@article{yang2024shortcuts,
+  title   = {Do Large Language Models Perform Latent Multi-Hop Reasoning without Exploiting Shortcuts?},
+  author  = {Yang, Sohee and Kassner, Nora and Gribovskaya, Elena and Riedel, Sebastian and Geva, Mor},
+  journal = {arXiv preprint arXiv:2411.16679},
+  year    = {2024}
+}
+
+@article{balesni2024twohop,
+  title   = {Lessons from Studying Two-Hop Latent Reasoning},
+  author  = {Balesni, Mikita and Korbak, Tomek and Evans, Owain},
+  journal = {arXiv preprint arXiv:2411.16353},
+  year    = {2024}
+}
+
+@article{biran2024hopping,
+  title   = {Hopping Too Late: Exploring the Limitations of Large Language Models on Multi-Hop Queries},
+  author  = {Biran, Eden and Gottesman, Daniela and Yang, Sohee and Geva, Mor and Globerson, Amir},
+  journal = {arXiv preprint arXiv:2406.12775},
+  year    = {2024}
+}
+
+@article{emmons2025necessary,
+  title   = {When Chain of Thought is Necessary, Language Models Struggle to Evade Monitors},
+  author  = {Emmons, Scott and Jenner, Erik and Elson, David K. and Saurous, Rif A. and Rajamanoharan, Senthooran and Chen, Heng and Shafkat, Irhum and Shah, Rohin},
+  journal = {arXiv preprint arXiv:2507.05246},
+  year    = {2025}
+}
+
+@article{guan2025monitorability,
+  title   = {Monitoring Monitorability},
+  author  = {Guan, Melody Y. and Wang, Miles and Carroll, Micah and Dou, Zehao and Wei, Annie Y. and Williams, Marcus and Arnav, Benjamin and Huizinga, Joost and Kivlichan, Ian and Glaese, Mia and Pachocki, Jakub and Baker, Bowen},
+  journal = {arXiv preprint arXiv:2512.18311},
+  year    = {2025}
+}
+
+@article{chen2025reasoningsay,
+  title   = {Reasoning Models Don't Always Say What They Think},
+  author  = {Chen, Yanda and Benton, Joe and Radhakrishnan, Ansh and Uesato, Jonathan and Denison, Carson and Schulman, John and Somani, Arushi and Hase, Peter and Wagner, Misha and Roger, Fabien and Mikulik, Vlad and Bowman, Samuel R. and Leike, Jan and Kaplan, Jared and Perez, Ethan},
+  journal = {arXiv preprint arXiv:2505.05410},
+  year    = {2025}
+}
+
+@article{turpin2023unfaithful,
+  title   = {Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting},
+  author  = {Turpin, Miles and Michael, Julian and Perez, Ethan and Bowman, Samuel R.},
+  journal = {arXiv preprint arXiv:2305.04388},
+  year    = {2023}
+}
+
+@article{yang2023opro,
+  title   = {Large Language Models as Optimizers},
+  author  = {Yang, Chengrun and Wang, Xuezhi and Lu, Yifeng and Liu, Hanxiao and Le, Quoc V. and Zhou, Denny and Chen, Xinyun},
+  journal = {arXiv preprint arXiv:2309.03409},
+  year    = {2023}
+}
+
+@article{zhou2022ape,
+  title   = {Large Language Models Are Human-Level Prompt Engineers},
+  author  = {Zhou, Yongchao and Muresanu, Andrei Ioan and Han, Ziwen and Paster, Keiran and Pitis, Silviu and Chan, Harris and Ba, Jimmy},
+  journal = {arXiv preprint arXiv:2211.01910},
+  year    = {2022}
+}
+
+@article{chao2023pair,
+  title   = {Jailbreaking Black Box Large Language Models in Twenty Queries},
+  author  = {Chao, Patrick and Robey, Alexander and Dobriban, Edgar and Hassani, Hamed and Pappas, George J. and Wong, Eric},
+  journal = {arXiv preprint arXiv:2310.08419},
+  year    = {2023}
+}
+
+@article{agrawal2025gepa,
+  title   = {{GEPA}: Reflective Prompt Evolution Can Outperform Reinforcement Learning},
+  author  = {Agrawal, Lakshya A. and Tan, Shangyin and Soylu, Dilara and Ziems, Noah and Khare, Rishi and Opsahl-Ong, Krista and Singhvi, Arnav and Shandilya, Herumb and Ryan, Michael J. and Jiang, Meng and Potts, Christopher and Sen, Koushik and Dimakis, Alexandros G. and Stoica, Ion and Klein, Dan and Zaharia, Matei and Khattab, Omar},
+  journal = {arXiv preprint arXiv:2507.19457},
+  year    = {2025}
+}
+
+@article{boxo2025textual,
+  title   = {Linear probes rely on textual evidence: Results from leakage mitigation studies in language models},
+  author  = {Boxo, Gerard and Neelappa, Aman and Raval, Shivam},
+  journal = {arXiv preprint arXiv:2509.21344},
+  year    = {2025}
+}
+
+@article{mann2025whitebear,
+  title   = {Don't Think of the White Bear: Ironic Negation in Transformer Models Under Cognitive Load},
+  author  = {Mann, Logan and Saxena, Nayan and Tandon, Sarah and Sun, Chenhao and Toteja, Savar and Zhu, Kevin},
+  journal = {arXiv preprint arXiv:2511.12381},
+  year    = {2025}
+}
+
+@article{zou2023repe,
+  title   = {Representation Engineering: A Top-Down Approach to {AI} Transparency},
+  author  = {Zou, Andy and Phan, Long and Chen, Sarah and Campbell, James and Guo, Phillip and Ren, Richard and Pan, Alexander and Yin, Xuwang and Mazeika, Mantas and Dombrowski, Ann-Kathrin and Goel, Shashwat and Li, Nathaniel and Byun, Michael J. and Wang, Zifan and Mallen, Alex and Basart, Steven and Koyejo, Sanmi and Song, Dawn and Fredrikson, Matt and Kolter, J. Zico and Hendrycks, Dan},
+  journal = {arXiv preprint arXiv:2310.01405},
+  year    = {2023}
+}
+
+@article{heimersheim2024patching,
+  title   = {How to use and interpret activation patching},
+  author  = {Heimersheim, Stefan and Nanda, Neel},
+  journal = {arXiv preprint arXiv:2404.15255},
+  year    = {2024}
+}
+
+@article{zhang2023patching,
+  title   = {Towards Best Practices of Activation Patching in Language Models: Metrics and Methods},
+  author  = {Zhang, Fred and Nanda, Neel},
+  journal = {arXiv preprint arXiv:2309.16042},
+  year    = {2023}
+}
+
+@article{binder2024lookinginward,
+  title   = {Looking Inward: Language Models Can Learn About Themselves by Introspection},
+  author  = {Binder, Felix J. and Chua, James and Korbak, Tomek and Sleight, Henry and Hughes, John and Long, Robert and Perez, Ethan and Turpin, Miles and Evans, Owain},
+  journal = {arXiv preprint arXiv:2410.13787},
   year    = {2024}
 }
