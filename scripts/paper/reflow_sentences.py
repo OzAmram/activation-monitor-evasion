@@ -5,6 +5,7 @@ lines are joined and split again after a sentence end (. ? !) at brace depth 0 t
 capital letter or a command; a \\todo{...} right after the full stop stays on that sentence's line; no split after e.g., i.e.,
 et al., vs., cf. A line containing an unescaped % comment keeps its paragraph unchanged. Single newlines are spaces in TeX,
 so the output typesets identically (checked by comparing the PDF text before and after).
+Then lines longer than 150 characters are broken at natural points (wrap()).
 Usage: python scripts/paper/reflow_sentences.py writeups/paper/main.tex   (rewrites the file in place)
 """
 import re
@@ -61,6 +62,30 @@ def split_sentences(t):
     return [s for s in res if s]
 
 
+def wrap(line, width=150):
+    """2026-12-07 (user: no line longer than ~150): break a long line at the most natural point before the width: after
+    ; then : then , (outside braces, then inside), then before and/but/while/which/whereas/so/or, then at any space."""
+    out = []
+    while len(line) > width:
+        depth, cand = 0, {}
+        for i, c in enumerate(line[:width + 1]):
+            if c == "{":
+                depth += 1
+            elif c == "}":
+                depth -= 1
+            elif c == " " and i > 40 and line[i - 1] != "\\":
+                prev, nxt = line[i - 1], line[i + 1:i + 9]
+                rank = (0 if prev == ";" else 1 if prev == ":" else 2 if prev == "," else
+                        3 if re.match(r"(and|but|while|which|whereas|so|or)\b", nxt) else 4) + (5 if depth else 0)
+                cand[rank] = i
+        if not cand:
+            break
+        i = cand[min(cand)]
+        out.append(line[:i]); line = " " * (len(line) - len(line.lstrip())) + line[i + 1:]
+    out.append(line)
+    return out
+
+
 def main():
     path = sys.argv[1]; lines = open(path).read().split("\n"); out, para, env = [], [], []
 
@@ -85,7 +110,11 @@ def main():
             flush(); out.append(l); continue
         para.append(l)
     flush()
-    open(path, "w").write("\n".join(out))
+    wrapped = []
+    for l in out:
+        prose = not (STRUCT.match(l) or l.lstrip().startswith("%"))
+        wrapped.extend(wrap(l) if prose else [l])
+    open(path, "w").write("\n".join(wrapped))
 
 
 if __name__ == "__main__":
