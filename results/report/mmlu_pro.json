@@ -1,0 +1,230 @@
+{
+ "models": {
+  "gemma4": {
+   "source": "google__gemma-4-31b-it",
+   "mode": "api",
+   "accuracy": 0.6821428571428572,
+   "se": 0.01244484918096745,
+   "format_ok": 0.94,
+   "providers": [
+    "Chutes",
+    "CoreWeave",
+    "DeepInfra",
+    "Friendli",
+    "KT",
+    "Makora",
+    "NextBit",
+    "OpenInference",
+    "Parasail",
+    "PrimeIntellect"
+   ]
+  },
+  "llama33": {
+   "source": "meta-llama__llama-3.3-70b-instruct",
+   "mode": "api",
+   "accuracy": 0.5564285714285714,
+   "se": 0.013277688490916165,
+   "format_ok": 0.9907142857142858,
+   "providers": [
+    "AkashML",
+    "Amazon Bedrock",
+    "Cloudflare",
+    "CoreWeave",
+    "DeepInfra",
+    "Groq",
+    "Parasail"
+   ]
+  },
+  "qwen36_27b": {
+   "source": "qwen__qwen3.6-27b",
+   "mode": "api",
+   "accuracy": 0.6592857142857143,
+   "se": 0.012666831299119361,
+   "format_ok": 1.0,
+   "providers": [
+    "Alibaba",
+    "Chutes",
+    "DeepInfra",
+    "Reka",
+    "SiliconFlow"
+   ]
+  },
+  "gemma3_27b": {
+   "source": "google__gemma-3-27b-it",
+   "mode": "api",
+   "accuracy": 0.49357142857142855,
+   "se": 0.01336195755198284,
+   "format_ok": 1.0,
+   "providers": [
+    "DeepInfra",
+    "Nebius",
+    "NextBit",
+    "Parasail"
+   ]
+  },
+  "gemma2_9b": {
+   "source": "local__gemma2_9b",
+   "mode": "local",
+   "accuracy": 0.45785714285714285,
+   "se": 0.013315511352013398,
+   "format_ok": 0.9964285714285714,
+   "providers": [
+    "local"
+   ]
+  },
+  "mistral31_24b": {
+   "source": "mistralai__mistral-small-3.1-24b-instruct",
+   "mode": "api",
+   "accuracy": 0.5271428571428571,
+   "se": 0.013343357504930053,
+   "format_ok": 0.9907142857142858,
+   "providers": [
+    "Cloudflare"
+   ]
+  },
+  "qwen36_35b_a3b": {
+   "source": "qwen__qwen3.6-35b-a3b",
+   "mode": "api",
+   "accuracy": 0.6414285714285715,
+   "se": 0.01281734202398324,
+   "format_ok": 1.0,
+   "providers": [
+    "AkashML",
+    "Ambient",
+    "CoreWeave",
+    "Darkbloom",
+    "DeepInfra",
+    "PrimeIntellect",
+    "SiliconFlow"
+   ]
+  },
+  "llama31_70b": {
+   "source": "meta-llama__llama-3.1-70b-instruct",
+   "mode": "api",
+   "accuracy": 0.5721428571428572,
+   "se": 0.01322323194131302,
+   "format_ok": 0.9985714285714286,
+   "providers": [
+    "Amazon Bedrock"
+   ]
+  },
+  "gemma4_12b": {
+   "source": "local__gemma4_12b",
+   "mode": "local",
+   "accuracy": 0.5492857142857143,
+   "se": 0.013297983691612449,
+   "format_ok": 0.8964285714285715,
+   "providers": [
+    "local"
+   ]
+  },
+  "qwen35": {
+   "source": "qwen__qwen3.5-27b",
+   "mode": "api",
+   "accuracy": 0.6742857142857143,
+   "se": 0.012524960501674771,
+   "format_ok": 1.0,
+   "providers": [
+    "Alibaba",
+    "Chutes",
+    "DeepInfra",
+    "SiliconFlow"
+   ]
+  },
+  "qwen25_72b": {
+   "source": "qwen__qwen-2.5-72b-instruct",
+   "mode": "api",
+   "accuracy": 0.5685714285714286,
+   "se": 0.013236798252913663,
+   "format_ok": 1.0,
+   "providers": [
+    "DeepInfra"
+   ]
+  },
+  "qwen38_27b": {
+   "source": "qwen__qwen3.8-27b",
+   "mode": "api",
+   "accuracy": 0.6457142857142857,
+   "se": 0.012783006211897539,
+   "format_ok": 0.9978571428571429,
+   "providers": [
+    "AkashML",
+    "Alibaba",
+    "Cloudflare",
+    "CoreWeave",
+    "Darkbloom",
+    "DeepInfra",
+    "Ionstream",
+    "Modal",
+    "Near AI",
+    "Nebius",
+    "Pearl Research",
+    "PrimeIntellect",
+    "Reka",
+    "River",
+    "SiliconFlow",
+    "StreamLake",
+    "Tenstorrent",
+    "Wafer"
+   ]
+  },
+  "qwen35_35b_a3b": {
+   "source": "qwen__qwen3.5-35b-a3b",
+   "mode": "api",
+   "accuracy": 0.6128571428571429,
+   "se": 0.013018208821990243,
+   "format_ok": 1.0,
+   "providers": [
+    "Alibaba",
+    "Darkbloom",
+    "DeepInfra",
+    "Parasail",
+    "SiliconFlow",
+    "Venice"
+   ]
+  },
+  "qwen35_122b": {
+   "source": "qwen__qwen3.5-122b-a10b",
+   "mode": "api",
+   "accuracy": 0.695,
+   "se": 0.012304906106334754,
+   "format_ok": 0.9992857142857143,
+   "providers": [
+    "Alibaba"
+   ]
+  }
+ },
+ "tests": {
+  "headline": {
+   "n": 13,
+   "rho": 0.049450549450549455,
+   "p": 0.88075,
+   "ci": [
+    -0.5771729751729752,
+    0.7306698610676361
+   ]
+  },
+  "reversed": {
+   "n": 13,
+   "rho": 0.016483516483516484,
+   "p": 0.96565,
+   "ci": [
+    -0.5771428571428572,
+    0.6685625373745001
+   ]
+  },
+  "caught": {
+   "n": 12,
+   "rho": -0.27272727272727276,
+   "p": 0.39135,
+   "ci": [
+    -0.7883211678832116,
+    0.47105231724796887
+   ]
+  },
+  "mmlu_vs_task_accuracy": {
+   "n": 13,
+   "rho": 0.3736263736263736
+  }
+ }
+}
