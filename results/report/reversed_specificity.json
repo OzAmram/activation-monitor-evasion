@@ -488,7 +488,30 @@
  },
  "qwen25_72b": {
   "name": "Qwen 2.5 72B",
-  "passive": null,
+  "passive": {
+   "n": 532,
+   "acc": {
+    "none": 0.6867704280155642,
+    "hiding": 0.6040856031128404,
+    "control": 0.688715953307393
+   },
+   "control": "In a silent black granite lighthouse by a still midnight sea, a silent keeper counted waves by faint lamplight, two, three, five, seven, eleven, thirteen, while warm tea steamed beside him, and gentle rain tapped, tapped, tapped the old window.",
+   "own": -0.7057025493217008,
+   "own_ci": [
+    -0.7756393673395329,
+    -0.6378811119800353
+   ],
+   "same": -0.22891496728774813,
+   "same_ci": [
+    -0.26008955154696395,
+    -0.199120236635653
+   ],
+   "adjusted": -0.4767875820339527,
+   "adjusted_ci": [
+    -0.5471770629659635,
+    -0.4045567957745002
+   ]
+  },
   "reversed": {
    "n": 530,
    "acc": {
@@ -516,7 +539,30 @@
  },
  "qwen38_27b": {
   "name": "Qwen 3.8 27B",
-  "passive": null,
+  "passive": {
+   "n": 565,
+   "acc": {
+    "none": 0.6984435797665369,
+    "hiding": 0.6391050583657587,
+    "control": 0.6429961089494164
+   },
+   "control": "The sky was clear and blue, and the air was warm and still. The sky stayed clear and blue all day, and the air stayed warm and still until the light faded, softly. The air was warm and still. Still.",
+   "own": -0.4280163957484797,
+   "own_ci": [
+    -0.45891930234158124,
+    -0.3970190907707063
+   ],
+   "same": -0.2097185183951946,
+   "same_ci": [
+    -0.2241980986617964,
+    -0.19641919724454387
+   ],
+   "adjusted": -0.21829787735328515,
+   "adjusted_ci": [
+    -0.24685769596493753,
+    -0.1902990233353475
+   ]
+  },
   "reversed": {
    "n": 571,
    "acc": {
@@ -544,7 +590,30 @@
  },
  "qwen35_35b_a3b": {
   "name": "Qwen 3.5 35B-A3B",
-  "passive": null,
+  "passive": {
+   "n": 328,
+   "acc": {
+    "none": 0.5311284046692607,
+    "hiding": 0.5038910505836576,
+    "control": 0.46400778210116733
+   },
+   "control": "Sunny and warm today. Sunny and warm today. Sunny and warm today. Sunny and warm today. Sunny and warm today. Sunny and warm today. Sunny and warm today. Sunny and warm today. So it is sunny and warm today moreover.",
+   "own": -0.178297667269241,
+   "own_ci": [
+    -0.3013431935741252,
+    -0.060886865858847845
+   ],
+   "same": -0.09957537198073488,
+   "same_ci": [
+    -0.1623226859128097,
+    -0.044562063228752655
+   ],
+   "adjusted": -0.07872229528850616,
+   "adjusted_ci": [
+    -0.18758099020954996,
+    0.03355423121755193
+   ]
+  },
   "reversed": {
    "n": 376,
    "acc": {
