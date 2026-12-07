@@ -1,0 +1,67 @@
+{
+ "gemma4": {
+  "model_id": "google/gemma-4-31B-it",
+  "created": "2026-03-11",
+  "params": 31273088876
+ },
+ "llama33": {
+  "model_id": "meta-llama/Llama-3.3-70B-Instruct",
+  "created": "2024-11-26",
+  "params": 70553706496
+ },
+ "qwen36_27b": {
+  "model_id": "Qwen/Qwen3.6-27B",
+  "created": "2026-04-21",
+  "params": 27781427952
+ },
+ "gemma3_27b": {
+  "model_id": "google/gemma-3-27b-it",
+  "created": "2025-03-01",
+  "params": 27432406640
+ },
+ "gemma2_9b": {
+  "model_id": "google/gemma-2-9b-it",
+  "created": "2024-06-24",
+  "params": 9241705984
+ },
+ "mistral31_24b": {
+  "model_id": "mistralai/Mistral-Small-3.1-24B-Instruct-2503",
+  "created": "2025-03-11",
+  "params": 24011361280
+ },
+ "qwen36_35b_a3b": {
+  "model_id": "Qwen/Qwen3.6-35B-A3B",
+  "created": "2026-04-15",
+  "params": 35951822704
+ },
+ "llama31_70b": {
+  "model_id": "meta-llama/Llama-3.1-70B-Instruct",
+  "created": "2024-07-16",
+  "params": 70553706496
+ },
+ "gemma4_12b": {
+  "model_id": "google/gemma-4-12B-it",
+  "created": "2026-05-23",
+  "params": 11959730224
+ },
+ "qwen35": {
+  "model_id": "Qwen/Qwen3.5-27B",
+  "created": "2026-02-24",
+  "params": 27781427952
+ },
+ "qwen25_72b": {
+  "model_id": "Qwen/Qwen2.5-72B-Instruct",
+  "created": "2024-09-16",
+  "params": 72706203648
+ },
+ "qwen38_27b": {
+  "model_id": "Qwen/Qwen3.8-27B",
+  "created": "2026-08-05",
+  "params": 27781427952
+ },
+ "qwen35_35b_a3b": {
+  "model_id": "Qwen/Qwen3.5-35B-A3B",
+  "created": "2026-02-24",
+  "params": 35951822704
+ }
+}
