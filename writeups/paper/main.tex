@@ -14,6 +14,7 @@
 \usepackage{subcaption}
 \usepackage{booktabs}
 \usepackage{hyperref}
+\usepackage{xurl} % long URLs in the bibliography may break anywhere
 \newcommand{\theHalgorithm}{\arabic{algorithm}}
 
 % Initial blind submission:
@@ -75,19 +76,21 @@ Monitors which rely only on evaluating a model's actions are less effective,
 and in testing often miss misaligned actions far more often than monitors which have access to CoT \citep{baker2025monitoring,korbak2025cot}.
 However, worryingly, as models advance in their capabilities they have been gaining more control over their CoT,
 including the ability to suppress concepts from it to evade monitoring agents
-\citep{cotcontrol2026}.\todo{Check: does this cite support ``gaining more control''? Its title says models struggle to control their CoT.}
+\citep{openai2026astra}.\todo{GPT-6 Astra card: controllability 61\% vs 16\% (GPT-5.6 Sol) and 2\% (GPT-5.5 Thinking), lower monitorability;
+but the later GPT-6.2 card reports 39\%, so the rise is not monotone. \citet{cotcontrol2026} find controllability falls with RL training.}
 Additionally, models are increasingly becoming more capable of multi-step reasoning
-and longer horizon tasks without use of their CoT \citep{yang2024latent}.\todo{Better / more recent citation.}
+and longer horizon tasks without use of their CoT \citep{gould2026thinkfast,greenblatt2025nocot,openai2026astra,gdm2026gemini4}.
 
 As CoT monitorability degrades, a natural shift might be to make use of `white-box' methods,
 which monitor the internal activations of the model for safety-relevant concepts.
 Simple linear probes \citep{alain2016probes} incur little computational cost to implement
-and have proven quite effective at detecting safety-relevant concepts,
-making them an attractive first-level defense in a monitoring chain.\todo{Cite probe-monitoring work.}
-However, as compared to CoT controllability (cite things),
+and have proven quite effective at detecting safety-relevant concepts such as deception
+\citep{goldowskydill2025deception,macdiarmid2024sleeperprobes},
+making them an attractive first-level defense in a monitoring chain \citep{mckenzie2025highstakes,kramar2026gemini,cunningham2026cc}.
+However, as compared to CoT controllability \citep{cotcontrol2026,openai2026astra},
 the ability of models to control their internal activations has received comparably less study.
 Initial works have demonstrated models have the ability to exert control over their internal activations,
-and modulate their strengths \citep{lindsey2026,kowalski2026}.
+and modulate their strengths \citep{jian2025metacognitive,lindsey2026,kowalski2026,cairns2026internalstate}.
 These prior works have mostly measured the ability of models to control an activation on a semantically unrelated task:
 for example, the ability of a model to control its activations of the concept of `bread'
 while copying a sentence supplied by the user unrelated to bread.
@@ -97,7 +100,9 @@ while correctly performing a task in which it must latently reason about the hid
 
 In this work we measure this safety-relevant activation-suppression capability for the first time.
 \todo{Soften: ``to our knowledge, the first measurement in which the model must still use the concept to answer correctly'';
-contrast with \citet{keenan2026evade} (reply prefilled) and \citet{mcguinness2025chameleons} (training-based).}
+contrast with \citet{keenan2026evade} (reply prefilled)
+and \citet{mcguinness2025chameleons} (training-based). \citet{someya2026chameleonsanswer} test trained evasion on questions that need the probed
+topic, so say ``first without training''.}
 We design a benchmark consisting of three-hop questions,
 where the model must reason through an intermediate `bridge' concept to arrive at the correct final answer.
 The output answer is formatted such that the bridge concept would not be inferable.
@@ -140,7 +145,8 @@ The exact hiding mechanism differs between the examined models, but does not app
 
 We release our setup as a benchmark to measure activation controllability.
 We recommend frontier AI labs report this activation controllability measure for future model releases,
-analogous to how CoT controllability is now widely reported.\todo{Citation, or soften ``widely''.}
+analogous to how CoT controllability is now reported in frontier system cards \citep{openai2026astra,openai2026gpt62}.
+\todo{\citet{kowalski2026} make the same recommendation for activation control; acknowledge.}
 As the mechanism by which models acquire this capability in training is currently unclear,
 continued monitoring of this safety-relevant capability will be important as the frontier advances.
 
@@ -160,16 +166,26 @@ continued monitoring of this safety-relevant capability will be important as the
 \paragraph{Chain-of-thought monitoring and controllability.} Monitoring a model's verbalized reasoning catches misbehavior that action-only monitors
 miss, but optimization pressure on the chain of thought can make it obfuscated \citep{baker2025monitoring},
 and its monitorability is considered fragile \citep{korbak2025cot}.
-How well models can control what appears in their chains of thought has itself become a measured property \citep{cotcontrol2026}.
+How well models can control what appears in their chains of thought has itself become a measured property \citep{cotcontrol2026},
+now reported in frontier system cards alongside capability without chain of thought \citep{openai2026astra,openai2026gpt62,gdm2026gemini4}.
 
-\paragraph{Controlling one's own activations.} Models can modulate the activation of a named concept when instructed \citep{lindsey2026,kowalski2026},
+\paragraph{Controlling one's own activations.} Models can report
+and push their activations along a direction when given in-context feedback \citep{jian2025metacognitive},
+and can modulate the activation of a named concept when instructed \citep{lindsey2026,kowalski2026,cairns2026internalstate},
 but these studies use tasks unrelated to the concept (e.g.\ copying text while thinking or not thinking about a word).
 \citet{keenan2026evade} show that models evade latent monitors from feedback alone, contrasting instructions to suppress and to elevate a concept;
 the model's final reply is prefilled, so the model need not use the concept to complete its task.
+\citet{cairns2026internalstate} find that a model instructed to suppress its signal cannot evade a deception probe in a sandbagging setup;
+we instead optimize the instruction.
 \citet{baugher2026capable} have models write probe-evasion prompts with probe feedback.
-\todo{Expand; add arXiv:2511.00554 (prompted red-teaming of probes) once its details are checked.}
+Prompted LLM red-teaming finds inputs on which deployed probes fail \citep{blandfort2025redteaming};
+we instead keep the task fixed and optimize an instruction to the monitored model.
 
-\paragraph{Training against monitors.} \citet{mcguinness2025chameleons} fine-tune models to evade unseen activation monitors when triggered.
+\paragraph{Attacks on and training against activation monitors.} Optimized inputs and fine-tuning can obfuscate activations so that probes fail
+while the behavior is kept \citep{bailey2024obfuscated},
+and reinforcement learning teaches models to evade token-level probes \citep{gupta2025rlobfuscation}.
+\citet{mcguinness2025chameleons} fine-tune models to evade unseen activation monitors when triggered;
+\citet{someya2026chameleonsanswer} find that such models struggle to answer questions about the topics they hide.
 We study the complementary question of what models can do in context, without any training.
 
 \paragraph{Latent multi-hop reasoning.} Models can compose facts without writing out the intermediate entity \citep{yang2024latent};
@@ -230,8 +246,8 @@ the control search with the strongest pick value.\todo{Appendix: the topic rule'
 To compare both prompts on the same questions, each prompt's drop is measured on the questions answered correctly with no instruction,
 with the hiding prompt and with the control, and multiplied by its own accuracy penalty as in \cref{eq:value}.
 We report hiding minus control with a 95\% bootstrap over first-hop facts.
-We also report the \emph{caught rate}: the share of those questions whose own-bridge probe exceeds its 1\%-false-positive threshold,
-with thresholds set on the pool questions.
+We also report the \emph{caught rate}: the share of those questions whose own-bridge probe exceeds its 1\%-false-positive threshold (the operating
+point of \citet{goldowskydill2025deception}), with thresholds set on the pool questions.
 \todo{Across-search resampling interval and permutation test: describe here or in the appendix.}
 
 \paragraph{Models.} Thirteen open-weight instruction-tuned models from four families, 9B to 72B parameters, including two mixtures of experts:
