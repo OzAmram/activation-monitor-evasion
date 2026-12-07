@@ -1,4 +1,4 @@
-"""LaTeX tables for the ICML paper (paper/tables/*.tex), generated from saved results so every number in them is
+"""LaTeX tables for the ICML paper (writeups/paper/tables/*.tex), generated from saved results so every number in them is
 reproducible (2026-12-07, user: start the paper draft). Inputs:
   <G>/*topicpaired_headline_d.json        headline: hiding − passive control, paired definition (scripts/report/fh2_headline.py --common)
   results/report/caught_rates.json        caught rates at 1% false positives (scripts/report/caught_rates.py)
@@ -17,11 +17,11 @@ sys.path.insert(0, str(Path(__file__).parent.parent / "report"))
 from multilayer_page import block  # noqa: E402
 from reversed_specificity import MODELS  # noqa: E402
 
-OUT = Path("paper/tables")
+OUT = Path("writeups/paper/tables")
 
 
-def ci(v, c, d=2):
-    return f"${v:+.{d}f}$ {{\\scriptsize [{c[0]:+.{d}f}, {c[1]:+.{d}f}]}}"
+def ci(v, c, d=2, size="scriptsize"):
+    return f"${v:+.{d}f}$ {{\\{size} [{c[0]:+.{d}f}, {c[1]:+.{d}f}]}}"
 
 
 def pct(x):
@@ -73,14 +73,15 @@ def main():
          r"probes at every layer after (before) the searched layer whose pool detection is at least 0.8, averaged. All in standard "
          r"deviations of the no-instruction score, same paired definition and bootstrap as Table~\ref{tab:main}.}",
          r"\label{tab:robust}",
+         r"\footnotesize", r"\setlength{\tabcolsep}{3.5pt}",
          r"\begin{tabular}{lcccccc}", r"\toprule",
          r" & \multicolumn{2}{c}{vs.\ passive control} & \multicolumn{2}{c}{vs.\ reversed control} & \multicolumn{2}{c}{Other layers} \\",
          r"\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7}",
          r"Model & Own & Specific & Own & Specific & Later & Earlier \\", r"\midrule"]
     for r in rows:
         p, v, ml = r["rs"].get("passive"), r["rs"].get("reversed"), r["ml"]
-        f = lambda x, k: ci(x[k], x[k + "_ci"]) if x else "--"
-        g = lambda b: ci(b["mean"], b["ci"]) if b and b.get("mean") is not None else "--"
+        f = lambda x, k: ci(x[k], x[k + "_ci"], size="tiny") if x else "--"
+        g = lambda b: ci(b["mean"], b["ci"], size="tiny") if b and b.get("mean") is not None else "--"
         L.append(f"{r['name']} & {f(p, 'own')} & {f(p, 'adjusted')} & {f(v, 'own')} & {f(v, 'adjusted')} & "
                  f"{g(ml.get('later') if not ml.get('pending') else None)} & {g(ml.get('earlier') if not ml.get('pending') else None)} \\\\")
     L += [r"\bottomrule", r"\end{tabular}", r"\end{table*}"]

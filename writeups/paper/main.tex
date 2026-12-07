@@ -5,6 +5,10 @@
 
 \documentclass{article}
 
+% Local builds use tectonic (XeTeX): Times needs the T1 encoding there. Overleaf (pdfLaTeX) is unaffected.
+\usepackage{iftex}
+\ifXeTeX\usepackage[T1]{fontenc}\fi
+
 \usepackage{microtype}
 \usepackage{graphicx}
 \usepackage{subcaption}
@@ -23,13 +27,12 @@
 \usepackage[textsize=tiny]{todonotes}
 %\usepackage[disable,textsize=tiny]{todonotes}
 
-\icmltitlerunning{Hiding a Concept from Activation Monitors While Still Using It}
+\icmltitlerunning{Hiding a Concept from Activation Monitors}
 
 \begin{document}
 
 \twocolumn[
   \icmltitle{Can Language Models Hide a Concept from Activation Monitors\\While Still Reasoning Through It?}
-  \todo[inline]{Working title.}
 
   \begin{icmlauthorlist}
     \icmlauthor{Anonymous Author}{anon}
@@ -41,6 +44,7 @@
 ]
 
 \printAffiliationsAndNotice{}
+\todo[inline]{Working title.}
 
 \begin{abstract}
 Linear probes on a model's internal activations are a cheap and promising way to monitor AI systems as chain-of-thought
