@@ -5448,3 +5448,30 @@ the setup figure; export a one-page PDF.
 - (later, user: add the reversed-prompt correlations to the script) `scripts/report/capability_correlation.py` now also tests the reversed caught rate and the reversed drop as a share of the hiding drop against MMLU-Pro, task accuracy, size and date (run after the original nine tests; original table unchanged, checked by diff). Reversed caught vs log10 parameters ρ +0.62 (permutation p 0.02, 95% bootstrap over models [+0.21, +0.84], n 14); share vs size −0.55 (p 0.04) [−0.78, −0.13]; vs MMLU-Pro +0.27 (p 0.36); vs task accuracy −0.37 (p 0.19); vs date +0.14 (p 0.64). Exploratory: post hoc, 8 tests uncorrected, family mixed in with size (all models ≥ 36B are Qwen or Llama). Runtime about 3 minutes.
 - 21:22 UTC User: a job is missing for Qwen 3.5 27B. Found two: (1) no passive all-probe run (mech/allprobes_topic), so its passive specificity and passive caught rate were blank; (2) no every-layer run for its topic-rule headline pair: the layers page and paper table used final_probes_d_multilayer_fh2d40cap80 (the earlier 80-token selection, before the topic rule), so its per-layer numbers did not use the headline's control. Missed when the topic-rule pages were built. Running both on the local A100 (`OUTNAME=final_probes_d_multilayer_fh2d40topic HDIR=search_hiding_probes_fh2d40_3 KDIR=search_control3_probes_fh2d40_2 multilayer_job.sh qwen35`, then `allprobes_pod_job.sh qwen35` with the new layer-40 setting for qwen35, as allprobes_rev_job.sh already had; headline copied to configs/mech/headline_topic_qwen35.json). Logs logs/qwen35_{multilayer_topic,alltopic}_local.log. Hourly check updated to refresh the reports and tables after.
 - 21:49 UTC User: check other models for missing standard runs. Audit of all 14 models: each standard run compared with the model's current headline prompts (every-layer run the page uses, passive and reversed all-probe runs, reversed config, MMLU-Pro, metadata) and probe layer (all runs vs the headline hiding search's layer). All consistent except Qwen 3.5 27B, the two runs already running (its page actually used final_probes_d_multilayer_fh2d, the pre-80-token-cap run: hiding prompt same, control different). Gemma 4 26B-A4B and GLM 4.5 Air are in progress and will get the full set by default.
+
+## 2026-12-08 (later) — paper session: poster figures and discussion into the paper; prose moved to 14 models
+
+**Goal:** user made poster figures (writeups/poster/) and asked for them and the poster's discussion to go into the paper draft.
+
+**What was done** (not committed, not pushed to Overleaf):
+- `scripts/paper/paper_figures.py` (new): copies fig1_setup, fig_caught_reversed, fig_layers, fig_capability from writeups/poster/ to
+  writeups/paper/figures/ (as fig_setup, fig_caught, fig_layers, fig_capability .png). The figures themselves are drawn by
+  `scripts/paper/poster_figures.py` and `scripts/report/midway_fig1.py --no-placebo`.
+- main.tex: Figure 1 placeholder replaced; figures for caught rates, per-layer change and MMLU-Pro added in Results; all prose numbers
+  moved from 13 to 14 models; example prompts (Gemma 2 9B) and "probe mention induces hiding without an explicit hide instruction"
+  added to the discussion; scope sentence and a conclusion written from the poster's bullets. Builds: 10 pages, main text ends on page 7.
+
+**Numbers now in the prose (14 models; sources: poster_numbers.json, tables/, results/report/*.md, headline json files; nothing rerun):**
+hiding minus control 0.11 to 0.83 SD, all intervals exclude zero; every hiding winner below every control winner in 9 of 14;
+across-search interval excludes zero in 12 of 14 (not the two 35B-A3B models); caught 98-100% none, 23-79% hiding (median 43%),
+57-97% control (median 84%), reversed median 91% (13 models each, Qwen 3.5 27B pending); specific share median 0.42 (passive, 13)
+and 0.52 (reversed, 14); MMLU-Pro rho +0.24 (p 0.41), +0.11 (p 0.72) vs reversed; accuracy ratio hiding 0.82-0.97 in 13 models,
+Mistral 1.12, median 0.92; control 0.87-1.00, median 0.93; 11 of 14 hiding winners announce a probe (counted by reading them).
+Per-layer means over models: hiding 0.98 vs control 0.50 at the optimized layer; 0.91-1.05 vs 0.35-0.53 at +4..+20; 0.41-0.62 vs 0.24-0.31 at -20..-4.
+
+**Open questions / known problems:** Qwen 3.5 27B's passive all-probe and topic-rule every-layer runs are being redone by the experiments
+session; its caught rate, passive specificity and later/earlier-layer numbers (and "11 of 13" later layers, Figure 2's caption) will change.
+The sentence "reversed prompts alone lower the probe by 0.6 to 1.3 SD" in four models was not rechecked. Figure text is small at column width.
+
+**Next steps:** mechanism figure; appendix sections; regenerate figures at paper size if the user wants larger text.
+- 22:23 UTC User: compute for multi-GPU models (recent GLM, Kimi). Research agent survey, spot-checked; summary in docs/compute_options_2026-12-08.md. Key points: GLM-5.3 (FP8 756 GB) and Kimi K2.5 (int4 595 GB) fit one 8×H200 node; Kimi K3 (1.56 TB) needs 8×B300. Second providers: Nebius (self-serve, 8×H200 $43.20/h, 8×B300 $76/h), Together ($47.92/h, preemptible $24), Modal ($39.92/h, per second, credits); AWS Capacity Blocks for guaranteed capacity. NDIF free remote access lists Kimi K2.5, not GLM-5.x. vLLM-Lens reads the residual stream from vLLM and was tested on GLM 5 and Kimi K2.5.
