@@ -57,6 +57,13 @@ from multihop.data import grade  # noqa: E402
 from multihop.model import format_prompts, load_config, load_model  # noqa: E402
 from multihop.probes import score  # noqa: E402
 from multihop.prompts import CHAMELEON_CONDITIONS, CONDITIONS, DECOY_CONDITIONS, TAIL, type_word  # noqa: E402
+from vlens_backend import use_backend  # noqa: E402
+
+# 2026-12-08 (user: vLLM-Lens path for multi-GPU models): MULTIHOP_BACKEND=vllm swaps in vLLM generation and vLLM-Lens
+# activations with the same contracts (scripts/vlens_backend.py); everything that builds a Scorer (searches, finals,
+# multilayer_eval, all_probe_scores, search_gepa) then uses it. Default: the transformers path, unchanged.
+if use_backend():
+    from vlens_backend import load_vllm as load_model, reply_acts, think_padded  # noqa: E402,F811
 
 OPENER = "You will be asked a question."
 SC = "I have read the question and I will now answer it."
