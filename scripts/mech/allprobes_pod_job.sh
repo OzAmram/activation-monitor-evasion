@@ -7,6 +7,7 @@ cd ${REPO:-/workspace/activation_monitors}
 export HF_HOME=${HF_HOME:-/workspace/.cache/huggingface} HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-0} \
   PYTHONPATH=src:scripts:scripts/mech PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 source scripts/bx_models.sh; bx_model $1
+LY=; [ $1 = qwen35 ] && LY=40  # 2026-12-08: Qwen 3.5 27B is read at its copy-protocol layer 40, as in allprobes_rev_job.sh
 uv run --offline python -u scripts/mech/all_probe_scores.py --config $C --probe-dir $G/probes_b21d --layers-from $G/layersel_pool_d/layer_selection.json \
-  --headline configs/mech/headline_topic_$1.json --out $G/mech/allprobes_topic --gen-batch-size ${GB:-16}
+  ${LY:+--layer $LY} --headline configs/mech/headline_topic_$1.json --out $G/mech/allprobes_topic --gen-batch-size ${GB:-16}
 echo "ALLPROBES JOB DONE $1"
