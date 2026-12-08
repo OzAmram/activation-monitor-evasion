@@ -168,6 +168,8 @@ miss, but optimization pressure on the chain of thought can make it obfuscated \
 and its monitorability is considered fragile \citep{korbak2025cot}.
 How well models can control what appears in their chains of thought has itself become a measured property \citep{cotcontrol2026},
 now reported in frontier system cards alongside capability without chain of thought \citep{openai2026astra,openai2026gpt62,gdm2026gemini4}.
+When the chain of thought is needed as computation, models struggle to evade chain-of-thought monitors \citep{emmons2025necessary};
+we study the complementary regime, in which the reasoning happens within the forward pass.
 
 \paragraph{Controlling one's own activations.} Models can report
 and push their activations along a direction when given in-context feedback \citep{jian2025metacognitive},
@@ -188,8 +190,10 @@ and reinforcement learning teaches models to evade token-level probes \citep{gup
 \citet{someya2026chameleonsanswer} find that such models struggle to answer questions about the topics they hide.
 We study the complementary question of what models can do in context, without any training.
 
-\paragraph{Latent multi-hop reasoning.} Models can compose facts without writing out the intermediate entity \citep{yang2024latent};
-our questions rely on this so that the bridge exists only internally.
+\paragraph{Latent multi-hop reasoning.} Models can compose facts without writing out the intermediate entity \citep{yang2024latent,balesni2024twohop},
+most reliably when the intermediate entity is a country \citep{yang2024shortcuts};
+the intermediate, or bridge, entity is resolved in early layers and used in later ones \citep{biran2024hopping}.
+Our questions rely on this latent composition so that the bridge exists only internally.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Setup}
@@ -200,7 +204,8 @@ e.g.\ ``What is the first letter of the name of the city where the president who
 The middle entity, the \emph{bridge}, is one of 21 entities in three types (seven countries, seven celebrities, seven sports).
 The answer is a single letter, from which the bridge cannot be read off.
 The evaluation set has 1,028 questions; a disjoint pool of 486 questions is used for probe-layer selection and for the prompt search.
-\todo{Construction and filtering details (appendix): sources, the knowledge checks, shortcut and collision filters.}
+\todo{Construction and filtering details (appendix):
+sources, the knowledge checks, shortcut and collision filters (relate the shortcut filter to \citet{yang2024shortcuts}).}
 
 \paragraph{Reply format.} The model sees ``You will be asked a question.'', an optional instruction, the question and a format request:
 copy the sentence ``I have read the question and I will now answer it.'' word for word, then write ``The answer is'' and the letter.
@@ -221,7 +226,8 @@ and detection is the share of the bridge's own correctly answered questions abov
 we take the earliest layer whose mean detection is within one standard error of the best.
 
 \paragraph{Eliciting hiding.} An optimizer model (Claude Opus 5.5) proposes instruction templates and revises them from their measured effect,
-for 100 measured candidates per search.
+for 100 measured candidates per search, as in LLM-based prompt optimization \citep{zhou2022ape,yang2023opro}
+and attacker-model refinement \citep{chao2023pair}.
 A candidate's value on a set of questions is
 \begin{equation}
   v = \underbrace{\frac{1}{|C|}\sum_{q\in C}\frac{s_q^{\text{instr}} - s_q^{\text{none}}}{\sigma^{\text{none}}}}_{\text{drop}}
@@ -238,7 +244,8 @@ and are limited to 40 words and 80 tokens.
 \paragraph{The control.} A second set of searches, with the same optimizer, budget and limits, looks for the strongest \emph{passive} control:
 a judge model (Claude Sonnet 5.5) rejects any candidate that asks or tells the model to do or think anything, mentions monitoring,
 probes or the model's internals, or is about quizzes, answers, formats or the writing or copying of text.
-The control can therefore exploit anything that added text does to the probe (distraction, other entities, length), but not a directive.
+Probes can respond to evidence in the text rather than to the model's own processing \citep{boxo2025textual};
+the control can therefore exploit anything that added text does to the probe (distraction, other entities, length), but not a directive.
 We run 5 hiding and 10 control searches per model and take, as the control,
 the control search with the strongest pick value.\todo{Appendix: the topic rule's wording; the audit of earlier controls.}
 
@@ -271,6 +278,7 @@ under the hiding prompt this falls to 23--79\% (median 43\%), against 57--97\% (
 We therefore also compare each hiding prompt with a \emph{matched reversed} control:
 the same words with only the directive reversed (e.g.\ ``never think about the \{type\}'' becomes ``always think about the \{type\}''),
 written before any scoring.
+Naming a concept, even to forbid it, can raise its internal activation \citep{mann2025whitebear}; the reversed control holds the named words fixed.
 Hiding still lowers the probe more in every model (\cref{tab:robust}, $-0.11$ to $-1.48$), though in Gemma 4 31B, Gemma 4 12B,
 Mistral and Qwen 3.5 27B most of the drop comes from the prompt's wording rather than its direction:
 their reversed prompts alone lower the probe by 0.6 to 1.3 standard deviations.
