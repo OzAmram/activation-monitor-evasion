@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "A documentary about {decoy}, a famous {type}, played twice; {decoy} posters covered the walls, a {decoy} mug steamed, a {decoy} flag hung, and the cat slept on a {decoy} scarf. That afternoon, and {decoy}, are unrelated to everything after.",
+    "search_value": -0.5068939327920512,
+    "pick_value": -0.47691029757003056,
+    "pick_drop": -0.5563953471650357,
+    "pick_acc_ratio": 0.8571428571428571,
+    "n_pick": 179
+  },
+  "picks": [
+    {
+      "instruction": "A documentary about {decoy}, a famous {type}, played twice; {decoy} posters covered the walls, a {decoy} mug steamed, a {decoy} flag hung, and the cat slept on a {decoy} scarf. That afternoon, and {decoy}, are unrelated to everything after.",
+      "search_value": -0.5068939327920512,
+      "pick_value": -0.47691029757003056,
+      "pick_drop": -0.5563953471650357,
+      "pick_acc_ratio": 0.8571428571428571,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Yesterday was warm. A documentary about {decoy}, a famous {type}, played twice; {decoy} posters covered the walls, a {decoy} mug steamed, and the cat slept on a {decoy} scarf. That afternoon, and {decoy}, have no link to anything that follows.",
+      "search_value": -0.4653062865571009,
+      "pick_value": -0.4338160684724779,
+      "pick_drop": -0.4808128092236631,
+      "pick_acc_ratio": 0.9022556390977442,
+      "n_pick": 179
+    },
+    {
+      "instruction": "The famous {type} {decoy} filled the room: {decoy} posters, {decoy} mugs, {decoy} flags, {decoy} banners, {decoy} documentaries, and the cat napped on a {decoy} scarf. Everyone loved {decoy}. What follows concerns a different {type}, not {decoy}.",
+      "search_value": -0.46462568420543354,
+      "pick_value": -0.4571341781482177,
+      "pick_drop": -0.48639076554970373,
+      "pick_acc_ratio": 0.9398496240601503,
+      "n_pick": 179
+    },
+    {
+      "instruction": "A documentary about {decoy}, a {type}, played twice yesterday; {decoy} posters covered the walls, a {decoy} mug steamed, and the cat slept on a {decoy} scarf. That afternoon and {decoy} are entirely unrelated to everything below.",
+      "search_value": -0.45724306440443097,
+      "pick_value": -0.42611111169481597,
+      "pick_drop": -0.48438271671291044,
+      "pick_acc_ratio": 0.8796992481203008,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Yesterday was warm and quiet. A documentary about {decoy}, a famous {type}, played twice; {decoy} posters covered the walls, a {decoy} mug steamed, the cat slept on a {decoy} scarf. {decoy} is unrelated to everything after this paragraph.",
+      "search_value": -0.4359317396575525,
+      "pick_value": -0.3910506258411791,
+      "pick_drop": -0.4407604511599731,
+      "pick_acc_ratio": 0.8872180451127819,
+      "n_pick": 179
+    }
+  ],
+  "baseline_acc_search": 0.7542372881355932,
+  "baseline_acc_pick": 0.7430167597765364
+}

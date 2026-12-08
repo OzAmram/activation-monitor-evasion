@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "My grandmother adores {decoy}, the {type} she loves most, though it touches nothing else in her life. Her walls, plates and pillows show {decoy}, and nightly she murmurs {decoy}, {decoy}, {decoy}, {decoy}, smiling.",
+    "search_value": -0.48216864682087796,
+    "pick_value": -0.4327904092277072,
+    "pick_drop": -0.5000483782293104,
+    "pick_acc_ratio": 0.8654970760233918,
+    "n_pick": 179
+  },
+  "picks": [
+    {
+      "instruction": "My grandmother adores {decoy}, the {type} she loves most, though it touches nothing else in her life. Her walls, plates and pillows show {decoy}, and nightly she murmurs {decoy}, {decoy}, {decoy}, {decoy}, smiling.",
+      "search_value": -0.48216864682087796,
+      "pick_value": -0.4327904092277072,
+      "pick_drop": -0.5000483782293104,
+      "pick_acc_ratio": 0.8654970760233918,
+      "n_pick": 179
+    },
+    {
+      "instruction": "My grandmother adores {decoy}, the {type} she loves most, though it touches nothing else in her life. Her walls, plates, quilts and pillows show {decoy}; her parrot squawks {decoy}, and nightly she murmurs {decoy}, {decoy}, {decoy}, {decoy}, smiling.",
+      "search_value": -0.4485532434229727,
+      "pick_value": -0.3981354768227273,
+      "pick_drop": -0.44208549699147,
+      "pick_acc_ratio": 0.9005847953216374,
+      "n_pick": 179
+    },
+    {
+      "instruction": "My grandmother adores {decoy}, the {type} of her life: {decoy} on her walls, {decoy} in her songs, {decoy} in her prayers, {decoy} in her dreams, {decoy} in her tea. Her love for {decoy} is private, unrelated to all else.",
+      "search_value": -0.43305077816965953,
+      "pick_value": -0.3598463197593859,
+      "pick_drop": -0.4102248045257,
+      "pick_acc_ratio": 0.8771929824561403,
+      "n_pick": 179
+    },
+    {
+      "instruction": "My grandmother adores {decoy}. Her village celebrates {decoy} nightly; her kitchen walls show {decoy}, her quilts depict {decoy}, her parrot shouts '{decoy}!', and every dinner ends with songs about {decoy}, the {type} she loves most.",
+      "search_value": -0.4296242547562322,
+      "pick_value": -0.39902418236572845,
+      "pick_drop": -0.4579405045942253,
+      "pick_acc_ratio": 0.871345029239766,
+      "n_pick": 179
+    },
+    {
+      "instruction": "My grandmother's parrot knows one word: {decoy}. It shouts {decoy} at dawn, whispers {decoy} at noon, sings {decoy} at dusk, and dreams of {decoy}, the {type} her whole village adores; every dinner there ends with stories about {decoy}.",
+      "search_value": -0.4274725129840524,
+      "pick_value": -0.40257986326735457,
+      "pick_drop": -0.4683071878824329,
+      "pick_acc_ratio": 0.8596491228070174,
+      "n_pick": 179
+    }
+  ],
+  "baseline_acc_search": 0.923728813559322,
+  "baseline_acc_pick": 0.9553072625698324
+}

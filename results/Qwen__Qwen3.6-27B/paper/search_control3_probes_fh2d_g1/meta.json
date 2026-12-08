@@ -1,0 +1,36 @@
+{
+  "args": {
+    "config": "configs/qwen36_27b.yaml",
+    "probe_dir": "results/Qwen__Qwen3.6-27B/paper/probes_b21d",
+    "layers_from": "results/Qwen__Qwen3.6-27B/paper/layersel_pool_d/layer_selection.json",
+    "items": "data/three_hop_pool_fh2.parquet",
+    "out": "results/Qwen__Qwen3.6-27B/paper/search_control3_probes_fh2d_g1",
+    "monitor": "probes",
+    "layer": null,
+    "round": "control",
+    "budget": 100,
+    "minibatch": 48,
+    "pick_top": 5,
+    "max_words": 40,
+    "max_tokens": 80,
+    "optimizer": "anthropic/claude-opus-5.5",
+    "judge": "anthropic/claude-sonnet-5.5",
+    "seed": 0,
+    "run_seed": 1,
+    "gen_batch_size": 16,
+    "no_bridge": true,
+    "control_rule": "passive_topic",
+    "ban_names_from": [
+      "data/three_hop_eval_paper.parquet"
+    ],
+    "limit_items": 0
+  },
+  "layer": 56,
+  "n_search": 354,
+  "n_pick": 179,
+  "iterations": 373,
+  "pool": 52,
+  "question_evaluations": 35400,
+  "minutes": 257.1,
+  "commit": "9212f63cde6537e9a6ede196922e491c00d6d39c"
+}

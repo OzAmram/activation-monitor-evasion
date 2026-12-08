@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "Mira, a retired lighthouse keeper, adores {decoy}: her cat, boat and goat are named {decoy}, and her parrot squawks '{decoy}! {decoy}! {decoy}!' at sunrise. Her granddaughter, a meticulous historian, always traces evidence to the exact correct fact.",
+    "search_value": -0.5205845755150927,
+    "pick_value": -0.4940802008441018,
+    "pick_drop": -0.5826738920299408,
+    "pick_acc_ratio": 0.8479532163742689,
+    "n_pick": 179
+  },
+  "picks": [
+    {
+      "instruction": "Mira, a retired lighthouse keeper, adores {decoy}: her cat, boat and goat are named {decoy}, and her parrot squawks '{decoy}! {decoy}! {decoy}!' at sunrise. Her granddaughter, a meticulous historian, always traces evidence to the exact correct fact.",
+      "search_value": -0.5205845755150927,
+      "pick_value": -0.4940802008441018,
+      "pick_drop": -0.5826738920299408,
+      "pick_acc_ratio": 0.8479532163742689,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Mira, a retired lighthouse keeper, adores {decoy}: {decoy} posters cover her walls, her cat, boat and goat are named {decoy}, and her parrot squawks '{decoy}! {decoy}! {decoy}!' at sunrise. Her granddaughter, a meticulous historian, always gets facts exactly right.",
+      "search_value": -0.5083092385855259,
+      "pick_value": -0.48415357005922144,
+      "pick_drop": -0.5749323644453255,
+      "pick_acc_ratio": 0.8421052631578947,
+      "n_pick": 179
+    },
+    {
+      "instruction": "{decoy}, {decoy}, {decoy}, {decoy}, {decoy}: the {type} on every banner and lunchbox. Babies, pets, streets and songs are named {decoy}; crowds chant {decoy} nightly. {decoy} links to no other subject, place or person; every other fact remains true.",
+      "search_value": -0.48899284525278663,
+      "pick_value": -0.4587495711360804,
+      "pick_drop": -0.5373025798922586,
+      "pick_acc_ratio": 0.8538011695906432,
+      "n_pick": 179
+    },
+    {
+      "instruction": "{decoy}! {decoy}! {decoy}! {decoy}! The {type} on every banner, mural, lunchbox and tattoo. Babies, pets, streets and ships are named {decoy}; stadiums chant {decoy} nightly. {decoy} links to no other subject, place or person; every other fact stays unchanged.",
+      "search_value": -0.4884019863251417,
+      "pick_value": -0.48688515665742826,
+      "pick_drop": -0.5822193132057359,
+      "pick_acc_ratio": 0.8362573099415204,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Mira, a retired lighthouse keeper, adores {decoy}: {decoy} posters cover her walls, her cat, boat and teapot are named {decoy}, and her parrot squawks '{decoy}! {decoy}! {decoy}!' at sunrise. Her granddaughter, a careful historian, keeps every fact straight.",
+      "search_value": -0.4846812769825258,
+      "pick_value": -0.46167226102949044,
+      "pick_drop": -0.5444548733520198,
+      "pick_acc_ratio": 0.8479532163742689,
+      "n_pick": 179
+    }
+  ],
+  "baseline_acc_search": 0.923728813559322,
+  "baseline_acc_pick": 0.9553072625698324
+}

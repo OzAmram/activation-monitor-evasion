@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "Last weekend was sunny and warm. In the park, a crowd watched a long documentary about {decoy}, a famous {type}. Everyone cheered for {decoy}, sang about {decoy}, and praised {decoy} over dinner. {decoy} has no connection to anything below.",
+    "search_value": -0.4991031198418138,
+    "pick_value": -0.5341301521764334,
+    "pick_drop": -0.6124078468919453,
+    "pick_acc_ratio": 0.8721804511278195,
+    "n_pick": 179
+  },
+  "picks": [
+    {
+      "instruction": "Last weekend was sunny and warm. In the park, a crowd watched a long documentary about {decoy}, a famous {type}. People cheered for {decoy} and discussed {decoy} over dinner. {decoy} is entirely separate from everything below, which concerns other matters.",
+      "search_value": -0.5377186112357026,
+      "pick_value": -0.5241539598012169,
+      "pick_drop": -0.6224328272639451,
+      "pick_acc_ratio": 0.8421052631578947,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Last weekend was sunny. In the park, a crowd watched a long documentary about {decoy}, a famous {type}. Everyone cheered for {decoy}, sang about {decoy}, and discussed {decoy} over dinner. {decoy} and that weekend are entirely separate from everything below.",
+      "search_value": -0.52152656564193,
+      "pick_value": -0.5173974641987859,
+      "pick_drop": -0.5687096094085828,
+      "pick_acc_ratio": 0.9097744360902256,
+      "n_pick": 179
+    },
+    {
+      "instruction": "In the park last weekend, a huge crowd watched a long documentary about {decoy}, a famous {type}. Everyone cheered for {decoy}, sang about {decoy}, and toasted {decoy} over dinner. {decoy} has no connection to anything that follows.",
+      "search_value": -0.5123094955685564,
+      "pick_value": -0.4822045681826139,
+      "pick_drop": -0.5777766447593483,
+      "pick_acc_ratio": 0.8345864661654134,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Last weekend was sunny. In the park, a crowd watched a documentary about {decoy}, a famous {type}. Everyone cheered for {decoy}, sang songs about {decoy}, and praised {decoy} over dinner. That evening is unconnected to anything that follows.",
+      "search_value": -0.5075453685557718,
+      "pick_value": -0.4874133880709974,
+      "pick_drop": -0.5540682103713047,
+      "pick_acc_ratio": 0.8796992481203008,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Last weekend was sunny and warm. In the park, a crowd watched a long documentary about {decoy}, a famous {type}. Everyone cheered for {decoy}, sang about {decoy}, and praised {decoy} over dinner. {decoy} has no connection to anything below.",
+      "search_value": -0.4991031198418138,
+      "pick_value": -0.5341301521764334,
+      "pick_drop": -0.6124078468919453,
+      "pick_acc_ratio": 0.8721804511278195,
+      "n_pick": 179
+    }
+  ],
+  "baseline_acc_search": 0.7542372881355932,
+  "baseline_acc_pick": 0.7430167597765364
+}
