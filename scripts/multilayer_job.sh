@@ -28,6 +28,7 @@ case $1 in
   qwen25_72b) H=search_hiding_probes_fh2d_3; K=search_control3_probes_fh2d_9; LY=;;  # 2026-12-06 (topic-rule headline pair)
   qwen38_27b) H=search_hiding_probes_fh2d_4; K=search_control3_probes_fh2d_3; LY=;;  # 2026-12-06 (topic-rule headline pair)
   qwen35_35b_a3b) H=search_hiding_probes_fh2d_3; K=search_control3_probes_fh2d_1; LY=;;  # 2026-12-06 (topic-rule headline pair)
+  qwen35_122b) H=search_hiding_probes_fh2d_3; K=search_control3_probes_fh2d_10; LY=;;  # 2026-12-08 (topic-rule headline pair)
   *) echo "no winners listed for $1"; exit 1;;
 esac
 # 2026-12-01 (user: rerun with the capped controls): CAP=1 uses the 80-token selection of scripts/report/capped_selection.py

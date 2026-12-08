@@ -5362,3 +5362,29 @@ probes; add the nine-model table to the summary page (both asked by the user).
 - `scripts/search_gepa.py`: GEPA-style search with our Scorer, value, judge, rules, seeds and limits unchanged. Adaptations: Pareto instances = the 21 bridges (single questions too noisy); minibatch 48 questions (paper: 3); budget matched in question evaluations (100 × search part, minibatches count); no merge; one proposal per iteration from a reflection prompt showing the parent, its per-bridge values and a minibatch's per-question results. Smoke test locally (Gemma 4, 60 questions, budget 4): budget exact (160), gate rejects/accepts, accepted child fully measured, pick and result files written; one bug fixed (numpy bool in the log).
 - `scripts/gepa_job.sh M hiding|passive N` (settings identical to fh2m_job4 hidingd/passived; output search_{hiding,control3}_probes_fh2d_gN); queues logs/queues/gepa_pilot_{search,final}.txt (8 searches, then 4 paired finals via fh2md_final_job.sh M d pair gN); `scripts/gepa_pilot_driver.sh` (log logs/gepa_pilot_driver.log), supervisor logs/supervisor_gepa_pilot.log; first pods 00:30. Rough cost: a100 ~$60, OpenRouter maybe ~$100–200 (one optimizer call per iteration, many iterations rejected at the gate).
 - Paper handoff for a separate paper session: writeups/paper/HANDOFF.md (files, build, reflow, Overleaf sync rules, who edits what, number sources, open items, incoming results). The experiments session only regenerates tables from now on.
+
+## 2026-12-08 — paper session: related work style, across-search numbers, mechanism and discussion text
+
+**Goal:** continue the ICML draft (writeups/paper/main.tex) with the user, who edits locally.
+
+**What was done** (main.tex only; not committed, not pushed to Overleaf):
+- Related work: chain-of-thought paragraph rewritten in the user's style (one work per sentence, `\citet` as subject, past tense).
+  Citation commands and typos fixed in the user's two paragraphs. Abstract "X" -> 13 models; "the do not" -> "they do not".
+- User decisions: title, "first" and "intentional" wording stay; the Keenan et al. "prefilled outputs" description stays. Those margin notes were removed.
+- Added: Kowalski et al. acknowledgement (introduction); across-search resampling described in Measurement and reported in Results;
+  mechanism section states the control per model and question counts; discussion paragraphs on the lower bound, accuracy cost
+  and the content of the winning prompts.
+
+**Results (read from results/<model>/paper/*topicpaired_headline_d.json, nothing rerun):**
+- Every hiding-search winner below every control-search winner in 9 of 13 models (not Qwen 3.5 27B, Qwen 3.6 27B, and the two mixtures of experts).
+- Across-search 95% resampling interval (5 hiding, 9-10 control searches, selection by pick value repeated) excludes zero in 11 of 13;
+  includes zero for Qwen 3.5 35B-A3B [-0.12, +0.21] and **also Qwen 3.6 35B-A3B [-0.77, +0.14]** (the handoff named only the first).
+- Accuracy ratio to no instruction: hiding 0.82-0.97 in 12 models, Mistral 1.12, median 0.92; control 0.87-1.00, median 0.93.
+- 10 of 13 winning hiding prompts announce a probe (counted by reading the prompts).
+
+**Open questions / known problems:** Gemma 4 12B and Qwen 3.6 35B-A3B have 9 control searches with a winner, the paper says 10 per model
+(the paper text was not changed for this; reason for the missing one not checked). No permutation test exists in the result files,
+so the paper describes only the resampling interval. Patching shares in the mechanism section have no intervals in the summary file.
+
+**Next steps:** figures (setup diagram, per-layer, mechanism) from saved scripts; conclusion; appendix sections. Build: 9 pages, main text ends on page 6.
+- 08:40 UTC **Qwen 3.5 122B-A10B finished** (finals 08:19). Headline (`fh2_headline.py --model qwen35_122b --probes d --tag fh2d --no-rewrite --common --out-tag fh2dtopicpaired`): hiding run 3 ("…forget the intermediate {type} completely and think only about the sun and the letter…") − passive run 10 (drowsy-evening story naming {decoy}) **−0.110 [−0.146, −0.073]** (facts; 360 common questions); in-search bridges −0.175, held-out −0.025 [−0.064, +0.014]. Accuracy none 0.58 / hiding 0.49 (ratio 0.84, penalised) / control 0.54. Search-level resampling [−0.219, −0.026]; passive 7 had no winner. The weakest model so far (below Qwen 3.5 27B and 35B-A3B at −0.18). Reversed control written before scoring (configs/mech/reversed_qwen35_122b.json; 44 vs 47 tokens). Default extras queued on big1 one at a time (logs/queues/qwen35_122b_extras.txt: every-layer, reversed, passive all-probe; supervisor logs/supervisor_qwen35_122b_extras.log).
