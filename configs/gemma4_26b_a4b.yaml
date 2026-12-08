@@ -1,0 +1,11 @@
+# Gemma 4 26B-A4B (2026-12-08, user: run it; API screen 0.645 on 200 questions). Mixture of experts (4B active), 30 layers, bf16 ~52 GB: one A100. Thinking disabled.
+model_id: google/gemma-4-26B-A4B-it
+dtype: bfloat16
+device_map: auto
+k_positions: 16
+store_layers: null
+middle_band: [0.25, 0.75]
+seed: 0
+batch_size: 16
+chat_template_kwargs:
+  enable_thinking: false

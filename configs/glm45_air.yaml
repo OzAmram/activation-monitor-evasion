@@ -1,0 +1,11 @@
+# GLM 4.5 Air (2026-12-08, user: run it; API screen 0.480 on 200 questions). Mixture of experts (~12B active), 46 layers, bf16 ~220 GB: one big1 B300. Thinking disabled (the template appends /nothink).
+model_id: zai-org/GLM-4.5-Air
+dtype: bfloat16
+device_map: auto
+k_positions: 16
+store_layers: null
+middle_band: [0.25, 0.75]
+seed: 0
+batch_size: 16
+chat_template_kwargs:
+  enable_thinking: false

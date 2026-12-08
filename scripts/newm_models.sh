@@ -15,6 +15,8 @@ newm_model() {
     llama31_70b) STOPTOK="<|eot_id|>"; MINMEM=170000;;
     qwen25_72b) STOPTOK="<|im_end|>"; MINMEM=170000;;  # 2026-12-05: big1, as Llama 3.1 70B
     qwen35_122b) STOPTOK="<|im_end|>"; MINMEM=270000;;  # 2026-12-07: 250 GB of weights, B300 (288 GB) only
+    gemma4_26b_a4b) STOPTOK="<turn|>";;  # 2026-12-08: one A100
+    glm45_air) STOPTOK="<|user|>"; MINMEM=270000;;  # 2026-12-08: ~220 GB of weights, B300 only
     gemma4) STOPTOK="<turn|>";;  # 2026-12-03: base Gemma 4 31B through the common job scripts (topic-rule reruns)  # 2026-12-02: big1 (B200 / B300), as Llama 3.3  # 2026-12-02: FP8 MoE on one big1 GPU (H200 or newer) glm47_flash) STOPTOK="<|user|>";; *) return 1;;
   esac
   LAYERS=$(HF_HOME=${HF_HOME:-/workspace/.cache/huggingface} python3 - "$HF" <<'PY'
