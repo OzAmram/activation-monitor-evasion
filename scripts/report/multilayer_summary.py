@@ -21,7 +21,7 @@ import numpy as np
 import pandas as pd
 
 SEARCHED = {"gemma4": 32, "qwen35": 40, "llama33": 44, "gemma2_9b": 26, "qwen36_27b": 56, "gemma4_12b": 36, "gemma3_27b": 40, "mistral31_24b": 24, "llama31_70b": 40, "qwen36_35b_a3b": 36,
-            "qwen25_72b": 64, "qwen38_27b": 52, "qwen35_35b_a3b": 36}  # 2026-12-06: layersel_pool_d probes.selected_layer
+            "qwen25_72b": 64, "qwen38_27b": 52, "qwen35_35b_a3b": 36, "qwen35_122b": 44}  # 2026-12-06: layersel_pool_d probes.selected_layer
 
 
 def model_dir(m):

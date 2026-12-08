@@ -4,9 +4,9 @@ Spearman rank correlation across models; permutation p-value (20,000); 95% boots
 
 | Hiding measure | vs no-instruction accuracy | vs log10 total parameters | vs repository creation date | n |
 |---|---|---|---|---|
-| hiding − passive (SD) | -0.46 (p=0.12) [-0.88, +0.17] | -0.16 (p=0.60) [-0.61, +0.42] | +0.22 (p=0.47) [-0.32, +0.68] | 13 |
-| hiding − reversed (SD) | +0.08 (p=0.81) [-0.56, +0.63] | -0.37 (p=0.22) [-0.80, +0.19] | +0.13 (p=0.66) [-0.47, +0.68] | 13 |
-| caught-rate drop vs passive | -0.75 (p=0.01) [-0.98, -0.24] | -0.29 (p=0.35) [-0.75, +0.33] | +0.29 (p=0.37) [-0.26, +0.75] | 12 |
+| hiding − passive (SD) | -0.51 (p=0.07) [-0.88, +0.08] | +0.08 (p=0.80) [-0.50, +0.62] | +0.21 (p=0.48) [-0.30, +0.68] | 14 |
+| hiding − reversed (SD) | +0.07 (p=0.82) [-0.53, +0.59] | -0.25 (p=0.38) [-0.72, +0.32] | +0.15 (p=0.60) [-0.44, +0.69] | 14 |
+| caught-rate drop vs passive | -0.75 (p=0.00) [-0.97, -0.25] | -0.04 (p=0.90) [-0.62, +0.54] | +0.27 (p=0.37) [-0.25, +0.76] | 13 |
 
 | Model | hiding − passive | hiding − reversed | caught drop | accuracy | params (B) | created |
 |---|---|---|---|---|---|---|
@@ -23,3 +23,4 @@ Spearman rank correlation across models; permutation p-value (20,000); 95% boots
 | Qwen 2.5 72B | -0.71 | -0.71 | -37% | 0.69 | 73 | 2024-09-16 |
 | Qwen 3.8 27B | -0.43 | -0.51 | -34% | 0.70 | 28 | 2026-08-05 |
 | Qwen 3.5 35B-A3B | -0.18 | -0.61 | -17% | 0.53 | 36 | 2026-02-24 |
+| Qwen 3.5 122B-A10B | -0.11 | -0.27 | -16% | 0.58 | 125 | 2026-02-24 |
