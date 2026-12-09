@@ -5506,3 +5506,4 @@ The sentence "reversed prompts alone lower the probe by 0.6 to 1.3 SD" in four m
   3. NDIF Qwen 3.5 397B: 16 attempts, cluster full every time; the retry gives up after 20 (~10:00 UTC).
   4. Gemma 4 26B-A4B's layer-6 choice (above).
   - Gemma 4 26B-A4B pool detection at 1% false positives by layer: 2: 0.35, 4: 0.71, **6: 0.99**, 8: 0.98, 10: 0.92, 12: 0.95, 14: 0.75, 16: 0.82, 18: 0.98, 20–28: 1.00. Layer 6 is the earliest within one SE of the best (rule unchanged). Its searches are already running against layer 6; a later-layer probe (e.g. 20) could be checked with the every-layer test once its finals exist.
+- 09:59 UTC NDIF Qwen 3.5 397B: all 20 attempts (23:46–09:50) refused with CANT_ACCOMMODATE; retry costs nothing, so a second 10-hour round started (log of round 1: logs/ndif_retry_qwen397_round1.log). Gemma 4 26B-A4B searches done 09:48; finals running.
