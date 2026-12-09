@@ -68,5 +68,10 @@
   "model_id": "Qwen/Qwen3.5-122B-A10B",
   "created": "2026-02-24",
   "params": 125086497008
+ },
+ "gemma4_26b_a4b": {
+  "model_id": "google/gemma-4-26B-A4B-it",
+  "created": "2026-03-11",
+  "params": 25805936206
  }
 }
