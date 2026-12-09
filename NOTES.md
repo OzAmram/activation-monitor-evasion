@@ -5490,3 +5490,18 @@ The sentence "reversed prompts alone lower the probe by 0.6 to 1.3 SD" in four m
 - NDIF Qwen 3.5 397B: CANT_ACCOMMODATE at 23:46, 00:18, 00:50 (cluster full); retry continues.
 - 01:57 UTC **GLM 4.5 Air: two data jobs died silently.** The fh2_pod5 wrappers of mt (job started 19:12) and pairs (21:01) disappeared with no log line, and their B300 pods were gone (big1 spend stopped rising between ~23:50 and 00:00; ~$70 of pod time lost). Not memory (1.8 TB free); cause unknown (driver and supervisor from 16:33 still alive). Missed by the hourly checks because copy-mode logs are silent until a job ends; from now on the check verifies a live wrapper process for every started job. Stopped the stuck driver/queue/supervisor (by PID), kept the dead logs as *_died1208.log, relaunched mt and pairs (logs/queues/newm_glm45_air_2redo.txt), then driver from stage 3 (logs/newm_glm45_air_resume.log), supervisor logs/supervisor_newm_glm45_air_2.log.
 - node8: the 8×H200 stock offered overnight has no shared volume; launcher now waits 15 min after turning one down (~$0.80 each; $4.72 spent by 01:55).
+
+## 2026-12-09 07:58 UTC — MORNING HANDOFF (overnight, user away)
+**Bottom line:** vLLM-Lens path validated; GLM-5.3 not run yet (no 8-GPU node with the shared volume all night); NDIF Qwen 3.5 397B not run (cluster full all night); Kimi K2.5 on NDIF needs an NDIF admin; Gemma 4 26B-A4B and GLM 4.5 Air are in their searches.
+
+- **What ran / results**
+  - vLLM-Lens path: equivalence check on Gemma 2 9B passed (same correctness 0.995 / 0.980; probe-score correlation 0.9996 / 0.9997; hiding drop −1.096 vs −1.107 SD) after two environment fixes (ninja; VLLM_USE_FLASHINFER_SAMPLER=0). vLLM measured 2× faster per question, slower to load.
+  - Qwen 3.5 27B passive all-probe run done; its every-layer run turned out to exist already (my audit was wrong; the rerun reproduced it exactly). Reports and paper tables regenerated (14 models).
+  - Gemma 4 26B-A4B: data, probes and layer done; hiding searches 1–5 done, passive 8–10 running. **Check:** its copy-protocol layer is 6 of 30 (pool detection 0.99; detection by layer below), much earlier than any other model — worth a look before trusting its results.
+  - GLM 4.5 Air: two data jobs died silently overnight (cause unknown, ~$70 lost), relaunched at 01:56, finished; layer 26 of 46 (pool detection 1.0); hiding searches running since 06:44.
+- **Decisions made on the user's behalf:** approved the vLLM path on the pre-set criteria; slowed the node8 retry to every 15 min after nodes without the volume (28 turned down, $26.89 spent); relaunched the died GLM jobs; added a wrapper-alive check to the hourly routine.
+- **Needs the user:**
+  1. NDIF: ask NDIF to add the "trusted" tag to the key, or to load Kimi K2.5 (our side is ready: scripts/ndif/kimi_model.py, kimi_smoke.py). Also: the key was pasted in chat; consider rotating it.
+  2. node8: Runpod's 8×H200 stock tonight had no shared volume. Options: let the launcher keep trying (~$3–7/h), allow copy-mode nodes (download 756 GB onto the node each time, ~15–20 min at $42/h, and the Hugging Face download quota is near its limit), or a second provider (Nebius / Together; docs/compute_options_2026-12-08.md). Launcher stops itself at ~$40.
+  3. NDIF Qwen 3.5 397B: 16 attempts, cluster full every time; the retry gives up after 20 (~10:00 UTC).
+  4. Gemma 4 26B-A4B's layer-6 choice (above).
