@@ -19,7 +19,9 @@ while [ $(date +%s) -lt $end ]; do
   for k in $(seq 10); do sleep 30; $R true 2>/dev/null && { ok=1; break; }; done
   if [ -z "$ok" ]; then log "node $id unreachable: stopped"; sudo -n gpu-launch stop $id > /dev/null; id=""; continue; fi
   if ! $R "test -x /workspace/venvs/vlens/bin/python && test -d /workspace/activation_monitors/scripts"; then
-    log "node $id has no shared volume: stopped"; sudo -n gpu-launch stop $id > /dev/null; id=""; sleep 60; continue; fi
+    # 2026-12-09: wait longer after a node without the volume (each one costs ~$0.80; the 8-GPU stock offered overnight
+    # had no volume, and retrying every minute would cost ~$15/h)
+    log "node $id has no shared volume: stopped"; sudo -n gpu-launch stop $id > /dev/null; id=""; sleep ${NOVOL_SLEEP:-900}; continue; fi
   log "node $id: $($R 'nvidia-smi --query-gpu=name,memory.total --format=csv,noheader | head -1; nvidia-smi -L | wc -l' | tr '\n' ' ')"
   $R "cd /workspace/activation_monitors && $CMD" > logs/node8_${TAG}_job.log 2>&1; rc=$?
   sudo -n gpu-launch stop $id > /dev/null && log "node $id stopped"; id=""
