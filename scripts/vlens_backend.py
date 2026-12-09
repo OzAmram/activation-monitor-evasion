@@ -11,6 +11,8 @@ processes only) captures each decoder layer's output (summing the fused residual
 the same quantity our forward hooks read. Its capture during generation lacks the last generated token, so reply_acts
 re-runs the whole sequence (prompt + reply) as a one-token request and keeps every position, which matches
 run_reply.reply_acts (a forward pass over the full sequence).
+Needs VLLM_USE_FLASHINFER_SAMPLER=0 and the environment's bin on PATH (2026-12-09: FlashInfer's on-the-fly sampling-kernel build fails with the
+pip CUDA compiler; greedy decoding does not need it).
 Selected with MULTIHOP_BACKEND=vllm (see use_backend()); tensor parallel size from VLLM_TP (default: all visible GPUs).
 Runs in its own environment (vllm==0.30.0, vllm-lens==1.3.0: scripts/vlens_env.sh), not the main .venv.
 """

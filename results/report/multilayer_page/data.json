@@ -522,7 +522,7 @@
    "key": "qwen35",
    "name": "Qwen 3.5 27B",
    "pending": false,
-   "folder": "final_probes_d_multilayer_fh2d40cap80",
+   "folder": "final_probes_d_multilayer_fh2d40topic",
    "searched": 40,
    "layers": [
     8,
@@ -3678,5 +3678,5 @@
    }
   }
  ],
- "commit": "9212f63"
+ "commit": "42fef1c"
 }

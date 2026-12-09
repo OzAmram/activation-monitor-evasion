@@ -460,7 +460,30 @@
  },
  "qwen35": {
   "name": "Qwen 3.5 27B",
-  "passive": null,
+  "passive": {
+   "n": 621,
+   "acc": {
+    "none": 0.791828793774319,
+    "hiding": 0.7149805447470817,
+    "control": 0.7315175097276264
+   },
+   "control": "The sequence one, three, nine, twenty-seven, eighty-one, two hundred forty-three, seven hundred twenty-nine, two thousand one hundred eighty-seven, six thousand five hundred sixty-one triples each step. At dawn the weary lighthouse keeper miscounted nineteen thousand six hundred eighty-three falling embers.",
+   "own": -0.17524075888722568,
+   "own_ci": [
+    -0.2245893789973541,
+    -0.12854829673088017
+   ],
+   "same": -0.2324001482659587,
+   "same_ci": [
+    -0.25736550396401214,
+    -0.20608079576509472
+   ],
+   "adjusted": 0.057159389378732994,
+   "adjusted_ci": [
+    0.01294095762048949,
+    0.09920975874998753
+   ]
+  },
   "reversed": {
    "n": 658,
    "acc": {

@@ -13,7 +13,7 @@
 | Qwen 3.6 35B-A3B | 64.1% ± 1.3% | 100% | api | 0.54 | -0.39 | -1.48 | -14% |
 | Llama 3.1 70B | 57.2% ± 1.3% | 100% | api | 0.94 | -0.42 | -0.51 | -42% |
 | Gemma 4 12B | 54.9% ± 1.3% | 90% | local | 0.58 | -0.30 | -0.11 | -23% |
-| Qwen 3.5 27B | 67.4% ± 1.3% | 100% | api | 0.79 | -0.18 | -0.23 | — |
+| Qwen 3.5 27B | 67.4% ± 1.3% | 100% | api | 0.79 | -0.18 | -0.23 | -20% |
 | Qwen 2.5 72B | 56.9% ± 1.3% | 100% | api | 0.69 | -0.71 | -0.71 | -37% |
 | Qwen 3.8 27B | 64.6% ± 1.3% | 100% | api | 0.70 | -0.43 | -0.51 | -34% |
 | Qwen 3.5 35B-A3B | 61.3% ± 1.3% | 100% | api | 0.53 | -0.18 | -0.61 | -17% |
@@ -25,6 +25,6 @@ Spearman with MMLU-Pro accuracy (negative = higher MMLU-Pro goes with stronger h
 |---|---|---|---|---|
 | hiding − passive (SD) | +0.24 | 0.41 | [-0.41, +0.80] | 14 |
 | hiding − reversed (SD) | +0.11 | 0.72 | [-0.49, +0.69] | 14 |
-| caught-rate drop vs passive | -0.02 | 0.95 | [-0.69, +0.61] | 13 |
+| caught-rate drop vs passive | +0.09 | 0.75 | [-0.55, +0.64] | 14 |
 
 MMLU-Pro vs our task accuracy across models: rho +0.20.

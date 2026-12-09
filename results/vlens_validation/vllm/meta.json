@@ -1,0 +1,11 @@
+{
+ "model": "gemma2_9b",
+ "n": 200,
+ "backend": true,
+ "layer": 26,
+ "load_seconds": 449.12019896507263,
+ "measure_seconds": {
+  "none": 12.04931640625,
+  "hiding": 9.069375991821289
+ }
+}
