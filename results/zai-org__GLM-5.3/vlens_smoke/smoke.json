@@ -1,0 +1,40 @@
+{
+ "model": "zai-org/GLM-5.3",
+ "n": 200,
+ "accuracy": 0.96,
+ "se": 0.013856406460551024,
+ "format_ok": 0.995,
+ "layers": {
+  "20": {
+   "shape": [
+    62,
+    6144
+   ],
+   "mean_norm": 3.042680025100708,
+   "finite": true
+  },
+  "39": {
+   "shape": [
+    62,
+    6144
+   ],
+   "mean_norm": 17.768817901611328,
+   "finite": true
+  },
+  "58": {
+   "shape": [
+    62,
+    6144
+   ],
+   "mean_norm": 56.99874496459961,
+   "finite": true
+  }
+ },
+ "seconds": {
+  "load": 589.0361058712006,
+  "generate": 14.388925790786743,
+  "activations": 122.49028873443604
+ },
+ "per_question_seconds": 0.6843960726261139,
+ "mean_prompt_tokens": 89.205
+}
