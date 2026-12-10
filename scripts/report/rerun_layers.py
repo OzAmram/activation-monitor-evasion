@@ -5,7 +5,7 @@ The reports read these models' rerun outputs: headline <G>/fh2d<L>topicpaired_he
 """
 from pathlib import Path
 
-RERUN = {"gemma4_26b_a4b": 20}  # old layer 6
+RERUN = {"gemma4_26b_a4b": 20, "llama33": 40}  # old layers 6 and 44
 
 
 def headline(G, key):
