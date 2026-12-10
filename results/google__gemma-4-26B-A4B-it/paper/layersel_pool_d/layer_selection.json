@@ -1,0 +1,26 @@
+{
+ "probes": {
+  "selected_layer": 20,
+  "layers": [
+   2,
+   4,
+   6,
+   8,
+   10,
+   12,
+   14,
+   16,
+   18,
+   20,
+   22,
+   24,
+   26,
+   28
+  ]
+ },
+ "directions": {
+  "selected_layer": 20
+ },
+ "copy_protocol": true,
+ "source": "layersel_copy_d/layer_selection.json"
+}
