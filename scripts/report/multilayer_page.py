@@ -6,6 +6,7 @@ detection >= 0.8 at 1% false positives, no instruction), with a 95% bootstrap ov
 facts for every layer (2000 resamples, seed 0).
 Usage: python scripts/report/multilayer_page.py OUT.html   (also writes results/report/multilayer_page/{data.json,index.html})
 """
+import rerun_layers  # noqa: E402 (scripts/report)
 import json
 import subprocess
 import sys
@@ -45,6 +46,7 @@ def block(key, name, G):
     # 2026-12-04: topic-rule pair first (final_probes_d_multilayer_fh2dtopic), then the 80-token reselections, then the original
     G = Path(G); caps = sorted(G.glob("final_probes_d_multilayer_*topic")) + sorted(G.glob("final_probes_d_multilayer_*cap2")) + sorted(G.glob("final_probes_d_multilayer_*cap80"))
     F = caps[0] if caps and (caps[0] / "summary.json").exists() else G / "final_probes_d_multilayer_fh2d"
+    F = rerun_layers.multilayer(G, key) or F  # 2026-12-10: rerun layer where there is one
     if not (F / "summary.json").exists():
         return dict(key=key, name=name, pending=True)
     s = json.loads((F / "summary.json").read_text()); ml = json.loads((F / "multilayer.json").read_text())

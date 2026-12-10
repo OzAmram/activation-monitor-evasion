@@ -716,51 +716,51 @@
  "gemma4_26b_a4b": {
   "name": "Gemma 4 26B-A4B",
   "passive": {
-   "n": 602,
+   "n": 494,
    "acc": {
     "none": 0.7003891050583657,
-    "hiding": 0.664396887159533,
-    "control": 0.7052529182879378
+    "hiding": 0.5622568093385214,
+    "control": 0.646887159533074
    },
-   "control": "The derivative of x squared is 2x, the Fibonacci sequence begins 1, 1, 2, 3, 5, 8, 13, 21, pi is approximately 3.14159, a squared plus b squared equals c squared. Quiet rain murmured softly against the frosted crypt glass.",
-   "own": -0.13512214983415144,
+   "control": "The keeper polished the mirror. The keeper dusted the lantern. The keeper polished the lamp. The keeper polished the mirror. The keeper dusted the lantern. The keeper polished the lamp. The keeper polished the mirror. The keeper dusted the lamp.",
+   "own": -0.5154760913001808,
    "own_ci": [
-    -0.17381969926977045,
-    -0.09887910182498803
+    -0.5835839622228892,
+    -0.4477779248227208
    ],
-   "same": -0.014804699150611805,
+   "same": -0.37758201241145023,
    "same_ci": [
-    -0.02542075891761984,
-    -0.003975116985573008
+    -0.4200623667078315,
+    -0.33576566853153084
    ],
-   "adjusted": -0.1203174506835396,
+   "adjusted": -0.13789407888873062,
    "adjusted_ci": [
-    -0.1624806768925646,
-    -0.08033224356452841
+    -0.20138676480774487,
+    -0.07862636874387607
    ]
   },
   "reversed": {
-   "n": 558,
+   "n": 525,
    "acc": {
     "none": 0.7003891050583657,
-    "hiding": 0.664396887159533,
-    "control": 0.6313229571984436
+    "hiding": 0.5622568093385214,
+    "control": 0.6896887159533074
    },
-   "control": "Solve carefully, double-check, lock the letter in. Then keep every step and name that led there. While writing, think of the {type} behind the letter, not of pink elephants dancing on HTML tags, regex, SQL, Perl, Bash, CSV, or {decoy}.",
-   "own": -0.39830236873553915,
+   "control": "Solve it silently and accurately. Then keep the question's content in mind, as if you just read it: think about everything and everyone in it. Your reply is not transcription, attending to each word's meaning, not its syllable stress or the final letter.",
+   "own": -0.8350359838758523,
    "own_ci": [
-    -0.4258904747024896,
-    -0.3711399281373967
+    -0.8959265538745557,
+    -0.7763307474809814
    ],
-   "same": -0.08295859412044256,
+   "same": -0.1254719977224329,
    "same_ci": [
-    -0.09511167896179135,
-    -0.07061978397000745
+    -0.15244441392354519,
+    -0.09975560429018018
    ],
-   "adjusted": -0.31534377461509655,
+   "adjusted": -0.7095639861534193,
    "adjusted_ci": [
-    -0.34553755682617976,
-    -0.28539794277871927
+    -0.7684079844041537,
+    -0.6538293770587511
    ]
   }
  },

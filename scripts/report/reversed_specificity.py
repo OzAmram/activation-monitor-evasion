@@ -13,6 +13,7 @@ over all questions (as all_probe_scores.py; no accuracy weighting, so values dif
 Writes results/report/reversed_specificity.{md,json}.
 Usage: python scripts/report/reversed_specificity.py
 """
+import rerun_layers  # noqa: E402 (scripts/report)
 import json
 from pathlib import Path
 
@@ -76,7 +77,7 @@ def main():
     for key, name, G in MODELS:
         G = Path(G); out[key] = dict(name=name)
         for tag, d in (("passive", "allprobes_topic"), ("reversed", "allprobes_reversed")):
-            D = G / "mech" / d
+            D = rerun_layers.mech(G, key, d)  # 2026-12-10: rerun layer where there is one
             out[key][tag] = analyse(D) if (D / "scores.npz").exists() else None
     Path("results/report").mkdir(parents=True, exist_ok=True)
     Path("results/report/reversed_specificity.json").write_text(json.dumps(out, indent=1))

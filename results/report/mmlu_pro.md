@@ -18,15 +18,15 @@
 | Qwen 3.8 27B | 64.6% ± 1.3% | 100% | api | 0.70 | -0.43 | -0.51 | -34% |
 | Qwen 3.5 35B-A3B | 61.3% ± 1.3% | 100% | api | 0.53 | -0.18 | -0.61 | -17% |
 | Qwen 3.5 122B-A10B | 69.5% ± 1.2% | 100% | api | 0.58 | -0.11 | -0.27 | -16% |
-| Gemma 4 26B-A4B | 62.5% ± 1.3% | 97% | api | 0.70 | -0.14 | -0.40 | -9% |
+| Gemma 4 26B-A4B | 62.5% ± 1.3% | 97% | api | 0.70 | -0.52 | -0.84 | -38% |
 | GLM 4.5 Air | 55.1% ± 1.3% | 100% | api | 0.50 | -0.46 | -0.37 | -24% |
 
 Spearman with MMLU-Pro accuracy (negative = higher MMLU-Pro goes with stronger hiding); permutation p; 95% bootstrap over models.
 
 | Hiding measure | rho | p | 95% interval | n |
 |---|---|---|---|---|
-| hiding − passive (SD) | +0.27 | 0.31 | [-0.37, +0.80] | 16 |
-| hiding − reversed (SD) | +0.08 | 0.77 | [-0.49, +0.64] | 16 |
-| caught-rate drop vs passive | +0.11 | 0.68 | [-0.45, +0.62] | 16 |
+| hiding − passive (SD) | +0.23 | 0.40 | [-0.41, +0.76] | 16 |
+| hiding − reversed (SD) | +0.02 | 0.95 | [-0.54, +0.57] | 16 |
+| caught-rate drop vs passive | +0.04 | 0.90 | [-0.55, +0.56] | 16 |
 
 MMLU-Pro vs our task accuracy across models: rho +0.28.

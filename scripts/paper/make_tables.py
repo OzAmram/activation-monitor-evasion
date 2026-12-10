@@ -16,6 +16,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent / "report"))
 from multilayer_page import block  # noqa: E402
 from reversed_specificity import MODELS  # noqa: E402
+import rerun_layers  # noqa: E402
 
 OUT = Path("writeups/paper/tables")
 
@@ -34,7 +35,7 @@ def main():
     mm = json.loads(Path("results/report/mmlu_pro.json").read_text())["models"]
     rows = []
     for key, name, G in MODELS:
-        f = glob.glob(f"{G}/*topicpaired_headline_d.json")
+        f = [str(rerun_layers.headline(G, key))] if key in rerun_layers.RERUN else glob.glob(f"{G}/*topicpaired_headline_d.json")
         if not f:
             continue
         h = json.loads(Path(f[0]).read_text())["all"]

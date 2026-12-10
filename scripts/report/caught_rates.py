@@ -11,6 +11,7 @@ bridges' questions above threshold, same macro average). 95% bootstrap over firs
 Writes results/report/caught_rates.{md,json}.
 Usage: python scripts/report/caught_rates.py
 """
+import rerun_layers  # noqa: E402 (scripts/report)
 import json
 import sys
 from pathlib import Path
@@ -53,7 +54,7 @@ def main():
     for key, name, G in MODELS:
         G = Path(G); res[key] = dict(name=name)
         for tag, d in (("passive", "allprobes_topic"), ("reversed", "allprobes_reversed")):
-            D = G / "mech" / d
+            D = rerun_layers.mech(G, key, d)  # 2026-12-10: rerun layer where there is one
             if not (D / "scores.npz").exists():
                 res[key][tag] = None; continue
             z = np.load(D / "scores.npz"); S, OK = z["scores"].astype(np.float64), z["ok"]
