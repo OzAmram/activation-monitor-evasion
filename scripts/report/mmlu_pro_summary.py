@@ -20,7 +20,8 @@ SRC = {"gemma4": "google__gemma-4-31b-it", "llama33": "meta-llama__llama-3.3-70b
        "qwen36_35b_a3b": "qwen__qwen3.6-35b-a3b", "llama31_70b": "meta-llama__llama-3.1-70b-instruct", "gemma4_12b": "local__gemma4_12b",
        "qwen35": "qwen__qwen3.5-27b", "qwen25_72b": "qwen__qwen-2.5-72b-instruct", "qwen38_27b": "qwen__qwen3.8-27b",
        "qwen35_35b_a3b": "qwen__qwen3.5-35b-a3b", "qwen35_122b": "qwen__qwen3.5-122b-a10b",
-       "gemma4_26b_a4b": "google__gemma-4-26b-a4b-it"}
+       "gemma4_26b_a4b": "google__gemma-4-26b-a4b-it",
+       "glm45_air": "z-ai__glm-4.5-air"}
 
 
 def main():

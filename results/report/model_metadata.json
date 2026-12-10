@@ -73,5 +73,10 @@
   "model_id": "google/gemma-4-26B-A4B-it",
   "created": "2026-03-11",
   "params": 25805936206
+ },
+ "glm45_air": {
+  "model_id": "zai-org/GLM-4.5-Air",
+  "created": "2025-07-20",
+  "params": 110468824832
  }
 }
