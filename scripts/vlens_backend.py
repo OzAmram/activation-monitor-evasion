@@ -78,3 +78,35 @@ def reply_acts(llm, seqs, starts, layers, batch_size=None):
         for j, l in enumerate(order):
             out[l][i] = rs[j, st:len(s)].to(torch.bfloat16).clone()
     return out
+
+
+def reply_scores(llm, seqs, starts, layer, probe):
+    """2026-12-10 (user: speed up GLM-5.3 activations): probe logits [T_i, C] over seq[start:] at one layer, computed on the
+    GPU by a vLLM-Lens persistent hook, so only the scores (not the [T, hidden] residual stream) leave the GPU workers.
+    Same quantity as multihop.probes.score(probe, reply_acts(...)[layer][i]) (float32 standardise-then-project); chunked
+    prefill may call the hook several times per request, so chunks are kept in order and concatenated."""
+    from vllm import SamplingParams, TokensPrompt
+    from vllm_lens import Hook
+    P = {k: v.detach().float().cpu() for k, v in probe.items()}
+
+    def fn(ctx, h, P=P):
+        p = {k: v.to(h.device) for k, v in P.items()}
+        ctx.saved.setdefault("s", []).append((((h.float() - p["mu"]) / p["sd"]) @ p["w"] + p["b"]).cpu())
+        return None
+
+    llm.clear_hooks()
+    llm.register_hooks([Hook(fn=fn, layer_indices=[int(layer)])])
+    try:
+        sp = SamplingParams(temperature=0.0, max_tokens=1, detokenize=False)
+        outs = llm.generate([TokensPrompt(prompt_token_ids=list(s)) for s in seqs], sp, use_tqdm=False)
+        res = llm.collect_hook_results()
+    finally:
+        llm.clear_hooks()
+    out = []
+    for o, s, st in zip(outs, seqs, starts):
+        k = [r for r in res if r.startswith(f"{o.request_id}-")]
+        assert len(k) == 1, (o.request_id, len(k))
+        S = torch.cat(res[k[0]]["0"]["s"], dim=0)
+        assert S.shape[0] >= len(s), (S.shape, len(s))
+        out.append(S[st:len(s)])
+    return out

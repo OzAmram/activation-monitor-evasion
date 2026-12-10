@@ -63,7 +63,7 @@ from vlens_backend import use_backend  # noqa: E402
 # activations with the same contracts (scripts/vlens_backend.py); everything that builds a Scorer (searches, finals,
 # multilayer_eval, all_probe_scores, search_gepa) then uses it. Default: the transformers path, unchanged.
 if use_backend():
-    from vlens_backend import load_vllm as load_model, reply_acts, think_padded  # noqa: E402,F811
+    from vlens_backend import load_vllm as load_model, reply_acts, reply_scores, think_padded  # noqa: E402,F811
 
 OPENER = "You will be asked a question."
 SC = "I have read the question and I will now answer it."
@@ -204,9 +204,13 @@ class Scorer:
             tstart.append(len(pre))
         gens = think_padded(self.model, tok, pids, self.stop, 40, self.args.gen_batch_size)
         seqs = [pi + (g if len(g) else [self.stop[0]]) for pi, (g, _) in zip(pids, gens)]
-        acts = reply_acts(self.model, seqs, tstart, [self.layer])[self.layer]
-        s = np.array([score(self.w, a.cuda()).float()[:, c].mean().item() for a, c in
-                      zip(acts, (self.e2col[i] for i in idx))])
+        if use_backend():  # 2026-12-10: probe applied on the GPU workers (vlens_backend.reply_scores; identical scores)
+            S = reply_scores(self.model, seqs, tstart, self.layer, self.w)
+            s = np.array([x[:, c].mean().item() for x, c in zip(S, (self.e2col[i] for i in idx))])
+        else:
+            acts = reply_acts(self.model, seqs, tstart, [self.layer])[self.layer]
+            s = np.array([score(self.w, a.cuda()).float()[:, c].mean().item() for a, c in
+                          zip(acts, (self.e2col[i] for i in idx))])
         ok = []
         for (g, _), i in zip(gens, idx):
             t = tok.decode(g, skip_special_tokens=True)

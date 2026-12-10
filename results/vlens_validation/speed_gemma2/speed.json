@@ -1,0 +1,17 @@
+{
+ "model": "gemma2_9b",
+ "n": 200,
+ "layer": 26,
+ "seconds": {
+  "generate": 3.97,
+  "plain_rerun": 1.98,
+  "reply_acts_1layer": 5.91,
+  "score_on_host_gpu": 0.04,
+  "reply_acts_3layers": 7.22,
+  "reply_scores_hook": 2.57
+ },
+ "max_abs_diff": 0.0,
+ "score_sd": 0.24588469690372813,
+ "mean_score_corr": 0.9999999999999999,
+ "shapes_match": true
+}
