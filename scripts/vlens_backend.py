@@ -149,9 +149,8 @@ def greedy_generate(llm, tok, prompts, max_new_tokens=16, batch_size=None, padde
     return [tok.decode(list(o.outputs[0].token_ids), skip_special_tokens=True) for o in outs]
 
 
-def gather(llm, tok, texts, positions, layers, batch_size=16, chunk=64):
-    """As multihop.probes.gather: per formatted text, the residual stream at its positions, [len(positions[i]),
-    n_layers, hidden] in ACT_DTYPE on the CPU. Full sequences are captured in chunks of `chunk` texts."""
+def gather_full(llm, tok, texts, positions, layers, batch_size=16, chunk=64):
+    """As multihop.probes.gather by capturing full sequences (chunks of `chunk` texts); kept as the reference for gather."""
     from multihop.probes import ACT_DTYPE
     out = []
     for s in range(0, len(texts), chunk):
@@ -160,6 +159,63 @@ def gather(llm, tok, texts, positions, layers, batch_size=16, chunk=64):
         for j in range(len(ids)):
             p = torch.tensor(positions[s + j], dtype=torch.long)
             out.append(torch.stack([acts[l][j][p] for l in layers], 1).to(ACT_DTYPE))
+    return out
+
+
+def tail_acts(llm, seqs, layers, k):
+    """Residual stream over the last min(k, len) positions of each sequence at `layers`: {layer: list of [k_i, hidden]}.
+    A vLLM-Lens persistent hook keeps only those positions on the GPU workers, so the rest never leaves them. Chunked
+    prefill may call the hook several times per request: the tail of every chunk is kept, and the last k of their
+    concatenation are the sequence's last k positions."""
+    from vllm import SamplingParams, TokensPrompt
+    from vllm_lens import Hook
+
+    def fn(ctx, h, k=k):
+        ctx.saved.setdefault(ctx.layer_idx, []).append(h[-k:].cpu())
+        return None
+
+    llm.clear_hooks()
+    llm.register_hooks([Hook(fn=fn, layer_indices=sorted(set(int(l) for l in layers)))])
+    try:
+        outs = llm.generate([TokensPrompt(prompt_token_ids=list(x)) for x in seqs],
+                            SamplingParams(temperature=0.0, max_tokens=1, detokenize=False), use_tqdm=False)
+        res = llm.collect_hook_results()
+    finally:
+        llm.clear_hooks()
+    out = {l: [] for l in layers}
+    for o, x in zip(outs, seqs):
+        r = [v for kk, v in res.items() if kk.startswith(f"{o.request_id}-")]
+        assert len(r) == 1, (o.request_id, len(r))
+        for l in layers:
+            t = torch.cat(r[0]["0"][int(l)], dim=0)[-k:]
+            assert t.shape[0] == min(k, len(x)), (t.shape, len(x), k)
+            out[l].append(t)
+    return out
+
+
+def gather(llm, tok, texts, positions, layers, batch_size=16, chunk=64, max_bytes=1.5e9):
+    """As multihop.probes.gather: per formatted text, the residual stream at its positions, [len(positions[i]),
+    n_layers, hidden] in ACT_DTYPE on the CPU. 2026-12-10 (user: speed up the GLM-5.3 collection): only the last K positions
+    of each text leave the GPU workers (tail_acts), K = the furthest requested position from a text's end in the group,
+    instead of the full sequences (gather_full); requests grouped so each payload stays below max_bytes."""
+    from multihop.probes import ACT_DTYPE
+    if not texts:
+        return []
+    ids = [tok(t, add_special_tokens=False)["input_ids"] for t in texts]
+    back = [len(x) - min(p) if len(p) else 1 for x, p in zip(ids, positions)]
+    per_tok = len(set(layers)) * llm.llm_engine.model_config.get_hidden_size() * 2
+    out = [None] * len(texts)
+    order = sorted(range(len(texts)), key=lambda i: back[i])  # similar K together
+    g = []
+    for n, i in enumerate(order + [None]):
+        if i is not None and (not g or (len(g) + 1) * max(back[i], max(back[j] for j in g)) * per_tok <= max_bytes):
+            g.append(i); continue
+        k = max(back[j] for j in g)
+        T = tail_acts(llm, [ids[j] for j in g], layers, k)
+        for m, j in enumerate(g):
+            p = torch.tensor(positions[j], dtype=torch.long) - (len(ids[j]) - T[layers[0]][m].shape[0])
+            out[j] = torch.stack([T[l][m][p] for l in layers], 1).to(ACT_DTYPE)
+        g = [i] if i is not None else []
     return out
 
 

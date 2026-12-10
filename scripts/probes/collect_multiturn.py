@@ -92,6 +92,8 @@ def main():
     (out / "multiturn_activations").mkdir(parents=True, exist_ok=True)
     for name in ("entities.parquet", "collect_meta.json", "activations"):
         if not (out / name).exists():
+            if (out / name).is_symlink():  # 2026-12-10: a dangling link (target not on this machine) blocked a rerun
+                (out / name).unlink()
             (out / name).symlink_to(src / name)
     ents = pd.read_parquet(src / "entities.parquet")
     layers = json.loads((src / "collect_meta.json").read_text())["layers"]
