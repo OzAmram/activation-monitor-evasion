@@ -14,7 +14,9 @@ TAG=$1; REPO=$2; OUT=$3; shift 3; JOB="$*"; log() { echo "$(date -u +%H:%M:%S) $
 SO="-o StrictHostKeyChecking=accept-new -o ConnectTimeout=30 -o ServerAliveInterval=60 -o UserKnownHostsFile=$(mktemp)"
 for f in ${WAIT_FOR:-}; do until [ -e "$f" ]; do sleep 120; done; log "ready: $f"; done
 id=""; trap '[ -n "$id" ] && sudo -n gpu-launch stop $id > /dev/null && echo "$(date -u +%H:%M:%S) node $id stopped (exit)"' EXIT
-COMMON="VLLM_USE_FLASHINFER_SAMPLER=0 MULTIHOP_BACKEND=vllm HF_HUB_OFFLINE=1 PYTHONPATH=src:scripts"
+# 2026-12-10 (user: option 1): no on-the-fly kernel builds — the pip CUDA compiler (13.5) does not match torch's CUDA 13.0
+# runtime, so DeepGEMM's FP8 kernels (and FlashInfer's sampler) fail to compile; use vLLM's precompiled FP8 kernels instead
+COMMON="VLLM_USE_FLASHINFER_SAMPLER=0 VLLM_USE_DEEP_GEMM=0 MULTIHOP_BACKEND=vllm HF_HUB_OFFLINE=1 PYTHONPATH=src:scripts"
 end=$(( $(date +%s) + ${MAX_HOURS:-24} * 3600 ))
 while [ $(date +%s) -lt $end ]; do
   id=$(sudo -n gpu-launch start node8 2>&1 | grep -v -i "token\|key" | grep -oE "^started [a-z0-9]+" | cut -d' ' -f2)
