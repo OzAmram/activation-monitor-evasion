@@ -62,6 +62,12 @@ def reply_acts(model, seqs, starts, layers, batch_size=8):
     return out
 
 
+# 2026-12-10 (user: full GLM-5.3 run): MULTIHOP_BACKEND=vllm swaps in the vLLM versions (scripts/vlens_backend.py)
+from vlens_backend import use_backend  # noqa: E402
+if use_backend():
+    from vlens_backend import load_vllm as load_model, reply_acts, think_padded  # noqa: E402,F811
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--config", required=True)

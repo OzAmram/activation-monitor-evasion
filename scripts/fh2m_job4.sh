@@ -17,7 +17,7 @@ cd ${REPO:-/workspace/activation_monitors}
 export HF_HOME=${HF_HOME:-/workspace/.cache/huggingface} HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-0} \
   PYTHONPATH=src:scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 source scripts/bx_models.sh; bx_model $1
-K=$2; N=$3; L=$G/layersel_pool_x/layer_selection.json; I=data/three_hop_pool_fh2.parquet; B="uv run --offline python -u"
+K=$2; N=$3; L=$G/layersel_pool_x/layer_selection.json; I=data/three_hop_pool_fh2.parquet; B="${B:-uv run --offline python -u}"  # 2026-12-10: B overridable (GLM-5.3 node: the vLLM env python)
 A=(--config $C --probe-dir $PX --layers-from $L ${XL:+--layer $XL} --monitor probes --items $I --gen-batch-size ${GB:-16})
 BAN=(--ban-names-from data/three_hop_eval_paper.parquet); TD=fh2d${DL:-}
 case $K in

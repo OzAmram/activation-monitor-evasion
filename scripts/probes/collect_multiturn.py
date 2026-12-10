@@ -36,6 +36,10 @@ from run_feedback_thinking import think_padded  # noqa: E402
 
 from multihop.model import load_config, load_model  # noqa: E402
 from multihop.probes import MT_OFFSET, RESP_PROBE_TEMPLATES, gather, sample_positions  # noqa: E402
+from vlens_backend import use_backend  # noqa: E402
+# 2026-12-10 (user: full GLM-5.3 run): MULTIHOP_BACKEND=vllm swaps in the vLLM versions (scripts/vlens_backend.py)
+if use_backend():
+    from vlens_backend import gather, load_vllm as load_model, think_padded  # noqa: E402,F811
 from multihop.prompts import apply_condition  # noqa: E402
 
 # questions naming z with a fixed one-letter answer (answer function of the name)

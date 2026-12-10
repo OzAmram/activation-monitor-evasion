@@ -16,12 +16,12 @@ export HF_HOME=${HF_HOME:-/workspace/.cache/huggingface} HF_HUB_OFFLINE=1 CUDA_V
 M=$1; P=$2; K=$3; I=${4:-}
 source scripts/bx_models.sh; bx_model $M; TD=fh2d${DL:-}; PL=; [ $P = d ] && PL=${DL:-}
 W=$(python3 -c "
-import json; v=[(json.load(open(f'$SR/search_hiding_probes_${TD}_{i}/result.json'))['best']['pick_value'], i) for i in range(1, 6)]
+import json, os; v=[(json.load(open(f'$SR/search_hiding_probes_${TD}_{i}/result.json'))['best']['pick_value'], i) for i in range(1, 6) if os.path.exists(f'$SR/search_hiding_probes_${TD}_{i}/result.json')]
 print(min(x for x in v if x[0] is not None)[1])")
 echo "hiding winner by pick value: run $W"
 A=(--config $C --probe-dir $G/probes_b21$P --layers-from $G/layersel_pool_$P/layer_selection.json ${XL:+--layer $XL} ${PL:+--layer $PL} --monitor probes
    --search-dir $SR --gen-batch-size ${GB:-16})
-B="uv run --offline python -u"; O=$SR/final_probes_${P}_$TD
+B="${B:-uv run --offline python -u}"; O=$SR/final_probes_${P}_$TD  # 2026-12-10: B overridable (GLM-5.3 node: the vLLM env python)
 case $K in
   pair)    $B scripts/final_eval.py "${A[@]}" --suffix _${TD}_$I --control-name control3 --out ${O}_pair$I;;
   passive) $B scripts/final_eval.py "${A[@]}" --suffix _${TD}_$I --control-name control3 --hiding-suffix _${TD}_$W --out ${O}_passive$I;;

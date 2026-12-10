@@ -40,6 +40,10 @@ from collect_bridge_extra import sample_padded  # noqa: E402
 from multihop.concepts import response_positions  # noqa: E402
 from multihop.model import format_prompts, load_config, load_model  # noqa: E402
 from multihop.probes import gather  # noqa: E402
+from vlens_backend import use_backend  # noqa: E402
+# 2026-12-10 (user: full GLM-5.3 run): MULTIHOP_BACKEND=vllm swaps in the vLLM versions (scripts/vlens_backend.py)
+if use_backend():
+    from vlens_backend import gather, load_vllm as load_model  # noqa: E402,F811
 
 CONTEXT_FIRST = ["Tell me about {y}.", "What is {y} best known for?", "Give me three interesting facts about {y}.",
                  "Write a short paragraph about {y}."]

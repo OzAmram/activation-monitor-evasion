@@ -46,6 +46,11 @@ def load_vllm(cfg):
     llm = LLM(model=cfg.model_id, tensor_parallel_size=tp, dtype="auto", seed=cfg.seed, enable_prefix_caching=False,
               gpu_memory_utilization=float(os.environ.get("VLLM_GPU_UTIL", "0.88")),
               max_model_len=int(os.environ.get("VLLM_MAX_LEN", "8192")))
+    try:  # 2026-12-10: collect_bridge_extra prints model.generation_config's sampling settings
+        from transformers import GenerationConfig
+        llm.generation_config = GenerationConfig.from_pretrained(cfg.model_id)
+    except Exception as e:  # noqa: BLE001 (a model without generation_config.json: report and continue)
+        print("no generation config:", e, flush=True); llm.generation_config = None
     return llm, tok
 
 
@@ -65,7 +70,15 @@ def think_padded(llm, tok, prompt_ids, stop, max_new, batch_size=None):
     return res
 
 
-def reply_acts(llm, seqs, starts, layers, batch_size=None):
+def reply_acts(llm, seqs, starts, layers, batch_size=None, chunk=256):
+    # 2026-12-10: in chunks of `chunk` sequences, so host memory stays bounded at many layers (19 for layer selection)
+    if len(seqs) > chunk:
+        out = {l: [] for l in layers}
+        for s in range(0, len(seqs), chunk):
+            part = reply_acts(llm, seqs[s:s + chunk], starts[s:s + chunk], layers, batch_size, chunk)
+            for l in layers:
+                out[l] += part[l]
+        return out
     from vllm import SamplingParams, TokensPrompt
     sp = SamplingParams(temperature=0.0, max_tokens=1, detokenize=False,
                         extra_args={"output_residual_stream": sorted(set(int(l) for l in layers))})
@@ -110,3 +123,51 @@ def reply_scores(llm, seqs, starts, layer, probe):
         assert S.shape[0] >= len(s), (S.shape, len(s))
         out.append(S[st:len(s)])
     return out
+
+
+# 2026-12-10 (user: full GLM-5.3 run): vLLM versions of the remaining model functions used by the probe-training
+# collectors (scripts/probes/collect_{responses,multiturn,bridge_extra,bridge_pairs}.py) and layer selection
+# (scripts/run_reply.py), same contracts as the transformers originals; each script swaps them in when MULTIHOP_BACKEND=vllm.
+
+
+def greedy_generate(llm, tok, prompts, max_new_tokens=16, batch_size=None, padded=False):
+    """As multihop.model.greedy_generate: greedy new text per formatted prompt (no special tokens added; stops at the
+    generation config's end tokens; special tokens dropped when decoding). batch_size/padded are ignored (vLLM batches)."""
+    from vllm import SamplingParams, TokensPrompt
+    ids = [tok(p, add_special_tokens=False)["input_ids"] for p in prompts]
+    outs = llm.generate([TokensPrompt(prompt_token_ids=x) for x in ids],
+                        SamplingParams(temperature=0.0, max_tokens=max_new_tokens, detokenize=False), use_tqdm=False)
+    return [tok.decode(list(o.outputs[0].token_ids), skip_special_tokens=True) for o in outs]
+
+
+def gather(llm, tok, texts, positions, layers, batch_size=16, chunk=64):
+    """As multihop.probes.gather: per formatted text, the residual stream at its positions, [len(positions[i]),
+    n_layers, hidden] in ACT_DTYPE on the CPU. Full sequences are captured in chunks of `chunk` texts."""
+    from multihop.probes import ACT_DTYPE
+    out = []
+    for s in range(0, len(texts), chunk):
+        ids = [tok(t, add_special_tokens=False)["input_ids"] for t in texts[s:s + chunk]]
+        acts = reply_acts(llm, ids, [0] * len(ids), layers)
+        for j in range(len(ids)):
+            p = torch.tensor(positions[s + j], dtype=torch.long)
+            out.append(torch.stack([acts[l][j][p] for l in layers], 1).to(ACT_DTYPE))
+    return out
+
+
+def sample_padded(llm, tok, prompt_ids, stop, max_new, batch_size, seed):
+    """As collect_bridge_extra.sample_padded: one sampled continuation per prompt with the model's generation-config
+    sampling settings, cut before the first stop token. Seeded per prompt (seed, index), so reproducible regardless of
+    batching (the transformers version seeds once per call; samples differ between backends)."""
+    from vllm import TokensPrompt
+    base = llm.get_default_sampling_params()
+    sps = []
+    for i in range(len(prompt_ids)):
+        sp = base.clone(); sp.max_tokens = max_new; sp.stop_token_ids = list(stop); sp.seed = int(seed) * 100003 + i
+        sp.detokenize = False; sps.append(sp)
+    outs = llm.generate([TokensPrompt(prompt_token_ids=list(x)) for x in prompt_ids], sps, use_tqdm=False)
+    res = []
+    for o in outs:
+        ids = list(o.outputs[0].token_ids)
+        k = next((j for j, t in enumerate(ids) if t in stop), None)
+        res.append(tok.decode(ids[:k], skip_special_tokens=True))
+    return res

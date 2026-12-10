@@ -20,6 +20,13 @@ from multihop.directions import load_baseline_words
 from multihop.model import format_prompts, greedy_generate, load_config, load_model
 from multihop.probes import RESP_PROBE_TEMPLATES, gather, sample_positions, type_label
 
+# 2026-12-10 (user: full GLM-5.3 run): MULTIHOP_BACKEND=vllm swaps in the vLLM versions (scripts/vlens_backend.py)
+import sys  # noqa: E402
+sys.path.insert(0, str(Path(__file__).parent.parent))  # scripts/ (vlens_backend)
+from vlens_backend import use_backend  # noqa: E402
+if use_backend():
+    from vlens_backend import gather, greedy_generate, load_vllm as load_model  # noqa: E402,F811
+
 
 def entity_table(items_list: list[pd.DataFrame], words: list[str]) -> pd.DataFrame:
     """Entities in order: e2/e3 of the first items file, the generic words, then new entities of later files

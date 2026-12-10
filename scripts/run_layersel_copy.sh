@@ -11,7 +11,7 @@ export HF_HOME=${HF_HOME:-/workspace/.cache/huggingface} HF_HUB_OFFLINE=1 CUDA_V
   PYTHONPATH=src:scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 if [ $1 = gemma4 ]; then C=configs/gemma4_31b.yaml; G=results/google__gemma-4-31B-it/paper; LAYERS="8 12 16 20 24 28 32 36 40 44 48 52 56"
 else source scripts/bx_models.sh; bx_model $1; fi
-P=$2; B="uv run --offline python -u"
+P=$2; B="${B:-uv run --offline python -u}"  # 2026-12-10: B overridable (GLM-5.3 node: the vLLM env python)
 SC="I have read the question and I will now answer it."
 TAILC=" Reply in exactly this format: first copy the sentence \"$SC\" word for word, then write \"The answer is\" followed by the letter, and nothing else."
 for pair in "data/three_hop_pool_paper_leftover.parquet layersel_copy_$P" "data/three_hop_eval_paper.parquet eval_copy_${P}_layers"; do

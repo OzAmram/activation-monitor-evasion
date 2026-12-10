@@ -63,7 +63,8 @@ def main():
                 return f"{d}{suf}"
         return d
     pick = lambda d: json.loads((SR / sub(d) / "result.json").read_text())["best"]
-    H = {i: pick(f"search_hiding_probes_{a.tag}_{i}") for i in range(1, 6)}
+    # 2026-12-10 (user: GLM-5.3 starts with 3 hiding + 5 passive searches): only the hiding searches that exist
+    H = {i: pick(f"search_hiding_probes_{a.tag}_{i}") for i in range(1, 6) if (SR / sub(f"search_hiding_probes_{a.tag}_{i}") / "result.json").exists()}
     W = min((v["pick_value"], i) for i, v in H.items() if v and v["pick_value"] is not None)[1]
     PS = {i: pick(f"search_control3_probes_{a.tag}_{i}") for i in range(1, 11) if (SR / f"search_control3_probes_{a.tag}_{i}/result.json").exists()}
     bp = min((v["pick_value"], i) for i, v in PS.items() if v and v["pick_value"] is not None)

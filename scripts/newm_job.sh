@@ -20,7 +20,7 @@ cd ${REPO:-/workspace/activation_monitors}
 export HF_HOME=${HF_HOME:-/workspace/.cache/huggingface} HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-0} \
   PYTHONPATH=src:scripts PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 source scripts/bx_models.sh; bx_model $1
-B="uv run --offline python -u"; S1=$G/probes_s; S2=$G/probes_s_mt; P=$G/probes_b21; I=data/three_hop_eval_paper.parquet
+B="${B:-uv run --offline python -u}"; S1=$G/probes_s; S2=$G/probes_s_mt; P=$G/probes_b21; I=data/three_hop_eval_paper.parquet  # 2026-12-10: B overridable (GLM-5.3 node: the vLLM env python)
 case $2 in
   st)
     $B scripts/probes/collect_responses.py --config $C --items data/three_hop_eval_v2.parquet data/three_hop_eval_hw2.parquet \
