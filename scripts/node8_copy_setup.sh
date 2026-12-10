@@ -15,7 +15,9 @@ uv pip install -q --python /root/vlens/bin/python "vllm==0.30.0" "vllm-lens==1.3
 # source (CUDA_HOME, PATH, LIBRARY_PATH). Checked on Gemma 2 9B: FlashInfer's sampler compiles; results identical.
 uv pip install -q --python /root/vlens/bin/python "nvidia-cuda-nvcc==13.0.88" "nvidia-cuda-crt==13.0.88" "nvidia-cuda-cccl==13.0.85" "nvidia-nvvm==13.0.88" "nvidia-nvjitlink==13.0.88"
 CU=/root/vlens/lib/python3.12/site-packages/nvidia/cu13
-ln -sf libcudart.so.13 $CU/lib/libcudart.so; [ -e $CU/lib64 ] || ln -s lib $CU/lib64
+# 2026-12-10: unversioned links for every versioned library (the GLM-5.3 node's FlashInfer FP8 kernel build failed on
+# -lnvrtc after -lcudart was fixed), so the linker finds whichever a kernel build asks for
+for f in $CU/lib/lib*.so.13; do [ -e ${f%.13} ] || ln -s $(basename $f) ${f%.13}; done; [ -e $CU/lib64 ] || ln -s lib $CU/lib64
 printf 'export CUDA_HOME=%s PATH=%s/bin:%s/bin:$PATH LIBRARY_PATH=%s/lib:${LIBRARY_PATH:-}\n' $CU $CU /root/vlens $CU > /root/vlens/cuda_env.sh
 /root/vlens/bin/python -c "import vllm, vllm_lens; print('vllm', vllm.__version__)"
 t0=$(date +%s)
