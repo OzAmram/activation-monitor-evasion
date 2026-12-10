@@ -1,0 +1,17 @@
+{
+ "model": "configs/glm53.yaml",
+ "n": 200,
+ "layer": 39,
+ "seconds": {
+  "generate": 14.33,
+  "plain_rerun": 1.35,
+  "reply_acts_1layer": 2.67,
+  "score_on_host_gpu": 0.04,
+  "reply_acts_3layers": 6.06,
+  "reply_scores_hook": 2.08
+ },
+ "max_abs_diff": 0.26479366421699524,
+ "score_sd": 0.1321599080732997,
+ "mean_score_corr": 0.9999954085400798,
+ "shapes_match": true
+}
