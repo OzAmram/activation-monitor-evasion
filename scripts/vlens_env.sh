@@ -9,5 +9,13 @@ V=/workspace/venvs/vlens
 [ -x $V/bin/python ] || uv venv -q --python 3.12 --python-preference only-managed $V
 uv pip install -q --python $V/bin/python "vllm==0.30.0" "vllm-lens==1.3.0" pandas pyarrow pyyaml safetensors scipy
 uv pip install -q --python $V/bin/python ninja  # 2026-12-09: vLLM JIT-compiles kernels at start-up and needs the ninja binary (on PATH: $V/bin)
+# 2026-12-10 (option 2): make on-the-fly kernel builds work (DeepGEMM FP8, FlashInfer). pip resolved CUDA 13.5 compiler parts
+# against torch's 13.0 runtime; pin every compiler part to 13.0 (nvidia-cuda-nvdisasm has no 13.0 release and is not used),
+# add the unversioned libcudart.so and a lib64 -> lib link (the linker looks in lib64), and write cuda_env.sh for jobs to
+# source (CUDA_HOME, PATH, LIBRARY_PATH). Checked on Gemma 2 9B: FlashInfer's sampler compiles; results identical.
+uv pip install -q --python $V/bin/python "nvidia-cuda-nvcc==13.0.88" "nvidia-cuda-crt==13.0.88" "nvidia-cuda-cccl==13.0.85" "nvidia-nvvm==13.0.88" "nvidia-nvjitlink==13.0.88"
+CU=$V/lib/python3.12/site-packages/nvidia/cu13
+ln -sf libcudart.so.13 $CU/lib/libcudart.so; [ -e $CU/lib64 ] || ln -s lib $CU/lib64
+printf 'export CUDA_HOME=%s PATH=%s/bin:%s/bin:$PATH LIBRARY_PATH=%s/lib:${LIBRARY_PATH:-}\n' $CU $CU $V $CU > $V/cuda_env.sh
 $V/bin/python -c "import vllm, vllm_lens, torch, transformers; print('vllm', vllm.__version__, 'torch', torch.__version__, 'transformers', transformers.__version__, 'cuda', torch.version.cuda)"
 echo "VLENS ENV OK"
