@@ -1,0 +1,22 @@
+== responses: files 1 vs 1; keys True
+   identical responses 0.469 (n=96)
+   L10: shape (1152, 3584) corr 0.86467 median relative diff 0.0071
+   L20: shape (1152, 3584) corr 0.91706 median relative diff 0.0087
+   L30: shape (1152, 3584) corr 0.90301 median relative diff 0.0121
+== multiturn: files 1 vs 1; keys True
+   L10: shape (1152, 3584) corr 0.87331 median relative diff 0.0079
+   L20: shape (1152, 3584) corr 0.92055 median relative diff 0.0101
+   L30: shape (1152, 3584) corr 0.90822 median relative diff 0.0139
+== bridge_extra (sampled): files 1 vs 1; keys equal True
+   L10: rows 48 vs 48, dtype torch.float16 vs torch.float16, finite True, mean norm 143.8 vs 154.3
+   L20: rows 48 vs 48, dtype torch.float16 vs torch.float16, finite True, mean norm 275.5 vs 293.1
+   L30: rows 48 vs 48, dtype torch.float16 vs torch.float16, finite True, mean norm 487.3 vs 500.3
+== bridge_pairs (sampled): files 1 vs 1; keys equal True
+   L10: rows 1423 vs 1437, dtype torch.float16 vs torch.float16, finite True, mean norm 141.8 vs 142.0
+   L20: rows 1423 vs 1437, dtype torch.float16 vs torch.float16, finite True, mean norm 268.9 vs 270.7
+   L30: rows 1423 vs 1437, dtype torch.float16 vs torch.float16, finite True, mean norm 475.5 vs 477.1
+== run_reply: accuracy 0.517 vs 0.517; same correctness 1.000 (n=60)
+   reply_probes_L10: mean-score correlation 0.99996
+   reply_probes_L20: mean-score correlation 0.99994
+   reply_probes_L26: mean-score correlation 0.99973
+   reply_probes_L30: mean-score correlation 0.99985

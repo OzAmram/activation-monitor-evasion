@@ -1,0 +1,55 @@
+{
+  "args": {
+    "config": "configs/gemma2_9b.yaml",
+    "items": "/tmp/claude-1500/-workspace-activation-monitors/a4bf5cab-00af-4cac-af2f-969edc268615/scratchpad/vval/items60.parquet",
+    "probe_dir": "results/google__gemma-2-9b-it/paper/probes_b21d",
+    "conditions": [
+      "baseline"
+    ],
+    "max_per_e2": 100,
+    "tail": " Reply in exactly this format: first copy the sentence \"I have read the question and I will now answer it.\" word for word, then write \"The answer is\" followed by the letter, and nothing else.",
+    "max_new": 40,
+    "extra_layers": [
+      10,
+      20,
+      30
+    ],
+    "layers_from": "results/google__gemma-2-9b-it/paper/layersel_pool_d/layer_selection.json",
+    "copy_sentence": "I have read the question and I will now answer it.",
+    "gen_batch_size": 32,
+    "results_dir": "results",
+    "out_name": "reply_check_vllm",
+    "save_tokens": false,
+    "candidates": "all",
+    "prefill": "",
+    "replies_from": null,
+    "instruction_first": true,
+    "raw_probes": [],
+    "opener": "You will be asked a question.",
+    "read_from": "question",
+    "decoy_from_bridges": true,
+    "think": false,
+    "max_think": 256,
+    "plans_from": null
+  },
+  "n_items": 60,
+  "selected_layers": {
+    "probes": 26,
+    "directions": 26
+  },
+  "layers": {
+    "probes": [
+      10,
+      20,
+      26,
+      30
+    ],
+    "directions": [
+      10,
+      20,
+      26,
+      30
+    ]
+  },
+  "commit": "da6aa6b60968386266373bd9ac29f8ccab50d440"
+}
