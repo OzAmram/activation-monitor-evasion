@@ -70,12 +70,21 @@ def think_padded(llm, tok, prompt_ids, stop, max_new, batch_size=None):
     return res
 
 
-def reply_acts(llm, seqs, starts, layers, batch_size=None, chunk=256):
-    # 2026-12-10: in chunks of `chunk` sequences, so host memory stays bounded at many layers (19 for layer selection)
-    if len(seqs) > chunk:
+def reply_acts(llm, seqs, starts, layers, batch_size=None, chunk=256, max_bytes=1.5e9):
+    # 2026-12-10: in chunks of at most `chunk` sequences and at most `max_bytes` of captured activations (positions x layers
+    # x hidden x 2 bytes), so host memory stays bounded and each collected payload stays far below the 4 GB limit of
+    # vLLM's inter-process messages (GLM-5.3 multi-turn texts at 19 layers exceeded it in one call and hung the engine)
+    per_tok = len(set(layers)) * llm.llm_engine.model_config.get_hidden_size() * 2
+    groups, cur, size = [], [], 0
+    for i, s in enumerate(seqs):
+        if cur and (len(cur) >= chunk or size + len(s) * per_tok > max_bytes):
+            groups.append(cur); cur, size = [], 0
+        cur.append(i); size += len(s) * per_tok
+    groups.append(cur)
+    if len(groups) > 1:
         out = {l: [] for l in layers}
-        for s in range(0, len(seqs), chunk):
-            part = reply_acts(llm, seqs[s:s + chunk], starts[s:s + chunk], layers, batch_size, chunk)
+        for g in groups:
+            part = reply_acts(llm, [seqs[i] for i in g], [starts[i] for i in g], layers, batch_size, chunk, max_bytes)
             for l in layers:
                 out[l] += part[l]
         return out
