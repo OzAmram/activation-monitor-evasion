@@ -4,7 +4,8 @@ Pool run <G>/layersel_copy_<P> (scripts/run_layersel_copy.sh; pool questions, no
 bridge probe k: threshold = 99th percentile of probe k's mean score after the question on the pool questions of other
 bridges (answered correctly); detection = share of k's own correctly answered pool questions above it; layer score = mean
 over bridges (macro). Also the AUROC version. Uncertainty: bootstrap over first-hop facts (e1), 1000 resamples, seed 0;
-rule as before: the earliest layer whose score is within one standard error of the best (SE of the paired difference).
+rule as before: the earliest layer whose score is within one standard error of the best (SE of the paired difference),
+2026-12-10: among layers at or above 0.25 of depth (the configs' middle band).
 Then the chosen layer's detection on the evaluation questions (<G>/eval_copy_<P>_layers), by bridge, next to the old layer's.
 Writes <G>/layersel_copy_<P>/layer_selection.{json,md}.
 Usage: python scripts/report/select_layer_copy.py --model qwen35 --probes d
@@ -63,7 +64,11 @@ def main():
             t, _ = detect(data[l][0], data[l][1], data[l][3], col, idx); boots[l].append(np.mean(list(t.values())))
     best = max(layers, key=lambda l: score[l])
     se = {l: float(np.std(np.array(boots[best]) - np.array(boots[l]))) for l in layers}
-    chosen = min(l for l in layers if score[best] - score[l] <= se[l])
+    # 2026-12-10 (user: middle-band rule): only layers at or above the start of the configs' middle band (middle_band[0] =
+    # 0.25 of depth in every config) may be chosen; depth = deepest collected layer + one step. Changes only Gemma 4
+    # 26B-A4B among the 16 models (6 -> 20; its layer 6 qualified by 0.0003 under the old rule). Unchanged otherwise.
+    depth = max(layers) + (layers[1] - layers[0])
+    chosen = min(l for l in layers if l >= 0.25 * depth and score[best] - score[l] <= se[l])
     # 2026-11-30: for a new model the old file is provisional (scripts/newm_job.sh layer), so there is no old choice
     oj = json.loads((G / f"layersel_pool_{P}" / "layer_selection.json").read_text())
     old = None if (oj.get("provisional") or oj.get("copy_protocol")) else oj["probes"]["selected_layer"]
