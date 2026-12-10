@@ -16,7 +16,10 @@ for f in ${WAIT_FOR:-}; do until [ -e "$f" ]; do sleep 120; done; log "ready: $f
 id=""; trap '[ -n "$id" ] && sudo -n gpu-launch stop $id > /dev/null && echo "$(date -u +%H:%M:%S) node $id stopped (exit)"' EXIT
 # 2026-12-10 (user: option 1): no on-the-fly kernel builds — the pip CUDA compiler (13.5) does not match torch's CUDA 13.0
 # runtime, so DeepGEMM's FP8 kernels (and FlashInfer's sampler) fail to compile; use vLLM's precompiled FP8 kernels instead
-COMMON="VLLM_USE_FLASHINFER_SAMPLER=0 VLLM_USE_DEEP_GEMM=0 MULTIHOP_BACKEND=vllm HF_HUB_OFFLINE=1 PYTHONPATH=src:scripts"
+# 2026-12-10 (option 1 failed: GLM-5.3's sparse-attention indexer builds DeepGEMM kernels even with VLLM_USE_DEEP_GEMM=0):
+# option 2 — the environments now pin a matching CUDA 13.0 compiler (vlens_env.sh / node8_copy_setup.sh) and jobs source
+# <env>/cuda_env.sh, so on-the-fly kernel builds work; DeepGEMM allowed again
+COMMON="VLLM_USE_FLASHINFER_SAMPLER=0 MULTIHOP_BACKEND=vllm HF_HUB_OFFLINE=1 PYTHONPATH=src:scripts"
 end=$(( $(date +%s) + ${MAX_HOURS:-24} * 3600 ))
 while [ $(date +%s) -lt $end ]; do
   id=$(sudo -n gpu-launch start node8 2>&1 | grep -v -i "token\|key" | grep -oE "^started [a-z0-9]+" | cut -d' ' -f2)
@@ -28,7 +31,7 @@ while [ $(date +%s) -lt $end ]; do
   log "node $id: $($R 'nvidia-smi --query-gpu=name,memory.total --format=csv,noheader | head -1; nvidia-smi -L | wc -l; df -h / | tail -1' | tr '\n' ' ')"
   if $R "test -x /workspace/venvs/vlens/bin/python && test -d /workspace/activation_monitors/scripts"; then
     log "volume mode"
-    $R "cd /workspace/activation_monitors && PATH=/workspace/venvs/vlens/bin:\$PATH HF_HOME=/workspace/.cache/huggingface $COMMON /workspace/venvs/vlens/bin/python -u $JOB" \
+    $R "cd /workspace/activation_monitors && . /workspace/venvs/vlens/cuda_env.sh && HF_HOME=/workspace/.cache/huggingface $COMMON /workspace/venvs/vlens/bin/python -u $JOB" \
       > logs/node8_${TAG}_job.log 2>&1; rc=$?
   elif [ -n "${COPY_OK:-}" ]; then
     log "copy mode: sending code, installing the environment and downloading $REPO on the node"
@@ -38,7 +41,7 @@ while [ $(date +%s) -lt $end ]; do
     $R "bash /root/am/scripts/node8_copy_setup.sh $REPO" > logs/node8_${TAG}_setup.log 2>&1; rc=$?
     if [ $rc -eq 0 ]; then
       log "setup done ($(grep -h '^download' logs/node8_${TAG}_setup.log))"
-      $R "cd /root/am && PATH=/root/vlens/bin:\$PATH HF_HOME=/root/hf $COMMON /root/vlens/bin/python -u $JOB" > logs/node8_${TAG}_job.log 2>&1; rc=$?
+      $R "cd /root/am && . /root/vlens/cuda_env.sh && HF_HOME=/root/hf $COMMON /root/vlens/bin/python -u $JOB" > logs/node8_${TAG}_job.log 2>&1; rc=$?
       mkdir -p $OUT; rsync -a -e "ssh $SO -p $P" $H:/root/am/$OUT/ $OUT/ && log "copied back $OUT"
     else log "setup failed (logs/node8_${TAG}_setup.log)"; fi
   else
