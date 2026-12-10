@@ -1,0 +1,17 @@
+{
+ "model": "configs/gemma2_9b.yaml",
+ "n": 200,
+ "layer": 26,
+ "seconds": {
+  "generate": 3.88,
+  "plain_rerun": 2.0,
+  "reply_acts_1layer": 2.93,
+  "score_on_host_gpu": 0.07,
+  "reply_acts_3layers": 4.8,
+  "reply_scores_hook": 2.55
+ },
+ "max_abs_diff": 0.0,
+ "score_sd": 4.1841518275266685,
+ "mean_score_corr": 1.0,
+ "shapes_match": true
+}
