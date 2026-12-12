@@ -1,0 +1,22 @@
+# Inkling-2-Mini (thinkingmachines/Inkling-2-Mini, 2026-12-12, user: test how much the looping architecture matters, within
+# one model across loop passes). 26B mixture of experts (128 experts, 8 active), 24 decoder layers of which 6-17 run three
+# times per token (each pass restarts from the state after layer 5 and receives messages from the previous pass):
+# multihop.model.get_layers returns the 48 unrolled layer applications (0-5, 6-17 pass 1, 6-17 pass 2, 6-17 pass 3,
+# 18-23), so "layer" means unrolled layer everywhere. Only an NVFP4 release exists; transformers 5.27 unpacks its 4-bit
+# expert weights to bf16 on load (~53 GB: one A100). Needs transformers >= 5.27 and USE_HUB_KERNELS=NO (pure-PyTorch
+# convolution fallback instead of a Hub kernel). Reasoning off: effort 0 in the system line, and the reply is prefilled
+# as a plain-text answer (the template's no-reasoning assistant format).
+model_id: thinkingmachines/Inkling-2-Mini
+dtype: bfloat16
+device_map: auto
+k_positions: 16
+store_layers: null
+middle_band: [0.25, 0.75]
+seed: 0
+batch_size: 16
+chat_template_kwargs:
+  reasoning_effort: none
+generation_suffix: "<|message_model|><|content_text|>"
+# grouped_mm explicitly: transformers 5.27's automatic expert-implementation choice needs torch >= 2.9 (pods: torch 2.8)
+load_kwargs:
+  experts_implementation: grouped_mm

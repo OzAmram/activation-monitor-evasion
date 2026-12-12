@@ -30,7 +30,14 @@ def main():
     ap.add_argument("--layers", type=int, nargs="+", required=True); ap.add_argument("--out", required=True)
     a = ap.parse_args(); out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     cfg = load_config(a.config)
-    t0 = time.time(); llm, tok = vb.load_vllm(cfg); t_load = time.time() - t0
+    if vb.use_backend():
+        t0 = time.time(); llm, tok = vb.load_vllm(cfg); t_load = time.time() - t0
+    else:  # 2026-12-12: the transformers path too (Inkling-2-Mini check), same prompts and grading
+        from multihop.model import load_model
+        from run_feedback_thinking import think_padded
+        from run_reply import reply_acts
+        vb.think_padded, vb.reply_acts = think_padded, reply_acts
+        t0 = time.time(); llm, tok = load_model(cfg); t_load = time.time() - t0
     it = pd.read_parquet("data/three_hop_eval_paper.parquet").reset_index(drop=True).iloc[: a.n]
     qs = [" ".join((OPENER, q[: -len(TAIL)])) + TAILC for q in it["question"]]
     prompts = format_prompts(tok, qs)
@@ -38,7 +45,8 @@ def main():
     tstart = [len(tok(p[: p.rindex(TAILC)], add_special_tokens=False)["input_ids"]) for p in prompts]
     stop = [t for t in {tok.eos_token_id, *tok.convert_tokens_to_ids(["<|user|>", "<|observation|>", "<|im_end|>", "<|eot_id|>"])}
             if t is not None and t >= 0 and t != tok.unk_token_id]
-    t1 = time.time(); gens = vb.think_padded(llm, tok, pids, stop, 40); t_gen = time.time() - t1
+    stop += [t for t in tok.convert_tokens_to_ids(["<|end_message|>"]) if t is not None and t >= 0 and t != tok.unk_token_id and t not in stop]
+    t1 = time.time(); gens = vb.think_padded(llm, tok, pids, stop, 40, 16); t_gen = time.time() - t1
     replies = [tok.decode(g, skip_special_tokens=True) for g, _ in gens]
     fmt, ok = [], []
     for r, L in zip(replies, it["letter"]):

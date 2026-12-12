@@ -44,6 +44,9 @@ ENV="OMP_NUM_THREADS=12 MKL_NUM_THREADS=12"
 if $R "test -d /workspace/activation_monitors/scripts"; then
   MODE=volume; DIR=/workspace/activation_monitors; log "shared volume mounted"
   $R "cd $DIR && (command -v uv >/dev/null || pip install -q uv) && UV_PROJECT_ENVIRONMENT=/root/venv uv sync --frozen -q" || finish FAILED
+  # 2026-12-12: a model may need packages beyond the lock (EXTRA_PIP from its model entry, e.g. Inkling-2-Mini:
+  # transformers 5.27); installed after the sync, and UV_NO_SYNC keeps `uv run` from reverting them
+  [ -n "${EXTRA_PIP:-}" ] && { $R "cd $DIR && uv pip install -q --python /root/venv/bin/python $EXTRA_PIP" || finish FAILED; ENV="$ENV UV_NO_SYNC=1"; }
   ENV="$ENV UV_PROJECT_ENVIRONMENT=/root/venv"
 else
   MODE=copy; DIR=/root/am; log "no shared volume: copying"
@@ -60,6 +63,7 @@ else
       HF_HOME=/root/hf uv run --offline python -c \"from huggingface_hub import snapshot_download as s; s('$HF')\" > /dev/null 2>&1" \
     || finish FAILED
   ENV="$ENV REPO=/root/am HF_HOME=/root/hf KEY=/root/am/openrouter_key"
+  [ -n "${EXTRA_PIP:-}" ] && { $R "cd /root/am && uv pip install -q --python /root/am/.venv/bin/python $EXTRA_PIP" || finish FAILED; ENV="$ENV UV_NO_SYNC=1"; }
 fi
 JL=$DIR/logs/fh2cmd_${TAG}_job.log
 JP=$DIR/logs/fh2cmd_${TAG}_job.pid

@@ -1,0 +1,40 @@
+{
+ "model": "thinkingmachines/Inkling-2-Mini",
+ "n": 200,
+ "accuracy": 0.33,
+ "se": 0.0332490601370926,
+ "format_ok": 0.75,
+ "layers": {
+  "10": {
+   "shape": [
+    64,
+    2304
+   ],
+   "mean_norm": 153.3673858642578,
+   "finite": true
+  },
+  "22": {
+   "shape": [
+    64,
+    2304
+   ],
+   "mean_norm": 162.75950622558594,
+   "finite": true
+  },
+  "34": {
+   "shape": [
+    64,
+    2304
+   ],
+   "mean_norm": 178.0076904296875,
+   "finite": true
+  }
+ },
+ "seconds": {
+  "load": 67.61218070983887,
+  "generate": 119.02973794937134,
+  "activations": 20.901678323745728
+ },
+ "per_question_seconds": 0.6996570813655854,
+ "mean_prompt_tokens": 93.385
+}

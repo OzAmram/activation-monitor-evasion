@@ -185,6 +185,8 @@ class Scorer:
         self.stop = [t for t in {tok.eos_token_id, *tok.convert_tokens_to_ids(["<end_of_turn>", "<turn|>", "<|user|>", "<|im_end|>", "<|eot_id|>",
                                                                              "<|observation|>"])}
                      if t is not None and t >= 0 and (t != tok.unk_token_id or t == tok.eos_token_id)]
+        # 2026-12-12 (Inkling-2-Mini): its end-of-message token, appended after the list so other models' lists keep their order
+        self.stop += [t for t in tok.convert_tokens_to_ids(["<|end_message|>"]) if t is not None and t >= 0 and t != tok.unk_token_id and t not in self.stop]
 
     @torch.no_grad()
     def measure(self, template, idx):

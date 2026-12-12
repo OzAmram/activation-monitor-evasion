@@ -18,6 +18,10 @@ newm_model() {
     gemma4_26b_a4b) STOPTOK="<turn|>";;  # 2026-12-08: one A100
     glm45_air) STOPTOK="<|user|>"; MINMEM=270000;;  # 2026-12-08: ~220 GB of weights, B300 only
     glm53) STOPTOK="<|user|>"; MINMEM=130000;;  # 2026-12-08: 8×H200 node (node8), vLLM-Lens backend
+    # 2026-12-12 (user: Inkling-2-Mini, looping across passes): transformers 5.27 (pods: EXTRA_PIP; here and on volume pods
+    # the tested env /workspace/venvs/tf527), Hub kernels off (PyTorch fallback), unrolled layers (see LAYERS below)
+    inkling2_mini) STOPTOK="<|end_message|>"; export USE_HUB_KERNELS=NO; EXTRA_PIP="transformers==5.27.0"
+                   [ -x /workspace/venvs/tf527/bin/python ] && export B="/workspace/venvs/tf527/bin/python -u";;
     gemma4) STOPTOK="<turn|>";;  # 2026-12-03: base Gemma 4 31B through the common job scripts (topic-rule reruns)  # 2026-12-02: big1 (B200 / B300), as Llama 3.3  # 2026-12-02: FP8 MoE on one big1 GPU (H200 or newer) glm47_flash) STOPTOK="<|user|>";; *) return 1;;
   esac
   LAYERS=$(HF_HOME=${HF_HOME:-/workspace/.cache/huggingface} python3 - "$HF" <<'PY'
@@ -29,4 +33,6 @@ s = 4 if n >= 48 else 2
 print(" ".join(str(x) for x in range(s, n - 1, s)))
 PY
 )
+  # 2026-12-12: Inkling-2-Mini's layers are the 48 unrolled layer applications (multihop.model.get_layers), every 2nd
+  [ $1 = inkling2_mini ] && LAYERS=$(seq -s " " 2 2 46)
 }

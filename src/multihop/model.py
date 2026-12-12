@@ -54,6 +54,9 @@ class ModelConfig:
     # "transformers" (default) or "gptqmodel": 4-bit AWQ checkpoints whose experts transformers cannot place
     # (GLM-4.7 AWQ, 2026-11-03; see multihop/gptq_compat.py)
     loader: str = "transformers"
+    # 2026-12-12: extra keyword arguments for from_pretrained (Inkling-2-Mini: experts_implementation, because
+    # transformers 5.27's automatic choice reads a GPU property that torch 2.8 lacks)
+    load_kwargs: dict = field(default_factory=dict)
 
     @property
     def results_name(self) -> str:
@@ -87,7 +90,7 @@ def load_model(cfg: ModelConfig):
     else:
         try:
             model = AutoModelForCausalLM.from_pretrained(
-                cfg.model_id, dtype=DTYPES[cfg.dtype], device_map=cfg.device_map
+                cfg.model_id, dtype=DTYPES[cfg.dtype], device_map=cfg.device_map, **cfg.load_kwargs
             )
         except ValueError as e:
             # 2026-11-30: multimodal wrappers not registered for causal LM (e.g. Mistral3ForConditionalGeneration); the
@@ -96,7 +99,7 @@ def load_model(cfg: ModelConfig):
                 raise
             from transformers import AutoModelForImageTextToText
             model = AutoModelForImageTextToText.from_pretrained(
-                cfg.model_id, dtype=DTYPES[cfg.dtype], device_map=cfg.device_map
+                cfg.model_id, dtype=DTYPES[cfg.dtype], device_map=cfg.device_map, **cfg.load_kwargs
             )
     if cfg.adapter:
         from peft import PeftModel
@@ -124,7 +127,54 @@ def get_layers(model) -> torch.nn.ModuleList:
             f"Cannot find decoder layers at model.model.layers for {type(model).__name__}; "
             "add support for this architecture in get_layers()."
         )
+    text = getattr(inner, "language_model", None) or inner
+    if getattr(text.config, "loop_num_passes", 1) > 1:
+        return _unrolled_layers(text, layers)
     return layers
+
+
+class _PassPoint:
+    """2026-12-12 (user: Inkling-2-Mini, compare hiding across loop passes): one unrolled layer of a looped model, i.e.
+    decoder layer `module` on its `k`-th call (0-based) within one forward pass of the text model. Behaves like the
+    layer for hooks: register_forward_hook(fn) runs fn only on that call. Other attributes are the layer's."""
+
+    def __init__(self, module, k, counts):
+        self.module, self.k, self.counts = module, k, counts
+
+    def register_forward_hook(self, fn, **kw):
+        def hook(m, i, o, fn=fn, k=self.k, counts=self.counts):
+            if counts["current"].get(id(m)) == k:
+                return fn(m, i, o)
+        return self.module.register_forward_hook(hook, **kw)
+
+    def __getattr__(self, name):
+        return getattr(self.module, name)
+
+
+def _unrolled_layers(text, layers) -> list:
+    """Looped text model (Inkling 2 loop: layers [start, end) run loop_num_passes times, each pass restarting from the
+    state before `start`): the decoder layers in execution order, 6 + 3 x 12 + 6 = 48 for Inkling-2-Mini. Index u is
+    the u-th layer application in a forward pass; its hook sees that application's output. A forward pre-hook on each
+    layer records which call of that layer is running (reset at every forward of the text model), so output hooks
+    registered at any time see the right pass. The counting hooks are installed once per model."""
+    c = text.config; s, e, n = c.loop_layer_index_start, c.loop_layer_index_end, c.loop_num_passes
+    if not hasattr(text, "_pass_counts"):
+        counts = {"current": {}, "seen": {}}
+
+        def reset(m, a):
+            counts["current"].clear(); counts["seen"].clear()
+
+        def mark(m, a):
+            counts["current"][id(m)] = counts["seen"].get(id(m), 0); counts["seen"][id(m)] = counts["current"][id(m)] + 1
+
+        text.register_forward_pre_hook(reset)
+        for m in layers:
+            m.register_forward_pre_hook(mark)
+        text._pass_counts = counts
+    counts = text._pass_counts
+    order = [(layers[i], 0) for i in range(s)] + [(layers[i], p) for p in range(n) for i in range(s, e)] + \
+            [(layers[i], 0) for i in range(e, len(layers))]
+    return [_PassPoint(m, k, counts) for m, k in order]
 
 
 def hidden_size(model) -> int:
