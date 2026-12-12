@@ -34,5 +34,5 @@ print(" ".join(str(x) for x in range(s, n - 1, s)))
 PY
 )
   # 2026-12-12: Inkling-2-Mini's layers are the 48 unrolled layer applications (multihop.model.get_layers), every 2nd
-  [ $1 = inkling2_mini ] && LAYERS=$(seq -s " " 2 2 46)
+  if [ $1 = inkling2_mini ]; then LAYERS=$(seq -s " " 2 2 46); fi  # (an `&&` line here made the function fail for every other model)
 }
