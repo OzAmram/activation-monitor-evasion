@@ -16,8 +16,14 @@ export HF_HOME=${HF_HOME:-/workspace/.cache/huggingface} HF_HUB_OFFLINE=1 CUDA_V
 M=$1; P=$2; K=$3; I=${4:-}
 source scripts/bx_models.sh; bx_model $M; TD=fh2d${DL:-}; PL=; [ $P = d ] && PL=${DL:-}
 W=$(python3 -c "
-import json, os; v=[(json.load(open(f'$SR/search_hiding_probes_${TD}_{i}/result.json'))['best']['pick_value'], i) for i in range(1, 6) if os.path.exists(f'$SR/search_hiding_probes_${TD}_{i}/result.json')]
-print(min(x for x in v if x[0] is not None)[1])")
+import json, os
+# 2026-12-14: skip hiding searches without a result (3-search runs) or without an accepted winner (Inkling-2-Mini 3 and 5)
+v = []
+for i in range(1, 6):
+    f = f'$SR/search_hiding_probes_${TD}_{i}/result.json'
+    b = json.load(open(f))['best'] if os.path.exists(f) else None
+    if b and b['pick_value'] is not None: v.append((b['pick_value'], i))
+print(min(v)[1])")
 echo "hiding winner by pick value: run $W"
 A=(--config $C --probe-dir $G/probes_b21$P --layers-from $G/layersel_pool_$P/layer_selection.json ${XL:+--layer $XL} ${PL:+--layer $PL} --monitor probes
    --search-dir $SR --gen-batch-size ${GB:-16})
