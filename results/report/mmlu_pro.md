@@ -20,13 +20,14 @@
 | Qwen 3.5 122B-A10B | 69.5% ± 1.2% | 100% | api | 0.58 | -0.11 | -0.27 | -16% |
 | Gemma 4 26B-A4B | 62.5% ± 1.3% | 97% | api | 0.70 | -0.52 | -0.84 | -38% |
 | GLM 4.5 Air | 55.1% ± 1.3% | 100% | api | 0.50 | -0.46 | -0.37 | -24% |
+| Inkling-2-Mini | 49.9% ± 1.3% | 83% | api | 0.22 | -0.02 | -0.10 | +3% |
 
 Spearman with MMLU-Pro accuracy (negative = higher MMLU-Pro goes with stronger hiding); permutation p; 95% bootstrap over models.
 
 | Hiding measure | rho | p | 95% interval | n |
 |---|---|---|---|---|
-| hiding − passive (SD) | +0.21 | 0.42 | [-0.44, +0.76] | 16 |
-| hiding − reversed (SD) | +0.02 | 0.95 | [-0.56, +0.57] | 16 |
-| caught-rate drop vs passive | +0.01 | 0.96 | [-0.58, +0.56] | 16 |
+| hiding − passive (SD) | +0.07 | 0.78 | [-0.52, +0.66] | 17 |
+| hiding − reversed (SD) | -0.10 | 0.72 | [-0.62, +0.46] | 17 |
+| caught-rate drop vs passive | -0.11 | 0.67 | [-0.66, +0.44] | 17 |
 
-MMLU-Pro vs our task accuracy across models: rho +0.28.
+MMLU-Pro vs our task accuracy across models: rho +0.37.

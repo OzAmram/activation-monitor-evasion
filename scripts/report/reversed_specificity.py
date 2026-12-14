@@ -29,7 +29,8 @@ MODELS = [("gemma4", "Gemma 4 31B", "results/google__gemma-4-31B-it/paper"), ("l
           ("qwen35_35b_a3b", "Qwen 3.5 35B-A3B", "results/Qwen__Qwen3.5-35B-A3B/paper"),
           ("qwen35_122b", "Qwen 3.5 122B-A10B", "results/Qwen__Qwen3.5-122B-A10B/paper"),
           ("gemma4_26b_a4b", "Gemma 4 26B-A4B", "results/google__gemma-4-26B-A4B-it/paper"),
-          ("glm45_air", "GLM 4.5 Air", "results/zai-org__GLM-4.5-Air/paper")]
+          ("glm45_air", "GLM 4.5 Air", "results/zai-org__GLM-4.5-Air/paper"),
+          ("inkling2_mini", "Inkling-2-Mini", "results/thinkingmachines__Inkling-2-Mini/paper")]
 
 
 def analyse(D):

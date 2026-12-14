@@ -1,7 +1,7 @@
 {
- "n_models": 16,
- "diff_min": -0.10960228759946322,
+ "n_models": 17,
+ "diff_min": -0.01981156164808251,
  "diff_max": -0.8277335434274835,
- "caught_hiding_median": 0.4496985200852452,
- "caught_control_median": 0.828158322584012
+ "caught_hiding_median": 0.46757786110406097,
+ "caught_control_median": 0.8183508207710336
 }
