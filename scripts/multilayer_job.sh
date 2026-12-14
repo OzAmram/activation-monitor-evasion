@@ -31,6 +31,7 @@ case $1 in
   qwen35_122b) H=search_hiding_probes_fh2d_3; K=search_control3_probes_fh2d_10; LY=;;  # 2026-12-08 (topic-rule headline pair)
   gemma4_26b_a4b) H=search_hiding_probes_fh2d_1; K=search_control3_probes_fh2d_2; LY=;;  # 2026-12-09 (topic-rule headline pair)
   glm45_air) H=search_hiding_probes_fh2d_5; K=search_control3_probes_fh2d_8; LY=;;  # 2026-12-10 (topic-rule headline pair)
+  inkling2_mini) H=search_hiding_probes_fh2d_2; K=search_control3_probes_fh2d_5; LY=;;  # 2026-12-14 (topic-rule headline pair; unrolled layers)
   *) echo "no winners listed for $1"; exit 1;;
 esac
 # 2026-12-01 (user: rerun with the capped controls): CAP=1 uses the 80-token selection of scripts/report/capped_selection.py
@@ -42,6 +43,7 @@ OUT=$G/final_probes_d_multilayer_fh2d
 if [ -n "${CAP:-}" ]; then T=fh2d; [ $1 = qwen35 ] && T=fh2d40; N=${NAME:-cap}; H=search_hiding${N}_probes_$T; K=search_control${N}_probes_$T
   OUT=$G/final_probes_d_multilayer_${T}$([ $N = cap ] && echo cap80 || echo $N); fi  # 2026-12-01: NAME=cap2 = selection with the capped reruns
 [ -n "${OUTNAME:-}" ] && OUT=$G/$OUTNAME
-uv run --offline python -u scripts/multilayer_eval.py --config $C --probe-dir $G/probes_b21d --layers-from $G/layersel_pool_d/layer_selection.json \
+# 2026-12-14: the model entry's B (Inkling-2-Mini: tf527 env) where set
+${B:-uv run --offline python -u} scripts/multilayer_eval.py --config $C --probe-dir $G/probes_b21d --layers-from $G/layersel_pool_d/layer_selection.json \
   ${LY:+--layer $LY} --hiding-from $G/$H --control-from $G/$K --out $OUT --gen-batch-size ${GB:-32}
 echo "MULTILAYER DONE $1 $(date -u)"

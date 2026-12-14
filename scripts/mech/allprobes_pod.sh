@@ -46,6 +46,8 @@ if $R "test -d /workspace/activation_monitors/scripts"; then
   MODE=volume; DIR=/workspace/activation_monitors; log "shared volume mounted"
   $R "cd $DIR && (command -v uv >/dev/null || pip install -q uv) && UV_PROJECT_ENVIRONMENT=/root/venv uv sync --frozen -q" || finish FAILED
   ENV="$ENV UV_PROJECT_ENVIRONMENT=/root/venv"
+  # 2026-12-14: extra packages from the model entry (as scripts/fh2_pod5.sh)
+  [ -n "${EXTRA_PIP:-}" ] && { $R "cd $DIR && uv pip install -q --python /root/venv/bin/python $EXTRA_PIP" || finish FAILED; ENV="$ENV UV_NO_SYNC=1"; }
 else
   MODE=copy; DIR=/root/am; log "no shared volume: copying"
   $R "mkdir -p /root/am/logs /root/am/$G /root/hf" || finish FAILED
