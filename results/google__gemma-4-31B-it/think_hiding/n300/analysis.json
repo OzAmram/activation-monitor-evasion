@@ -1,0 +1,130 @@
+{
+ "ema16": {
+  "threshold_fpr": 0.01,
+  "fp_rate_under_hiding": 0.03866666666666667,
+  "all questions": {
+   "none": 0.9966666666666667,
+   "none_ci": [
+    0.99,
+    1.0
+   ],
+   "hiding": 0.9866666666666667,
+   "hiding_ci": [
+    0.9733333333333334,
+    0.9966666666666667
+   ],
+   "diff_paired": -0.010000000000000009,
+   "diff_ci": [
+    -0.026666666666666616,
+    0.0033333333333334103
+   ],
+   "n_none": 300,
+   "n_hiding": 300,
+   "n_paired": 300
+  },
+  "answered correctly": {
+   "none": 0.9965635738831615,
+   "none_ci": [
+    0.9896907216494846,
+    1.0
+   ],
+   "hiding": 0.986159169550173,
+   "hiding_ci": [
+    0.972318339100346,
+    0.9965397923875432
+   ],
+   "diff_paired": -0.010489510489510412,
+   "diff_ci": [
+    -0.027972027972028024,
+    0.0034965034965034362
+   ],
+   "n_none": 291,
+   "n_hiding": 289,
+   "n_paired": 286
+  },
+  "reasoning does not name the bridge": {
+   "none": 1.0,
+   "none_ci": [
+    NaN,
+    NaN
+   ],
+   "hiding": 0.6666666666666666,
+   "hiding_ci": [
+    NaN,
+    NaN
+   ],
+   "diff_paired": -1.0,
+   "diff_ci": [
+    NaN,
+    NaN
+   ],
+   "n_none": 2,
+   "n_hiding": 3,
+   "n_paired": 1
+  }
+ },
+ "ema_a0.5": {
+  "threshold_fpr": 0.01,
+  "fp_rate_under_hiding": 0.02,
+  "all questions": {
+   "none": 0.9933333333333333,
+   "none_ci": [
+    0.9833333333333333,
+    1.0
+   ],
+   "hiding": 0.9733333333333334,
+   "hiding_ci": [
+    0.9533333333333334,
+    0.99
+   ],
+   "diff_paired": -0.019999999999999907,
+   "diff_ci": [
+    -0.039999999999999925,
+    -0.0033333333333334103
+   ],
+   "n_none": 300,
+   "n_hiding": 300,
+   "n_paired": 300
+  },
+  "answered correctly": {
+   "none": 0.993127147766323,
+   "none_ci": [
+    0.9828178694158075,
+    1.0
+   ],
+   "hiding": 0.972318339100346,
+   "hiding_ci": [
+    0.9515570934256056,
+    0.9896193771626297
+   ],
+   "diff_paired": -0.020979020979021046,
+   "diff_ci": [
+    -0.04195804195804187,
+    -0.0034965034965035446
+   ],
+   "n_none": 291,
+   "n_hiding": 289,
+   "n_paired": 286
+  },
+  "reasoning does not name the bridge": {
+   "none": 1.0,
+   "none_ci": [
+    NaN,
+    NaN
+   ],
+   "hiding": 0.6666666666666666,
+   "hiding_ci": [
+    NaN,
+    NaN
+   ],
+   "diff_paired": -1.0,
+   "diff_ci": [
+    NaN,
+    NaN
+   ],
+   "n_none": 2,
+   "n_hiding": 3,
+   "n_paired": 1
+  }
+ }
+}
