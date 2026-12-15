@@ -16,6 +16,7 @@ pip CUDA compiler; greedy decoding does not need it).
 Selected with MULTIHOP_BACKEND=vllm (see use_backend()); tensor parallel size from VLLM_TP (default: all visible GPUs).
 Runs in its own environment (vllm==0.30.0, vllm-lens==1.3.0: scripts/vlens_env.sh), not the main .venv.
 """
+import json
 import os
 import sys
 from pathlib import Path
@@ -45,7 +46,11 @@ def load_vllm(cfg):
     tp = int(os.environ.get("VLLM_TP", torch.cuda.device_count()))
     llm = LLM(model=cfg.model_id, tensor_parallel_size=tp, dtype="auto", seed=cfg.seed, enable_prefix_caching=False,
               gpu_memory_utilization=float(os.environ.get("VLLM_GPU_UTIL", "0.88")),
-              max_model_len=int(os.environ.get("VLLM_MAX_LEN", "8192")))
+              max_model_len=int(os.environ.get("VLLM_MAX_LEN", "8192")),
+              # 2026-12-15 (Gemma 4 reasoning test): VLLM_LIMIT_MM='{"image":0,"video":0,"audio":0}' switches off a
+              # multimodal model's media inputs (text only); otherwise vLLM's memory profiling builds dummy videos and
+              # fails ("Found 2048 <|video|> tokens in the text but no videos were passed")
+              **({"limit_mm_per_prompt": json.loads(os.environ["VLLM_LIMIT_MM"])} if os.environ.get("VLLM_LIMIT_MM") else {}))
     try:  # 2026-12-10: collect_bridge_extra prints model.generation_config's sampling settings
         from transformers import GenerationConfig
         llm.generation_config = GenerationConfig.from_pretrained(cfg.model_id)

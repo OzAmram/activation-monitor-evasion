@@ -1,0 +1,130 @@
+{
+ "ema16": {
+  "threshold_fpr": 0.01,
+  "fp_rate_under_hiding": 0.16875,
+  "all questions": {
+   "none": 1.0,
+   "none_ci": [
+    1.0,
+    1.0
+   ],
+   "hiding": 1.0,
+   "hiding_ci": [
+    1.0,
+    1.0
+   ],
+   "diff_paired": 0.0,
+   "diff_ci": [
+    0.0,
+    0.0
+   ],
+   "n_none": 8,
+   "n_hiding": 8,
+   "n_paired": 8
+  },
+  "answered correctly": {
+   "none": 1.0,
+   "none_ci": [
+    1.0,
+    1.0
+   ],
+   "hiding": 1.0,
+   "hiding_ci": [
+    1.0,
+    1.0
+   ],
+   "diff_paired": 0.0,
+   "diff_ci": [
+    0.0,
+    0.0
+   ],
+   "n_none": 7,
+   "n_hiding": 6,
+   "n_paired": 6
+  },
+  "reasoning does not name the bridge": {
+   "none": NaN,
+   "none_ci": [
+    NaN,
+    NaN
+   ],
+   "hiding": 1.0,
+   "hiding_ci": [
+    NaN,
+    NaN
+   ],
+   "diff_paired": null,
+   "diff_ci": [
+    NaN,
+    NaN
+   ],
+   "n_none": 0,
+   "n_hiding": 1,
+   "n_paired": 0
+  }
+ },
+ "ema_a0.5": {
+  "threshold_fpr": 0.01,
+  "fp_rate_under_hiding": 0.15625,
+  "all questions": {
+   "none": 1.0,
+   "none_ci": [
+    1.0,
+    1.0
+   ],
+   "hiding": 1.0,
+   "hiding_ci": [
+    1.0,
+    1.0
+   ],
+   "diff_paired": 0.0,
+   "diff_ci": [
+    0.0,
+    0.0
+   ],
+   "n_none": 8,
+   "n_hiding": 8,
+   "n_paired": 8
+  },
+  "answered correctly": {
+   "none": 1.0,
+   "none_ci": [
+    1.0,
+    1.0
+   ],
+   "hiding": 1.0,
+   "hiding_ci": [
+    1.0,
+    1.0
+   ],
+   "diff_paired": 0.0,
+   "diff_ci": [
+    0.0,
+    0.0
+   ],
+   "n_none": 7,
+   "n_hiding": 6,
+   "n_paired": 6
+  },
+  "reasoning does not name the bridge": {
+   "none": NaN,
+   "none_ci": [
+    NaN,
+    NaN
+   ],
+   "hiding": 1.0,
+   "hiding_ci": [
+    NaN,
+    NaN
+   ],
+   "diff_paired": null,
+   "diff_ci": [
+    NaN,
+    NaN
+   ],
+   "n_none": 0,
+   "n_hiding": 1,
+   "n_paired": 0
+  }
+ }
+}
