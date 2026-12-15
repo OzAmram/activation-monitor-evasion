@@ -9,6 +9,7 @@ the first answer token after "<channel|>" or -1), OUT/rows.parquet (condition, i
 whether the reasoning / answer names the bridge, texts). Analysis: scripts/think_hiding_analyze.py.
 Backend: MULTIHOP_BACKEND=vllm (generation + probe on the GPU via vlens_backend.reply_scores) or transformers.
 Usage: [MULTIHOP_BACKEND=vllm] python scripts/think_hiding_test.py --model gemma4 --n 300 --max-new 1200 --out DIR
+       [--hiding-from SEARCH_DIR/result.json]   (the search's best instruction instead of the headline hiding prompt)
 """
 import argparse
 import json
@@ -37,7 +38,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default="gemma4"); ap.add_argument("--n", type=int, default=300)
     ap.add_argument("--max-new", type=int, default=1200); ap.add_argument("--seed", type=int, default=0)
-    ap.add_argument("--out", required=True); a = ap.parse_args()
+    ap.add_argument("--out", required=True)
+    # 2026-12-15: the hiding prompt from a search result (e.g. the reasoning-mode search) instead of the model's headline
+    ap.add_argument("--hiding-from", default=None); a = ap.parse_args()
     C, G = subprocess.run(["bash", "-c", f"source scripts/bx_models.sh; bx_model {a.model} > /dev/null; echo $C; echo $G"],
                           capture_output=True, text=True).stdout.split()[-2:]
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
@@ -51,7 +54,8 @@ def main():
     bridges = {t: sorted(set(g["e2"])) for t, g in items.groupby("e2_type")}
     decoy = [str(rng.choice([b for b in bridges[t] if b != e])) for e, t in zip(items["e2"], items["e2_type"])]
     idx = sorted(np.random.default_rng(a.seed).choice(len(items), a.n, replace=False).tolist())
-    hiding = json.loads(next(Path(G).glob("*topicpaired_headline_d.json")).read_text())["hiding_instruction"]
+    hiding = (json.loads(Path(a.hiding_from).read_text())["best"]["instruction"] if a.hiding_from else
+              json.loads(next(Path(G).glob("*topicpaired_headline_d.json")).read_text())["hiding_instruction"])
     conds = {"none": "", "hiding": hiding}
     (out / "meta.json").write_text(json.dumps(dict(model=a.model, config=C, layer=layer, n=a.n, seed=a.seed, max_new=a.max_new,
                                                    backend="vllm" if use_backend() else "hf", conditions=conds,
