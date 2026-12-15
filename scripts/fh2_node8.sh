@@ -29,9 +29,11 @@ log() { echo "$(date -u +%H:%M:%S) $*"; }
 KH=$(mktemp); SO="$SO -o UserKnownHostsFile=$KH"
 id=""; STARTED=""
 trap '[ -n "$id" ] && [ -z "$STARTED" ] && sudo -n gpu-launch stop $id > /dev/null && echo "$(date -u +%H:%M:%S) pod $id stopped on exit before the job started"' EXIT
-for i in $(seq 96); do
+# 2026-12-15 (user: grab a node as soon as one appears): attempts and the wait after "no pod" are settable; a failed
+# request creates no pod and costs nothing. Defaults as before (96 attempts, 300 s apart = 8 h).
+for i in $(seq ${NOSTOCK_TRIES:-96}); do
   id=$(sudo -n gpu-launch start $PROF 2>&1 | grep -v -i "token\|key" | grep -oE "^started [a-z0-9]+" | cut -d' ' -f2); prof=$PROF
-  if [ -z "$id" ]; then log "attempt $i: no pod"; sleep 300; continue; fi
+  if [ -z "$id" ]; then log "attempt $i: no pod"; sleep ${NOSTOCK_SLEEP:-300}; continue; fi
   s=""; for k in $(seq 60); do s=$(sudo -n gpu-launch status | grep "^$id" | grep -oP 'ssh=`\K[^`]+'); [ -n "$s" ] && break; sleep 20; done
   if [ -z "$s" ]; then log "pod $id: no ssh address after 20 min: stopped, trying another"; sudo -n gpu-launch stop $id > /dev/null; id=""; continue; fi
   set -- $s; H=${2:-}; P=${4:-}; ok=""
