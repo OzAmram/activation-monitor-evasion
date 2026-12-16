@@ -7,3 +7,12 @@ results/**/*.zarr
 .pytest_cache/
 data/raw/
 /models
+
+# run logs (large, machine-specific; key results are recorded in NOTES.md and results/)
+logs/
+# editor settings and personal documents
+.vscode/
+*.key
+/ML4FP_DPF.pdf
+/extension_request.pdf
+writeups/midway_update/extension_request.*

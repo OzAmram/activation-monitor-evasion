@@ -1,7 +1,7 @@
 """Direction-projection monitor (SPEC 5, probe type 1) as a linear probe, from the stored response activations.
 
 Usage: python scripts/probes/make_direction_probes.py --probe-dir results/Qwen__Qwen3.8-27B/v2/probes
-Concept vector of x (response-based, as in NOTES_concept_vectors.md): mean residual over x's training-response tokens
+Concept vector of x (response-based, as in docs/concept_vectors/NOTES.md): mean residual over x's training-response tokens
 minus the mean of that over all entities; u_x = unit vector. Selectivity-corrected score = h·u_x - mean over the other
 entities Y of the same type of h·u_Y = h·(u_x - mean_Y u_Y). Saved as probes with w = u_x - mean_Y u_Y, b = 0, mu = 0,
 sd = 1 in directions_L<layer>.safetensors (git-ignored), for eval_probes.py --prefix directions.

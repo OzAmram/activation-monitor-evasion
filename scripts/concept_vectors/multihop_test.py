@@ -1,4 +1,4 @@
-"""Concept vectors inside the multihop task (secondary tests from HANDOFF_concept_vectors.md section 2).
+"""Concept vectors inside the multihop task (secondary tests from docs/concept_vectors/HANDOFF.md section 2).
 
 Items: Qwen3.8-27B baseline-correct items of eval v2 that have a swap entity y: an e2 of the same e2_type whose
 (y, r2) fact the model knows (hop2_known on some eval item) and whose answer letter differs from the item's.

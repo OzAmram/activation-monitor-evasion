@@ -1,5 +1,5 @@
 """Entity probes trained on the model's own responses about each entity (extends the response-based concept vectors in
-multihop.concepts; see NOTES_concept_vectors.md).
+multihop.concepts; see docs/concept_vectors/NOTES.md).
 
 Training data: for each entity x, greedy responses to RESP_PROBE_TEMPLATES; residual stream at a random subset of
 response tokens that do not overlap x's name or aliases. One logistic-regression probe per entity per layer

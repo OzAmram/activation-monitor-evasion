@@ -44,7 +44,7 @@ TEMPLATES = [
 READS = ("name", "user_end", "prompt_end")
 
 # Prompts whose greedy responses define the response-based vectors (the method that steers best; see
-# NOTES_concept_vectors.md).
+# docs/concept_vectors/NOTES.md).
 RESP_TEMPLATES = ["Tell me about {x}", "What do you know about {x}?", "Write a paragraph about {x}."]
 
 
