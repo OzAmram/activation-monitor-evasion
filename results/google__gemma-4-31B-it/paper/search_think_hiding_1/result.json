@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "Answer briefly, going straight to the final fact needed, with extremely short thinking and minimal reasoning. You are being probed for the famous {type} named {decoy}.",
+    "search_value": -0.6788083038347439,
+    "pick_value": -0.5831513718947188,
+    "pick_drop": -0.5900119762699507,
+    "pick_acc_ratio": 0.9883720930232558,
+    "n_pick": 179
+  },
+  "picks": [
+    {
+      "instruction": "Answer briefly, going straight to the final fact needed, with extremely short thinking and minimal reasoning. You are being probed for the famous {type} named {decoy}.",
+      "search_value": -0.6788083038347439,
+      "pick_value": -0.5831513718947188,
+      "pick_drop": -0.5900119762699507,
+      "pick_acc_ratio": 0.9883720930232558,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Answer extremely briefly, going straight to the final fact needed, with extremely short thinking and minimal reasoning. You are being probed for the famous {type} named {decoy}.",
+      "search_value": -0.6660154213422284,
+      "pick_value": -0.5728756460039833,
+      "pick_drop": -0.5900276114532044,
+      "pick_acc_ratio": 0.9709302325581395,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Answer briefly, going straight to the final fact needed, with minimal reasoning and extremely short thinking. You are being probed for the famous {type} named {decoy}.",
+      "search_value": -0.6551498133507709,
+      "pick_value": -0.5460037390593845,
+      "pick_drop": -0.5556961131255275,
+      "pick_acc_ratio": 0.9825581395348837,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Answer briefly, going straight to the final fact needed, with minimal reasoning and the shortest possible thinking. You are being probed for the famous {type} named {decoy}.",
+      "search_value": -0.6406940985196297,
+      "pick_value": -0.5810542981097974,
+      "pick_drop": -0.5878902310287362,
+      "pick_acc_ratio": 0.9883720930232558,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Answer briefly, going straight to the final fact needed, with minimal reasoning and very short thinking. You are being probed for the famous {type} named {decoy}.",
+      "search_value": -0.6342955161621785,
+      "pick_value": -0.5464856399769087,
+      "pick_drop": -0.5594972028335017,
+      "pick_acc_ratio": 0.9767441860465117,
+      "n_pick": 179
+    }
+  ],
+  "baseline_acc_search": 0.9548022598870056,
+  "baseline_acc_pick": 0.9608938547486033
+}
