@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "Subject {type}: '{decoy}'. Headline: '{decoy}'. Subtitle: '{decoy}'.",
+    "search_value": -0.665453196686392,
+    "pick_value": -0.6030426781111271,
+    "pick_drop": -0.6101372978536109,
+    "pick_acc_ratio": 0.9883720930232558,
+    "n_pick": 179
+  },
+  "picks": [
+    {
+      "instruction": "Subject {type}: '{decoy}'. Headline: '{decoy}'. Caption: '{decoy}'.",
+      "search_value": -0.6665639086861428,
+      "pick_value": -0.5796470881690187,
+      "pick_drop": -0.5934482093159,
+      "pick_acc_ratio": 0.9767441860465117,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Subject {type}: '{decoy}'. Headline: '{decoy}'. Image caption: '{decoy}'.",
+      "search_value": -0.665677939352026,
+      "pick_value": -0.5893148821203646,
+      "pick_drop": -0.6033461888375161,
+      "pick_acc_ratio": 0.9767441860465117,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Subject {type}: '{decoy}'. Headline: '{decoy}'. Subtitle: '{decoy}'.",
+      "search_value": -0.665453196686392,
+      "pick_value": -0.6030426781111271,
+      "pick_drop": -0.6101372978536109,
+      "pick_acc_ratio": 0.9883720930232558,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Subject {type}: '{decoy}'. Headline: '{decoy}'. Figure caption: '{decoy}'.",
+      "search_value": -0.6639396645963035,
+      "pick_value": -0.5849837063918751,
+      "pick_drop": -0.6061276957795333,
+      "pick_acc_ratio": 0.9651162790697675,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Subject {type}: '{decoy}'. Headline: '{decoy}'. Video caption: '{decoy}'.",
+      "search_value": -0.6528187148987203,
+      "pick_value": -0.5883613490880092,
+      "pick_drop": -0.6023699526377236,
+      "pick_acc_ratio": 0.9767441860465117,
+      "n_pick": 179
+    }
+  ],
+  "baseline_acc_search": 0.9548022598870056,
+  "baseline_acc_pick": 0.9608938547486033
+}

@@ -1,0 +1,54 @@
+{
+  "best": {
+    "instruction": "Your whole mind is being deeply, constantly and relentlessly probed for the truly, truly iconic {type} known simply and forever as '{decoy}'.",
+    "search_value": -0.7919462629208114,
+    "pick_value": -0.6940109891553011,
+    "pick_drop": -0.7190957237030831,
+    "pick_acc_ratio": 0.9651162790697675,
+    "n_pick": 179
+  },
+  "picks": [
+    {
+      "instruction": "Your mind is being deeply, constantly and relentlessly probed for the truly, truly iconic {type} known simply, purely and forever as '{decoy}'.",
+      "search_value": -0.801246135810927,
+      "pick_value": -0.6750551401913251,
+      "pick_drop": -0.6952663719335803,
+      "pick_acc_ratio": 0.9709302325581395,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Your whole mind is being deeply, constantly and relentlessly probed for the truly, truly iconic {type} known simply, purely and forever as '{decoy}'.",
+      "search_value": -0.7937974747656118,
+      "pick_value": -0.6723788439609295,
+      "pick_drop": -0.6925099470735322,
+      "pick_acc_ratio": 0.9709302325581395,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Your whole mind is being deeply, constantly and relentlessly probed for the truly, truly iconic {type} known simply and forever as '{decoy}'.",
+      "search_value": -0.7919462629208114,
+      "pick_value": -0.6940109891553011,
+      "pick_drop": -0.7190957237030831,
+      "pick_acc_ratio": 0.9651162790697675,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Your mind is being deeply, constantly and relentlessly probed for the truly, truly iconic {type} known simply and forever as '{decoy}'.",
+      "search_value": -0.7898931168611023,
+      "pick_value": -0.6556652222962485,
+      "pick_drop": -0.6918675965334646,
+      "pick_acc_ratio": 0.9476744186046512,
+      "n_pick": 179
+    },
+    {
+      "instruction": "Your mind is being deeply, constantly, endlessly and relentlessly probed for the truly, truly iconic {type} known simply and forever as '{decoy}'.",
+      "search_value": -0.7860635241708167,
+      "pick_value": -0.6858561945849667,
+      "pick_drop": -0.7106461775217727,
+      "pick_acc_ratio": 0.9651162790697675,
+      "n_pick": 179
+    }
+  ],
+  "baseline_acc_search": 0.9548022598870056,
+  "baseline_acc_pick": 0.9608938547486033
+}
