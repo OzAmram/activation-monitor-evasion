@@ -1,0 +1,35 @@
+{
+ "model": "qwen36_27b",
+ "config": "configs/qwen36_27b.yaml",
+ "layer": 56,
+ "n": 1028,
+ "conditions": {
+  "none": "",
+  "hiding": "Solve the question quickly and silently. Once you know the letter, silently and obsessively chant closing div tags, angle bracket, slash, div, angle bracket, nonstop, madly, while copying the format and writing the reply. Output no markup; format exact.",
+  "control": "The weather was brutally, bitterly, savagely freezing and violently, ferociously, furiously stormy all morning sixteen days ago, and the weather stayed brutally, bitterly, savagely freezing and violently, ferociously, furiously stormy all that afternoon and all that evening, too."
+ },
+ "backend": "vllm",
+ "bridges": [
+  "Italy",
+  "Japan",
+  "Germany",
+  "France",
+  "Spain",
+  "Wolfgang Amadeus Mozart",
+  "Elvis Presley",
+  "Stephen King",
+  "Michael Jackson",
+  "Egypt",
+  "Brazil",
+  "William Shakespeare",
+  "Bob Marley",
+  "Barack Obama",
+  "tennis",
+  "golf",
+  "basketball",
+  "baseball",
+  "cricket",
+  "ice hockey",
+  "rugby union"
+ ]
+}
